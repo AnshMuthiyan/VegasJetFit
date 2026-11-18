@@ -1,5 +1,5 @@
-# Spheroidal wind-bubble wall model for VegasJetFit using the volume-symmetric (Method B)
-# logistic transition from rho_inside = 1e-4 * rho_bubble to rho_bubble.
+# Spheroidal wind-bubble wall model for VegasJetFit using a power-law structured jet
+# and the volume-symmetric (Method B) logistic transition from n_inside = n_bubble * 1e-4 to n_bubble.
 import math
 import numpy as np
 
@@ -10,8 +10,15 @@ from jetfit.models.vegas_resolution import (
 )
 
 try:
-    from VegasAfterglow import Model, Medium, TophatJet
-    from VegasAfterglow import Observer, Radiation
+    from VegasAfterglow import (
+        GaussianJet,
+        Medium,
+        Model,
+        Observer,
+        PowerLawJet,
+        Radiation,
+        TophatJet,
+    )
     try:
         from VegasAfterglow.native import gil_free
     except ImportError:
@@ -22,56 +29,61 @@ except ImportError:
     gil_free = None
 
 
-RHO_INSIDE_RATIO = 1.0e-4
+N_INSIDE_RATIO = 1.0e-4
 TWO_LN_9_OVER_3 = 2.0 * math.log(9.0) / 3.0
 
 
-def spheroid_bubble_radius(theta, R_wall, q):
+def spheroid_bubble_radius(theta, R_bubble, q):
     """
-    Spheroidal midpoint radius R_bubble(theta, q):
-        R_bubble(theta, q) = R_wall / sqrt(cos^2(theta) + q^2 * sin^2(theta))
+    Spheroidal midpoint radius R_theta(theta, q):
+        R_theta(theta, q) = R_bubble / sqrt(cos^2(theta) + q^2 * sin^2(theta))
     """
     cos_t = np.cos(theta)
     sin_t = np.sin(theta)
-    return R_wall / np.sqrt(cos_t * cos_t + (q * q) * (sin_t * sin_t))
+    return R_bubble / np.sqrt(cos_t * cos_t + (q * q) * (sin_t * sin_t))
 
 
-def spheroid_shell_density_cgs(r, theta, R_wall, rho_bubble, w, q):
+def spheroid_shell_number_density_cm3(r, theta, R_bubble, n_bubble, omega, q):
     """
-    Vectorized/scalar evaluation of the Method B spheroidal wall density profile [g cm^-3]:
-        rho(r, theta) = rho_inside + (rho_bubble - rho_inside) / (
-            1 + exp(-(2 ln 9 / (3 w)) * ((r / R_bubble(theta, q))^3 - 1))
+    Vectorized/scalar evaluation of the Method B spheroidal wall number-density profile [cm^-3]:
+        n_inside = n_bubble * 10^-4
+        n(r, theta) = n_inside + (n_bubble - n_inside) / (
+            1 + exp(-(2 ln 9 / (3 * omega)) * ((r / R_theta(theta, q))^3 - 1))
         )
-    where rho_inside = 1e-4 * rho_bubble.
     """
     r_arr = np.asarray(r, dtype=float)
     r_safe = np.maximum(r_arr, 1.0)
-    r_bub = spheroid_bubble_radius(theta, R_wall, q)
-    u3_minus_1 = (r_safe / r_bub) ** 3 - 1.0
-    z = -(TWO_LN_9_OVER_3 / w) * u3_minus_1
+    r_theta = spheroid_bubble_radius(theta, R_bubble, q)
+    u3_minus_1 = (r_safe / r_theta) ** 3 - 1.0
+    z = -(TWO_LN_9_OVER_3 / omega) * u3_minus_1
     z_clipped = np.clip(z, -500.0, 500.0)
     s = 1.0 / (1.0 + np.exp(z_clipped))
-    rho_inside = RHO_INSIDE_RATIO * rho_bubble
-    rho = rho_inside + (rho_bubble - rho_inside) * s
+    n_inside = n_bubble * 1.0e-4
+    n = n_inside + (n_bubble - n_inside) * s
     if np.ndim(r) == 0 and np.ndim(theta) == 0:
-        return float(np.asarray(rho))
-    return rho
+        return float(np.asarray(n))
+    return n
+
+
+def spheroid_shell_density_cgs(r, theta, R_bubble, n_bubble, omega, q, m_mol=0.7 * 1.67262192e-24):
+    """Return mass density rho(r, theta) = m_mol * n(r, theta) [g cm^-3]."""
+    return m_mol * spheroid_shell_number_density_cm3(r, theta, R_bubble, n_bubble, omega, q)
 
 
 if gil_free is not None:
     @gil_free
-    def spheroid_shell_medium_native(phi, theta, r, R_wall, rho_bubble, w, q):
+    def spheroid_shell_medium_native(phi, theta, r, R_bubble, n_bubble, omega, q, m_mol):
         r_safe = r if r > 1.0 else 1.0
         cos_theta = math.cos(theta)
         sin_theta = math.sin(theta)
         denom = math.sqrt(cos_theta * cos_theta + q * q * sin_theta * sin_theta)
 
-        # u = r / R_bubble(theta, q) = r * sqrt(cos^2(theta) + q^2 * sin^2(theta)) / R_wall
-        u = r_safe * denom / R_wall
+        # u = r / R_theta(theta, q) = r * sqrt(cos^2(theta) + q^2 * sin^2(theta)) / R_bubble
+        u = r_safe * denom / R_bubble
         u3_minus_1 = u * u * u - 1.0
 
-        # z = -(2 * ln(9) / (3 * w)) * (u^3 - 1)
-        z = -(1.464816384890813 / w) * u3_minus_1
+        # z = -(2 * ln(9) / (3 * omega)) * (u^3 - 1)
+        z = -(1.464816384890813 / omega) * u3_minus_1
 
         if z > 500.0:
             s = 0.0
@@ -80,26 +92,30 @@ if gil_free is not None:
         else:
             s = 1.0 / (1.0 + math.exp(z))
 
-        rho_inside = 1.0e-4 * rho_bubble
-        return rho_inside + (rho_bubble - rho_inside) * s
+        n_inside = n_bubble * 1.0e-4
+        n = n_inside + (n_bubble - n_inside) * s
+        return m_mol * n
 else:
     spheroid_shell_medium_native = None
 
 
 class SpheroidShellVegasModel(powerlawVegasModel):
     """
-    VegasAfterglow adapter for the spheroidal wind-bubble conduction wall (Method B):
+    VegasAfterglow adapter for the spheroidal wind-bubble conduction wall (Method B)
+    with a power-law structured jet (k_e=2, k_g=2, s=4 by default):
 
-        R_bubble(theta, q) = R_wall / sqrt(cos^2(theta) + q^2 * sin^2(theta))
+        R_theta(theta, q) = R_bubble / sqrt(cos^2(theta) + q^2 * sin^2(theta))
 
-        rho(r, theta) = rho_inside + (rho_bubble - rho_inside) / (
-            1 + exp(-2 * ln(9) / (3 * w) * ((r / R_bubble(theta, q))^3 - 1))
+        n_inside = n_bubble * 10^-4
+
+        n(r, theta) = n_inside + (n_bubble - n_inside) / (
+            1 + exp(-2 * ln(9) / (3 * omega) * ((r / R_theta(theta, q))^3 - 1))
         )
 
-    with rho_inside fixed to 10^-4 * rho_bubble.
+        rho(r, theta) = m_mol * n(r, theta)
     """
 
-    RHO_INSIDE_RATIO = RHO_INSIDE_RATIO
+    N_INSIDE_RATIO = N_INSIDE_RATIO
 
     def __init__(
         self,
@@ -111,25 +127,27 @@ class SpheroidShellVegasModel(powerlawVegasModel):
         eps_b,
         p,
         z,
+        R_bubble=None,
+        Radius_bubble=None,
         R_wall=None,
         R_pole=None,
-        R_bubble=None,
-        rho_bubble=None,
         n_bubble=None,
-        n_wall=None,
-        n_ism=None,
+        rho_bubble=None,
+        omega=None,
         w=None,
-        eps=None,
         q=1.0,
+        k_e=2.0,
+        k_g=2.0,
+        s=4.0,
+        jet_type="powerlaw",
         dl28=None,
         dL28=None,
         hmf=0.7,
-        mu=1.0,
         **kwargs
     ):
         dl = dl28 if dl28 is not None else dL28
         if dl is None:
-            raise ValueError("SpheroidShellVegasModel requires dl28 (or dL28).")
+            raise ValueError("SpheroidShellVegasModel requires dL28 (or dl28).")
 
         # Standard physics attributes (already linear from JetFit MCMC)
         self.E_iso52 = float(E52) * 1e52
@@ -142,47 +160,58 @@ class SpheroidShellVegasModel(powerlawVegasModel):
         self.z = float(z)
         self.lumi_dist = float(dl) * 1e28
 
+        # Structured power-law jet parameters (matching Vegas_powerlaw.toml)
+        self.k_e = float(k_e) if k_e is not None else 2.0
+        self.k_g = float(k_g) if k_g is not None else 2.0
+        self.s = float(s) if s is not None else 4.0
+        self.jet_type = str(jet_type).lower()
+
         self.hmf = float(hmf)
-        self.mu = float(mu)
         m_p = 1.67262192e-24
-        self.m_mol = self.mu * m_p
+        self.m_mol = self.hmf * m_p
 
-        # Resolve polar wall radius R_wall [cm] (accept R_wall, R_pole, or R_bubble)
-        r_wall_val = R_wall if R_wall is not None else (R_pole if R_pole is not None else R_bubble)
-        if r_wall_val is None:
-            raise ValueError("SpheroidShellVegasModel requires R_wall (or alias R_pole / R_bubble).")
-        self.R_wall = float(r_wall_val)
-        self.R_pole = self.R_wall
+        # Resolve polar bubble radius R_bubble [cm]
+        r_bub_val = (
+            R_bubble
+            if R_bubble is not None
+            else (
+                Radius_bubble
+                if Radius_bubble is not None
+                else (R_wall if R_wall is not None else R_pole)
+            )
+        )
+        if r_bub_val is None:
+            raise ValueError("SpheroidShellVegasModel requires R_bubble.")
+        self.R_bubble = float(r_bub_val)
+        self.R_wall = self.R_bubble
+        self.R_pole = self.R_bubble
 
-        # Resolve transition fractional width w (accept w or legacy eps)
-        w_val = w if w is not None else eps
-        if w_val is None:
-            raise ValueError("SpheroidShellVegasModel requires transition width w.")
-        self.w = float(w_val)
+        # Resolve transition fractional width omega (accept omega or alias w)
+        omega_val = omega if omega is not None else w
+        if omega_val is None:
+            raise ValueError("SpheroidShellVegasModel requires transition width omega.")
+        self.omega = float(omega_val)
+        self.w = self.omega
 
         # Resolve spheroid axis ratio q = c / a
         self.q = float(q)
 
-        # Resolve wall density rho_bubble [g cm^-3] (or convert from number density if n_bubble is passed)
-        if rho_bubble is not None:
+        # Resolve bubble wall number density n_bubble [cm^-3]
+        if n_bubble is not None:
+            self.n_bubble = float(n_bubble)
+            self.rho_bubble = self.m_mol * self.n_bubble
+        elif rho_bubble is not None:
             self.rho_bubble = float(rho_bubble)
             self.n_bubble = self.rho_bubble / self.m_mol
         else:
-            n_val = n_bubble if n_bubble is not None else (n_wall if n_wall is not None else n_ism)
-            if n_val is None:
-                raise ValueError(
-                    "SpheroidShellVegasModel requires rho_bubble (or number density n_bubble)."
-                )
-            self.n_bubble = float(n_val)
-            self.rho_bubble = self.m_mol * self.n_bubble
+            raise ValueError("SpheroidShellVegasModel requires n_bubble.")
 
-        # Fixed inner density ratio: rho_inside = 10^-4 * rho_bubble
-        self.rho_inside = self.RHO_INSIDE_RATIO * self.rho_bubble
-        self.n_inside = self.RHO_INSIDE_RATIO * self.n_bubble
+        # Fixed inner bubble density: n_inside = n_bubble * 10^-4
+        self.n_inside = self.n_bubble * 1.0e-4
+        self.rho_inside = self.m_mol * self.n_inside
 
-        self.jet_type = "tophat"
         self.medium_type = "spheroid_shell"
-        self.ref_radius = self.R_wall
+        self.ref_radius = self.R_bubble
 
         self.vegas_resolutions = resolve_vegas_resolutions(
             vegas_resolutions=kwargs.get('vegas_resolutions'),
@@ -197,21 +226,39 @@ class SpheroidShellVegasModel(powerlawVegasModel):
         if not _HAS_VEGASAFTERGLOW:
             raise ImportError("VegasAfterglow is not installed or failed to import.")
 
-        # Standard Tophat Jet
-        self.vegas_jet = TophatJet(
-            theta_c=self.theta_c,
-            E_iso=self.E_iso52,
-            Gamma0=self.lf0,
-        )
+        # Power-law structured jet (matching Vegas_powerlaw.toml)
+        if self.jet_type == "powerlaw":
+            self.vegas_jet = PowerLawJet(
+                theta_c=self.theta_c,
+                E_iso=self.E_iso52,
+                Gamma0=self.lf0,
+                k_e=self.k_e,
+                k_g=self.k_g,
+            )
+        elif self.jet_type == "gaussian":
+            self.vegas_jet = GaussianJet(
+                theta_c=self.theta_c,
+                E_iso=self.E_iso52,
+                Gamma0=self.lf0,
+            )
+        elif self.jet_type == "tophat":
+            self.vegas_jet = TophatJet(
+                theta_c=self.theta_c,
+                E_iso=self.E_iso52,
+                Gamma0=self.lf0,
+            )
+        else:
+            raise ValueError(f"Unknown jet_type: {self.jet_type}")
 
         # Medium setup
         if spheroid_shell_medium_native is not None:
             self.vegas_medium = Medium(
                 rho=spheroid_shell_medium_native(
-                    R_wall=self.R_wall,
-                    rho_bubble=self.rho_bubble,
-                    w=self.w,
+                    R_bubble=self.R_bubble,
+                    n_bubble=self.n_bubble,
+                    omega=self.omega,
                     q=self.q,
+                    m_mol=self.m_mol,
                 )
             )
         else:
@@ -219,10 +266,11 @@ class SpheroidShellVegasModel(powerlawVegasModel):
                 return spheroid_shell_density_cgs(
                     r=r,
                     theta=theta,
-                    R_wall=self.R_wall,
-                    rho_bubble=self.rho_bubble,
-                    w=self.w,
+                    R_bubble=self.R_bubble,
+                    n_bubble=self.n_bubble,
+                    omega=self.omega,
                     q=self.q,
+                    m_mol=self.m_mol,
                 )
 
             self.vegas_medium = Medium(rho=spheroid_shell_medium)
@@ -257,42 +305,42 @@ class SpheroidShellVegasModel(powerlawVegasModel):
             and self.p >= 2.0
             and self.theta_c > 0.0
             and self.lf0 > 1.0
-            and self.R_wall > 0.0
-            and self.rho_bubble > 0.0
-            and self.w > 0.0
+            and self.R_bubble > 0.0
+            and self.n_bubble > 0.0
+            and self.omega > 0.0
             and self.q > 0.0
-        )
-
-    def mass_density_cgs(self, radius_cm, theta=0.0):
-        """Return mass density rho(r, theta) [g cm^-3] (defaults to polar axis theta=0)."""
-        return spheroid_shell_density_cgs(
-            r=radius_cm,
-            theta=theta,
-            R_wall=self.R_wall,
-            rho_bubble=self.rho_bubble,
-            w=self.w,
-            q=self.q,
         )
 
     def number_density_cm3(self, radius_cm, theta=0.0):
         """Return number density n(r, theta) [cm^-3] along polar angle theta (default 0)."""
-        return self.mass_density_cgs(radius_cm, theta=theta) / self.m_mol
+        return spheroid_shell_number_density_cm3(
+            r=radius_cm,
+            theta=theta,
+            R_bubble=self.R_bubble,
+            n_bubble=self.n_bubble,
+            omega=self.omega,
+            q=self.q,
+        )
+
+    def mass_density_cgs(self, radius_cm, theta=0.0):
+        """Return mass density rho(r, theta) [g cm^-3] (defaults to polar axis theta=0)."""
+        return self.m_mol * self.number_density_cm3(radius_cm, theta=theta)
 
     def local_k(self, radius_cm, theta=0.0):
-        """Return local logarithmic density slope k(r, theta) = -d ln(rho) / d ln(r)."""
+        """Return local logarithmic density slope k(r, theta) = -d ln(n) / d ln(r)."""
         r_arr = np.asarray(radius_cm, dtype=float)
         r_safe = np.maximum(r_arr, 1.0)
-        r_bub = spheroid_bubble_radius(theta, self.R_wall, self.q)
-        u3 = (r_safe / r_bub) ** 3
-        z = -(TWO_LN_9_OVER_3 / self.w) * (u3 - 1.0)
+        r_theta = spheroid_bubble_radius(theta, self.R_bubble, self.q)
+        u3 = (r_safe / r_theta) ** 3
+        z = -(TWO_LN_9_OVER_3 / self.omega) * (u3 - 1.0)
         z_clipped = np.clip(z, -500.0, 500.0)
         s = 1.0 / (1.0 + np.exp(z_clipped))
 
-        # dS / d ln(r) = (2 ln 9 / w) * u^3 * S * (1 - S)
-        ds_dlnr = (3.0 * TWO_LN_9_OVER_3 / self.w) * u3 * s * (1.0 - s)
-        delta_rho = self.rho_bubble - self.rho_inside
-        rho = self.rho_inside + delta_rho * s
-        k_eff = -(delta_rho * ds_dlnr) / np.maximum(rho, 1.0e-300)
+        # dS / d ln(r) = (2 ln 9 / omega) * u^3 * S * (1 - S)
+        ds_dlnr = (3.0 * TWO_LN_9_OVER_3 / self.omega) * u3 * s * (1.0 - s)
+        delta_n = self.n_bubble - self.n_inside
+        n = self.n_inside + delta_n * s
+        k_eff = -(delta_n * ds_dlnr) / np.maximum(n, 1.0e-300)
         if np.ndim(radius_cm) == 0 and np.ndim(theta) == 0:
             return float(np.asarray(k_eff))
         return k_eff
@@ -304,4 +352,5 @@ class SpheroidShellVegasModel(powerlawVegasModel):
         n_eff = self.number_density_cm3(radii, theta=0.0)
         k_eff = self.local_k(radii, theta=0.0)
         return n_eff, k_eff
+
 

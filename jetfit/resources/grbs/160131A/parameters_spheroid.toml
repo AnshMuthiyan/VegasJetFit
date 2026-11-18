@@ -7,7 +7,7 @@ name = 'SpheroidShellVegasModel'
 source_extinction_model = 'ccm89'
 
 #-------------- MODEL --------------
-#---------------- E ----------------
+#--------------- E52 ---------------
 [[model]]
 name  = "E52"
 scale = "log"
@@ -16,11 +16,11 @@ scale = "log"
     type  = "uniform"
     lower = -2.0
     upper = 4.0
-    initial_guess = 1.59
-    initial_sigma = 0.25
+    initial_guess = 1.45
+    initial_sigma = 0.08
 
 #-------------- MODEL --------------
-#--------------- lfo ---------------
+#--------------- lf0 ---------------
 [[model]]
 name  = "lf0"
 scale = "log"
@@ -28,108 +28,14 @@ scale = "log"
 [model.prior]
     type  = "uniform"
     lower = 1.69
-    upper = 3.00
-
-#-------------- MODEL --------------
-#---------------- n ----------------
-[[model]]
-name  = "eps_e"
-scale = "log"
-
-[model.prior]
-    type  = "uniform"
-    lower = -6.0
-    upper = 0.0
-    initial_guess = -1.45
-    initial_sigma = 0.3
-
-#-------------- MODEL --------------
-#-------------- eps_b --------------
-[[model]]
-name  = "eps_b"
-scale = "log"
-
-[model.prior]
-    type  = "uniform"
-    lower = -6.0
-    upper = 0.0
-
-#-------------- MODEL --------------
-#---------------- p ----------------
-[[model]]
-name  = "p"
-scale = "linear"
-
-[model.prior]
-    type  = "uniform"
-    lower = 2.0
     upper = 3.0
-    initial_guess = 2.25
-    initial_sigma = 0.25
-
-#-------------- MODEL --------------
-#---------------- k ----------------
-[[model]]
-    name  = "k"
-    scale = "linear"
-
-[model.prior]
-    type  = "uniform"
-    lower = -2.0
-    upper = 3.0
-    initial_guess = 1.72
-    initial_sigma = 0.05
-
-#-------------- MODEL --------------
-#------------ tj (days) ------------
-[[model]]
-name  = "tj"
-scale = "log"
-
-[model.prior]
-    type  = "uniform"
-    lower = -1.0
-    upper = 1.0
-    initial_guess = 0.1
+    initial_guess = 2.08
     initial_sigma = 0.2
 
 #-------------- MODEL --------------
-#--------------- sji ---------------
+#------------- R_bubble ------------
 [[model]]
-name  = "sji"
-scale = "linear"
-
-[model.prior]
-    type  = "uniform"
-    lower = 0.1
-    upper = 5.0
-
-#-------------- MODEL --------------
-#---------------- X ----------------
-[[model]]
-name  = "hmf"
-scale = "linear"
-value = 0.7
-
-#-------------- MODEL --------------
-#---------------- z ----------------
-[[model]]
-name  = "z"
-scale = "linear"
-value = 0.97
-
-#-------------- MODEL --------------
-#---------------- dL ---------------
-[[model]]
-name  = "dL28"
-scale = "linear"
-value = 2.02
-
-
-#-------------- MODEL --------------
-#------------- R_pole --------------
-[[model]]
-name  = "R_pole"
+name  = "R_bubble"
 scale = "log"
 
 [model.prior]
@@ -138,32 +44,6 @@ scale = "log"
     upper = 19.5
     initial_guess = 18.0
     initial_sigma = 0.5
-
-#-------------- MODEL --------------
-#------------- n_ism ---------------
-[[model]]
-name  = "n_ism"
-scale = "log"
-
-[model.prior]
-    type  = "uniform"
-    lower = -5.0
-    upper = 3.0
-    initial_guess = 0.0
-    initial_sigma = 1.0
-
-#-------------- MODEL --------------
-#--------------- eps ---------------
-[[model]]
-name  = "eps"
-scale = "linear"
-
-[model.prior]
-    type  = "uniform"
-    lower = 0.001
-    upper = 0.5
-    initial_guess = 0.1
-    initial_sigma = 0.05
 
 #-------------- MODEL --------------
 #---------------- q ----------------
@@ -179,11 +59,138 @@ scale = "log"
     initial_sigma = 0.2
 
 #-------------- MODEL --------------
-#------------- n_cav ---------------
+#------------- n_bubble ------------
 [[model]]
-name  = "n_cav"
+name  = "n_bubble"
 scale = "log"
-value = -2.0
+
+[model.prior]
+    type  = "uniform"
+    lower = -6.0
+    upper = 6.0
+    initial_guess = 1.12
+    initial_sigma = 0.06
+
+#-------------- MODEL --------------
+#-------------- omega --------------
+[[model]]
+name  = "omega"
+scale = "linear"
+
+[model.prior]
+    type  = "uniform"
+    lower = 0.001
+    upper = 0.5
+    initial_guess = 0.1
+    initial_sigma = 0.05
+
+#-------------- MODEL --------------
+#--------------- hmf ---------------
+[[model]]
+name  = "hmf"
+scale = "linear"
+value = 0.7
+
+#-------------- MODEL --------------
+#-------------- eps_e --------------
+[[model]]
+name  = "eps_e"
+scale = "log"
+
+[model.prior]
+    type  = "uniform"
+    lower = -6.0
+    upper = 0.0
+    initial_guess = -1.29
+    initial_sigma = 0.06
+
+#-------------- MODEL --------------
+#-------------- eps_b --------------
+[[model]]
+name  = "eps_b"
+scale = "log"
+
+[model.prior]
+    type  = "uniform"
+    lower = -6.0
+    upper = 0.0
+    initial_guess = -1.43
+    initial_sigma = 0.07
+
+#-------------- MODEL --------------
+#---------------- p ----------------
+[[model]]
+name  = "p"
+scale = "linear"
+
+[model.prior]
+    type  = "uniform"
+    lower = 2.0
+    upper = 3.0
+    initial_guess = 2.08
+    initial_sigma = 0.1
+
+#-------------- MODEL --------------
+#--------------- k_e ---------------
+[[model]]
+name  = "k_e"
+scale = "linear"
+value = 2
+
+#-------------- MODEL --------------
+#--------------- k_g ---------------
+[[model]]
+name  = "k_g"
+scale = "linear"
+value = 2
+
+#-------------- MODEL --------------
+#---------------- s ----------------
+[[model]]
+name  = "s"
+scale = "linear"
+value = 4
+
+#-------------- MODEL --------------
+#------------- theta_c -------------
+[[model]]
+name  = "theta_c"
+scale = "linear"
+
+[model.prior]
+    type  = "uniform"
+    lower = 0.0
+    upper = 1.5
+    initial_guess = 0.2
+    initial_sigma = 0.1
+
+#-------------- MODEL --------------
+#------------- theta_v -------------
+[[model]]
+name  = "theta_v"
+scale = "linear"
+
+[model.prior]
+    type  = "uniform"
+    lower = 0.0
+    upper = 1.5
+    initial_guess = 0.0
+    initial_sigma = 0.2
+
+#-------------- MODEL --------------
+#---------------- z ----------------
+[[model]]
+name  = "z"
+scale = "linear"
+value = 0.97
+
+#-------------- MODEL --------------
+#--------------- dL28 --------------
+[[model]]
+name  = "dL28"
+scale = "linear"
+value = 2.02
+
 #----------- EXTINCTION ------------
 #---------- source_frame -----------
 [[extinction]]
