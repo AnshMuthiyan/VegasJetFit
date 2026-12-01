@@ -1,0 +1,100 @@
+{
+  "event": "090618",
+  "q": 1.0,
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000/090618/model.toml",
+  "old_chain_sha256": "7b5d877a56cf407845b6ef3e7158456bed4caf5761d31da30e31688690a88149",
+  "source_old_sampler": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000/090618/mcmc_settings.toml",
+  "old_sampler_sha256": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+  "source_wall_chain": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/wall_only_night_20261119/results_20261120/sextans/090618/seg01/result/chain.npz",
+  "wall_chain_sha256": "a8879641c2fcadf0c37fc9c1ca66aded08333c4bdc95d9584424d4caf6be707d",
+  "source_floor_model": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_floor1_campaign_20261120/bundles/090618/model.toml",
+  "floor_model_sha256": "713c4a78878338e5a5d476741223f0d650e4b7ec71aadf815f9ae782bf34d965",
+  "sha256": {
+    "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+    "model.toml": "2cd12a0996b4710144cb5ced8d16a216ca36c66662f2afdf0aaf8f7064b6f425",
+    "mcmc_settings.toml": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+    "initial_positions.npy": "54c84974b115c5186733e98fabe16a506a70c12ea79b430447ce535c7cdb7b54"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble"
+    },
+    {
+      "category": "model",
+      "name": "omega"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "completed 2.0.7 posterior last_pos; new 2.0.8 burn and production required",
+  "seed_caveat": null,
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "hydra",
+    "old_dispatch_sha256": "dcbf1cb06495784b66333d8c8f82ba4a956fc5ed92d6f8f67ae28e0b859eddf2",
+    "old_chain_sha256": "c87d084b517f4357153c634e75fc5a29486bd1b019ea9b9bff5533fac1750e34",
+    "old_checkpoint_sha256": "2f08e7082b06f2ec9093ad5bbb1736c680b2624979c9f2c539fcc978506bd2f6",
+    "old_native_sha256": "944b7a2e0ecae0866c1407aaf6aa3fb57f015417d5d1a8869d39fe902dece358",
+    "old_run_length": 3000
+  }
+}

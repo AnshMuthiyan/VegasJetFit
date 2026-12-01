@@ -1,0 +1,10 @@
+# Final-final posterior-cloud campaign: short equilibration, full production.
+
+[sampler]
+name = 'parallel_tempered'
+num_walkers = 100
+burn_length = 500
+run_length = 3000
+ntemps = 5
+workers = 8
+checkpoint_interval = 100

@@ -11,7 +11,7 @@ from jetfit.models.vegas_resolution import (
 
 try:
     from VegasAfterglow import Model, ISM, Wind, Medium, TophatJet, GaussianJet, PowerLawJet, Magnetar
-    from VegasAfterglow import Observer, Radiation
+    from VegasAfterglow import Observer, Radiation, __version__ as VEGAS_VERSION
     try:
         from VegasAfterglow.native import gil_free
     except ImportError:
@@ -423,7 +423,9 @@ class powerlawVegasModel:
             return rho
 
         # Create medium
-        if self.medium_type.lower() == 'ism':
+        if self.medium_type.lower() == 'spheroid_shell' and hasattr(self, '_custom_medium'):
+            medium = self._custom_medium()
+        elif self.medium_type.lower() == 'ism':
             if self.n_ism is None:
                 raise ValueError("n_ism must be specified for ISM medium")
             medium = ISM(n_ism=self.n_ism)
@@ -501,28 +503,34 @@ class powerlawVegasModel:
             theta_obs=self.theta_v
         )
 
-        radiation = Radiation(
+        radiation_kwargs = dict(
             eps_e=self.eps_e,
             eps_B=self.eps_b,
             p=self.p,
             xi_e=self.xi_e,
             ssc=self.ssc,
             kn=self.kn,
-            cmb_cooling=self.cmb_cooling,
-            smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
         )
+        if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
+            radiation_kwargs.update(
+                cmb_cooling=self.cmb_cooling,
+                smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
+            )
+        radiation = Radiation(**radiation_kwargs)
 
         reverse_radiation = None
         if self.reverse_shock:
-            reverse_radiation = Radiation(
+            reverse_radiation_kwargs = dict(
                 eps_e=self.reverse_eps_e,
                 eps_B=self.reverse_eps_b,
                 p=self.reverse_p,
                 xi_e=self.reverse_xi_e,
                 ssc=self.reverse_ssc,
                 kn=self.reverse_kn,
-                smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
             )
+            if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
+                reverse_radiation_kwargs['smooth_fast_to_slow_transition'] = self.smooth_fast_to_slow_transition
+            reverse_radiation = Radiation(**reverse_radiation_kwargs)
 
         # Create the model - Note: Model expects (jet, medium, observer, fwd_rad)
         # print(f"DEBUG: Creating VegasAfterglow Model...")

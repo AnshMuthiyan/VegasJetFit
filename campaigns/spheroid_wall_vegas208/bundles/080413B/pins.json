@@ -1,0 +1,150 @@
+{
+  "event": "080413B",
+  "q": 1.0,
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000/080413B/model.toml",
+  "old_chain_sha256": "63ba12e90ee3dd7a312ca99ad171d7bb38e6edfa23aa41205f0e48eaf5757f2a",
+  "source_old_sampler": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000/080413B/mcmc_settings.toml",
+  "old_sampler_sha256": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+  "source_wall_chain": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_prior_probe_20261120/results/lyra/080413B_upper10/result/chain.npz",
+  "wall_chain_sha256": "8d7c78577302ca23b04e8c2b400501deb122a0cb76c8e5f84e17316e70416bc0",
+  "source_floor_model": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_floor1_campaign_20261120/bundles/080413B/model.toml",
+  "floor_model_sha256": "4ba210af644c00048bc589bd9ff4039f300eae445334e12b3bb1e7108e1f5e12",
+  "sha256": {
+    "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+    "model.toml": "7d3cb8416c31966a3f71ce0af4540b269b27dbf64693c5303eb1cb288769eaa7",
+    "mcmc_settings.toml": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+    "initial_positions.npy": "363bc690a2a1a24e99dce06bfba9f2521fd6644a9b64b2ffa331ffe042836800"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble"
+    },
+    {
+      "category": "model",
+      "name": "omega"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset"
+    },
+    {
+      "category": "host",
+      "name": "g_host"
+    },
+    {
+      "category": "host",
+      "name": "r_host"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "in-flight 2.0.7 production last_pos snapshot; separate 2.0.8 burn and run",
+  "seed_caveat": null,
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "pauley404-01",
+    "old_bundle_pins_sha256": "19eae8065ae51497b187cd0ca6e2ff4574bd89ec8f085662605f438ff927df30",
+    "old_snapshot_checkpoint_sha256": "2b7d8e86698e7f9611152fece54116aa3ca589665ec2dc64c286f16fe4ff3306",
+    "old_snapshot_dispatch_sha256": "4209b75bf0d91016a6e5c65ac652c0defef716eb2c1ffea1195db8c0f85d10e7",
+    "old_snapshot_preflight_sha256": "76a6155c787fd4040137eb7cc2daa1daffa4f2c794463e98ab00eeb936b28fbc",
+    "old_completed_production_iterations": 1500,
+    "old_target_production_iterations": 3000,
+    "old_native_sha256": "8aad6903684f47a5775b821d4093deb106fcca7d568e0f1f8b2a1a2108b55ac3"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "event": "221009A",
+  "q": 1.0,
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_20__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__fine_resolution__5_temperature_500x3000/221009A/model.toml",
+  "old_chain_sha256": "a5a75b2317196c55676b22f57bd777c628ff517848d13b644d2bf2b5dc56a8af",
+  "source_old_sampler": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_20__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__fine_resolution__5_temperature_500x3000/221009A/mcmc_settings.toml",
+  "old_sampler_sha256": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+  "source_wall_chain": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/wall_only_night_20261119/results_20261120/orion/221009A/seg02/result/chain.npz",
+  "wall_chain_sha256": "82fe2e5448fa0ab5a9b6b2a500a5c08a3de5b33959e77f7fb6f1dc79bcdb62e2",
+  "source_floor_model": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_floor1_campaign_20261120/bundles/221009A/model.toml",
+  "floor_model_sha256": "30e04cd6ce94478cdc398ceb0ccdb43e07076734a3e1fbff8bab0c607adf76f6",
+  "sha256": {
+    "obs.csv": "757aa96a810149cb99e4cc4d5ec80daf2aa945fd5892b0031e38740fa195ee28",
+    "model.toml": "fcc162464a8d626afd65c24d1c3d3533d9a0ee05ec1396d05c6851c0d0ca6f01",
+    "mcmc_settings.toml": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+    "initial_positions.npy": "ec596ed21f411afc639b6aaeaa450466ee21304c513ccab0eb04b91d9cde4175",
+    "old_positions_scores_208.npy": "c7d7cddee93e6aead992354c87ae9988f81a426f93b3558769858296ae6d33d6",
+    "initial_scores_208.npy": "f5f95c2fc5724f19375398c7fd8a5813877518f01524f5f1ab6535e877872e9a"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble"
+    },
+    {
+      "category": "model",
+      "name": "omega"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "extinction",
+      "name": "rv_milky_way"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "validated 2.0.7 last_pos, 2.0.8 score filter and local jitter; fresh burn required",
+  "seed_caveat": null,
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "orion",
+    "old_bundle_pins_sha256": "5297f400ca0c89e0e6bb763d074d762b6c5dad14cbf02aa40de44fb7acd0a74a",
+    "old_snapshot_checkpoint_sha256": "83fb022198d66e10b7d6ebc6e8216079c03077c9777e87554c6a75989bef7321",
+    "old_snapshot_dispatch_sha256": "b2ca1c7a04b308e76e22262bd5ae2ce30ec09a4d8b6db166605833302950052b",
+    "old_snapshot_preflight_sha256": "3d00a7da4368f8c7e99d2aaa18066ef0a53f130ed5a8efb8cb7fdfef8c70f7b4",
+    "old_completed_production_iterations": 2800,
+    "old_target_production_iterations": 3000,
+    "old_native_sha256": "944b7a2e0ecae0866c1407aaf6aa3fb57f015417d5d1a8869d39fe902dece358"
+  },
+  "seed_repair": {
+    "scoring_version": "2.0.8",
+    "source_bundle_pins_sha256": "bc8fb2134b3d3095d5c15c9e8c3995763dea63f7e09c4cc185472152edae93b0",
+    "source_positions_sha256": "1b9aafc506468658d5c081af566f667a609db4e07f5593ff8398d7f885da583c",
+    "script_sha256": "6e7b222e603debd3e3b657da2441ea9fa28d749a20255f5da005a0e938a88e34",
+    "rng_seed": 20261126,
+    "criterion": "within 100 untempered log-posterior units of each temperature's best saved walker",
+    "minimum_good_by_temperature": 40,
+    "retained_by_temperature": [
+      54,
+      51,
+      68,
+      63,
+      48
+    ],
+    "replacement_trials_by_temperature": [
+      59,
+      61,
+      43,
+      58,
+      91
+    ],
+    "new_min_scores_by_temperature": [
+      36349.52167149167,
+      36312.72427523558,
+      36222.30371955842,
+      36178.0904592415,
+      36122.88714335295
+    ],
+    "new_max_scores_by_temperature": [
+      36448.06868923724,
+      36412.61880711619,
+      36320.52936552229,
+      36275.94897756404,
+      36223.44453474256
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "event": "130612A",
+  "q": 1.0,
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_09_04__authoritative_n17_upper15__posterior_cloud__5_temperature_1000x5000/130612A/model.toml",
+  "old_chain_sha256": "13dcfac174fc83c799caa823785ae9eee5c20ca6097761574ce3aa6d45c340db",
+  "source_old_sampler": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_09_04__authoritative_n17_upper15__posterior_cloud__5_temperature_1000x5000/130612A/mcmc_settings.toml",
+  "old_sampler_sha256": "79e62535c95b054d806c40426c45bdab96c012b38195d5b4d610c05138dbe5c9",
+  "source_wall_chain": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/wall_only_night_20261119/results_20261120/hydra/130612A/seg01/result/chain.npz",
+  "wall_chain_sha256": "06d8acb7522ea6192d3cbd56689944a0c4ba98623eb7d1ac796e600157db8879",
+  "source_floor_model": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_floor1_campaign_20261120/bundles/130612A/model.toml",
+  "floor_model_sha256": "00d1643a1efbe0c4116373e9911028ab57962834593671ae9507216d7bdd417e",
+  "sha256": {
+    "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+    "model.toml": "e38e68b8769fd42c5d7f26575e18a77c09dacd2b3e41bbaca6f3bbee9448ba08",
+    "mcmc_settings.toml": "79e62535c95b054d806c40426c45bdab96c012b38195d5b4d610c05138dbe5c9",
+    "initial_positions.npy": "5f7767e763b85f6b35bacc527c8d5a0aabd94abeda8c25ed9bd2b0b0dfb5fa9f"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble"
+    },
+    {
+      "category": "model",
+      "name": "omega"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "completed 2.0.7 posterior last_pos; new 2.0.8 burn and production required",
+  "seed_caveat": null,
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "orion",
+    "old_dispatch_sha256": "eee0e405f0593a363aa680c35cceb116f58fe5a0507c8c29bfbc72b381bc65e3",
+    "old_chain_sha256": "bcfb8e1da23798cf5e5d73f1860b17edc4404d1d6b40bf54c718958b0440fd36",
+    "old_checkpoint_sha256": "58ccc1ac9047ca1c11eb46c8b9ddac3f43b2f419ab30f78bd99f049e21913713",
+    "old_native_sha256": "944b7a2e0ecae0866c1407aaf6aa3fb57f015417d5d1a8869d39fe902dece358",
+    "old_run_length": 5000
+  }
+}

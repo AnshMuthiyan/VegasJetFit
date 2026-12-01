@@ -1,0 +1,201 @@
+name = "StructuredSpheroidShellVegasDylanSpectrumModel"
+[[model]]
+name = "E_j_core_52"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 2.0
+[[model]]
+name = "Gamma_0_core_avg"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 1.6989700043360187
+upper = 5.0
+[[model]]
+name = "eps_e"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 0.0
+initial_guess = -2.762097839383797
+initial_sigma = 0.1
+[[model]]
+name = "eps_b"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -10.0
+upper = 0.0
+initial_guess = -2.5745493053853723
+initial_sigma = 0.1
+[[model]]
+name = "p"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 2.0
+upper = 3.5
+initial_guess = 2.2183068730692312
+initial_sigma = 0.1
+[[model]]
+name = "hmf"
+scale = "linear"
+value = 0.7
+
+[[model]]
+name = "z"
+scale = "linear"
+value = 2.006
+
+[[model]]
+name = "dl28"
+scale = "linear"
+value = 4.94
+
+[[model]]
+name = "theta_c"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -3.0
+upper = 0.0
+initial_guess = -0.10190083049255624
+initial_sigma = 0.1
+[[model]]
+name = "theta_v"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 0.0
+initial_guess = -3.834288786325573
+initial_sigma = 0.1
+[[model]]
+name = "k_e"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "k_g"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "s"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 0.1
+upper = 10.0
+initial_guess = 4.0
+initial_sigma = 0.4
+[[model]]
+name = "vegas_resolution_phi"
+scale = "linear"
+value = 0.2
+
+[[model]]
+name = "vegas_resolution_theta"
+scale = "linear"
+value = 0.6666666666666666
+
+[[model]]
+name = "vegas_resolution_t"
+scale = "linear"
+value = 20.0
+
+[[model]]
+name = "R_bubble"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 16.5
+upper = 19.5
+initial_guess = 18.0
+initial_sigma = 0.5
+[[model]]
+name = "q"
+scale = "log"
+value = 0.0
+
+[[model]]
+name = "n_bubble"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 0.0
+upper = 10.0
+initial_guess = 1.67
+initial_sigma = 0.08
+[[model]]
+name = "omega"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 0.001
+upper = 0.5
+initial_guess = 0.1
+initial_sigma = 0.05
+[[extinction]]
+name = "ebv_source_frame"
+scale = "linear"
+
+[extinction.prior]
+type = "uniform"
+lower = 0.0
+upper = 1.0
+initial_guess = 0.2714058756133981
+initial_sigma = 0.061347967249851185
+[[extinction]]
+name = "ebv_milky_way"
+scale = "linear"
+value = 0.0647
+
+[[offsets]]
+name = "V_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.3
+[[offsets]]
+name = "R_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.3
+[[offsets]]
+name = "I_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.3
+[[slop]]
+name = "slop"
+scale = "linear"
+
+[slop.prior]
+type = "uniform"
+lower = 0.0
+upper = 0.2
+initial_guess = 0.04079078841566637
+initial_sigma = 0.013884239020261917

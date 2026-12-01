@@ -1,0 +1,186 @@
+{
+  "event": "080319B",
+  "q": 1.0,
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_09_04__080319B__all_early_uvoir__posterior_cloud__n17_upper15__5_temperature_1000x5000/080319B/model.toml",
+  "old_chain_sha256": "21659c37aa4fe8df25731c3ad17192337d8f5fc545ae5d4be3ea4c1911542743",
+  "source_old_sampler": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_09_04__080319B__all_early_uvoir__posterior_cloud__n17_upper15__5_temperature_1000x5000/080319B/mcmc_settings.toml",
+  "old_sampler_sha256": "79e62535c95b054d806c40426c45bdab96c012b38195d5b4d610c05138dbe5c9",
+  "source_wall_chain": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/wall_only_night_20261119/results_20261120/virgo/080319B/seg02/result/chain.npz",
+  "wall_chain_sha256": "130b91a5a3cfae9d79f986f59856b094be18f8816c194c2e29ec806f35d49cd5",
+  "source_floor_model": "/Users/jkeohane/GRBs/Environment/spheroid_wall_20261118/density_floor1_campaign_20261120/bundles/080319B/model.toml",
+  "floor_model_sha256": "1c454896265085e5a98e145685ec1835b81b745a6828a62c42dd47ef2882c6c1",
+  "sha256": {
+    "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+    "model.toml": "92481eab538422a3984b2fa868c6d85a0fd5d8a64d060dd5eeea2c01addaf4c3",
+    "mcmc_settings.toml": "79e62535c95b054d806c40426c45bdab96c012b38195d5b4d610c05138dbe5c9",
+    "initial_positions.npy": "5e9c022be262d3ce0406253de573feadfe89be8f01a337cd00a3d2216c9089ce"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble"
+    },
+    {
+      "category": "model",
+      "name": "omega"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "offsets",
+      "name": "B1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "V1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "R1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "R2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "B3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "V3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "R3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i3_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "in-flight 2.0.7 production last_pos snapshot; separate 2.0.8 burn and run",
+  "seed_caveat": null,
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "virgo",
+    "old_bundle_pins_sha256": "6075e19432d0d78c87270ef36af415279d7ffcadd53c4d8f879b0a5426fb4a2c",
+    "old_snapshot_checkpoint_sha256": "56de8b8c4df1da96cdd95ee3565a9376b9d4fad17571ffc6aa1c7945abc1ea29",
+    "old_snapshot_dispatch_sha256": "3fcad4394bba953dc0714cb71dc70cb1f14bb50cfa5096d0f33a14e3934f90da",
+    "old_snapshot_preflight_sha256": "24b6d399a92105d0220d4332a08fab91a38e0554b6e8264da660e6a77dc4ac3b",
+    "old_completed_production_iterations": 1500,
+    "old_target_production_iterations": 5000,
+    "old_native_sha256": "944b7a2e0ecae0866c1407aaf6aa3fb57f015417d5d1a8869d39fe902dece358"
+  }
+}

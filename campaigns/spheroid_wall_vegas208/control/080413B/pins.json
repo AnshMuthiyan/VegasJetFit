@@ -1,0 +1,139 @@
+{
+  "event": "080413B",
+  "medium": "powerlaw_n017_k",
+  "anchor_seconds": 0.01,
+  "source_old_model": "/Users/jkeohane/GRBs/Share_Folder/Fits/production_runs/final_seeded_runs/26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000/080413B/model.toml",
+  "source_old_chain_sha256": "63ba12e90ee3dd7a312ca99ad171d7bb38e6edfa23aa41205f0e48eaf5757f2a",
+  "matched_wall_bundle_pins_sha256": "19eae8065ae51497b187cd0ca6e2ff4574bd89ec8f085662605f438ff927df30",
+  "sha256": {
+    "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+    "model.toml": "a79d7a5d2975d05b1d4d2031c1cda1e44ac9833068a66dbce544662d17630ef0",
+    "mcmc_settings.toml": "0ca070fce553397a3cc1f28414319e99c30665dcf54b0ce8eaecae49479dfd04",
+    "initial_positions.npy": "c3c7c9b067a16ad189059fc0feda6c3c206fcee41b2f8b49ee3129a6c9d09527"
+  },
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg"
+    },
+    {
+      "category": "model",
+      "name": "n017"
+    },
+    {
+      "category": "model",
+      "name": "eps_e"
+    },
+    {
+      "category": "model",
+      "name": "eps_b"
+    },
+    {
+      "category": "model",
+      "name": "p"
+    },
+    {
+      "category": "model",
+      "name": "k"
+    },
+    {
+      "category": "model",
+      "name": "theta_c"
+    },
+    {
+      "category": "model",
+      "name": "theta_v"
+    },
+    {
+      "category": "model",
+      "name": "s"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset"
+    },
+    {
+      "category": "host",
+      "name": "g_host"
+    },
+    {
+      "category": "host",
+      "name": "r_host"
+    },
+    {
+      "category": "slop",
+      "name": "slop"
+    }
+  ],
+  "seed_method": "completed 2.0.7 posterior last_pos; new 2.0.8 burn and production required",
+  "comparison_limit": "same inputs, version and request anchor; old-chain draws are starts, not a 2.0.7 posterior",
+  "seed_provenance": {
+    "old_vegas_version": "2.0.7",
+    "old_host": "PCRC-MAC-STUDIO-2.local",
+    "old_dispatch_sha256": "556591ab6f487c8dbfda89b92aeaef43a7a30a450aa0a8539e3a7107edfd6d12",
+    "old_chain_sha256": "5e990eb83adb9bdff1dffb682755b853d54adae0a100837cb354abbacfee0334",
+    "old_checkpoint_sha256": "61f056fb77d57ab9b98236b2376b7b19e21ff66cb959a3c77d58cb72aa717950",
+    "old_native_sha256": "8aad6903684f47a5775b821d4093deb106fcca7d568e0f1f8b2a1a2108b55ac3",
+    "old_run_length": 3000
+  }
+}
