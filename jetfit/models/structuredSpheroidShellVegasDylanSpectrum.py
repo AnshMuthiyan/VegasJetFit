@@ -7,8 +7,11 @@ from VegasAfterglow import Medium
 from jetfit.models.powerlawJetVegasDylanSpectrum import (
     PowerlawJetVegasDylanSpectrumModel,
 )
+from jetfit.models.powerlawVegas import powerlawVegasModel
 from jetfit.models.spheroidShellVegas import (
+    N_INSIDE_RATIO,
     spheroid_shell_density_cgs,
+    spheroid_shell_local_k,
     spheroid_shell_medium_native,
     spheroid_shell_number_density_cm3,
 )
@@ -25,6 +28,7 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
     ):
         self.R_bubble = float(R_bubble)
         self.n_bubble = float(n_bubble)
+        self.n_inside = self.n_bubble * N_INSIDE_RATIO
         self.omega = float(omega)
         self.q = float(q)
         self.request_anchor_seconds = (
@@ -45,6 +49,7 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
             medium_type='spheroid_shell',
             **kwargs,
         )
+        self.ref_radius = self.R_bubble
 
     def spectral_flux(self, t, nu, **kwargs):
         if self.request_anchor_seconds is None:
@@ -78,24 +83,21 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
     def _custom_medium(self):
         mass_per_nucleus = self._PROTON_MASS_G * self.hmf
         if spheroid_shell_medium_native is not None:
-            return Medium(
-                rho=spheroid_shell_medium_native(
-                    R_bubble=self.R_bubble,
-                    n_bubble=self.n_bubble,
-                    omega=self.omega,
-                    q=self.q,
-                    m_mol=mass_per_nucleus,
-                ),
-                isotropic=False,
+            rho_cb = spheroid_shell_medium_native(
+                R_bubble=self.R_bubble,
+                n_bubble=self.n_bubble,
+                omega=self.omega,
+                q=self.q,
+                m_mol=mass_per_nucleus,
             )
+        else:
+            def rho_cb(phi, theta, radius):
+                return spheroid_shell_density_cgs(
+                    radius, theta, self.R_bubble, self.n_bubble,
+                    self.omega, self.q, mass_per_nucleus,
+                )
 
-        def density(phi, theta, radius):
-            return spheroid_shell_density_cgs(
-                radius, theta, self.R_bubble, self.n_bubble,
-                self.omega, self.q, mass_per_nucleus,
-            )
-
-        return Medium(rho=density, isotropic=False)
+        return Medium(rho=rho_cb, isotropic=False)
 
     @property
     def is_valid(self):
@@ -118,3 +120,26 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
             radius_cm, theta, self.R_bubble, self.n_bubble,
             self.omega, self.q,
         )
+
+    def radii(self, t, **kwargs):
+        """Fast on-axis shock radius track without EATS frequency weighting."""
+        return powerlawVegasModel.radii(self, t, **kwargs)
+
+    def local_k(self, radius_cm, theta=0.0):
+        """Return local logarithmic density slope k(r, theta) = -d ln(n) / d ln(r)."""
+        return spheroid_shell_local_k(
+            radius_cm=radius_cm,
+            theta=theta,
+            R_bubble=self.R_bubble,
+            n_bubble=self.n_bubble,
+            omega=self.omega,
+            q=self.q,
+        )
+
+    def smooth(self, t, **kwargs):
+        """Return n(r) and local k(r) sampled along the on-axis blast-wave radius history."""
+        t_arr = np.atleast_1d(t)
+        radii = np.asarray(self.radii(t_arr), dtype=float)
+        n_eff = self.number_density_cm3(radii, theta=0.0)
+        k_eff = self.local_k(radii, theta=0.0)
+        return n_eff, k_eff

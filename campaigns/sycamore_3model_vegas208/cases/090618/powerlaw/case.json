@@ -1,0 +1,101 @@
+{
+  "array_id": 12,
+  "event": "090618",
+  "variant": "powerlaw",
+  "model_name": "PowerlawJetVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "dimension": 16,
+  "seed_source": "derived from bundles/090618/initial_positions.npy",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n017",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "k",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "s",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+    "model.toml": "a4575fc62f93bb69a12cf64f2fee69235304c402cfe3d5df27378337627749a4",
+    "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+    "initial_positions.npy": "074eb8fff97db1fb4f856ca541cfe3aa0d542c59ac8c345df7a72378559a8363"
+  }
+}

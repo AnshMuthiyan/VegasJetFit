@@ -10,7 +10,12 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tomllib
+
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if not sys.path or sys.path[0] != _REPO_ROOT:
+    sys.path.insert(0, _REPO_ROOT)
 
 import corner
 import matplotlib
@@ -23,9 +28,13 @@ import VegasAfterglow.VegasAfterglowC as native
 
 from jetfit.ampy import Ampy
 from jetfit.mcmc.parameters import Parameters
+from jetfit.models.powerlawVegas import powerlawVegasModel
 from scripts.plot.base import OPTION_MAP
 from scripts.plot.visualize import LightCurvePlot
 from scripts.plot_spread_light_curves import fast_model_fluxes
+
+
+PC_CM = 3.085677581491367e18
 
 
 CORE_NAMES = (
@@ -61,16 +70,277 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def save_corner(samples, names, title, path):
+def _add_radius_pc_axis(ax):
+    """Add a secondary top x-axis showing radius in parsecs."""
+    sec = ax.secondary_xaxis("top", functions=(lambda cm: cm / PC_CM, lambda pc: pc * PC_CM))
+    sec.set_xlabel("Radius (pc)", labelpad=8)
+    sec.tick_params(axis="x", top=True, bottom=False, labelsize=8)
+    ax.tick_params(axis="x", top=False, bottom=True)
+    return sec
+
+
+def compute_effective_k(r_cm, n_cm3, k_local=None):
+    """Compute effective power-law slope n(r) ~ r^(-k) over the traversed radius range."""
+    r_arr = np.asarray(r_cm, dtype=float)
+    n_arr = np.asarray(n_cm3, dtype=float)
+    valid = np.isfinite(r_arr) & np.isfinite(n_arr) & (r_arr > 0.0) & (n_arr > 0.0)
+    if k_local is not None:
+        k_arr = np.asarray(k_local, dtype=float)
+        valid &= np.isfinite(k_arr)
+    else:
+        k_arr = None
+    if np.count_nonzero(valid) < 2:
+        return None
+
+    order = np.argsort(r_arr[valid])
+    r = r_arr[valid][order]
+    n = n_arr[valid][order]
+    if r[-1] <= r[0]:
+        return None
+
+    log_r = np.log10(r)
+    log_n = np.log10(n)
+    var_r = float(np.var(log_r))
+    if var_r <= 0.0:
+        return None
+
+    k_fit = float(-np.cov(log_r, log_n, ddof=0)[0, 1] / var_r)
+    k_endpoint = float(-np.log(n[-1] / n[0]) / np.log(r[-1] / r[0]))
+    r_geom_mid = float(np.sqrt(r[0] * r[-1]))
+    out = {
+        "r_min_cm": float(r[0]),
+        "r_max_cm": float(r[-1]),
+        "r_min_pc": float(r[0] / PC_CM),
+        "r_max_pc": float(r[-1] / PC_CM),
+        "n_at_r_min_cm3": float(n[0]),
+        "n_at_r_max_cm3": float(n[-1]),
+        "k_eff_loglog_fit": k_fit,
+        "k_eff_endpoint": k_endpoint,
+        "k_local_at_geom_mid": None,
+        "k_local_median": None,
+        "k_local_min": None,
+        "k_local_max": None,
+    }
+    if k_arr is not None:
+        k_loc = k_arr[valid][order]
+        out["k_local_at_geom_mid"] = float(np.interp(r_geom_mid, r, k_loc))
+        out["k_local_median"] = float(np.median(k_loc))
+        out["k_local_min"] = float(np.min(k_loc))
+        out["k_local_max"] = float(np.max(k_loc))
+    return out
+
+
+def evaluate_walker_density_track(ag_model_cls, model_params, afg_kw, mapped_times, is_control):
+    """Evaluate r(t), n(r), and local k(r) along the observed light-curve time span."""
+    w_model = ag_model_cls(**model_params, **afg_kw)
+    r_cm = np.asarray(powerlawVegasModel.radii(w_model, mapped_times), dtype=float)
+    if is_control:
+        n_cm3 = model_params["n017"] * (r_cm / 1.0e17) ** (-model_params["k"])
+        k_local = np.full_like(r_cm, float(model_params["k"]))
+    else:
+        n_cm3 = np.asarray(w_model.number_density_cm3(r_cm, theta=0.0), dtype=float)
+        k_local = np.asarray(w_model.local_k(r_cm, theta=0.0), dtype=float)
+    return r_cm, n_cm3, k_local
+
+
+def plot_walker_density_and_k(
+    out_dir, event, medium_label, chain, params, ampy, ag_model,
+    mapped_times, mapped_radii_cm, best_model_params, is_control, max_walkers,
+):
+    """Plot terminal-walker density/slope tracks and compute effective k over the light curve."""
+    if is_control:
+        best_n = best_model_params["n017"] * (mapped_radii_cm / 1.0e17) ** (-best_model_params["k"])
+        best_k_loc = np.full_like(mapped_radii_cm, float(best_model_params["k"]))
+    else:
+        best_n = np.asarray(ag_model.number_density_cm3(mapped_radii_cm, theta=0.0), dtype=float)
+        best_k_loc = np.asarray(ag_model.local_k(mapped_radii_cm, theta=0.0), dtype=float)
+
+    selected_keff = compute_effective_k(mapped_radii_cm, best_n, best_k_loc)
+    terminal = chain[-1]
+    n_term = len(terminal)
+    if max_walkers <= 0 or max_walkers >= n_term:
+        indices = list(range(n_term))
+    else:
+        indices = np.linspace(0, n_term - 1, max_walkers, dtype=int).tolist()
+
+    walker_tracks = []
+    walker_rows = []
+    for w_idx in indices:
+        try:
+            w_params = params.samples_to_dict(terminal[w_idx], cat="model")["model"]
+            r_cm, n_cm3, k_loc = evaluate_walker_density_track(
+                ampy.mcmc.models.afg_model, w_params, ampy.mcmc.models.afg_kw,
+                mapped_times, is_control,
+            )
+            keff = compute_effective_k(r_cm, n_cm3, k_loc)
+        except Exception:
+            continue
+        if keff is None:
+            continue
+        valid = np.isfinite(r_cm) & np.isfinite(n_cm3) & (r_cm > 0.0) & (n_cm3 > 0.0) & np.isfinite(k_loc)
+        order = np.argsort(r_cm[valid])
+        walker_tracks.append((r_cm[valid][order], n_cm3[valid][order], k_loc[valid][order]))
+        walker_rows.append({"walker_index": int(w_idx), **keff})
+
+    csv_fields = [
+        "walker_index", "r_min_cm", "r_max_cm", "r_min_pc", "r_max_pc",
+        "n_at_r_min_cm3", "n_at_r_max_cm3", "k_eff_loglog_fit", "k_eff_endpoint",
+        "k_local_at_geom_mid", "k_local_median", "k_local_min", "k_local_max",
+    ]
+    with (out_dir / "walker_effective_k.csv").open("x", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=csv_fields)
+        writer.writeheader()
+        writer.writerows(walker_rows)
+
+    k_fit_vals = np.asarray([row["k_eff_loglog_fit"] for row in walker_rows], dtype=float)
+    k_end_vals = np.asarray([row["k_eff_endpoint"] for row in walker_rows], dtype=float)
+    k_mid_vals = np.asarray([row["k_local_at_geom_mid"] for row in walker_rows if row["k_local_at_geom_mid"] is not None], dtype=float)
+
+    def _stats(arr):
+        if arr.size == 0:
+            return None
+        return {
+            "q16_50_84": [float(v) for v in np.quantile(arr, (0.16, 0.5, 0.84))],
+            "mean": float(np.mean(arr)),
+            "std": float(np.std(arr)),
+        }
+
+    fit_stats = _stats(k_fit_vals)
+    end_stats = _stats(k_end_vals)
+    mid_stats = _stats(k_mid_vals)
+
+    # 1. Walker density profiles over the light-curve radius range
+    fig, ax = plt.subplots(figsize=(8.8, 5.4))
+    for i, (r_w, n_w, _) in enumerate(walker_tracks):
+        ax.loglog(
+            r_w, n_w, color="#137d83", alpha=0.16, lw=0.9,
+            label=f"Terminal cold walkers (N={len(walker_tracks)})" if i == 0 else None,
+        )
+    sel_valid = np.isfinite(mapped_radii_cm) & np.isfinite(best_n) & (mapped_radii_cm > 0.0) & (best_n > 0.0)
+    if sel_valid.any():
+        sel_order = np.argsort(mapped_radii_cm[sel_valid])
+        r_sel = mapped_radii_cm[sel_valid][sel_order]
+        n_sel = best_n[sel_valid][sel_order]
+        k_sel_plotted = best_k_loc[sel_valid][sel_order]
+        ax.loglog(r_sel, n_sel, color="#c4512d", lw=2.2, zorder=10, label="Highest saved posterior")
+    else:
+        r_sel = np.array([], dtype=float)
+        k_sel_plotted = np.array([], dtype=float)
+
+    if not is_control and "R_bubble" in best_model_params:
+        ax.axvline(best_model_params["R_bubble"], color="#c4512d", ls="--", lw=1.1, alpha=0.75, label=r"Selected $R_{\rm bubble}$")
+
+    info_lines = []
+    if selected_keff is not None:
+        info_lines.append(
+            f"Best $k_{{\\rm eff}}$: {selected_keff['k_eff_loglog_fit']:.3f} (fit), "
+            f"{selected_keff['k_eff_endpoint']:.3f} (end)"
+        )
+    if fit_stats is not None:
+        med_k = fit_stats["q16_50_84"][1]
+        info_lines.append(f"Walkers $k_{{\\rm eff}}$: {med_k:.3f} $\\pm$ {fit_stats['std']:.3f}")
+    if info_lines:
+        ax.text(
+            0.03, 0.96, "\n".join(info_lines), transform=ax.transAxes,
+            va="top", ha="left", fontsize=8.5,
+            bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "alpha": 0.85, "edgecolor": "0.8"},
+        )
+    ax.set(xlabel="Radius [cm]", ylabel=r"$n_{\rm H}$ [cm$^{-3}$]")
+    ax.grid(alpha=0.22, which="both")
+    ax.legend(loc="lower right", fontsize=8.5)
+    _add_radius_pc_axis(ax)
+    fig.suptitle(f"GRB {event}: {medium_label} density profiles along light-curve track", y=0.99, fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(out_dir / "walker_density_profiles.pdf", bbox_inches="tight")
+    fig.savefig(out_dir / "walker_density_profiles.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    # 2. Local slope k(r) and walker effective k distribution
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.8))
+    for i, (r_w, _, k_w) in enumerate(walker_tracks):
+        axes[0].semilogx(
+            r_w, k_w, color="#137d83", alpha=0.16, lw=0.9,
+            label=f"Terminal cold walkers (N={len(walker_tracks)})" if i == 0 else None,
+        )
+    if r_sel.size:
+        axes[0].semilogx(r_sel, k_sel_plotted, color="#c4512d", lw=2.2, zorder=10, label="Highest saved posterior")
+    axes[0].set(xlabel="Radius [cm]", ylabel=r"Local slope $k(r) = -d\ln n/d\ln r$")
+    axes[0].grid(alpha=0.22)
+    axes[0].legend(loc="best", fontsize=8)
+    _add_radius_pc_axis(axes[0])
+
+    if k_fit_vals.size >= 1:
+        axes[1].hist(k_fit_vals, bins=min(20, max(6, k_fit_vals.size // 3)), color="#137d83", alpha=0.72, edgecolor="white")
+        if fit_stats is not None:
+            med_k = fit_stats["q16_50_84"][1]
+            std_k = fit_stats["std"]
+            axes[1].axvspan(med_k - std_k, med_k + std_k, color="#137d83", alpha=0.16, label=rf"Median $\pm$ STD ({med_k:.3f} $\pm$ {std_k:.3f})")
+            axes[1].axvline(med_k, color="#0c5256", ls=":", lw=1.6)
+        if selected_keff is not None:
+            axes[1].axvline(selected_keff["k_eff_loglog_fit"], color="#c4512d", ls="--", lw=1.8, label=f"Best ({selected_keff['k_eff_loglog_fit']:.3f})")
+        axes[1].legend(loc="best", fontsize=8)
+    else:
+        axes[1].text(0.5, 0.5, "No finite walker effective-k samples", ha="center", va="center", transform=axes[1].transAxes)
+    axes[1].set(xlabel=r"Effective $k$ (OLS $\log n$ vs $\log r$ over light curve)", ylabel="Terminal-walker count")
+    axes[1].grid(alpha=0.22)
+    fig.suptitle(f"GRB {event}: effective $k$ over light-curve radius range", y=0.99, fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(out_dir / "walker_effective_k.pdf", bbox_inches="tight")
+    fig.savefig(out_dir / "walker_effective_k.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    return {
+        "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+        "selected": selected_keff,
+        "walkers": {
+            "count": len(walker_rows),
+            "k_eff_loglog_fit_q16_50_84": fit_stats["q16_50_84"] if fit_stats else None,
+            "k_eff_loglog_fit_mean": fit_stats["mean"] if fit_stats else None,
+            "k_eff_loglog_fit_std": fit_stats["std"] if fit_stats else None,
+            "k_eff_endpoint_q16_50_84": end_stats["q16_50_84"] if end_stats else None,
+            "k_eff_endpoint_mean": end_stats["mean"] if end_stats else None,
+            "k_eff_endpoint_std": end_stats["std"] if end_stats else None,
+            "k_local_at_geom_mid_q16_50_84": mid_stats["q16_50_84"] if mid_stats else None,
+        },
+    }
+
+
+def save_corner(samples, names, title, path, best_values=None):
+    samples = np.asarray(samples, dtype=float)
+    ndim = samples.shape[1]
     fig = corner.corner(
         samples, labels=names, bins=28, quantiles=(0.16, 0.5, 0.84),
         show_titles=False, plot_datapoints=False, fill_contours=True,
         levels=(0.393, 0.865), color="#137d83",
+        truths=best_values, truth_color="#c4512d",
         hist_kwargs={"color": "#137d83"},
-        label_kwargs={"fontsize": 8},
+        label_kwargs={"fontsize": 8 if ndim > 4 else 9},
     )
-    fig.suptitle(title, fontsize=12)
+    axes = np.asarray(fig.axes).reshape((ndim, ndim))
+    title_fs = 8.0 if ndim <= 5 else 6.0
+    for j in range(ndim):
+        col = samples[:, j]
+        col = col[np.isfinite(col)]
+        if col.size == 0:
+            continue
+        q16, q50, q84 = np.quantile(col, (0.16, 0.5, 0.84))
+        std = float(np.std(col))
+        if best_values is not None and np.isfinite(best_values[j]):
+            if ndim <= 5:
+                diag_title = (
+                    f"{names[j]}\n"
+                    f"best={best_values[j]:.3f} $\\pm$ {std:.3f}\n"
+                    f"med={q50:.3f} (+{q84 - q50:.3f}/-{q50 - q16:.3f})"
+                )
+            else:
+                diag_title = f"{names[j]}\nbest={best_values[j]:.3f} $\\pm$ {std:.3f}"
+        else:
+            diag_title = f"{names[j]}\nmed={q50:.3f} $\\pm$ {std:.3f}"
+        axes[j, j].set_title(diag_title, fontsize=title_fs, pad=4)
+
+    fig.suptitle(title, fontsize=11 if ndim <= 4 else 12, y=1.045 if ndim <= 5 else 1.01)
     fig.savefig(path, bbox_inches="tight")
+    fig.savefig(Path(path).with_suffix(".png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -80,6 +350,8 @@ def main():
     parser.add_argument("event")
     parser.add_argument("out", type=Path)
     parser.add_argument("--control", action="store_true", help="Use Lyra's queue_v2 old-medium control layout")
+    parser.add_argument("--walker-profiles", type=int, default=0, help="Terminal cold-chain walkers to plot for density/effective-k (0 = all 100)")
+    parser.add_argument("--allow-local-native", action="store_true", help="Allow running with any VegasAfterglow 2.0.8 native library build")
     args = parser.parse_args()
     farm = args.farm.resolve()
     event = args.event
@@ -91,9 +363,10 @@ def main():
     if report["event"] != event or report["vegas_version"] != "2.0.8":
         raise ValueError("Independent validation report is not for this 2.0.8 event")
     local_native_sha = sha256(native.__file__)
-    if (
-        VegasAfterglow.__version__ != "2.0.8"
-        or report["native_sha256"] not in OFFICIAL_NATIVE_SHA.values()
+    if VegasAfterglow.__version__ != "2.0.8":
+        raise ValueError("Run or plotting binary differs from VEGAS 2.0.8")
+    if not args.allow_local_native and (
+        report["native_sha256"] not in OFFICIAL_NATIVE_SHA.values()
         or local_native_sha != OFFICIAL_NATIVE_SHA["arm64"]
     ):
         raise ValueError("Run or plotting binary differs from the pinned official 2.0.8 builds")
@@ -135,7 +408,7 @@ def main():
     ag_model = ampy.mcmc.models.afg_model(**best["model"], **ampy.mcmc.models.afg_kw)
     observed_times = obs.times[np.isfinite(obs.times) & (obs.times > 0)]
     mapped_times = np.geomspace(float(observed_times.min()), float(observed_times.max()), 180)
-    mapped_radii_cm = np.asarray(ag_model.radii(mapped_times), dtype=float)
+    mapped_radii_cm = np.asarray(powerlawVegasModel.radii(ag_model, mapped_times), dtype=float)
     if mapped_radii_cm.shape != mapped_times.shape:
         raise ValueError("Selected model returned an unexpected radius-time track shape")
     valid_radii = np.isfinite(mapped_radii_cm) & (mapped_radii_cm > 0)
@@ -187,14 +460,20 @@ def main():
     fig.tight_layout()
     fig.savefig(args.out / "radius_vs_observer_time.pdf")
     plt.close(fig)
+    summary["effective_k_over_light_curve"] = plot_walker_density_and_k(
+        args.out, event, medium_label, chain, params, ampy, ag_model,
+        mapped_times, mapped_radii_cm, best["model"], args.control, args.walker_profiles,
+    )
     (args.out / "fit_diagnostics.json").write_text(json.dumps(summary, indent=2) + "\n")
     with (args.out / "posterior_parameters.csv").open("x", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(("category", "name", "scale", "q16", "median", "q84", "selected_sample"))
+        writer.writerow(("category", "name", "scale", "q16", "median", "q84", "mean", "std", "selected_sample"))
         flat = late_chain.reshape(-1, late_chain.shape[-1])
         quantiles = np.quantile(flat, (0.16, 0.5, 0.84), axis=0)
+        means = np.mean(flat, axis=0)
+        stds = np.std(flat, axis=0)
         for j, item in enumerate(params.fitting):
-            writer.writerow((item.category, item.name, item.scale, *quantiles[:, j], best_theta[j]))
+            writer.writerow((item.category, item.name, item.scale, *quantiles[:, j], means[j], stds[j], best_theta[j]))
 
     lcg = LightCurvePlot(
         ampy.mcmc.models.afg_model, best, ampy.obs,
@@ -242,18 +521,22 @@ def main():
     medium_names = ("n017", "k") if args.control else ("R_bubble", "n_bubble", "omega")
     if not all(name in names for name in medium_names):
         raise ValueError("Missing required medium parameters for corner plot")
+    med_idx = [names.index(name) for name in medium_names]
     save_corner(
-        corner_samples[:, [names.index(name) for name in medium_names]],
+        corner_samples[:, med_idx],
         [PARAMETER_LABELS[name] for name in medium_names],
         f"GRB {event}: {medium_label} parameters, last-half cold chain (not convergence-certified)",
         args.out / ("control_medium_corner.pdf" if args.control else "wall_corner.pdf"),
+        best_values=best_theta[med_idx],
     )
     core_names = [name for name in CORE_NAMES if name in names]
+    core_idx = [names.index(name) for name in core_names]
     save_corner(
-        corner_samples[:, [names.index(name) for name in core_names]],
+        corner_samples[:, core_idx],
         [PARAMETER_LABELS[name] for name in core_names],
         f"GRB {event}: jet and {medium_label}, last-half cold chain",
         args.out / ("jet_control_corner.pdf" if args.control else "jet_wall_corner.pdf"),
+        best_values=best_theta[core_idx],
     )
     print(json.dumps(summary, indent=2))
 

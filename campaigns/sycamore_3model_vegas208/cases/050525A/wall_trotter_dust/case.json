@@ -1,0 +1,191 @@
+{
+  "array_id": 2,
+  "event": "050525A",
+  "variant": "wall_trotter_dust",
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "trotter2011",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "dimension": 34,
+  "seed_source": "derived from bundles/050525A/initial_positions.npy + TrotterDustPrior",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "s",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "av_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c2",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c4",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_x0",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_gamma",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "d28d0215d1c57cf6be9be58aa1a4155cba3f1f948ef856b9234af57e07337f6f",
+    "model.toml": "816d24be35ff24c8af3f40816d261916f048373890f2a7d51092c59ea7a05ccb",
+    "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+    "initial_positions.npy": "0d7dc5cfe8d8914ded296c48cdf74fe3f7f3c38ccc353fb593656851569d985a"
+  }
+}

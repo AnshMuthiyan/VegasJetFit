@@ -46,8 +46,8 @@ def main():
     density = [p for p in config["model"] if p["name"] == "n_bubble"]
     if len(q) != 1 or q[0].get("value") != 0.0 or "prior" in q[0]:
         raise ValueError("The controlled thaw requires fixed spherical q=1")
-    if len(density) != 1 or density[0]["prior"]["lower"] != 0.0 or density[0]["prior"]["upper"] != 10.0:
-        raise ValueError("Wall number-density prior must be log10 0..10")
+    if len(density) != 1 or density[0]["prior"]["lower"] != -6.0 or density[0]["prior"]["upper"] != 10.0:
+        raise ValueError("Wall number-density prior must be log10 -6..10")
     params = Parameters.from_toml(config)
     names = [{"category": p.category, "name": p.name} for p in params.fitting]
     if names != pins["fitting_parameters"]:
@@ -75,7 +75,7 @@ def main():
         "bundle_pins_sha256": sha256(args.bundle / "pins.json"),
         "seed_provenance": pins["seed_provenance"],
         "anchor_seconds": pins["anchor_seconds"], "q": 1.0,
-        "n_bubble_prior_log10": [0.0, 10.0], "dimension": len(names),
+        "n_bubble_prior_log10": [-6.0, 10.0], "dimension": len(names),
         "pilot": args.pilot, "first_walker_log_posterior_by_temperature": scores,
         "workers": args.workers, "sampler": sampler,
     }, indent=2) + "\n")

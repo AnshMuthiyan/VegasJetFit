@@ -435,14 +435,14 @@ class powerlawVegasModel:
             medium = Wind(A_star=self.A_star)
         elif self.medium_type.lower() == 'powerlaw':
             if os.environ.get("JETFIT_FORCE_PY_POWERLAW_MEDIUM") == "1":
-                medium = Medium(rho=power_law_medium)
+                medium = Medium(rho=power_law_medium, isotropic=True)
             elif os.environ.get("JETFIT_USE_VEGAS_NATIVE_POWERLAW") == "1":
                 native_astar = self._native_powerlaw_astar(self.n017, r0)
                 self.A_star = native_astar
                 try:
                     medium = Wind(A_star=native_astar, n_ism=0.0, n0=np.inf, k_m=self.k)
                 except TypeError:
-                    medium = Medium(rho=power_law_medium)
+                    medium = Medium(rho=power_law_medium, isotropic=True)
             elif power_law_medium_native is not None:
                 medium = Medium(
                     rho=power_law_medium_native(
@@ -450,10 +450,11 @@ class powerlawVegasModel:
                         k=self.k,
                         r0=r0,
                         mass_scale=self._PROTON_MASS_G * self._HYDROGEN_MASS_FRACTION,
-                    )
+                    ),
+                    isotropic=True,
                 )
             else:
-                medium = Medium(rho=power_law_medium)
+                medium = Medium(rho=power_law_medium, isotropic=True)
         else:
             raise ValueError(f"Unknown medium_type: {self.medium_type}")
 

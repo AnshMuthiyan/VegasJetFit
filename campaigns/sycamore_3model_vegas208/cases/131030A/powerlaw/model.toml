@@ -1,0 +1,242 @@
+name = "PowerlawJetVegasDylanSpectrumModel"
+# Source-frame dust-law references:
+# Trotter, A. S. 2011, UNC-Chapel Hill PhD thesis, DOI 10.17615/2gjp-g156.
+# Cardelli, Clayton, and Mathis 1989, ApJ, 345, 245 (CCM89).
+# Allowed: "trotter2011" (default for new configs) or "ccm89".
+source_extinction_model = 'ccm89'
+
+[[model]]
+name = "E_j_core_52"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 2.0
+
+[[model]]
+name = "Gamma_0_core_avg"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 1.6989700043360187
+upper = 5.0
+
+[[model]]
+name = "n017"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 10.0
+initial_guess = -0.84
+initial_sigma = 1.5
+
+[[model]]
+name = "eps_e"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 0.0
+initial_guess = -2.783511471115916
+initial_sigma = 0.6278029175744131
+
+[[model]]
+name = "eps_b"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -10.0
+upper = 0.0
+initial_guess = -7.10849947632026
+initial_sigma = 1.0853566912907673
+
+[[model]]
+name = "p"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 2.0
+upper = 3.5
+initial_guess = 2.3168729907626786
+initial_sigma = 0.048153619294778016
+
+[[model]]
+name = "k"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = -10.0
+upper = 3.0
+initial_guess = 0.0
+initial_sigma = 1.5
+
+[[model]]
+name = "hmf"
+scale = "linear"
+value = 0.7
+
+[[model]]
+name = "z"
+scale = "linear"
+value = 1.293
+
+[[model]]
+name = "dl28"
+scale = "linear"
+value = 2.88
+
+[[model]]
+name = "theta_c"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -3.0
+upper = 0.0
+initial_guess = -0.9320253259275453
+initial_sigma = 0.3566469195779507
+
+[[model]]
+name = "theta_v"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 0.0
+initial_guess = -3.2198273758718328
+initial_sigma = 0.9868633640046776
+
+[[model]]
+name = "k_e"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "k_g"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "s"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 0.1
+upper = 10.0
+initial_guess = 4.0
+initial_sigma = 0.4
+
+[[model]]
+name = "vegas_resolution_phi"
+scale = "linear"
+value = 0.15
+
+[[model]]
+name = "vegas_resolution_theta"
+scale = "linear"
+value = 0.5
+
+[[model]]
+name = "vegas_resolution_t"
+scale = "linear"
+value = 15.0
+
+[[extinction]]
+name = "ebv_source_frame"
+scale = "linear"
+
+[extinction.prior]
+type = "uniform"
+lower = 0.0
+upper = 1.0
+initial_guess = 0.0007329193805009119
+initial_sigma = 0.00768957413752813
+
+[[extinction]]
+name = "ebv_milky_way"
+scale = "linear"
+value = 0.0493
+
+[[offsets]]
+name = "R_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.3
+
+[[offsets]]
+name = "J_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.04
+
+[[offsets]]
+name = "H_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.05
+
+[[offsets]]
+name = "B_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.04
+
+[[offsets]]
+name = "r_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.03
+
+[[offsets]]
+name = "i_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.03
+
+[[offsets]]
+name = "z_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0
+sigma = 0.04
+
+[[slop]]
+name = "slop"
+scale = "linear"
+
+[slop.prior]
+type = "uniform"
+lower = 0.0
+upper = 0.2
+initial_guess = 0.027267390152482574
+initial_sigma = 0.005142584378431075

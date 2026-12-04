@@ -55,7 +55,7 @@ def summarize(report_path, report):
     early = chain[:len(chain) // 2].reshape(-1, 3)
     intervals = np.quantile(late, QUANTILES, axis=0)
     early_median = np.median(early, axis=0)
-    bounds = ((16.5, 19.5), (0.0, 10.0), (0.001, 0.5))
+    bounds = ((16.5, 19.5), (-6.0, 10.0), (0.001, 0.5))
     edge = []
     for j, (low, high) in enumerate(bounds):
         band = 0.05 * (high - low)

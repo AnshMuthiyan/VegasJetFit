@@ -1,0 +1,4780 @@
+{
+  "campaign": "sycamore_3model_vegas208",
+  "vegas_version": "2.0.8",
+  "workers_per_job": 25,
+  "total_jobs": 30,
+  "events": [
+    "050525A",
+    "050922C",
+    "080319B",
+    "080413B",
+    "090618",
+    "111228A",
+    "130612A",
+    "131030A",
+    "140506A",
+    "221009A"
+  ],
+  "variants": [
+    "powerlaw",
+    "wall",
+    "wall_trotter_dust"
+  ],
+  "cases": [
+    {
+      "array_id": 0,
+      "event": "050525A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 23,
+      "seed_source": "derived from bundles/050525A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "d28d0215d1c57cf6be9be58aa1a4155cba3f1f948ef856b9234af57e07337f6f",
+        "model.toml": "1bed1f3d8bd224eedd577c24bf38b9dc9d9aaf7be16460f85d0b41312e01eb9c",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "0fcfe23c90a2ab07cba686a6c1496d5368cafe0e108f019164d12f0ead0cb4d3"
+      }
+    },
+    {
+      "array_id": 1,
+      "event": "050525A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 24,
+      "seed_source": "bundles/050525A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "d28d0215d1c57cf6be9be58aa1a4155cba3f1f948ef856b9234af57e07337f6f",
+        "model.toml": "b75cc5a596144bd30030ec837f2edd878e553415df66fe73d73b612e5d4c291a",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "a1bd362599f74b11afee132418e81d0c55be07f02481e88625a8055f7963691d"
+      }
+    },
+    {
+      "array_id": 2,
+      "event": "050525A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 34,
+      "seed_source": "derived from bundles/050525A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "d28d0215d1c57cf6be9be58aa1a4155cba3f1f948ef856b9234af57e07337f6f",
+        "model.toml": "816d24be35ff24c8af3f40816d261916f048373890f2a7d51092c59ea7a05ccb",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "0d7dc5cfe8d8914ded296c48cdf74fe3f7f3c38ccc353fb593656851569d985a"
+      }
+    },
+    {
+      "array_id": 3,
+      "event": "050922C",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 15,
+      "seed_source": "derived from bundles/050922C/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Rc_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Ic_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+        "model.toml": "206cdc63080f733cd070b1d292d0efefd6de09d6d9185a251ccc8472ef9bd401",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "d7aca86d353fa2da2bedec9e81451df2d4e39a11af99054e1714ac4221dc9367"
+      }
+    },
+    {
+      "array_id": 4,
+      "event": "050922C",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 16,
+      "seed_source": "bundles/050922C/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Rc_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Ic_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+        "model.toml": "ced5b68cb835c80718d76bb5bb02162fd616ab239176fea73fc3078a4b8c54cf",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "30a82e9a8dafea41ac08febc24966cde86d0638f4126045181d7f0a74ce51a4f"
+      }
+    },
+    {
+      "array_id": 5,
+      "event": "050922C",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 26,
+      "seed_source": "derived from bundles/050922C/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Rc_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "Ic_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+        "model.toml": "5875b63c73ece197ad134ec83d583015afeae1facca9c49e5a10f2dd1d288c8f",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "decaaa702363c736c45c0056421fd862aea27c97456a90f1b0a2d6ab23ff5da2"
+      }
+    },
+    {
+      "array_id": 6,
+      "event": "080319B",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 37,
+      "seed_source": "derived from bundles/080319B/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+        "model.toml": "96685c2081b3b5eb5cb0293f05cc3dd3ae41c270e60a6e0f44fff735caa14528",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "e89aa113f77c0f3851f339560b5bd08d7b1f75f610785590294ee6af14f158ab"
+      }
+    },
+    {
+      "array_id": 7,
+      "event": "080319B",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 38,
+      "seed_source": "bundles/080319B/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+        "model.toml": "c0cb6c471adce86654ff34c2fb5e4005964df1d3f95ed2a2742c3d11b64974b5",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "5e9c022be262d3ce0406253de573feadfe89be8f01a337cd00a3d2216c9089ce"
+      }
+    },
+    {
+      "array_id": 8,
+      "event": "080319B",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 48,
+      "seed_source": "derived from bundles/080319B/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i3_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+        "model.toml": "7908a416a8d711fdf1f0d533b50316104f8f8321afadf200080c208219c79ddc",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "f97a29056f47dde47c72f3ac8915b23b1e363c95aea95282827639f63afbae98"
+      }
+    },
+    {
+      "array_id": 9,
+      "event": "080413B",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 28,
+      "seed_source": "control/080413B/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "host",
+          "name": "g_host",
+          "scale": "log"
+        },
+        {
+          "category": "host",
+          "name": "r_host",
+          "scale": "log"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+        "model.toml": "e17df1192ff9227574f75955cae32222b575028aa9c71a5e616812cc39ff1c9c",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "c3c7c9b067a16ad189059fc0feda6c3c206fcee41b2f8b49ee3129a6c9d09527"
+      }
+    },
+    {
+      "array_id": 10,
+      "event": "080413B",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 29,
+      "seed_source": "bundles/080413B/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "host",
+          "name": "g_host",
+          "scale": "log"
+        },
+        {
+          "category": "host",
+          "name": "r_host",
+          "scale": "log"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+        "model.toml": "6712f54192af0e93f54ce913abdd5bf2f0843c36f46c527112dc954a2777cfb7",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "363bc690a2a1a24e99dce06bfba9f2521fd6644a9b64b2ffa331ffe042836800"
+      }
+    },
+    {
+      "array_id": 11,
+      "event": "080413B",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 39,
+      "seed_source": "derived from bundles/080413B/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "host",
+          "name": "g_host",
+          "scale": "log"
+        },
+        {
+          "category": "host",
+          "name": "r_host",
+          "scale": "log"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+        "model.toml": "94e0d6339ffd030ebd5400fbfd390307420ea55402257ca28136d1d0230b278d",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "1d2bcfb8e10ac4ddba6cb7667e65947f3713d5069cf7d5a0583e7aeaae6bfab3"
+      }
+    },
+    {
+      "array_id": 12,
+      "event": "090618",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 16,
+      "seed_source": "derived from bundles/090618/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+        "model.toml": "a4575fc62f93bb69a12cf64f2fee69235304c402cfe3d5df27378337627749a4",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "074eb8fff97db1fb4f856ca541cfe3aa0d542c59ac8c345df7a72378559a8363"
+      }
+    },
+    {
+      "array_id": 13,
+      "event": "090618",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 17,
+      "seed_source": "bundles/090618/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+        "model.toml": "79c8f33a430fe6c81ae677991e5e3143e3f38f2b2e0466df4535ce7b46f80608",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "54c84974b115c5186733e98fabe16a506a70c12ea79b430447ce535c7cdb7b54"
+      }
+    },
+    {
+      "array_id": 14,
+      "event": "090618",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 27,
+      "seed_source": "derived from bundles/090618/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+        "model.toml": "d3d114bbdddc7b30e3d3bd0f270fe9aeac0b992b0bb27e492661276870517b96",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "eaf0bfc4afe93a825c89bb88a9c60c26d6eeecbfc7c0bb9ab23128e1c91714e4"
+      }
+    },
+    {
+      "array_id": 15,
+      "event": "111228A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 34,
+      "seed_source": "derived from bundles/111228A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "model.toml": "b49486ddb3ac8706ac44ce11e49a7ca7549e64c62ebacd675b4b409d949e6d76",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "cbd3f3975ea36abd1c3408fd1843bb8e1578321700c6683ff2e065801c86d080"
+      }
+    },
+    {
+      "array_id": 16,
+      "event": "111228A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 35,
+      "seed_source": "bundles/111228A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "model.toml": "2e213c7c7b55599c20049b0357e500cbfd329ce6913246aaf685f26bd70bb704",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "c75b498687417d1f4bf2d92d2cdd22dc6ba3a9e1c5c52f1528a9edd798e3e909"
+      }
+    },
+    {
+      "array_id": 17,
+      "event": "111228A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 45,
+      "seed_source": "derived from bundles/111228A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "model.toml": "17911b990918b48ba1fd140cd140dd3e1a135dc9f5c512655725f1696a57a688",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "9d3c2877731c7ee83d3be26e5653ab4ab3bac0de1bdccedc7e52031541500012"
+      }
+    },
+    {
+      "array_id": 18,
+      "event": "130612A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 15,
+      "seed_source": "derived from bundles/130612A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+        "model.toml": "7a64e40ac1169a5fab58d2696825728ec00db06d4210b3771143578c48fe724f",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "882fc6fb3f80e82e26fb0179f2bca3e3962d025907dee29a752a5650ffd635fd"
+      }
+    },
+    {
+      "array_id": 19,
+      "event": "130612A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 16,
+      "seed_source": "bundles/130612A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+        "model.toml": "d6d7486d7ae8a6debe4a388fb6554380cdb2d11eacc673826b75e182ec06c9a7",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "5f7767e763b85f6b35bacc527c8d5a0aabd94abeda8c25ed9bd2b0b0dfb5fa9f"
+      }
+    },
+    {
+      "array_id": 20,
+      "event": "130612A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 26,
+      "seed_source": "derived from bundles/130612A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "V_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "I_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+        "model.toml": "128449e5cccf25a5992257729bc6d9f86f6180eb11d2797815eeac2dbfce80a1",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "deba66067fd65dcf986e6921125160c6853d94bb955e1aedb92c875aba03c41d"
+      }
+    },
+    {
+      "array_id": 21,
+      "event": "131030A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 19,
+      "seed_source": "derived from bundles/131030A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "model.toml": "291f9608cf3413937bfe5ac7a91fa6bc49f01b7364fc70ecaef608b4d26ef529",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "c72e5cbc96f827453f7c0ec8e576f0068fa585b8d2e80b64acc5c62ba51ec9e8"
+      }
+    },
+    {
+      "array_id": 22,
+      "event": "131030A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 20,
+      "seed_source": "bundles/131030A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "model.toml": "dea31a4e035e8b04514c1525cfc1a40d80c5d2c022f9813f23f37386b79fd317",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "72614a77e6331ff317a0bcd8db01630fb22d028cc8a3a67ea767182bfb98a9e7"
+      }
+    },
+    {
+      "array_id": 23,
+      "event": "131030A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 30,
+      "seed_source": "derived from bundles/131030A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "B_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "model.toml": "7d066b2a1c712c320f9323969d0fd27532906a3fceaedfb9e447a0736dacaa88",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "a73af32ddf61518c1acd0656673b1afa2bea9d6add1467aa164e53220aa1513c"
+      }
+    },
+    {
+      "array_id": 24,
+      "event": "140506A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 26,
+      "seed_source": "derived from bundles/140506A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2ab76c879f58417f396d9f995d3428c62927e7fc32412cf851fbaf87113f9ddc",
+        "model.toml": "cfbe24c6b601d1b0193d79d5502aad481405e20f0f271fe72dc42010f9e17c59",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "69206f445286bf640508aec0a55af37e2140150db0ea6fbf0f20679efaadcd7a"
+      }
+    },
+    {
+      "array_id": 25,
+      "event": "140506A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 27,
+      "seed_source": "bundles/140506A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2ab76c879f58417f396d9f995d3428c62927e7fc32412cf851fbaf87113f9ddc",
+        "model.toml": "1edc87554bb35477e261518ac223721f1398b8c8ce154601c3779a750fa0d33e",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "423115c590bc22cdc0ed3593050382aec48017cf01a65215f16ebafd23f8a8ab"
+      }
+    },
+    {
+      "array_id": 26,
+      "event": "140506A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 37,
+      "seed_source": "derived from bundles/140506A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "R_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "J_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "H_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "K_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvm2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvw1_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "2ab76c879f58417f396d9f995d3428c62927e7fc32412cf851fbaf87113f9ddc",
+        "model.toml": "b4ed58da0ea03b99e7c234617d4e38726b3348584008ef38aeae05f8b30f2321",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "82e19d58b40aeb9792e4cb588a0a57dc1d0e93fca457f223f9343c7de20cc6ca"
+      }
+    },
+    {
+      "array_id": 27,
+      "event": "221009A",
+      "variant": "powerlaw",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 22,
+      "seed_source": "derived from bundles/221009A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n017",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "k",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "rv_milky_way",
+          "scale": "log"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "model.toml": "921f62ca567919e7854f38358a31266eaf859db1543311f2d471538c85504f97",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "d8e34d3bfe0c4106c58dfeb8a2321eebd45c6cf4c4261ef708dcb67efff2283e"
+      }
+    },
+    {
+      "array_id": 28,
+      "event": "221009A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "ccm89",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 23,
+      "seed_source": "bundles/221009A/initial_positions.npy",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "ebv_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "rv_milky_way",
+          "scale": "log"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "model.toml": "5e03f05aede0ba48d24df4852180a6618096e6aa274970fd14d5b04d5a36cf44",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "ec596ed21f411afc639b6aaeaa450466ee21304c513ccab0eb04b91d9cde4175"
+      }
+    },
+    {
+      "array_id": 29,
+      "event": "221009A",
+      "variant": "wall_trotter_dust",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "source_extinction_model": "trotter2011",
+      "igm_absorption_model": "none",
+      "host_hi_absorption_model": "none",
+      "anchor_seconds": 0.01,
+      "bandpass_integration": "none",
+      "dimension": 33,
+      "seed_source": "derived from bundles/221009A/initial_positions.npy + TrotterDustPrior",
+      "fitting_parameters": [
+        {
+          "category": "model",
+          "name": "E_j_core_52",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "Gamma_0_core_avg",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_e",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "eps_b",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "p",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "theta_c",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "theta_v",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "s",
+          "scale": "linear"
+        },
+        {
+          "category": "model",
+          "name": "R_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "n_bubble",
+          "scale": "log"
+        },
+        {
+          "category": "model",
+          "name": "omega",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "av_source_frame",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c2",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "c4",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "rv_milky_way",
+          "scale": "log"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c1",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_rv",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_c2_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_bh",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_x0",
+          "scale": "linear"
+        },
+        {
+          "category": "extinction",
+          "name": "delta_gamma",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i2_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "g_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "r_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "i_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "z_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-u_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-b_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "offsets",
+          "name": "uvot-v_offset",
+          "scale": "linear"
+        },
+        {
+          "category": "slop",
+          "name": "slop",
+          "scale": "linear"
+        }
+      ],
+      "sha256": {
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "model.toml": "d0080eff98926abf12be72429ef7a8577d7c710c17c16a298f0cc7f829e408ea",
+        "mcmc_settings.toml": "55ec1cd35d55554225dafb99daf26b51d8ae64edeeb6d978cfa6177b76b94543",
+        "initial_positions.npy": "b3b256e4284a4ea290da11a849943d664a66182517ecfcedca22ce86d5a943fe"
+      }
+    }
+  ]
+}

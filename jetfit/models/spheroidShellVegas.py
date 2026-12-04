@@ -70,6 +70,27 @@ def spheroid_shell_density_cgs(r, theta, R_bubble, n_bubble, omega, q, m_mol=0.7
     return m_mol * spheroid_shell_number_density_cm3(r, theta, R_bubble, n_bubble, omega, q)
 
 
+def spheroid_shell_local_k(radius_cm, theta, R_bubble, n_bubble, omega, q):
+    """Return local logarithmic density slope k(r, theta) = -d ln(n) / d ln(r)."""
+    r_arr = np.asarray(radius_cm, dtype=float)
+    r_safe = np.maximum(r_arr, 1.0)
+    r_theta = spheroid_bubble_radius(theta, R_bubble, q)
+    u3 = (r_safe / r_theta) ** 3
+    z = -(TWO_LN_9_OVER_3 / omega) * (u3 - 1.0)
+    z_clipped = np.clip(z, -500.0, 500.0)
+    s = 1.0 / (1.0 + np.exp(z_clipped))
+
+    # dS / d ln(r) = (2 ln 9 / omega) * u^3 * S * (1 - S)
+    ds_dlnr = (3.0 * TWO_LN_9_OVER_3 / omega) * u3 * s * (1.0 - s)
+    n_inside = n_bubble * N_INSIDE_RATIO
+    delta_n = n_bubble - n_inside
+    n = n_inside + delta_n * s
+    k_eff = -(delta_n * ds_dlnr) / np.maximum(n, 1.0e-300)
+    if np.ndim(radius_cm) == 0 and np.ndim(theta) == 0:
+        return float(np.asarray(k_eff))
+    return k_eff
+
+
 if gil_free is not None:
     @gil_free
     def spheroid_shell_medium_native(phi, theta, r, R_bubble, n_bubble, omega, q, m_mol):
@@ -252,17 +273,15 @@ class SpheroidShellVegasModel(powerlawVegasModel):
 
         # Medium setup
         if spheroid_shell_medium_native is not None:
-            self.vegas_medium = Medium(
-                rho=spheroid_shell_medium_native(
-                    R_bubble=self.R_bubble,
-                    n_bubble=self.n_bubble,
-                    omega=self.omega,
-                    q=self.q,
-                    m_mol=self.m_mol,
-                )
+            rho_cb = spheroid_shell_medium_native(
+                R_bubble=self.R_bubble,
+                n_bubble=self.n_bubble,
+                omega=self.omega,
+                q=self.q,
+                m_mol=self.m_mol,
             )
         else:
-            def spheroid_shell_medium(phi, theta, r):
+            def rho_cb(phi, theta, r):
                 return spheroid_shell_density_cgs(
                     r=r,
                     theta=theta,
@@ -273,7 +292,7 @@ class SpheroidShellVegasModel(powerlawVegasModel):
                     m_mol=self.m_mol,
                 )
 
-            self.vegas_medium = Medium(rho=spheroid_shell_medium)
+        self.vegas_medium = Medium(rho=rho_cb, isotropic=False)
 
         self.vegas_observer = Observer(
             lumi_dist=self.lumi_dist,
@@ -328,22 +347,14 @@ class SpheroidShellVegasModel(powerlawVegasModel):
 
     def local_k(self, radius_cm, theta=0.0):
         """Return local logarithmic density slope k(r, theta) = -d ln(n) / d ln(r)."""
-        r_arr = np.asarray(radius_cm, dtype=float)
-        r_safe = np.maximum(r_arr, 1.0)
-        r_theta = spheroid_bubble_radius(theta, self.R_bubble, self.q)
-        u3 = (r_safe / r_theta) ** 3
-        z = -(TWO_LN_9_OVER_3 / self.omega) * (u3 - 1.0)
-        z_clipped = np.clip(z, -500.0, 500.0)
-        s = 1.0 / (1.0 + np.exp(z_clipped))
-
-        # dS / d ln(r) = (2 ln 9 / omega) * u^3 * S * (1 - S)
-        ds_dlnr = (3.0 * TWO_LN_9_OVER_3 / self.omega) * u3 * s * (1.0 - s)
-        delta_n = self.n_bubble - self.n_inside
-        n = self.n_inside + delta_n * s
-        k_eff = -(delta_n * ds_dlnr) / np.maximum(n, 1.0e-300)
-        if np.ndim(radius_cm) == 0 and np.ndim(theta) == 0:
-            return float(np.asarray(k_eff))
-        return k_eff
+        return spheroid_shell_local_k(
+            radius_cm=radius_cm,
+            theta=theta,
+            R_bubble=self.R_bubble,
+            n_bubble=self.n_bubble,
+            omega=self.omega,
+            q=self.q,
+        )
 
     def smooth(self, t, **kwargs):
         """Return n(r) and local k(r) sampled along the on-axis blast-wave radius history."""

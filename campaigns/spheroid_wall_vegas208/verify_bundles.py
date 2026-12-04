@@ -41,7 +41,7 @@ def verify(root):
             raise ValueError(f"q is not fixed to one for {event}")
         if len(density) != 1 or any(
             density[0]["prior"].get(key) != value
-            for key, value in {"type": "uniform", "lower": 0.0, "upper": 10.0}.items()
+            for key, value in {"type": "uniform", "lower": -6.0, "upper": 10.0}.items()
         ):
             raise ValueError(f"Density prior differs for {event}")
         sampler = tomllib.loads((bundle / "mcmc_settings.toml").read_text())["sampler"]

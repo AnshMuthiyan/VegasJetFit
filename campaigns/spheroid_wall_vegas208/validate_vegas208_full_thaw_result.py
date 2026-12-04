@@ -63,7 +63,7 @@ def validate(farm, event):
     assert queue["workers"] == preflight["workers"] == complete["workers"]
     assert pins["anchor_seconds"] == preflight["anchor_seconds"] == complete["anchor_seconds"] == 0.01
     assert preflight["q"] == complete["q"] == 1.0
-    assert preflight["n_bubble_prior_log10"] == [0.0, 10.0]
+    assert preflight["n_bubble_prior_log10"] == [-6.0, 10.0]
     assert preflight["pilot"] is False
     assert len(preflight["first_walker_log_posterior_by_temperature"]) == 5
     assert np.isfinite(preflight["first_walker_log_posterior_by_temperature"]).all()

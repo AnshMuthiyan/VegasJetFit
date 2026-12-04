@@ -1919,8 +1919,12 @@ class DensityProfiler(Profiler):
         self.plot_n0(out_dir)
         self.plot_observed_shell_mass_posterior(out_dir)
 
-    @staticmethod
-    def _density_curve(radius, n0, slope, r_ref):
+    def _uses_direct_density(self):
+        return "spheroid" in self.afterglow_model.__name__.lower()
+
+    def _density_curve(self, radius, n0, slope, r_ref):
+        if self._uses_direct_density():
+            return np.asarray(n0, dtype=float)
         return np.asarray(n0, dtype=float) * (np.asarray(radius, dtype=float) / float(r_ref)) ** -np.asarray(slope, dtype=float)
 
     def _observed_shell_rows(self):
@@ -1928,11 +1932,12 @@ class DensityProfiler(Profiler):
         profiles = self.observed_shell['dist'] or zip(
             self.r['dist'], self.n0['dist'], self.k['dist'], self.r_ref['dist'], strict=True
         )
+        direct_density = self._uses_direct_density()
         for walker_index, (radius, n0, slope, r_ref) in enumerate(profiles):
             radius = np.asarray(radius, dtype=float)
             n0 = np.asarray(n0, dtype=float)
             slope = np.asarray(slope, dtype=float)
-            if n0.size and slope.size and np.allclose(n0, n0[0]) and np.allclose(slope, slope[0]):
+            if not direct_density and n0.size and slope.size and np.allclose(n0, n0[0]) and np.allclose(slope, slope[0]):
                 properties = powerlaw_density_shell_properties(radius[0], radius[-1], n0[0], slope[0], r_ref)
             else:
                 density = self._density_curve(radius, n0, slope, r_ref)
@@ -1954,7 +1959,7 @@ class DensityProfiler(Profiler):
         radius = np.asarray(radius, dtype=float)
         n0 = np.asarray(n0, dtype=float)
         slope = np.asarray(slope, dtype=float)
-        if n0.size and slope.size and np.allclose(n0, n0[0]) and np.allclose(slope, slope[0]):
+        if not self._uses_direct_density() and n0.size and slope.size and np.allclose(n0, n0[0]) and np.allclose(slope, slope[0]):
             properties = powerlaw_density_shell_properties(radius[0], radius[-1], n0[0], slope[0], r_ref)
         else:
             density = self._density_curve(radius, n0, slope, r_ref)
@@ -2124,18 +2129,11 @@ class DensityProfiler(Profiler):
         out_dir : Path or str, optional
             The directory to output the plot.
         """
-        dist = []
-
-        for i in range(len(self.n0['dist'])):
-            dist.append(
-                np.array(self.n0['dist'][i]) *
-                (np.array(self.r['dist'][i]) / np.array(self.r_ref['dist'][i])) ** -np.array(self.k['dist'][i])
-            )
-
-        best = (
-            np.array(self.n0['best'][0]) *
-            (np.array(self.r['best'][0]) / np.array(self.r_ref['best'][0])) ** -np.array(self.k['best'][0])
-        )
+        dist = [
+            self._density_curve(self.r['dist'][i], self.n0['dist'][i], self.k['dist'][i], self.r_ref['dist'][i])
+            for i in range(len(self.n0['dist']))
+        ]
+        best = self._density_curve(self.r['best'][0], self.n0['best'][0], self.k['best'][0], self.r_ref['best'][0])
 
         ax = self.plot(
             self.r['dist'], dist,

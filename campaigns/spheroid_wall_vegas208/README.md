@@ -15,7 +15,8 @@ extinction, offsets, and sampler, and replaces only the medium with Ansh's
 `SpheroidShellVegasModel` is still present in that module. The controlled
 bundles here fix `log10(q)=0`, so **q=1**; they do not fit angular shape.
 `n_inside/n_bubble=10^-4` is internal to the wall law. `R_bubble` is the polar
-50%-contrast radius, `n_bubble` is the outer wall plateau in H cm^-3, and
+50%-contrast radius, `n_bubble` is the outer wall plateau in H cm^-3 (prior
+`log10` `-6..10`), and
 `omega` controls the volume-coordinate rise. These are model parameters, not
 measured outer shell edges or a finite swept-up shell mass. The optional
 0.01-second observer-time request anchor is the documented workaround for the
@@ -38,12 +39,12 @@ the 1 December readback):
 
 | File | SHA-256 |
 | --- | --- |
-| `jetfit/models/structuredSpheroidShellVegasDylanSpectrum.py` | `d8e38e4327f77f13ece05c536e80106a85167cd4efdd61fa9f6eaf2c13c119cf` |
-| `jetfit/models/powerlawVegas.py` | `0b017b66bc8b6f9b2f9b3167f25b9dbe7d257caa59beb81ff5a502d8d168692a` |
-| `jetfit/ampy.py` | `5a7f9bfbd7713451e28e3490dfe3334f4a97eb09698880dfc3a2078aacd86710` |
-| `jetfit/mcmc/mcmc.py` | `07ae152802b85406af4a5fcca51028319027ed4e1f18bfd0ce67648c3d4f241f` |
-| `run_full_thaw_q1_208.py` | `1bc4f118befde1da10912aa1c67e15a75f57c7228c2b3c3ef3732f5efab8dd45` |
-| `jetfit/models/spheroidShellVegas.py` | `bea273092e83f040388697718123a30f178cb64aa1ff76b147c4cd7a5910957f` |
+| `jetfit/models/structuredSpheroidShellVegasDylanSpectrum.py` | `f8366dd64ea53bcc8ea38bce0ae8498474df56a2051a714bb6f1704cc032e819` |
+| `jetfit/models/powerlawVegas.py` | `5fedecfc8e99a046a5c9ca01750222572b37a78b79cda2b28a9605bb25e7c647` |
+| `jetfit/ampy.py` | `145f819a395cc341030676ebfdcb9e6d56bd141629c25b2b8b4686a1d25bdf61` |
+| `jetfit/mcmc/mcmc.py` | `f08f7690902da3bb2950bdd47a711edc964095041b402ce53b3513104e604d53` |
+| `run_full_thaw_q1_208.py` | `f58e7e41e238cdb18a3e833e05317cf1dbb3691872c4bdc91b5b7a4605a17ef5` |
+| `jetfit/models/spheroidShellVegas.py` | `c2a679e7e2b69d727a835b1ce6df3306aa3850921cef37be5584b0bab90d9467` |
 
 The official 2.0.8 native library was separately pinned on each host. The
 validated arm64 and x86-64 binary SHA-256 values were respectively
