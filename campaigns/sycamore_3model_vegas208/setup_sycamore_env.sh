@@ -52,22 +52,27 @@ python -m pip install \
   "emcee>=3.1" \
   "ptemcee>=1.0.0" \
   "corner>=2.2" \
+  "h5py>=3.10" \
+  "numba>=0.59" \
+  "arviz>=0.18" \
   "typing-extensions>=4.8"
 
 python -c '
-import VegasAfterglow, numpy, scipy, emcee, ptemcee, corner, dust_extinction, synphot
+import VegasAfterglow, numpy, scipy, emcee, ptemcee, corner, dust_extinction, synphot, h5py, numba, arviz
 assert VegasAfterglow.__version__ == "2.0.8", VegasAfterglow.__version__
 print("Verified VegasAfterglow==", VegasAfterglow.__version__)
 '
 
-# Pre-warm astropy/synphot cache on login node so compute nodes do not stall on filter downloads.
+# Verify jetfit/plotter imports and pre-warm astropy/synphot cache on login node.
 (
   cd "$REPO_ROOT"
   python -c '
 from pathlib import Path
+from jetfit.ampy import Ampy
 from jetfit.core.input import Observation
+import campaigns.sycamore_3model_vegas208.plot_sycamore_case
 Observation.from_csv(Path("campaigns/sycamore_3model_vegas208/cases/050525A/wall/obs.csv"))
-print("Warmed Observation filter cache successfully.")
+print("Verified Ampy/plotter imports and warmed Observation filter cache successfully.")
 '
 )
 
