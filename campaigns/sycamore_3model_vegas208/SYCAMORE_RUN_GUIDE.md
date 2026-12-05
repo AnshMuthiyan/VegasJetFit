@@ -73,24 +73,27 @@ Confirm every task prints `PREFLIGHT_OK` with finite `scores=[...]`. That verifi
 
 ---
 
-## Step 4: Submit All 30 Production Jobs (25 Cores Each)
+## Step 4: Submit Production Jobs (Phase 1: Powerlaw + Wall First, Dust Later)
 
 Sycamore's `small` partition allows `2–192` cores per job and up to `5 days` (`5-00:00:00`) walltime. Notice that `batch` requires `>= 48` cores, so **25-core jobs must stay on `--partition=small`**.
 
-To submit all 30 jobs at once:
+### Phase 1 — Run the 20 priority `powerlaw` + `wall` fits first
 ```bash
-sbatch campaigns/sycamore_3model_vegas208/submit_sycamore_array.sbatch
+sbatch campaigns/sycamore_3model_vegas208/submit_sycamore_powerlaw_wall.sbatch
+```
+*(Or throttle concurrency, e.g. at most 6 × 25 = 150 cores at a time: `sbatch --array=0,1,3,4,6,7,9,10,12,13,15,16,18,19,21,22,24,25,27,28%6 campaigns/sycamore_3model_vegas208/submit_sycamore_powerlaw_wall.sbatch`.)*
+
+### Phase 2 — Run the 10 `wall_trotter_dust` fits when ready
+Later, submit the dust runs separately:
+```bash
+sbatch campaigns/sycamore_3model_vegas208/submit_sycamore_dust.sbatch
+```
+Or queue Phase 2 automatically so SLURM only starts it after Phase 1 finishes:
+```bash
+sbatch --dependency=afterany:<PHASE1_JOBID> campaigns/sycamore_3model_vegas208/submit_sycamore_dust.sbatch
 ```
 
-Or, to limit how many 25-core jobs run simultaneously (e.g., at most 6 at a time = 150 cores):
-```bash
-sbatch --array=0-29%6 campaigns/sycamore_3model_vegas208/submit_sycamore_array.sbatch
-```
-
-To run only specific bursts or variants, pass their `array_id` values from the table below — e.g., only `wall_trotter_dust` (`2,5,8,11,14,17,20,23,26,29`):
-```bash
-sbatch --array=2,5,8,11,14,17,20,23,26,29 campaigns/sycamore_3model_vegas208/submit_sycamore_array.sbatch
-```
+*(If you ever want all 30 submitted together at once, `submit_sycamore_array.sbatch` is still available.)*
 
 ---
 
