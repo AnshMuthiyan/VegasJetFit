@@ -1,0 +1,61 @@
+{
+  "event": "221009A",
+  "variant": "wall",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spherical wall (CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 36521.98299419952,
+  "included_points": 1653,
+  "finite_error_points": 1653,
+  "observer_time_min_days": 0.0391946875,
+  "observer_time_max_days": 171.2400355324074,
+  "model_mapped_radius_min_pc": 0.11441833617133965,
+  "model_mapped_radius_max_pc": 0.6562355059478718,
+  "median_abs_residual_in_quoted_sigma": 0.8476952801882506,
+  "p90_abs_residual_in_quoted_sigma": 2.2973147093147506,
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "chain_sha256": "f0df60f01a29b4d9094ca6f9bc37f4cbe28a29f84a721075b0885b3bf53aa104",
+  "selected_wall_radius_pc": 0.09874297018529175,
+  "wall_radius_over_last_model_mapped_radius": 0.15046880165782345,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "selected": {
+      "r_min_cm": 3.530580948354455e+17,
+      "r_max_cm": 2.0249311888819927e+18,
+      "r_min_pc": 0.11441833617133965,
+      "r_max_pc": 0.6562355059478718,
+      "n_at_r_min_cm3": 1049922.1442899015,
+      "n_at_r_max_cm3": 1049922.1442899015,
+      "k_eff_loglog_fit": -0.0,
+      "k_eff_endpoint": -0.0,
+      "k_local_at_geom_mid": 0.0,
+      "k_local_median": 0.0,
+      "k_local_min": -0.0,
+      "k_local_max": -0.0
+    },
+    "walkers": {
+      "count": 72,
+      "k_eff_loglog_fit_q16_50_84": [
+        -2.471650583961675e-29,
+        -0.0,
+        3.257898542309747e-29
+      ],
+      "k_eff_loglog_fit_mean": 5.805872055730515e-31,
+      "k_eff_loglog_fit_std": 3.0320119609379726e-29,
+      "k_eff_endpoint_q16_50_84": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "k_eff_endpoint_mean": 0.0,
+      "k_eff_endpoint_std": 0.0,
+      "k_local_at_geom_mid_q16_50_84": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

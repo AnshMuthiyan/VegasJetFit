@@ -1,0 +1,61 @@
+{
+  "event": "111228A",
+  "variant": "wall",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spherical wall (CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 5925.108143275337,
+  "included_points": 592,
+  "finite_error_points": 592,
+  "observer_time_min_days": 0.00161,
+  "observer_time_max_days": 17.85588460648148,
+  "model_mapped_radius_min_pc": 0.00882480356988063,
+  "model_mapped_radius_max_pc": 0.03781929315219387,
+  "median_abs_residual_in_quoted_sigma": 1.0738338349453294,
+  "p90_abs_residual_in_quoted_sigma": 3.0236930114607077,
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "chain_sha256": "15f8906f2fa455f7ebb265074d1028d7ce063e553b6c5a1341716f93447fef8f",
+  "selected_wall_radius_pc": 0.045271715126758955,
+  "wall_radius_over_last_model_mapped_radius": 1.1970534442453684,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "selected": {
+      "r_min_cm": 2.723049853664564e+16,
+      "r_max_cm": 1.166981450275746e+17,
+      "r_min_pc": 0.00882480356988063,
+      "r_max_pc": 0.03781929315219387,
+      "n_at_r_min_cm3": 0.058674101097541564,
+      "n_at_r_max_cm3": 0.05867410109754174,
+      "k_eff_loglog_fit": -4.066245533784125e-16,
+      "k_eff_endpoint": -1.9835587395261053e-15,
+      "k_local_at_geom_mid": -6.3624885102125454e-37,
+      "k_local_median": -6.419227215260025e-37,
+      "k_local_min": -5.341692983800837e-13,
+      "k_local_max": -1.8310778097333782e-40
+    },
+    "walkers": {
+      "count": 100,
+      "k_eff_loglog_fit_q16_50_84": [
+        -3.1341742857750305,
+        -4.4905011648450714e-10,
+        -2.8018411828724736e-13
+      ],
+      "k_eff_loglog_fit_mean": -0.8043366810828531,
+      "k_eff_loglog_fit_std": 1.6272539981622671,
+      "k_eff_endpoint_q16_50_84": [
+        -2.084075896965145,
+        -3.141787274013669e-09,
+        -1.9169415007154956e-12
+      ],
+      "k_eff_endpoint_mean": -0.6122693232637039,
+      "k_eff_endpoint_std": 1.2592901014583022,
+      "k_local_at_geom_mid_q16_50_84": [
+        -6.5866613735803916e-18,
+        -8.940539392765495e-30,
+        -6.831183935957291e-37
+      ]
+    }
+  }
+}

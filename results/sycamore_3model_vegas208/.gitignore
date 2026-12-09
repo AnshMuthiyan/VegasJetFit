@@ -1,0 +1,5 @@
+# Exclude large raw MCMC chain and checkpoint binaries (>50-149 MB) from GitHub pushes; keep plots, JSONs, and CSVs tracked.
+!plots/
+!plots/**
+chain.npz
+pt_resume_state.npz

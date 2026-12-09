@@ -1,0 +1,32 @@
+{
+  "event": "050525A",
+  "variant": "powerlaw",
+  "array_id": 0,
+  "host": "nep15090303",
+  "slurm_job_id": "5476276",
+  "slurm_array_task_id": "0",
+  "vegas_version": "2.0.8",
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "mp_start_method": "spawn",
+  "workers": 25,
+  "dimension": 23,
+  "pilot": false,
+  "repaired_initial_walkers": 0,
+  "first_walker_log_posterior_by_temperature": [
+    649.1876187369515,
+    727.329072147284,
+    722.6850982052093,
+    820.243631401786,
+    609.858561041068
+  ],
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 25,
+    "checkpoint_interval": 100
+  },
+  "omp_num_threads": "1"
+}
