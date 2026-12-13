@@ -1,0 +1,111 @@
+{
+  "array_id": 1,
+  "event": "050922C",
+  "variant": "wall_free_q",
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "dimension": 17,
+  "q_prior": {
+    "scale": "linear",
+    "lower": 0.1,
+    "upper": 10.0
+  },
+  "seed_source": "results/sycamore_3model_vegas208/050922C/wall/pt_resume_state.npz (last_pos) + linear q draws",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "s",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "q",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "Rc_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "Ic_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+    "model.toml": "7f43f94f1767e3e460f4c2d0ebf4a869ab05c273e85502952a65854a2d2f7c15",
+    "mcmc_settings.toml": "c3cada4f53acf5e69e2958893e85d0b3409a602d253db04b74be07cefa8a80ef",
+    "initial_positions.npy": "d39b37c31bc962f378f9e50db638817498c5891751558567a86c245a2e455c95"
+  }
+}

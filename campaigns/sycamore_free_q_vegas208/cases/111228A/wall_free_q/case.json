@@ -1,0 +1,206 @@
+{
+  "array_id": 5,
+  "event": "111228A",
+  "variant": "wall_free_q",
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "dimension": 36,
+  "q_prior": {
+    "scale": "linear",
+    "lower": 0.1,
+    "upper": 10.0
+  },
+  "seed_source": "results/sycamore_3model_vegas208/111228A/wall/pt_resume_state.npz (last_pos) + linear q draws",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "s",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "q",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+    "model.toml": "73d1764775a306166fa39e7bf179b20fbd9f167081e4a7c486afb492478c6eb9",
+    "mcmc_settings.toml": "c3cada4f53acf5e69e2958893e85d0b3409a602d253db04b74be07cefa8a80ef",
+    "initial_positions.npy": "5ca732155d4b96e80a92557564e6ba6ea669fba33ac2e4c29b3ae2052a26681f"
+  }
+}

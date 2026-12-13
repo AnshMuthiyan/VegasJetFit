@@ -26,6 +26,7 @@ import VegasAfterglow.VegasAfterglowC as native
 from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import (
     CORE_NAMES,
     PARAMETER_LABELS as BASE_PARAMETER_LABELS,
+    _add_radius_pc_axis,
     plot_walker_density_and_k,
     save_corner,
 )
@@ -46,6 +47,49 @@ PARAMETER_LABELS = {
     "c4": r"$c_4$",
 }
 TROTTER_CORNER_NAMES = ("av_source_frame", "c2", "c4")
+SYCAMORE_CORE_NAMES = (
+    "E_j_core_52", "Gamma_0_core_avg", "eps_e", "eps_b", "p",
+    "theta_c", "theta_v", "s", "R_bubble", "q", "n_bubble", "omega", "n017", "k",
+)
+
+
+def _param_label(name: str, scale_map: dict[str, str]) -> str:
+    if name == "q":
+        return r"$q$" if scale_map.get("q") == "linear" else r"$\log_{10}(q)$"
+    return PARAMETER_LABELS.get(name, name)
+
+
+def _plot_anisotropy_profiles(out_dir: Path, event: str, ag_model, best_model: dict, mapped_radii_cm: np.ndarray) -> None:
+    """Plot polar, jet-edge, and equatorial density profiles for anisotropic free-q wall models."""
+    valid = np.isfinite(mapped_radii_cm) & (mapped_radii_cm > 0)
+    r_polar = float(best_model["R_bubble"])
+    r_eq = r_polar / float(best_model["q"])
+    r_min = min(float(mapped_radii_cm[valid].min()) * 0.5, min(r_polar, r_eq) * 0.25) if valid.any() else min(r_polar, r_eq) * 0.2
+    r_max = max(float(mapped_radii_cm[valid].max()) * 1.5, max(r_polar, r_eq) * 2.5) if valid.any() else max(r_polar, r_eq) * 5.0
+    r_grid = np.geomspace(r_min, r_max, 400)
+    theta_c = float(best_model.get("theta_c", 0.05))
+    angles = [
+        (0.0, r"Polar ($\theta = 0$)", "#c4512d", "-"),
+        (theta_c, rf"Jet core edge ($\theta = \theta_c = {theta_c:.3f}$ rad)", "#137d83", "--"),
+        (0.5 * np.pi, r"Equator ($\theta = \pi/2$)", "#3d4c7a", "-."),
+    ]
+    fig, ax = plt.subplots(figsize=(8.8, 5.2))
+    for theta, label, color, ls in angles:
+        n_vals = np.asarray(ag_model.number_density_cm3(r_grid, theta=theta), dtype=float)
+        ax.loglog(r_grid, n_vals, color=color, ls=ls, lw=2.0, label=label)
+    if valid.any():
+        ax.axvspan(float(mapped_radii_cm[valid].min()), float(mapped_radii_cm[valid].max()), color="#137d83", alpha=0.10, label="Traversed on-axis light-curve radii")
+    ax.axvline(float(best_model["R_bubble"]), color="#c4512d", ls=":", lw=1.2, alpha=0.8, label=r"Selected $R_{\rm polar}$")
+    ax.axvline(float(best_model["R_bubble"]) / float(best_model["q"]), color="#3d4c7a", ls=":", lw=1.2, alpha=0.8, label=r"Selected $R_{\rm eq} = R_{\rm bubble}/q$")
+    ax.set(xlabel="Radius [cm]", ylabel=r"$n_{\rm H}$ [cm$^{-3}$]")
+    ax.grid(alpha=0.22, which="both")
+    ax.legend(loc="best", fontsize=8.5)
+    _add_radius_pc_axis(ax)
+    fig.suptitle(f"GRB {event}: anisotropic spheroidal wall ($q={best_model['q']:.3f}$)", y=0.99, fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(out_dir / "anisotropy_density_profiles.pdf", bbox_inches="tight")
+    fig.savefig(out_dir / "anisotropy_density_profiles.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
 
 
 def sha256(path: Path) -> str:
@@ -73,10 +117,12 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         "powerlaw": "power-law CSM (CCM89)",
         "wall": "spherical wall (CCM89)",
         "wall_trotter_dust": "spherical wall (Trotter dust)",
+        "wall_free_q": "spheroidal wall (free q, CCM89)",
     }[variant]
 
     params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
     names = [item.name for item in params.fitting]
+    scale_map = {item.name: str(item.scale.value) for item in params.fitting}
     if names != [item["name"] for item in case_meta["fitting_parameters"]]:
         raise ValueError("Chain parameter order differs from case.json")
 
@@ -158,6 +204,10 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     if not is_powerlaw and "R_bubble" in best["model"]:
         wall_pc = float(best["model"]["R_bubble"] / 3.085677581491367e18)
         summary["selected_wall_radius_pc"] = wall_pc
+        if "q" in best["model"]:
+            q_val = float(best["model"]["q"])
+            summary["selected_q"] = q_val
+            summary["selected_equatorial_wall_radius_pc"] = wall_pc / q_val
         summary["wall_radius_over_last_model_mapped_radius"] = (
             wall_pc / summary["model_mapped_radius_max_pc"] if valid_radii.any() else None
         )
@@ -174,6 +224,8 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         out_dir, event, medium_label, chain, params, ampy, ag_model,
         mapped_times, mapped_radii_cm, best["model"], is_powerlaw, walker_profiles,
     )
+    if variant == "wall_free_q":
+        _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
     with (out_dir / "fit_diagnostics.json").open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(summary, handle, indent=2)
         handle.write("\n")
@@ -231,22 +283,27 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     stride = max(1, int(np.ceil(flat.shape[0] / 12000)))
     corner_samples = flat[::stride]
 
-    medium_names = ("n017", "k") if is_powerlaw else ("R_bubble", "n_bubble", "omega")
+    if is_powerlaw:
+        medium_names = ("n017", "k")
+    elif variant == "wall_free_q":
+        medium_names = ("R_bubble", "q", "n_bubble", "omega")
+    else:
+        medium_names = ("R_bubble", "n_bubble", "omega")
     med_idx = [names.index(name) for name in medium_names if name in names]
     if len(med_idx) >= 2:
         save_corner(
             corner_samples[:, med_idx],
-            [PARAMETER_LABELS.get(names[i], names[i]) for i in med_idx],
+            [_param_label(names[i], scale_map) for i in med_idx],
             f"GRB {event}: {medium_label} parameters",
             out_dir / "corner_medium.pdf",
             best_values=best_theta[med_idx],
         )
 
-    core_names = [name for name in CORE_NAMES if name in names]
+    core_names = [name for name in SYCAMORE_CORE_NAMES if name in names]
     core_idx = [names.index(name) for name in core_names]
     save_corner(
         corner_samples[:, core_idx],
-        [PARAMETER_LABELS.get(name, name) for name in core_names],
+        [_param_label(name, scale_map) for name in core_names],
         f"GRB {event}: jet and {medium_label}",
         out_dir / "corner_core.pdf",
         best_values=best_theta[core_idx],
@@ -279,12 +336,17 @@ def main() -> None:
         default=Path(_REPO_ROOT) / "results" / "sycamore_3model_vegas208",
         help="Root directory containing <EVENT>/<VARIANT>/chain.npz when --all is used.",
     )
+    parser.add_argument(
+        "--tasks-tsv",
+        type=Path,
+        default=Path(__file__).resolve().parent / "tasks.tsv",
+        help="Path to tasks.tsv when --all is used.",
+    )
     parser.add_argument("--walker-profiles", type=int, default=0, help="Terminal cold walkers to plot (0 = all).")
     args = parser.parse_args()
 
     if args.all:
-        campaign_dir = Path(__file__).resolve().parent
-        tasks_path = campaign_dir / "tasks.tsv"
+        tasks_path = args.tasks_tsv.resolve()
         plotted = 0
         with tasks_path.open("r", encoding="utf-8") as handle:
             reader = csv.DictReader(handle, delimiter="\t")
