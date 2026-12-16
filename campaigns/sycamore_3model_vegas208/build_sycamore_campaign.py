@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import copy
 import hashlib
 import json
@@ -101,6 +102,16 @@ def dump_model_toml(config: dict) -> str:
     return add_source_extinction_toml_comments(text)
 
 
+def fix_s_at_value(cfg: dict, value: float = 4.0) -> dict:
+    """Fix the structured-jet bookkeeping parameter s at a constant linear value."""
+    for entry in cfg.get("model", []):
+        if entry.get("name") == "s":
+            entry.pop("prior", None)
+            entry["scale"] = "linear"
+            entry["value"] = float(value)
+    return cfg
+
+
 def uniform_entry(name: str, scale: str, lower: float, upper: float, initial_guess: float, initial_sigma: float) -> dict:
     return {
         "name": name,
@@ -147,19 +158,20 @@ def make_powerlaw_config(wall_cfg: dict) -> dict:
         new_model.append(k_entry)
 
     cfg["model"] = new_model
-    return cfg
+    return fix_s_at_value(cfg, 4.0)
 
 
 def make_wall_config(wall_cfg: dict) -> dict:
     """Ensure explicit ccm89 source extinction marker while keeping wall parameters intact."""
     cfg = copy.deepcopy(wall_cfg)
     cfg["source_extinction_model"] = "ccm89"
-    return cfg
+    return fix_s_at_value(cfg, 4.0)
 
 
 def make_wall_trotter_config(wall_cfg: dict) -> dict:
     """Convert a wall CCM89 config to use Trotter (2011) source-frame dust extinction."""
     cfg = copy.deepcopy(wall_cfg)
+    fix_s_at_value(cfg, 4.0)
     cfg["source_extinction_model"] = "trotter2011"
     cfg["igm_absorption_model"] = "none"
     cfg["host_hi_absorption_model"] = "none"
@@ -290,6 +302,29 @@ def seed_trotter_positions(
     return positions
 
 
+def seed_matching_positions(
+    source_positions: np.ndarray,
+    source_params: Parameters,
+    target_params: Parameters,
+) -> np.ndarray:
+    """Transfer shared parameters by (category, name) when target fixes parameters such as s."""
+    ntemps, nwalkers, _ = source_positions.shape
+    src_map = {(p.category, p.name): idx for idx, p in enumerate(source_params.fitting)}
+    tgt_list = list(target_params.fitting)
+    positions = np.empty((ntemps, nwalkers, len(tgt_list)), dtype=float)
+    for t in range(ntemps):
+        for w in range(nwalkers):
+            row = source_positions[t, w]
+            for j, p in enumerate(tgt_list):
+                key = (p.category, p.name)
+                if key not in src_map:
+                    raise KeyError(f"Unmapped parameter: {key}")
+                positions[t, w, j] = float(row[src_map[key]])
+            if not np.isfinite(log_prior_fn(positions[t, w], target_params)):
+                raise ValueError(f"Non-finite log_prior_fn in matched seed at t={t}, w={w}")
+    return positions
+
+
 def write_text_lf(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as handle:
@@ -297,6 +332,17 @@ def write_text_lf(path: Path, text: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--variants",
+        nargs="+",
+        choices=VARIANTS,
+        default=list(VARIANTS),
+        help="Subset of variants to rebuild (existing metadata is preserved for untouched variants).",
+    )
+    args = parser.parse_args()
+    rebuild_variants = set(args.variants)
+
     src_campaign = _REPO_ROOT / "campaigns" / "spheroid_wall_vegas208"
     bundles_root = src_campaign / "bundles"
     ctrl_080413b = src_campaign / "control" / "080413B"
@@ -317,6 +363,21 @@ def main() -> None:
 
         for var_idx, variant in enumerate(VARIANTS):
             case_dir = cases_root / event / variant
+            if variant not in rebuild_variants:
+                existing_meta_path = case_dir / "case.json"
+                if not existing_meta_path.exists():
+                    raise FileNotFoundError(
+                        f"Cannot skip variant '{variant}' for {event}: missing {existing_meta_path}"
+                    )
+                case_meta = json.loads(existing_meta_path.read_text(encoding="utf-8"))
+                tasks_rows.append(
+                    f"{array_id}\t{event}\t{variant}\tcampaigns/sycamore_3model_vegas208/cases/{event}/{variant}"
+                    f"\t{case_meta['model_name']}\t{case_meta['source_extinction_model']}\t{case_meta['dimension']}"
+                )
+                manifest_cases.append(case_meta)
+                array_id += 1
+                continue
+
             case_dir.mkdir(parents=True, exist_ok=True)
             rng = np.random.default_rng(20261203 + 100 * ev_idx + var_idx)
 
@@ -324,10 +385,13 @@ def main() -> None:
                 if event == "080413B":
                     obs_src = ctrl_080413b / "obs.csv"
                     ctrl_cfg = tomllib.loads((ctrl_080413b / "model.toml").read_text(encoding="utf-8"))
+                    ctrl_params = Parameters.from_toml(ctrl_cfg)
                     ctrl_cfg["source_extinction_model"] = "ccm89"
+                    fix_s_at_value(ctrl_cfg, 4.0)
                     target_cfg = ctrl_cfg
                     target_params = Parameters.from_toml(target_cfg)
-                    target_seed = np.load(ctrl_080413b / "initial_positions.npy", allow_pickle=False)
+                    ctrl_seed = np.load(ctrl_080413b / "initial_positions.npy", allow_pickle=False)
+                    target_seed = seed_matching_positions(ctrl_seed, ctrl_params, target_params)
                     seed_source = "control/080413B/initial_positions.npy"
                 else:
                     obs_src = wall_bundle / "obs.csv"
@@ -339,7 +403,7 @@ def main() -> None:
                 obs_src = wall_bundle / "obs.csv"
                 target_cfg = make_wall_config(wall_raw)
                 target_params = Parameters.from_toml(target_cfg)
-                target_seed = np.asarray(wall_seed, dtype=float)
+                target_seed = seed_matching_positions(wall_seed, wall_params_src, target_params)
                 seed_source = f"bundles/{event}/initial_positions.npy"
             elif variant == "wall_trotter_dust":
                 obs_src = wall_bundle / "obs.csv"

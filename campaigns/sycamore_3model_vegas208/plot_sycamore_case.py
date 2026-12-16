@@ -118,7 +118,9 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         "wall": "spherical wall (CCM89)",
         "wall_trotter_dust": "spherical wall (Trotter dust)",
         "wall_free_q": "spheroidal wall (free q, CCM89)",
-    }[variant]
+        "wall_t10": "spherical wall (q = 1, 10 temps, CCM89)",
+        "wall_prod10k": "spherical wall (q = 1, 10k prod, CCM89)",
+    }.get(variant, f"spherical wall ({variant})")
 
     params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
     names = [item.name for item in params.fitting]

@@ -20,6 +20,7 @@ from campaigns.sycamore_3model_vegas208.build_sycamore_campaign import (
     ANCHOR_SECONDS,
     EVENTS,
     dump_model_toml,
+    fix_s_at_value,
     write_text_lf,
 )
 from jetfit.mcmc.mcmc import log_prior_fn
@@ -50,10 +51,11 @@ def sha256(path: Path) -> str:
 
 
 def make_free_q_config(wall_cfg: dict) -> dict:
-    """Thaw q on a linear uniform prior [0.1, 10.0] while keeping all other wall settings identical."""
+    """Thaw q on a linear uniform prior [0.1, 10.0] and fix s=4.0 while keeping other wall settings identical."""
     cfg = copy.deepcopy(wall_cfg)
     cfg["name"] = "StructuredSpheroidShellVegasDylanSpectrumModel"
     cfg["source_extinction_model"] = "ccm89"
+    fix_s_at_value(cfg, 4.0)
 
     found_q = False
     for entry in cfg["model"]:

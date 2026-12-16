@@ -1,0 +1,10 @@
+# Sycamore 100-core convergence test settings for 050525A/wall_prod10k (VegasAfterglow 2.0.8)
+
+[sampler]
+name = 'parallel_tempered'
+num_walkers = 100
+burn_length = 1000
+run_length = 10000
+ntemps = 5
+workers = 100
+checkpoint_interval = 50
