@@ -118,6 +118,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         "wall": "spherical wall (CCM89)",
         "wall_trotter_dust": "spherical wall (Trotter dust)",
         "wall_free_q": "spheroidal wall (free q, CCM89)",
+        "wall_free_q_log": "spheroidal wall (free log10 q, CCM89)",
         "wall_t10": "spherical wall (q = 1, 10 temps, CCM89)",
         "wall_prod10k": "spherical wall (q = 1, 10k prod, CCM89)",
     }.get(variant, f"spherical wall ({variant})")
@@ -226,7 +227,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         out_dir, event, medium_label, chain, params, ampy, ag_model,
         mapped_times, mapped_radii_cm, best["model"], is_powerlaw, walker_profiles,
     )
-    if variant == "wall_free_q":
+    if variant in ("wall_free_q", "wall_free_q_log"):
         _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
     with (out_dir / "fit_diagnostics.json").open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(summary, handle, indent=2)
@@ -287,7 +288,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
 
     if is_powerlaw:
         medium_names = ("n017", "k")
-    elif variant == "wall_free_q":
+    elif variant in ("wall_free_q", "wall_free_q_log"):
         medium_names = ("R_bubble", "q", "n_bubble", "omega")
     else:
         medium_names = ("R_bubble", "n_bubble", "omega")
