@@ -35,6 +35,7 @@ from scripts.plot_spread_light_curves import fast_model_fluxes
 
 
 PC_CM = 3.085677581491367e18
+UNIFORM_LOG_R_SAMPLES = 256
 
 
 CORE_NAMES = (
@@ -79,8 +80,35 @@ def _add_radius_pc_axis(ax):
     return sec
 
 
-def compute_effective_k(r_cm, n_cm3, k_local=None):
-    """Compute effective power-law slope n(r) ~ r^(-k) over the traversed radius range."""
+def _uniform_radius_grid(radii_cm, n_samples=UNIFORM_LOG_R_SAMPLES):
+    """Build a uniform log10(r) grid spanning valid positive shock radii."""
+    r_arr = np.asarray(radii_cm, dtype=float)
+    valid = np.isfinite(r_arr) & (r_arr > 0.0)
+    if np.count_nonzero(valid) < 2:
+        return np.array([], dtype=float)
+    r_min = float(np.min(r_arr[valid]))
+    r_max = float(np.max(r_arr[valid]))
+    if r_max <= r_min:
+        return np.array([], dtype=float)
+    return np.geomspace(r_min, r_max, int(n_samples))
+
+
+def _eval_density_and_k(ag_model_obj, model_params, r_cm, is_control):
+    """Evaluate on-axis (theta=0) number density and local slope k(r) at radii r_cm."""
+    if r_cm.size == 0:
+        empty = np.array([], dtype=float)
+        return empty, empty
+    if is_control:
+        n_cm3 = model_params["n017"] * (r_cm / 1.0e17) ** (-model_params["k"])
+        k_local = np.full_like(r_cm, float(model_params["k"]))
+    else:
+        n_cm3 = np.asarray(ag_model_obj.number_density_cm3(r_cm, theta=0.0), dtype=float)
+        k_local = np.asarray(ag_model_obj.local_k(r_cm, theta=0.0), dtype=float)
+    return n_cm3, k_local
+
+
+def compute_effective_k(r_cm, n_cm3, k_local=None, n_uniform=UNIFORM_LOG_R_SAMPLES):
+    """Compute effective power-law slope n(r) ~ r^(-k) uniformly in log10(r)."""
     r_arr = np.asarray(r_cm, dtype=float)
     n_arr = np.asarray(n_cm3, dtype=float)
     valid = np.isfinite(r_arr) & np.isfinite(n_arr) & (r_arr > 0.0) & (n_arr > 0.0)
@@ -100,11 +128,18 @@ def compute_effective_k(r_cm, n_cm3, k_local=None):
 
     log_r = np.log10(r)
     log_n = np.log10(n)
-    var_r = float(np.var(log_r))
+    uniq_lr, uniq_idx = np.unique(log_r, return_index=True)
+    if uniq_lr.size < 2 or uniq_lr[-1] <= uniq_lr[0]:
+        return None
+
+    # Resample onto a uniform log10(r) grid to remove jet deceleration timing bias.
+    log_r_u = np.linspace(uniq_lr[0], uniq_lr[-1], int(n_uniform))
+    log_n_u = np.interp(log_r_u, uniq_lr, log_n[uniq_idx])
+    var_r = float(np.var(log_r_u))
     if var_r <= 0.0:
         return None
 
-    k_fit = float(-np.cov(log_r, log_n, ddof=0)[0, 1] / var_r)
+    k_fit = float(-np.cov(log_r_u, log_n_u, ddof=0)[0, 1] / var_r)
     k_endpoint = float(-np.log(n[-1] / n[0]) / np.log(r[-1] / r[0]))
     r_geom_mid = float(np.sqrt(r[0] * r[-1]))
     out = {
@@ -122,24 +157,20 @@ def compute_effective_k(r_cm, n_cm3, k_local=None):
         "k_local_max": None,
     }
     if k_arr is not None:
-        k_loc = k_arr[valid][order]
-        out["k_local_at_geom_mid"] = float(np.interp(r_geom_mid, r, k_loc))
-        out["k_local_median"] = float(np.median(k_loc))
-        out["k_local_min"] = float(np.min(k_loc))
-        out["k_local_max"] = float(np.max(k_loc))
+        k_loc_u = np.interp(log_r_u, uniq_lr, k_arr[valid][order][uniq_idx])
+        out["k_local_at_geom_mid"] = float(np.interp(np.log10(r_geom_mid), log_r_u, k_loc_u))
+        out["k_local_median"] = float(np.median(k_loc_u))
+        out["k_local_min"] = float(np.min(k_loc_u))
+        out["k_local_max"] = float(np.max(k_loc_u))
     return out
 
 
 def evaluate_walker_density_track(ag_model_cls, model_params, afg_kw, mapped_times, is_control):
-    """Evaluate r(t), n(r), and local k(r) along the observed light-curve time span."""
+    """Evaluate r(t) endpoints and sample n(r), k(r) uniformly in log10(r) across the light curve."""
     w_model = ag_model_cls(**model_params, **afg_kw)
-    r_cm = np.asarray(powerlawVegasModel.radii(w_model, mapped_times), dtype=float)
-    if is_control:
-        n_cm3 = model_params["n017"] * (r_cm / 1.0e17) ** (-model_params["k"])
-        k_local = np.full_like(r_cm, float(model_params["k"]))
-    else:
-        n_cm3 = np.asarray(w_model.number_density_cm3(r_cm, theta=0.0), dtype=float)
-        k_local = np.asarray(w_model.local_k(r_cm, theta=0.0), dtype=float)
+    r_obs = np.asarray(powerlawVegasModel.radii(w_model, mapped_times), dtype=float)
+    r_cm = _uniform_radius_grid(r_obs)
+    n_cm3, k_local = _eval_density_and_k(w_model, model_params, r_cm, is_control)
     return r_cm, n_cm3, k_local
 
 
@@ -148,14 +179,9 @@ def plot_walker_density_and_k(
     mapped_times, mapped_radii_cm, best_model_params, is_control, max_walkers,
 ):
     """Plot terminal-walker density/slope tracks and compute effective k over the light curve."""
-    if is_control:
-        best_n = best_model_params["n017"] * (mapped_radii_cm / 1.0e17) ** (-best_model_params["k"])
-        best_k_loc = np.full_like(mapped_radii_cm, float(best_model_params["k"]))
-    else:
-        best_n = np.asarray(ag_model.number_density_cm3(mapped_radii_cm, theta=0.0), dtype=float)
-        best_k_loc = np.asarray(ag_model.local_k(mapped_radii_cm, theta=0.0), dtype=float)
-
-    selected_keff = compute_effective_k(mapped_radii_cm, best_n, best_k_loc)
+    r_sel_uniform = _uniform_radius_grid(mapped_radii_cm)
+    best_n, best_k_loc = _eval_density_and_k(ag_model, best_model_params, r_sel_uniform, is_control)
+    selected_keff = compute_effective_k(r_sel_uniform, best_n, best_k_loc)
     terminal = chain[-1]
     n_term = len(terminal)
     if max_walkers <= 0 or max_walkers >= n_term:
@@ -216,10 +242,10 @@ def plot_walker_density_and_k(
             r_w, n_w, color="#137d83", alpha=0.16, lw=0.9,
             label=f"Terminal cold walkers (N={len(walker_tracks)})" if i == 0 else None,
         )
-    sel_valid = np.isfinite(mapped_radii_cm) & np.isfinite(best_n) & (mapped_radii_cm > 0.0) & (best_n > 0.0)
+    sel_valid = np.isfinite(r_sel_uniform) & np.isfinite(best_n) & (r_sel_uniform > 0.0) & (best_n > 0.0)
     if sel_valid.any():
-        sel_order = np.argsort(mapped_radii_cm[sel_valid])
-        r_sel = mapped_radii_cm[sel_valid][sel_order]
+        sel_order = np.argsort(r_sel_uniform[sel_valid])
+        r_sel = r_sel_uniform[sel_valid][sel_order]
         n_sel = best_n[sel_valid][sel_order]
         k_sel_plotted = best_k_loc[sel_valid][sel_order]
         ax.loglog(r_sel, n_sel, color="#c4512d", lw=2.2, zorder=10, label="Highest saved posterior")
@@ -281,7 +307,7 @@ def plot_walker_density_and_k(
         axes[1].legend(loc="best", fontsize=8)
     else:
         axes[1].text(0.5, 0.5, "No finite walker effective-k samples", ha="center", va="center", transform=axes[1].transAxes)
-    axes[1].set(xlabel=r"Effective $k$ (OLS $\log n$ vs $\log r$ over light curve)", ylabel="Terminal-walker count")
+    axes[1].set(xlabel=r"Effective $k$ (uniform-$\log r$ OLS over light curve)", ylabel="Terminal-walker count")
     axes[1].grid(alpha=0.22)
     fig.suptitle(f"GRB {event}: effective $k$ over light-curve radius range", y=0.99, fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
@@ -290,7 +316,10 @@ def plot_walker_density_and_k(
     plt.close(fig)
 
     return {
-        "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+        "definition": (
+            f"Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) "
+            f"({UNIFORM_LOG_R_SAMPLES} points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max]."
+        ),
         "selected": selected_keff,
         "walkers": {
             "count": len(walker_rows),
