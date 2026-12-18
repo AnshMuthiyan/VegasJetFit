@@ -1,0 +1,128 @@
+{
+  "array_id": 7,
+  "event": "220101A",
+  "variant": "powerlaw_mb",
+  "model_name": "PowerlawJetVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": null,
+  "bandpass_integration": "none",
+  "dimension": 21,
+  "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+  "source_drive_folder_id": "1K_UJi-jdH7VvSAR0Mq62VWwQZgM6nCjD",
+  "seed_source": "pt_resume_state.npz[last_pos]",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n017",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "k",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "F775W_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "F125W_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "423e2137d2d0c18bc07e09d3c7ed8a4917fb87486d6087ded05ee5ed94c315c8",
+    "model.toml": "1d45459d8ba2242e5cf8efd78c81538f4d7d0e4442cc67038c949047643b90e0",
+    "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
+    "initial_positions.npy": "de66335565449ef1d855fb8891b6d5c542c6008a377d9dfef09d9edf54de7026"
+  }
+}

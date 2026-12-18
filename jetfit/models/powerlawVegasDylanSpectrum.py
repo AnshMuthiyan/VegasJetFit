@@ -97,29 +97,59 @@ class powerlawVegasDylanSpectrumModel(powerlawVegasModel):
             for name, values in values_obs.items()
         }
 
-        out = {name: np.empty_like(t_sec, dtype=float) for name in names}
-        for i, tgt in enumerate(t_sec):
-            nums = {name: 0.0 for name in names}
-            dens = {name: 0.0 for name in names}
-            for row_idx, (tz, wz) in enumerate(zip(t_grid, w_grid)):
-                if not np.all(np.isfinite(tz)) or not np.all(np.isfinite(wz)):
+        t_sec_arr = np.atleast_1d(np.asarray(t_sec, dtype=float))
+        nums = {name: np.zeros(t_sec_arr.shape, dtype=float) for name in names}
+        dens = {name: np.zeros(t_sec_arr.shape, dtype=float) for name in names}
+
+        for row_idx, (tz, wz) in enumerate(zip(t_grid, w_grid)):
+            if np.all(np.isfinite(tz)) and np.all(np.isfinite(wz)):
+                tz_w, wz_w = tz, wz
+            else:
+                tw_fin = np.isfinite(tz) & np.isfinite(wz)
+                if np.count_nonzero(tw_fin) < 2:
                     continue
-                if tgt < tz[0] or tgt > tz[-1]:
-                    continue
-                w = float(np.interp(tgt, tz, wz))
-                if not (np.isfinite(w) and w > 0.0):
-                    continue
-                for name, v_grid in v_grids.items():
-                    vz = v_grid[row_idx]
-                    if not np.all(np.isfinite(vz)):
+                tz_w, wz_w = tz[tw_fin], wz[tw_fin]
+
+            in_range = (t_sec_arr >= tz_w[0]) & (t_sec_arr <= tz_w[-1])
+            if not np.any(in_range):
+                continue
+            idx_range = np.flatnonzero(in_range)
+            t_sub = t_sec_arr[idx_range]
+            w = np.interp(t_sub, tz_w, wz_w)
+            w_ok = np.isfinite(w) & (w > 0.0)
+            if not np.any(w_ok):
+                continue
+            idx_ok = idx_range[w_ok]
+            t_pos = t_sub[w_ok]
+            w_pos = w[w_ok]
+
+            tz_finite_all = bool(np.all(np.isfinite(tz)))
+            for name, v_grid in v_grids.items():
+                vz = v_grid[row_idx]
+                if tz_finite_all and np.all(np.isfinite(vz)):
+                    v = np.interp(t_pos, tz, vz)
+                else:
+                    v_fin = np.isfinite(tz) & np.isfinite(vz)
+                    if np.count_nonzero(v_fin) < 2:
                         continue
-                    v = float(np.interp(tgt, tz, vz))
-                    if np.isfinite(v):
-                        nums[name] += w * v
-                        dens[name] += w
-            for name in names:
-                den = dens[name]
-                out[name][i] = nums[name] / den if den > 0.0 else np.nan
+                    tz_v, vz_v = tz[v_fin], vz[v_fin]
+                    v = np.interp(t_pos, tz_v, vz_v, left=np.nan, right=np.nan)
+                v_ok = np.isfinite(v)
+                if np.all(v_ok):
+                    nums[name][idx_ok] += w_pos * v
+                    dens[name][idx_ok] += w_pos
+                elif np.any(v_ok):
+                    idx_v = idx_ok[v_ok]
+                    nums[name][idx_v] += w_pos[v_ok] * v[v_ok]
+                    dens[name][idx_v] += w_pos[v_ok]
+
+        out = {}
+        for name in names:
+            den = dens[name]
+            arr = np.full(t_sec_arr.shape, np.nan, dtype=float)
+            pos = den > 0.0
+            arr[pos] = nums[name][pos] / den[pos]
+            out[name] = arr
         return out
 
     def _interpolated_details(self, t):

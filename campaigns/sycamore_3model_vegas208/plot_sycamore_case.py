@@ -23,23 +23,13 @@ if not sys.path or sys.path[0] != _REPO_ROOT:
 
 import VegasAfterglow
 import VegasAfterglow.VegasAfterglowC as native
-from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import (
-    CORE_NAMES,
-    PARAMETER_LABELS as BASE_PARAMETER_LABELS,
-    _add_radius_pc_axis,
-    plot_walker_density_and_k,
-    save_corner,
-)
 from jetfit.ampy import Ampy
 from jetfit.mcmc.parameters import Parameters
 from jetfit.models.powerlawVegas import powerlawVegasModel
 from scripts.plot.base import OPTION_MAP
-from scripts.plot.visualize import LightCurvePlot
-from scripts.plot_spread_light_curves import fast_model_fluxes
 
 
 PARAMETER_LABELS = {
-    **BASE_PARAMETER_LABELS,
     "ebv_source_frame": r"$E(B-V)_{\rm host}$",
     "rv_milky_way": r"$\log_{10}(R_{V,{\rm MW}})$",
     "av_source_frame": r"$A_{V,{\rm host}}$",
@@ -53,10 +43,259 @@ SYCAMORE_CORE_NAMES = (
 )
 
 
-def _param_label(name: str, scale_map: dict[str, str]) -> str:
+def _param_label(name: str, scale_map: dict[str, str], base_labels: dict[str, str] | None = None) -> str:
     if name == "q":
         return r"$q$" if scale_map.get("q") == "linear" else r"$\log_{10}(q)$"
-    return PARAMETER_LABELS.get(name, name)
+    if name in PARAMETER_LABELS:
+        return PARAMETER_LABELS[name]
+    if base_labels and name in base_labels:
+        return base_labels[name]
+    return name
+
+
+def _resolve_case_dir(event: str, variant: str) -> Path:
+    repo = Path(_REPO_ROOT)
+    if variant == "powerlaw_mb":
+        return repo / "campaigns" / "sycamore_powerlaw_mb_vegas208" / "cases" / event / "powerlaw_mb"
+    if variant == "wall_free_q":
+        return repo / "campaigns" / "sycamore_free_q_vegas208" / "cases" / event / "wall_free_q"
+    if variant == "wall_free_q_log":
+        return repo / "campaigns" / "sycamore_free_q_log_vegas208" / "cases" / event / "wall_free_q_log"
+    if variant in ("wall_t10", "wall_prod10k"):
+        return repo / "campaigns" / "sycamore_050525A_conv_vegas208" / "cases" / event / variant
+    return repo / "campaigns" / "sycamore_3model_vegas208" / "cases" / event / variant
+
+
+def _medium_label_for(variant: str) -> str:
+    return {
+        "powerlaw": "power-law CSM (CCM89)",
+        "powerlaw_mb": "power-law CSM (Meeting Book, CCM89)",
+        "wall": "spherical wall (CCM89)",
+        "wall_trotter_dust": "spherical wall (Trotter dust)",
+        "wall_free_q": "spheroidal wall (free q, CCM89)",
+        "wall_free_q_log": "spheroidal wall (free log10 q, CCM89)",
+        "wall_t10": "spherical wall (q = 1, 10 temps, CCM89)",
+        "wall_prod10k": "spherical wall (q = 1, 10k prod, CCM89)",
+    }.get(variant, f"spherical wall ({variant})")
+
+
+def plot_spectral_breaks(
+    out_dir: Path,
+    event: str,
+    variant: str,
+    medium_label: str,
+    ampy,
+    ag_model,
+    late_chain: np.ndarray | None = None,
+    params: Parameters | None = None,
+    nsamps: int = 30,
+    ntimes: int = 120,
+) -> dict:
+    """Plot VegasAfterglow EATS-weighted break frequencies (nu_a, nu_m, nu_c) and spectral index."""
+    obs = ampy.obs
+    arr = obs.as_arrays
+    flux_mask = np.asarray(arr.flux_loc, dtype=bool)
+    flux_times = np.asarray(arr.times[flux_mask], dtype=float)
+    flux_times = flux_times[np.isfinite(flux_times) & (flux_times > 0.0)]
+    if flux_times.size == 0:
+        all_times = np.asarray(arr.times, dtype=float)
+        flux_times = all_times[np.isfinite(all_times) & (all_times > 0.0)]
+
+    t_lo = float(flux_times.min()) / 1.5
+    t_hi = float(flux_times.max()) * 1.5
+    anchor_sec = getattr(ag_model, "request_anchor_seconds", None)
+    if anchor_sec is not None and float(anchor_sec) > 0.0:
+        t_lo = max(t_lo, (float(anchor_sec) * 2.0) / 86400.0)
+    times = np.geomspace(t_lo, t_hi, int(ntimes))
+
+    # Selected-model characteristic frequencies directly from VegasAfterglow
+    best_cf = ag_model.critical_frequencies(times)
+    best_nu_m = np.asarray(best_cf.get("nu_m"), dtype=float)
+    best_nu_c = np.asarray(best_cf.get("nu_c"), dtype=float)
+    best_nu_a = np.asarray(
+        best_cf.get("nu_a") if best_cf.get("nu_a") is not None else np.full_like(times, np.nan),
+        dtype=float,
+    )
+    if not (np.isfinite(best_nu_m).any() and np.isfinite(best_nu_c).any()):
+        raise RuntimeError(f"{event}/{variant}: VegasAfterglow critical_frequencies returned no finite nu_m/nu_c")
+
+    # Optional posterior draws from late_chain
+    sample_nu_m: list[np.ndarray] = []
+    sample_nu_c: list[np.ndarray] = []
+    sample_nu_a: list[np.ndarray] = []
+    sample_sidx: list[np.ndarray] = []
+
+    obs_sidx = obs.data[obs.sindex_loc] if hasattr(obs, "sindex_loc") else []
+    has_sidx = len(obs_sidx) > 0
+    sidx_lower = float(obs_sidx[0].int_range.lower.to_value("Hz")) if has_sidx else None
+    sidx_upper = float(obs_sidx[0].int_range.upper.to_value("Hz")) if has_sidx else None
+
+    best_sidx = None
+    if has_sidx:
+        try:
+            best_sidx = np.asarray(ag_model.spectral_index(times, sidx_lower, sidx_upper), dtype=float)
+        except Exception:
+            best_sidx = None
+
+    if late_chain is not None and params is not None and nsamps > 0:
+        flat = late_chain.reshape(-1, late_chain.shape[-1])
+        rng = np.random.default_rng(20261217)
+        n_draw = min(int(nsamps), flat.shape[0])
+        draw_idx = rng.choice(flat.shape[0], size=n_draw, replace=False)
+        for idx in draw_idx:
+            try:
+                w_params = params.samples_to_dict(flat[idx], cat="model")["model"]
+                w_ag = ampy.mcmc.models.afg_model(**w_params, **ampy.mcmc.models.afg_kw)
+                w_cf = w_ag.critical_frequencies(times)
+                wm = np.asarray(w_cf["nu_m"], dtype=float)
+                wc = np.asarray(w_cf["nu_c"], dtype=float)
+                wa = np.asarray(
+                    w_cf["nu_a"] if w_cf.get("nu_a") is not None else np.full_like(times, np.nan),
+                    dtype=float,
+                )
+                if np.isfinite(wm).any() and np.isfinite(wc).any():
+                    sample_nu_m.append(wm)
+                    sample_nu_c.append(wc)
+                    sample_nu_a.append(wa)
+                if has_sidx:
+                    try:
+                        ws = np.asarray(w_ag.spectral_index(times, sidx_lower, sidx_upper), dtype=float)
+                        if np.isfinite(ws).any():
+                            sample_sidx.append(ws)
+                    except Exception:
+                        pass
+            except Exception:
+                continue
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "frequencies_best_curve.csv").open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("time_days,time_seconds,nu_a_hz,nu_m_hz,nu_c_hz\n")
+        for td, va, vm, vc in zip(times, best_nu_a, best_nu_m, best_nu_c):
+            handle.write(f"{td:.12e},{td * 86400.0:.12e},{va:.12e},{vm:.12e},{vc:.12e}\n")
+
+    if sample_nu_m:
+        np.savez_compressed(
+            out_dir / "frequencies_data.npz",
+            times_days=times,
+            times_seconds=times * 86400.0,
+            best_nu_a_hz=best_nu_a,
+            best_nu_m_hz=best_nu_m,
+            best_nu_c_hz=best_nu_c,
+            sample_nu_a_hz=np.asarray(sample_nu_a, dtype=float),
+            sample_nu_m_hz=np.asarray(sample_nu_m, dtype=float),
+            sample_nu_c_hz=np.asarray(sample_nu_c, dtype=float),
+        )
+
+    # Build figure (2-panel if spectral-index measurements exist, 1-panel otherwise)
+    if has_sidx:
+        fig, (ax_top, ax_bot) = plt.subplots(
+            2, 1, figsize=(8.8, 7.6), sharex=True, gridspec_kw={"height_ratios": [3.7, 1.15]}
+        )
+        fig.subplots_adjust(hspace=0.06, top=0.84, bottom=0.10, left=0.11, right=0.96)
+    else:
+        fig, ax_top = plt.subplots(1, 1, figsize=(8.8, 5.6))
+        ax_bot = None
+        fig.subplots_adjust(top=0.82, bottom=0.12, left=0.11, right=0.96)
+
+    # Posterior break frequency samples
+    for va, vm, vc in zip(sample_nu_a, sample_nu_m, sample_nu_c):
+        if np.isfinite(va).any():
+            ax_top.loglog(times, va, color="tab:green", alpha=0.10, lw=0.8, zorder=2)
+        ax_top.loglog(times, vm, color="tab:blue", alpha=0.10, lw=0.8, zorder=2)
+        ax_top.loglog(times, vc, color="tab:orange", alpha=0.10, lw=0.8, zorder=2)
+
+    # Selected break curves
+    if np.isfinite(best_nu_a).any():
+        ax_top.loglog(times, best_nu_a, color="tab:green", lw=2.1, label=r"self-abs. ($\nu_a$)", zorder=5)
+    ax_top.loglog(times, best_nu_m, color="tab:blue", lw=2.1, label=r"injection ($\nu_m$)", zorder=5)
+    ax_top.loglog(times, best_nu_c, color="tab:orange", lw=2.1, label=r"cooling ($\nu_c$)", zorder=5)
+
+    # Overlay observed band frequencies vs time
+    obs_freqs = np.where(
+        np.isfinite(arr.frequencies) & (arr.frequencies > 0.0),
+        arr.frequencies,
+        np.sqrt(np.maximum(arr.int_lower, 0.0) * np.maximum(arr.int_upper, 0.0)),
+    )
+    obs_t_all = np.asarray(arr.times, dtype=float)
+    obs_b_all = np.asarray(arr.bands)
+    plotted_bands = set()
+    for band in sorted({str(b) for b in obs_b_all[flux_mask]}):
+        bmask = flux_mask & (obs_b_all.astype(str) == band) & np.isfinite(obs_t_all) & (obs_t_all > 0.0) & np.isfinite(obs_freqs) & (obs_freqs > 0.0)
+        if not bmask.any():
+            continue
+        col = OPTION_MAP.get(band, {}).get("color", "#555555")
+        ax_top.scatter(obs_t_all[bmask], obs_freqs[bmask], s=14, alpha=0.65, color=col, edgecolors="none", zorder=4)
+        plotted_bands.add(band)
+
+    ax_top.set_xscale("log")
+    ax_top.set_yscale("log")
+    ax_top.set_xlim(times.min(), times.max())
+    ax_top.set_ylabel("Frequency [Hz]", fontsize=10)
+    ax_top.grid(alpha=0.22, which="both")
+
+    sec_top = ax_top.secondary_xaxis("top", functions=(lambda d: np.asarray(d) * 86400.0, lambda s: np.asarray(s) / 86400.0))
+    sec_top.set_xlabel("Time Since Trigger [seconds]", fontsize=10, labelpad=6)
+    sec_top.tick_params(axis="x", labelsize=9)
+
+    ax_top.legend(
+        loc="upper right",
+        fontsize=8.5,
+        framealpha=0.92,
+        edgecolor="0.75",
+    )
+
+    note = f"N={len(sample_nu_m)} posterior draws" if sample_nu_m else "selected best fit only"
+    mode_tag = getattr(ag_model, "break_frequency_mode", "eats_weighted")
+    fig.suptitle(
+        f"GRB {event}: VegasAfterglow 2.0.8 EATS-weighted spectral breaks ({medium_label}, {note})",
+        fontsize=11.0,
+        fontweight="bold",
+        y=0.97,
+    )
+
+    if ax_bot is not None:
+        ax_top.tick_params(axis="x", which="both", bottom=False, labelbottom=False)
+        for ws in sample_sidx:
+            ax_bot.plot(times, ws, color="royalblue", alpha=0.16, lw=0.9, zorder=2)
+        if best_sidx is not None and np.isfinite(best_sidx).any():
+            ax_bot.plot(times, best_sidx, color="black", ls="--", lw=1.8, label="Model index", zorder=5)
+        for item in obs_sidx:
+            ax_bot.errorbar(
+                float(item.time.to_value("d")),
+                float(item.value.value),
+                yerr=float(item.uncertainty.lower.value),
+                fmt="o",
+                markersize=4.5,
+                capsize=3,
+                color="black",
+                zorder=6,
+            )
+        ax_bot.set_xscale("log")
+        ax_bot.set_xlim(times.min(), times.max())
+        ax_bot.set_xlabel("Time Since Trigger [days]", fontsize=10)
+        ax_bot.set_ylabel("Spectral Index", fontsize=10)
+        ax_bot.grid(alpha=0.22)
+    else:
+        ax_top.set_xlabel("Time Since Trigger [days]", fontsize=10)
+
+    fig.savefig(out_dir / "frequencies.pdf", bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(out_dir / "frequencies.png", dpi=200, bbox_inches="tight", pad_inches=0.06)
+    plt.close(fig)
+
+    def _minmax(a: np.ndarray) -> list[float] | None:
+        fin = a[np.isfinite(a) & (a > 0.0)]
+        return [float(fin.min()), float(fin.max())] if fin.size else None
+
+    return {
+        "source": "VegasAfterglow details via critical_frequencies()",
+        "break_frequency_mode": str(mode_tag),
+        "posterior_samples_plotted": len(sample_nu_m),
+        "has_spectral_index_data": bool(has_sidx),
+        "time_range_days": [float(times.min()), float(times.max())],
+        "nu_a_range_hz": _minmax(best_nu_a),
+        "nu_m_range_hz": _minmax(best_nu_m),
+        "nu_c_range_hz": _minmax(best_nu_c),
+    }
 
 
 def _plot_anisotropy_profiles(out_dir: Path, event: str, ag_model, best_model: dict, mapped_radii_cm: np.ndarray) -> None:
@@ -84,6 +323,7 @@ def _plot_anisotropy_profiles(out_dir: Path, event: str, ag_model, best_model: d
     ax.set(xlabel="Radius [cm]", ylabel=r"$n_{\rm H}$ [cm$^{-3}$]")
     ax.grid(alpha=0.22, which="both")
     ax.legend(loc="best", fontsize=8.5)
+    from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import _add_radius_pc_axis
     _add_radius_pc_axis(ax)
     fig.suptitle(f"GRB {event}: anisotropic spheroidal wall ($q={best_model['q']:.3f}$)", y=0.99, fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
@@ -100,8 +340,16 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: int = 0) -> dict:
+def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: int = 0, freq_samples: int = 30) -> dict:
     """Create all post-fit diagnostic plots and CSV/JSON summaries for one completed case."""
+    from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import (
+        PARAMETER_LABELS as BASE_PARAMETER_LABELS,
+        plot_walker_density_and_k,
+        save_corner,
+    )
+    from scripts.plot.visualize import LightCurvePlot
+    from scripts.plot_spread_light_curves import fast_model_fluxes
+
     case_dir = case_dir.resolve()
     result_dir = result_dir.resolve()
     out_dir = out_dir.resolve()
@@ -112,16 +360,8 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     case_meta = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
     event = case_meta["event"]
     variant = case_meta["variant"]
-    is_powerlaw = variant == "powerlaw"
-    medium_label = {
-        "powerlaw": "power-law CSM (CCM89)",
-        "wall": "spherical wall (CCM89)",
-        "wall_trotter_dust": "spherical wall (Trotter dust)",
-        "wall_free_q": "spheroidal wall (free q, CCM89)",
-        "wall_free_q_log": "spheroidal wall (free log10 q, CCM89)",
-        "wall_t10": "spherical wall (q = 1, 10 temps, CCM89)",
-        "wall_prod10k": "spherical wall (q = 1, 10k prod, CCM89)",
-    }.get(variant, f"spherical wall ({variant})")
+    is_powerlaw = variant in ("powerlaw", "powerlaw_mb")
+    medium_label = _medium_label_for(variant)
 
     params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
     names = [item.name for item in params.fitting]
@@ -229,6 +469,10 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     )
     if variant in ("wall_free_q", "wall_free_q_log"):
         _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
+    summary["spectral_breaks"] = plot_spectral_breaks(
+        out_dir, event, variant, medium_label, ampy, ag_model,
+        late_chain=late_chain, params=params, nsamps=freq_samples,
+    )
     with (out_dir / "fit_diagnostics.json").open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(summary, handle, indent=2)
         handle.write("\n")
@@ -296,7 +540,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     if len(med_idx) >= 2:
         save_corner(
             corner_samples[:, med_idx],
-            [_param_label(names[i], scale_map) for i in med_idx],
+            [_param_label(names[i], scale_map, BASE_PARAMETER_LABELS) for i in med_idx],
             f"GRB {event}: {medium_label} parameters",
             out_dir / "corner_medium.pdf",
             best_values=best_theta[med_idx],
@@ -306,7 +550,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     core_idx = [names.index(name) for name in core_names]
     save_corner(
         corner_samples[:, core_idx],
-        [_param_label(name, scale_map) for name in core_names],
+        [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in core_names],
         f"GRB {event}: jet and {medium_label}",
         out_dir / "corner_core.pdf",
         best_values=best_theta[core_idx],
@@ -318,7 +562,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
             dust_idx = [names.index(name) for name in dust_names]
             save_corner(
                 corner_samples[:, dust_idx],
-                [PARAMETER_LABELS.get(name, name) for name in dust_names],
+                [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in dust_names],
                 f"GRB {event}: Trotter dust parameters",
                 out_dir / "corner_dust.pdf",
                 best_values=best_theta[dust_idx],
@@ -327,17 +571,92 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     return summary
 
 
+def plot_breaks_for_completed_dir(case_dir: Path, result_dir: Path, out_dir: Path, freq_samples: int = 30) -> dict:
+    """Generate spectral-break plots for an existing completed run directory (using chain.npz if present, else best_fit.json)."""
+    if VegasAfterglow.__version__ != "2.0.8":
+        raise RuntimeError(f"Expected VegasAfterglow==2.0.8, found {VegasAfterglow.__version__}")
+    case_dir = case_dir.resolve()
+    result_dir = result_dir.resolve()
+    out_dir = out_dir.resolve()
+    case_meta = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    event = case_meta["event"]
+    variant = case_meta["variant"]
+    medium_label = _medium_label_for(variant)
+    params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
+    model_kw = (
+        {"request_anchor_seconds": case_meta["anchor_seconds"]}
+        if case_meta["model_name"] == "StructuredSpheroidShellVegasDylanSpectrumModel"
+        and case_meta.get("anchor_seconds") is not None
+        else {}
+    )
+    ampy = Ampy(
+        case_dir / "obs.csv",
+        params,
+        model_kw=model_kw,
+        bandpass_integration=case_meta.get("bandpass_integration", "none"),
+    )
+
+    late_chain = None
+    best_model_params = None
+    chain_path = result_dir / "chain.npz"
+    if chain_path.exists():
+        with np.load(chain_path, allow_pickle=False) as data:
+            chain = np.asarray(data["chain"], dtype=float)
+            lnprob = np.asarray(data["lnprob"], dtype=float)
+        if chain.ndim == 4:
+            chain = chain[:, 0, :, :]
+        if lnprob.ndim == 3:
+            lnprob = lnprob[:, 0, :]
+        late_start = max(0, len(chain) // 2)
+        late_chain = chain[late_start:]
+        late_prob = lnprob[late_start:]
+        best_i = np.unravel_index(np.nanargmax(late_prob), late_prob.shape)
+        best_model_params = params.samples_to_dict(late_chain[best_i])["model"]
+    else:
+        bf = json.loads((result_dir / "best_fit.json").read_text(encoding="utf-8"))
+        best_model_params = bf["model"]
+
+    ag_model = ampy.mcmc.models.afg_model(**best_model_params, **ampy.mcmc.models.afg_kw)
+    info = plot_spectral_breaks(
+        out_dir, event, variant, medium_label, ampy, ag_model,
+        late_chain=late_chain, params=params, nsamps=freq_samples,
+    )
+    diag_path = out_dir / "fit_diagnostics.json"
+    if diag_path.exists():
+        diag = json.loads(diag_path.read_text(encoding="utf-8"))
+        diag["spectral_breaks"] = info
+        with diag_path.open("w", encoding="utf-8", newline="\n") as handle:
+            json.dump(diag, handle, indent=2)
+            handle.write("\n")
+    return info
+
+
+def _run_breaks_task(task: tuple[Path, Path, Path, int]) -> str:
+    case_dir, res_dir, out_dir, freq_samples = task
+    plot_breaks_for_completed_dir(case_dir, res_dir, out_dir, freq_samples=freq_samples)
+    return f"{res_dir.parent.name}/{res_dir.name}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case-dir", type=Path, help="Single case directory.")
     parser.add_argument("--result-dir", type=Path, help="Single result directory containing chain.npz.")
     parser.add_argument("--out-dir", type=Path, help="Output plot directory (defaults to <result_dir>/plots).")
-    parser.add_argument("--all", action="store_true", help="Plot all completed runs found under --results-root.")
+    parser.add_argument("--all", action="store_true", help="Plot all completed runs listed in --tasks-tsv with chain.npz.")
+    parser.add_argument(
+        "--all-completed",
+        action="store_true",
+        help="Scan --results-root for all completed runs (completed.json or chain.npz) across all campaign variants.",
+    )
+    parser.add_argument("--breaks-only", action="store_true", help="Generate only VegasAfterglow spectral-break plots.")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip runs that already have frequencies.pdf and frequencies_best_curve.csv.")
+    parser.add_argument("--freq-samples", type=int, default=30, help="Posterior samples for break-frequency spread (default: 30).")
+    parser.add_argument("--workers", type=int, default=1, help="Parallel worker processes for --all-completed --breaks-only.")
     parser.add_argument(
         "--results-root",
         type=Path,
         default=Path(_REPO_ROOT) / "results" / "sycamore_3model_vegas208",
-        help="Root directory containing <EVENT>/<VARIANT>/chain.npz when --all is used.",
+        help="Root directory containing <EVENT>/<VARIANT>/ results.",
     )
     parser.add_argument(
         "--tasks-tsv",
@@ -348,6 +667,45 @@ def main() -> None:
     parser.add_argument("--walker-profiles", type=int, default=0, help="Terminal cold walkers to plot (0 = all).")
     args = parser.parse_args()
 
+    if args.all_completed:
+        jobs = []
+        for comp_path in sorted(args.results_root.glob("*/*/completed.json")):
+            res_dir = comp_path.parent
+            variant = res_dir.name
+            event = res_dir.parent.name
+            case_dir = _resolve_case_dir(event, variant)
+            if not (case_dir / "case.json").exists():
+                continue
+            out_dir = res_dir / "plots"
+            if args.breaks_only and args.skip_existing and (out_dir / "frequencies.pdf").exists() and (out_dir / "frequencies_best_curve.csv").exists():
+                continue
+            jobs.append((case_dir, res_dir, out_dir, args.freq_samples))
+
+        if args.breaks_only and args.workers > 1:
+            from concurrent.futures import ProcessPoolExecutor
+            import multiprocessing as mp
+
+            with ProcessPoolExecutor(max_workers=args.workers, mp_context=mp.get_context("spawn")) as pool:
+                for done_idx, label in enumerate(pool.map(_run_breaks_task, jobs), 1):
+                    print(f"[{done_idx}/{len(jobs)}] {label} DONE", flush=True)
+            print(f"DONE {len(jobs)} completed runs.", flush=True)
+            return
+
+        count = 0
+        for case_dir, res_dir, out_dir, _ in jobs:
+            event = res_dir.parent.name
+            variant = res_dir.name
+            print(f"[{count + 1}/{len(jobs)}] {event}/{variant} -> {out_dir}", flush=True)
+            if args.breaks_only:
+                plot_breaks_for_completed_dir(case_dir, res_dir, out_dir, freq_samples=args.freq_samples)
+            else:
+                if not (res_dir / "chain.npz").exists():
+                    continue
+                plot_case(case_dir, res_dir, out_dir, walker_profiles=args.walker_profiles, freq_samples=args.freq_samples)
+            count += 1
+        print(f"DONE {count} completed runs.", flush=True)
+        return
+
     if args.all:
         tasks_path = args.tasks_tsv.resolve()
         plotted = 0
@@ -357,19 +715,28 @@ def main() -> None:
                 ev, var = row["event"], row["variant"]
                 case_dir = Path(_REPO_ROOT) / row["case_dir"]
                 res_dir = args.results_root / ev / var
-                if not (res_dir / "chain.npz").exists():
-                    continue
                 out_dir = res_dir / "plots"
-                print(f"Plotting {ev}/{var} -> {out_dir}", flush=True)
-                plot_case(case_dir, res_dir, out_dir, walker_profiles=args.walker_profiles)
+                if args.breaks_only:
+                    if not ((res_dir / "chain.npz").exists() or (res_dir / "best_fit.json").exists()):
+                        continue
+                    print(f"Spectral breaks {ev}/{var} -> {out_dir}", flush=True)
+                    plot_breaks_for_completed_dir(case_dir, res_dir, out_dir, freq_samples=args.freq_samples)
+                else:
+                    if not (res_dir / "chain.npz").exists():
+                        continue
+                    print(f"Plotting {ev}/{var} -> {out_dir}", flush=True)
+                    plot_case(case_dir, res_dir, out_dir, walker_profiles=args.walker_profiles, freq_samples=args.freq_samples)
                 plotted += 1
         print(f"PLOTTED {plotted} completed Sycamore runs.", flush=True)
         return
 
     if args.case_dir is None or args.result_dir is None:
-        parser.error("Provide --case-dir and --result-dir, or pass --all.")
+        parser.error("Provide --case-dir and --result-dir, or pass --all / --all-completed.")
     out_dir = args.out_dir if args.out_dir is not None else (args.result_dir / "plots")
-    summary = plot_case(args.case_dir, args.result_dir, out_dir, walker_profiles=args.walker_profiles)
+    if args.breaks_only:
+        summary = plot_breaks_for_completed_dir(args.case_dir, args.result_dir, out_dir, freq_samples=args.freq_samples)
+    else:
+        summary = plot_case(args.case_dir, args.result_dir, out_dir, walker_profiles=args.walker_profiles, freq_samples=args.freq_samples)
     print(json.dumps(summary, indent=2))
 
 

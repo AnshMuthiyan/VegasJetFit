@@ -1,0 +1,118 @@
+{
+  "array_id": 5,
+  "event": "171010A",
+  "variant": "powerlaw_mb",
+  "model_name": "PowerlawJetVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": null,
+  "bandpass_integration": "none",
+  "dimension": 19,
+  "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+  "source_drive_folder_id": "1H1s7Kn_rJWwau_XTjCxOpMvQX1PKmcbv",
+  "seed_source": "pt_resume_state.npz[last_pos]",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n017",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "k",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "host",
+      "name": "g_host",
+      "scale": "log"
+    },
+    {
+      "category": "host",
+      "name": "r_host",
+      "scale": "log"
+    },
+    {
+      "category": "host",
+      "name": "i_host",
+      "scale": "log"
+    },
+    {
+      "category": "host",
+      "name": "z_host",
+      "scale": "log"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "3351a56bceb2789a1beb533b925ace9915f3ba186a1d98e39e12104285c0792c",
+    "model.toml": "77356419307be31bfa9ba27e8d3be816928f89444d96dd13e21cfa9aba7995c3",
+    "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
+    "initial_positions.npy": "41150249155694a924720af60be055593e53b33ccd07408504204218d70b6e73"
+  }
+}

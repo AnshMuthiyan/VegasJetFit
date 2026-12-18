@@ -1,0 +1,217 @@
+{
+  "campaign": "sycamore_powerlaw_mb_vegas208",
+  "variant": "powerlaw_mb",
+  "vegas_version": "2.0.8",
+  "s_fixed": 4.0,
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 25,
+    "checkpoint_interval": 100
+  },
+  "events": [
+    {
+      "array_id": 0,
+      "event": "080319B",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/080319B/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb",
+      "dimension": 36,
+      "n017_bounds": [
+        -6.0,
+        15.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.15,
+        "vegas_resolution_theta": 0.5,
+        "vegas_resolution_t": 15.0
+      },
+      "source_campaign": "26_09_04__080319B__all_early_uvoir__posterior_cloud__n17_upper15__5_temperature_1000x5000",
+      "source_drive_folder_id": "1JdZiMcNO5nSCczcH0FGRgQtxzlTGl7yg",
+      "source_sha256": {
+        "model.toml": "656cc4d5d71e1a9d2ed4d452e93673524d3731c8ed0296e934c240d1bd653f43",
+        "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+        "seed": "262fcfc358f0266953989e95235bb7d94f1dd7f2c288a0dd7932585e4bfe5527"
+      }
+    },
+    {
+      "array_id": 1,
+      "event": "130612A",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/130612A/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb",
+      "dimension": 14,
+      "n017_bounds": [
+        -6.0,
+        15.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.2,
+        "vegas_resolution_theta": 0.6666666666666666,
+        "vegas_resolution_t": 20.0
+      },
+      "source_campaign": "26_09_04__authoritative_n17_upper15__posterior_cloud__5_temperature_1000x5000",
+      "source_drive_folder_id": "1mvXcVCjUEbnVO-RfwlysNl9Zs6VvqaIH",
+      "source_sha256": {
+        "model.toml": "03ea5cd080e71250f36b341ec9fd08eab168ec9953808b4428211b28d71d685f",
+        "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+        "seed": "df8ea66d11c54bc0cc1f7a88e7a0bf669ce387a4e82daad07d11afba4949f4bc"
+      }
+    },
+    {
+      "array_id": 2,
+      "event": "080413B",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/080413B/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb",
+      "dimension": 27,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.2,
+        "vegas_resolution_theta": 0.666667,
+        "vegas_resolution_t": 20.0
+      },
+      "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+      "source_drive_folder_id": "1XLCZSQkfddnsid1rGT_HxE6_dxyMR54R",
+      "source_sha256": {
+        "model.toml": "a79d7a5d2975d05b1d4d2031c1cda1e44ac9833068a66dbce544662d17630ef0",
+        "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+        "seed": "89a79e1af0bc333b8aa1d31a3753eb57db3fb15fd6ea8e544630b1a45442061a"
+      }
+    },
+    {
+      "array_id": 3,
+      "event": "090424",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/090424/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb",
+      "dimension": 22,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.15,
+        "vegas_resolution_theta": 0.5,
+        "vegas_resolution_t": 15.0
+      },
+      "source_campaign": "26_07_16__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__moderate_resolution__5_temperature_1000x5000",
+      "source_drive_folder_id": "1SZuqLTKSHL4DItkC9xBPUeneteKfGFhy",
+      "source_sha256": {
+        "model.toml": "45e12ad9c32363586e4232172fb2d9711dff9215c2dec25f43736d15dbb35a85",
+        "obs.csv": "cfa49b3a54e40cb96b7f614b4630880f9a7fe086b99b50781a96c965433d1ab5",
+        "seed": "e41844cfe517fdc42c86490e02a5a186015dcb24e469429ed151b8c52627f4c0"
+      }
+    },
+    {
+      "array_id": 4,
+      "event": "160131A",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/160131A/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb",
+      "dimension": 20,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.15,
+        "vegas_resolution_theta": 0.5,
+        "vegas_resolution_t": 15.0
+      },
+      "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+      "source_drive_folder_id": "1BeaDB6VbeWXJX8KEZb6u6gc2PixeuZsT",
+      "source_sha256": {
+        "model.toml": "5ab6290a96bbb0ffc933efcb05671f8b796d26882126ab2239f3d8353acb106a",
+        "obs.csv": "160a81a102126046f1853855b5f1807766ac9279d65cb4ffdb6422a2cffd354d",
+        "seed": "c01c9dd71c002c456c68488c59895fb22cd8e2f59fd61110097cab6b055bec9d"
+      }
+    },
+    {
+      "array_id": 5,
+      "event": "171010A",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/171010A/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb",
+      "dimension": 19,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.15,
+        "vegas_resolution_theta": 0.5,
+        "vegas_resolution_t": 15.0
+      },
+      "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+      "source_drive_folder_id": "1H1s7Kn_rJWwau_XTjCxOpMvQX1PKmcbv",
+      "source_sha256": {
+        "model.toml": "a81239fe5dcc13b883b9b6ef0fda2059a71ede7ea6cc9f2cdcd3c252e22ee94d",
+        "obs.csv": "3351a56bceb2789a1beb533b925ace9915f3ba186a1d98e39e12104285c0792c",
+        "seed": "43b6c1cf541a5490a3a397ff758c2ce8d21724ea4b7eb5d59c39b0c235ef400e"
+      }
+    },
+    {
+      "array_id": 6,
+      "event": "210905A",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/210905A/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb",
+      "dimension": 17,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.3,
+        "vegas_resolution_theta": 1.0,
+        "vegas_resolution_t": 30.0
+      },
+      "source_campaign": "26_07_22__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__veryfine_resolution_210905A__5_temperature_500x3000",
+      "source_drive_folder_id": "1CV4Vs56tjDpyXP9wjqo07D2slZgfUxcj",
+      "source_sha256": {
+        "model.toml": "25647595cbb0378fde08ce2f9d5a57189ca4faefe3a9520b741e873e52bd688f",
+        "obs.csv": "d0a82442c6ff5cb2c4b07b7657d1717195ddc60b2a7b4d3dc60c09ec16d757bd",
+        "seed": "772c0109b03e36f829ee08e0f47d5e6f3f3250a3d328531b7af8226c3424f705"
+      }
+    },
+    {
+      "array_id": 7,
+      "event": "220101A",
+      "variant": "powerlaw_mb",
+      "case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/220101A/powerlaw_mb",
+      "out_dir": "results/sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb",
+      "dimension": 21,
+      "n017_bounds": [
+        -6.0,
+        10.0
+      ],
+      "s_fixed": 4.0,
+      "resolution": {
+        "vegas_resolution_phi": 0.15,
+        "vegas_resolution_theta": 0.5,
+        "vegas_resolution_t": 15.0
+      },
+      "source_campaign": "26_07_23__core_ejet_gamma_logangles__single_powerlaw_csm__finalfinal__s_thawed__expanded_priors__resolution_refinement__5_temperature_500x3000",
+      "source_drive_folder_id": "1K_UJi-jdH7VvSAR0Mq62VWwQZgM6nCjD",
+      "source_sha256": {
+        "model.toml": "38cd0116435a15991189a5815125a0d92f69f71dbe554b71cdd2fd98b61efbe7",
+        "obs.csv": "423e2137d2d0c18bc07e09d3c7ed8a4917fb87486d6087ded05ee5ed94c315c8",
+        "seed": "786e7bac01f7224ff7b516d11a5ca77a13d54ceea5e4bfe9acb917729a9be445"
+      }
+    }
+  ]
+}

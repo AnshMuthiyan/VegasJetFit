@@ -470,6 +470,7 @@ def build_variant_tex(
     burst_figure_specs = [
         ("light_curve.pdf", "Observed photometry overlaid with the highest saved cold-chain posterior light curve."),
         ("residuals.pdf", "Normalized fit residuals (observed minus model divided by quoted error)."),
+        ("frequencies.pdf", r"VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top)."),
         ("radius_vs_observer_time.pdf", "Selected on-axis blast-wave radius versus observer time over the data span."),
         ("walker_density_profiles.pdf", "Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top)."),
         ("walker_effective_k.pdf", r"Local density slope $k(r)$ and terminal-walker effective $k_{\rm eff}$ distribution."),
