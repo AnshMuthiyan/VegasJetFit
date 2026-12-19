@@ -35,11 +35,16 @@ PARAMETER_LABELS = {
     "av_source_frame": r"$A_{V,{\rm host}}$",
     "c2": r"$c_2$",
     "c4": r"$c_4$",
+    "jet_duration": r"$\log_{10}(T_{\rm dur}/{\rm s})$",
+    "reverse_eps_e": r"$\log_{10}(\epsilon_{e,r})$",
+    "reverse_eps_b": r"$\log_{10}(\epsilon_{B,r})$",
+    "reverse_p": r"$p_r$",
 }
 TROTTER_CORNER_NAMES = ("av_source_frame", "c2", "c4")
 SYCAMORE_CORE_NAMES = (
     "E_j_core_52", "Gamma_0_core_avg", "eps_e", "eps_b", "p",
     "theta_c", "theta_v", "s", "R_bubble", "q", "n_bubble", "omega", "n017", "k",
+    "jet_duration", "reverse_eps_e", "reverse_eps_b", "reverse_p",
 )
 
 
@@ -59,6 +64,8 @@ def _resolve_case_dir(event: str, variant: str) -> Path:
         return repo / "campaigns" / "sycamore_powerlaw_mb_vegas208" / "cases" / event / "powerlaw_mb"
     if variant == "wall_hires":
         return repo / "campaigns" / "sycamore_wall_hires_vegas208" / "cases" / event / "wall_hires"
+    if variant in ("powerlaw_rs", "wall_rs"):
+        return repo / "campaigns" / "sycamore_reverse_shock_vegas208" / "cases" / event / variant
     if variant == "wall_free_q":
         return repo / "campaigns" / "sycamore_free_q_vegas208" / "cases" / event / "wall_free_q"
     if variant == "wall_free_q_log":
@@ -72,8 +79,10 @@ def _medium_label_for(variant: str) -> str:
     return {
         "powerlaw": "power-law CSM (CCM89)",
         "powerlaw_mb": "power-law CSM (Meeting Book, CCM89)",
+        "powerlaw_rs": "power-law CSM + reverse shock (s = 4, CCM89)",
         "wall": "spherical wall (CCM89)",
         "wall_hires": "spherical wall (q = 1, s = 4, high-res, CCM89)",
+        "wall_rs": "spherical wall + reverse shock (q = 1, s = 4, CCM89)",
         "wall_trotter_dust": "spherical wall (Trotter dust)",
         "wall_free_q": "spheroidal wall (free q, CCM89)",
         "wall_free_q_log": "spheroidal wall (free log10 q, CCM89)",
@@ -363,7 +372,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     case_meta = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
     event = case_meta["event"]
     variant = case_meta["variant"]
-    is_powerlaw = variant in ("powerlaw", "powerlaw_mb")
+    is_powerlaw = variant in ("powerlaw", "powerlaw_mb", "powerlaw_rs")
     medium_label = _medium_label_for(variant)
 
     params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))

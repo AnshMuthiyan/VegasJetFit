@@ -560,12 +560,13 @@ class powerlawVegasModel:
             self.theta_c > 0 and
             self.lf0 > 1
         )
-        # if not valid:
-            # print(f"DEBUG: Model is_valid=False:")
-            # print(f"  eps_b + eps_e = {self.eps_b + self.eps_e} < 1.0? {(self.eps_b + self.eps_e) < 1.0}")
-            # print(f"  p = {self.p} >= 2.0? {self.p >= 2.0}")
-            # print(f"  theta_c = {self.theta_c} > 0? {self.theta_c > 0}")
-            # print(f"  lf0 = {self.lf0} > 1? {self.lf0 > 1}")
+        if self.reverse_shock:
+            valid = (
+                valid and
+                (self.reverse_eps_b + self.reverse_eps_e) < 1.0 and
+                self.reverse_p >= 2.0 and
+                self.jet_duration > 0.0
+            )
         return valid
 
     def nu_m(self, t, **kwargs):

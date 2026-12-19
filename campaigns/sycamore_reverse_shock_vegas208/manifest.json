@@ -1,0 +1,465 @@
+{
+  "campaign": "sycamore_reverse_shock_vegas208",
+  "vegas_version": "2.0.8",
+  "s_fixed": 4.0,
+  "reverse_shock": true,
+  "jet_duration_log_bounds": [
+    -1.0,
+    3.0
+  ],
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 50,
+    "checkpoint_interval": 100
+  },
+  "cases": [
+    {
+      "array_id": 0,
+      "event": "111228A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/111228A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/111228A/powerlaw_rs",
+      "dimension": 37,
+      "total_rows": 731,
+      "excluded_rows_re_enabled": 139,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 496,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/111228A/powerlaw",
+      "source_sha256": {
+        "model.toml": "b49486ddb3ac8706ac44ce11e49a7ca7549e64c62ebacd675b4b409d949e6d76",
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "seed": "e8c79f41c67f9b87fe1325641d7af1f772cde0cc5da1d6283485d77d7233999d"
+      }
+    },
+    {
+      "array_id": 1,
+      "event": "111228A",
+      "variant": "wall_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/111228A/wall_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/111228A/wall_rs",
+      "dimension": 38,
+      "total_rows": 731,
+      "excluded_rows_re_enabled": 139,
+      "s_fixed": 4.0,
+      "q_fixed": 1.0,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/111228A/wall",
+      "source_sha256": {
+        "model.toml": "2e213c7c7b55599c20049b0357e500cbfd329ce6913246aaf685f26bd70bb704",
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "seed": "8ac898d5da45d4fb1d1f8f3adc7709a94ed21262a49895296654b5d2d5513b74"
+      }
+    },
+    {
+      "array_id": 2,
+      "event": "131030A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/131030A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/131030A/powerlaw_rs",
+      "dimension": 22,
+      "total_rows": 634,
+      "excluded_rows_re_enabled": 255,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/131030A/powerlaw",
+      "source_sha256": {
+        "model.toml": "291f9608cf3413937bfe5ac7a91fa6bc49f01b7364fc70ecaef608b4d26ef529",
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "seed": "e95850b328fbf3903c586c0a71f3e92b2681524b3fd99f872d2a946fd24db6fa"
+      }
+    },
+    {
+      "array_id": 3,
+      "event": "131030A",
+      "variant": "wall_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/131030A/wall_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/131030A/wall_rs",
+      "dimension": 23,
+      "total_rows": 634,
+      "excluded_rows_re_enabled": 255,
+      "s_fixed": 4.0,
+      "q_fixed": 1.0,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/131030A/wall",
+      "source_sha256": {
+        "model.toml": "dea31a4e035e8b04514c1525cfc1a40d80c5d2c022f9813f23f37386b79fd317",
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "seed": "623bc9fc87caad7deb60382b2bfcfdb574cea13ef3cafb0f752be574f8dedb96"
+      }
+    },
+    {
+      "array_id": 4,
+      "event": "140506A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/140506A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/140506A/powerlaw_rs",
+      "dimension": 29,
+      "total_rows": 695,
+      "excluded_rows_re_enabled": 488,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/140506A/powerlaw",
+      "source_sha256": {
+        "model.toml": "cfbe24c6b601d1b0193d79d5502aad481405e20f0f271fe72dc42010f9e17c59",
+        "obs.csv": "2ab76c879f58417f396d9f995d3428c62927e7fc32412cf851fbaf87113f9ddc",
+        "seed": "6ab486083c91eb73d83be26013e481a0d1ea4f79eaf38907698a860d8e990230"
+      }
+    },
+    {
+      "array_id": 5,
+      "event": "140506A",
+      "variant": "wall_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/140506A/wall_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/140506A/wall_rs",
+      "dimension": 30,
+      "total_rows": 695,
+      "excluded_rows_re_enabled": 488,
+      "s_fixed": 4.0,
+      "q_fixed": 1.0,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/140506A/wall",
+      "source_sha256": {
+        "model.toml": "1edc87554bb35477e261518ac223721f1398b8c8ce154601c3779a750fa0d33e",
+        "obs.csv": "2ab76c879f58417f396d9f995d3428c62927e7fc32412cf851fbaf87113f9ddc",
+        "seed": "fa79e6defbc0f113996a548359b9e48892137093efac891514ea2bb08918a64e"
+      }
+    },
+    {
+      "array_id": 6,
+      "event": "221009A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/221009A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/221009A/powerlaw_rs",
+      "dimension": 25,
+      "total_rows": 1656,
+      "excluded_rows_re_enabled": 3,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 482,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/221009A/powerlaw",
+      "source_sha256": {
+        "model.toml": "921f62ca567919e7854f38358a31266eaf859db1543311f2d471538c85504f97",
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "seed": "3d1c89e3cba3e82e8256a284dfb926728d37dbbb7ae29be8d3776401bb6a304e"
+      }
+    },
+    {
+      "array_id": 7,
+      "event": "221009A",
+      "variant": "wall_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/221009A/wall_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/221009A/wall_rs",
+      "dimension": 26,
+      "total_rows": 1656,
+      "excluded_rows_re_enabled": 3,
+      "s_fixed": 4.0,
+      "q_fixed": 1.0,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_3model_vegas208/cases/221009A/wall",
+      "source_sha256": {
+        "model.toml": "5e03f05aede0ba48d24df4852180a6618096e6aa274970fd14d5b04d5a36cf44",
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "seed": "bfefac95ef15a88bdd0607d9df2da2ea10848aec91e2e156103f2b2407238280"
+      }
+    },
+    {
+      "array_id": 8,
+      "event": "090424",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/090424/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/090424/powerlaw_rs",
+      "dimension": 26,
+      "total_rows": 751,
+      "excluded_rows_re_enabled": 144,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/090424/powerlaw_mb",
+      "source_sha256": {
+        "model.toml": "51ece55baf8d1fc653f5f747839b088dc5a62b97fe13019d1d0f7b52af8bfbdb",
+        "obs.csv": "cfa49b3a54e40cb96b7f614b4630880f9a7fe086b99b50781a96c965433d1ab5",
+        "seed": "41c624472ffaa1241bf6276333c44337f37abab33ce602ffd3d7d0e0bdabeede"
+      }
+    },
+    {
+      "array_id": 9,
+      "event": "160131A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/160131A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/160131A/powerlaw_rs",
+      "dimension": 24,
+      "total_rows": 832,
+      "excluded_rows_re_enabled": 295,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/160131A/powerlaw_mb",
+      "source_sha256": {
+        "model.toml": "4a817dc3efd91d536ca67388bb6ed03544e95134eeb27cd38b8cc1b7d6de38a8",
+        "obs.csv": "160a81a102126046f1853855b5f1807766ac9279d65cb4ffdb6422a2cffd354d",
+        "seed": "522a0a630864f53e15bb25687a5b6c214a154425b8a1a318f5f43b93b546ba0a"
+      }
+    },
+    {
+      "array_id": 10,
+      "event": "210905A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/210905A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/210905A/powerlaw_rs",
+      "dimension": 21,
+      "total_rows": 131,
+      "excluded_rows_re_enabled": 54,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/210905A/powerlaw_mb",
+      "source_sha256": {
+        "model.toml": "c5c60192911431c333429bb5cba7da0d0e2e5cf60c7f0d62dd098381cf58143a",
+        "obs.csv": "d0a82442c6ff5cb2c4b07b7657d1717195ddc60b2a7b4d3dc60c09ec16d757bd",
+        "seed": "73defafec0445cdc239dd31d530defb14348430e0134d26c69bc4eb57a84a70c"
+      }
+    },
+    {
+      "array_id": 11,
+      "event": "220101A",
+      "variant": "powerlaw_rs",
+      "case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/220101A/powerlaw_rs",
+      "out_dir": "results/sycamore_reverse_shock_vegas208/220101A/powerlaw_rs",
+      "dimension": 25,
+      "total_rows": 629,
+      "excluded_rows_re_enabled": 119,
+      "s_fixed": 4.0,
+      "q_fixed": null,
+      "reverse_shock_bounds": {
+        "eps_e": [
+          -6.0,
+          0.0
+        ],
+        "eps_b": [
+          -10.0,
+          0.0
+        ],
+        "p": [
+          2.0,
+          3.5
+        ],
+        "jet_duration": [
+          -1.0,
+          3.0
+        ]
+      },
+      "seed_clamped_k_walkers": 0,
+      "source_case_dir": "campaigns/sycamore_powerlaw_mb_vegas208/cases/220101A/powerlaw_mb",
+      "source_sha256": {
+        "model.toml": "1d45459d8ba2242e5cf8efd78c81538f4d7d0e4442cc67038c949047643b90e0",
+        "obs.csv": "423e2137d2d0c18bc07e09d3c7ed8a4917fb87486d6087ded05ee5ed94c315c8",
+        "seed": "de66335565449ef1d855fb8891b6d5c542c6008a377d9dfef09d9edf54de7026"
+      }
+    }
+  ]
+}
