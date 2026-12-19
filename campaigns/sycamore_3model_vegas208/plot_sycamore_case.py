@@ -57,6 +57,8 @@ def _resolve_case_dir(event: str, variant: str) -> Path:
     repo = Path(_REPO_ROOT)
     if variant == "powerlaw_mb":
         return repo / "campaigns" / "sycamore_powerlaw_mb_vegas208" / "cases" / event / "powerlaw_mb"
+    if variant == "wall_hires":
+        return repo / "campaigns" / "sycamore_wall_hires_vegas208" / "cases" / event / "wall_hires"
     if variant == "wall_free_q":
         return repo / "campaigns" / "sycamore_free_q_vegas208" / "cases" / event / "wall_free_q"
     if variant == "wall_free_q_log":
@@ -71,6 +73,7 @@ def _medium_label_for(variant: str) -> str:
         "powerlaw": "power-law CSM (CCM89)",
         "powerlaw_mb": "power-law CSM (Meeting Book, CCM89)",
         "wall": "spherical wall (CCM89)",
+        "wall_hires": "spherical wall (q = 1, s = 4, high-res, CCM89)",
         "wall_trotter_dust": "spherical wall (Trotter dust)",
         "wall_free_q": "spheroidal wall (free q, CCM89)",
         "wall_free_q_log": "spheroidal wall (free log10 q, CCM89)",

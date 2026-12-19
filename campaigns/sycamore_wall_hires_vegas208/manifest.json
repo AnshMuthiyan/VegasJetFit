@@ -1,0 +1,218 @@
+{
+  "campaign": "sycamore_wall_hires_vegas208",
+  "variant": "wall_hires",
+  "vegas_version": "2.0.8",
+  "q_fixed": 1.0,
+  "s_fixed": 4.0,
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 100,
+    "checkpoint_interval": 100
+  },
+  "events": [
+    {
+      "array_id": 0,
+      "event": "050525A",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/050525A/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/050525A/wall_hires",
+      "dimension": 23,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.3,
+        2.0,
+        30.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "b75cc5a596144bd30030ec837f2edd878e553415df66fe73d73b612e5d4c291a",
+        "obs.csv": "d28d0215d1c57cf6be9be58aa1a4155cba3f1f948ef856b9234af57e07337f6f",
+        "pt_resume_state.npz": "edf8b2fd56f3198a381a66558b6f64b0dc224701f5feea494ef961469c750517"
+      }
+    },
+    {
+      "array_id": 1,
+      "event": "050922C",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/050922C/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/050922C/wall_hires",
+      "dimension": 15,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.15,
+        1.0,
+        15.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "ced5b68cb835c80718d76bb5bb02162fd616ab239176fea73fc3078a4b8c54cf",
+        "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+        "pt_resume_state.npz": "6e4a5b0255254731a475c338aaa2d8bcc502f96928803dcced22309e2be0e5a2"
+      }
+    },
+    {
+      "array_id": 2,
+      "event": "080413B",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/080413B/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/080413B/wall_hires",
+      "dimension": 28,
+      "source_grid": [
+        0.2,
+        0.666667,
+        20.0
+      ],
+      "target_grid": [
+        0.2,
+        2.0,
+        20.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "6712f54192af0e93f54ce913abdd5bf2f0843c36f46c527112dc954a2777cfb7",
+        "obs.csv": "68c784ffc20aaecacb363e99dd97f2e097f421804eca52e3c9291899c759a094",
+        "pt_resume_state.npz": "101c2d81017ae276d637efda2cf2c42facc0656e3baa0099f3dae46d5ac78403"
+      }
+    },
+    {
+      "array_id": 3,
+      "event": "090618",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/090618/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/090618/wall_hires",
+      "dimension": 16,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.15,
+        1.0,
+        15.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "79c8f33a430fe6c81ae677991e5e3143e3f38f2b2e0466df4535ce7b46f80608",
+        "obs.csv": "3ee2a2a0a46f47049afc84d9cebc3ae6eb6c5689448b8cbb9bcda210c512ef06",
+        "pt_resume_state.npz": "3c99d2a444772e0c740b5ef69bcd5f6ee2a07b5d2e016512f5b76814be59f0a2"
+      }
+    },
+    {
+      "array_id": 4,
+      "event": "111228A",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/111228A/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/111228A/wall_hires",
+      "dimension": 34,
+      "source_grid": [
+        0.3,
+        1.0,
+        30.0
+      ],
+      "target_grid": [
+        0.3,
+        3.0,
+        30.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "2e213c7c7b55599c20049b0357e500cbfd329ce6913246aaf685f26bd70bb704",
+        "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+        "pt_resume_state.npz": "8ac898d5da45d4fb1d1f8f3adc7709a94ed21262a49895296654b5d2d5513b74"
+      }
+    },
+    {
+      "array_id": 5,
+      "event": "130612A",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/130612A/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/130612A/wall_hires",
+      "dimension": 15,
+      "source_grid": [
+        0.2,
+        0.6666666666666666,
+        20.0
+      ],
+      "target_grid": [
+        0.2,
+        2.0,
+        20.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "d6d7486d7ae8a6debe4a388fb6554380cdb2d11eacc673826b75e182ec06c9a7",
+        "obs.csv": "b3f598bf81f2ed1370cf8e66d859b56e6e50248f94cb8cf13e9cce47de89483f",
+        "pt_resume_state.npz": "4053e034ab7f700ac129249bbfacbc1f7a1f6131514153b6a7df9bbc48b4309a"
+      }
+    },
+    {
+      "array_id": 6,
+      "event": "131030A",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/131030A/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/131030A/wall_hires",
+      "dimension": 19,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.15,
+        1.5,
+        15.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "dea31a4e035e8b04514c1525cfc1a40d80c5d2c022f9813f23f37386b79fd317",
+        "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+        "pt_resume_state.npz": "623bc9fc87caad7deb60382b2bfcfdb574cea13ef3cafb0f752be574f8dedb96"
+      }
+    },
+    {
+      "array_id": 7,
+      "event": "221009A",
+      "variant": "wall_hires",
+      "case_dir": "campaigns/sycamore_wall_hires_vegas208/cases/221009A/wall_hires",
+      "out_dir": "results/sycamore_wall_hires_vegas208/221009A/wall_hires",
+      "dimension": 22,
+      "source_grid": [
+        0.2,
+        0.75,
+        20.0
+      ],
+      "target_grid": [
+        0.2,
+        3.0,
+        20.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "source_sha256": {
+        "model.toml": "5e03f05aede0ba48d24df4852180a6618096e6aa274970fd14d5b04d5a36cf44",
+        "obs.csv": "ef7f8299b76ea3ed8c51484db2de0d9f1f20e46d77dff92915ef856f3f253676",
+        "pt_resume_state.npz": "bfefac95ef15a88bdd0607d9df2da2ea10848aec91e2e156103f2b2407238280"
+      }
+    }
+  ]
+}
