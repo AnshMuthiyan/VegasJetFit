@@ -221,7 +221,7 @@ def main() -> None:
         case_dir.mkdir(parents=True, exist_ok=True)
 
         obs_dest = case_dir / "obs.csv"
-        obs_dest.write_bytes(src_obs_path.read_bytes())
+        obs_dest.write_bytes(src_obs_path.read_bytes().replace(b"\r\n", b"\n"))
 
         model_dest = case_dir / "model.toml"
         write_text_lf(model_dest, dumped_toml)
