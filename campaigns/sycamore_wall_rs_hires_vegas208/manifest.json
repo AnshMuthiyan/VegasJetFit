@@ -1,0 +1,111 @@
+{
+  "campaign": "sycamore_wall_rs_hires_vegas208",
+  "variant": "wall_rs_hires",
+  "vegas_version": "2.0.8",
+  "q_fixed": 1.0,
+  "s_fixed": 4.0,
+  "reverse_shock": true,
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 50,
+    "checkpoint_interval": 100
+  },
+  "cases": [
+    {
+      "array_id": 0,
+      "event": "111228A",
+      "variant": "wall_rs_hires",
+      "case_dir": "campaigns/sycamore_wall_rs_hires_vegas208/cases/111228A/wall_rs_hires",
+      "out_dir": "results/sycamore_wall_rs_hires_vegas208/111228A/wall_rs_hires",
+      "dimension": 38,
+      "total_rows": 731,
+      "source_grid": [
+        0.3,
+        1.0,
+        30.0
+      ],
+      "target_grid": [
+        0.3,
+        3.0,
+        30.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "reverse_shock": true,
+      "source_case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/111228A/wall_rs"
+    },
+    {
+      "array_id": 1,
+      "event": "131030A",
+      "variant": "wall_rs_hires",
+      "case_dir": "campaigns/sycamore_wall_rs_hires_vegas208/cases/131030A/wall_rs_hires",
+      "out_dir": "results/sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires",
+      "dimension": 23,
+      "total_rows": 634,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.15,
+        1.5,
+        15.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "reverse_shock": true,
+      "source_case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/131030A/wall_rs"
+    },
+    {
+      "array_id": 2,
+      "event": "140506A",
+      "variant": "wall_rs_hires",
+      "case_dir": "campaigns/sycamore_wall_rs_hires_vegas208/cases/140506A/wall_rs_hires",
+      "out_dir": "results/sycamore_wall_rs_hires_vegas208/140506A/wall_rs_hires",
+      "dimension": 30,
+      "total_rows": 695,
+      "source_grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "target_grid": [
+        0.15,
+        1.333333,
+        15.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "reverse_shock": true,
+      "source_case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/140506A/wall_rs"
+    },
+    {
+      "array_id": 3,
+      "event": "221009A",
+      "variant": "wall_rs_hires",
+      "case_dir": "campaigns/sycamore_wall_rs_hires_vegas208/cases/221009A/wall_rs_hires",
+      "out_dir": "results/sycamore_wall_rs_hires_vegas208/221009A/wall_rs_hires",
+      "dimension": 26,
+      "total_rows": 1656,
+      "source_grid": [
+        0.2,
+        0.75,
+        20.0
+      ],
+      "target_grid": [
+        0.2,
+        3.0,
+        20.0
+      ],
+      "q_fixed": 1.0,
+      "s_fixed": 4.0,
+      "reverse_shock": true,
+      "source_case_dir": "campaigns/sycamore_reverse_shock_vegas208/cases/221009A/wall_rs"
+    }
+  ]
+}
