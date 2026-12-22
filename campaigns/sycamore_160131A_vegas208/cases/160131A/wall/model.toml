@@ -1,0 +1,274 @@
+name = "StructuredSpheroidShellVegasDylanSpectrumModel"
+# Source-frame dust-law references:
+# Trotter, A. S. 2011, UNC-Chapel Hill PhD thesis, DOI 10.17615/2gjp-g156.
+# Cardelli, Clayton, and Mathis 1989, ApJ, 345, 245 (CCM89).
+# Allowed: "trotter2011" (default for new configs) or "ccm89".
+source_extinction_model = 'ccm89'
+
+[[model]]
+name = "E_j_core_52"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 2.0
+
+[[model]]
+name = "Gamma_0_core_avg"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 1.6989700043360187
+upper = 5.0
+
+[[model]]
+name = "eps_e"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 0.0
+initial_guess = -2.4561958769795087
+initial_sigma = 0.5744471108853586
+
+[[model]]
+name = "eps_b"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -10.0
+upper = 0.0
+initial_guess = -2.1102166261008843
+initial_sigma = 0.29979807720923146
+
+[[model]]
+name = "p"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 2.0
+upper = 3.5
+initial_guess = 2.036959459591224
+initial_sigma = 0.005956682128594348
+
+[[model]]
+name = "hmf"
+scale = "linear"
+value = 0.7
+
+[[model]]
+name = "z"
+scale = "linear"
+value = 0.97
+
+[[model]]
+name = "dl28"
+scale = "linear"
+value = 2.02
+
+[[model]]
+name = "theta_c"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -3.0
+upper = 0.0
+initial_guess = -1.2949609428408717
+initial_sigma = 0.1497028016908586
+
+[[model]]
+name = "theta_v"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -4.0
+upper = 0.0
+initial_guess = -1.6696207793567128
+initial_sigma = 0.8766427011909226
+
+[[model]]
+name = "k_e"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "k_g"
+scale = "linear"
+value = 2.0
+
+[[model]]
+name = "s"
+scale = "linear"
+value = 4.0
+
+[[model]]
+name = "vegas_resolution_phi"
+scale = "linear"
+value = 0.15
+
+[[model]]
+name = "vegas_resolution_theta"
+scale = "linear"
+value = 0.5
+
+[[model]]
+name = "vegas_resolution_t"
+scale = "linear"
+value = 15.0
+
+[[model]]
+name = "R_bubble"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = 16.5
+upper = 19.5
+initial_guess = 17.8
+initial_sigma = 0.5
+
+[[model]]
+name = "q"
+scale = "log"
+value = 0.0
+
+[[model]]
+name = "n_bubble"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 10.0
+initial_guess = 3.0
+initial_sigma = 1.0
+
+[[model]]
+name = "omega"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 0.001
+upper = 0.5
+initial_guess = 0.12
+initial_sigma = 0.05
+
+[[extinction]]
+name = "ebv_source_frame"
+scale = "linear"
+
+[extinction.prior]
+type = "uniform"
+lower = 0.0
+upper = 1.0
+initial_guess = 0.003951765775012944
+initial_sigma = 0.007382930456614695
+
+[[extinction]]
+name = "ebv_milky_way"
+scale = "linear"
+value = 0.093
+
+[[offsets]]
+name = "g_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.017210790333916298
+sigma = 0.03
+
+[[offsets]]
+name = "r_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0705855837145663
+sigma = 0.03
+
+[[offsets]]
+name = "i_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.08215444815456044
+sigma = 0.03
+
+[[offsets]]
+name = "z_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.025320366292726423
+sigma = 0.04
+
+[[offsets]]
+name = "uvm2_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "uniform"
+lower = -1.0
+upper = 1.0
+initial_guess = 0.4809014054109886
+initial_sigma = 0.15793900833126456
+
+[[offsets]]
+name = "uvw1_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "uniform"
+lower = -1.0
+upper = 1.0
+initial_guess = 0.38461303029583194
+initial_sigma = 0.0651219655417283
+
+[[offsets]]
+name = "uvot-u_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.0027500662882779274
+sigma = 0.03
+
+[[offsets]]
+name = "uvot-b_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = -0.00624694226986269
+sigma = 0.02
+
+[[offsets]]
+name = "uvot-v_offset"
+scale = "linear"
+
+[offsets.prior]
+type = "gaussian"
+mu = 0.01599683931087966
+sigma = 0.02
+
+[[slop]]
+name = "slop"
+scale = "linear"
+
+[slop.prior]
+type = "uniform"
+lower = 0.0
+upper = 0.2
+initial_guess = 0.011779675800041507
+initial_sigma = 0.01361134600266634

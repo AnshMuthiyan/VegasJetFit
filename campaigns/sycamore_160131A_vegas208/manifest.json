@@ -1,0 +1,60 @@
+{
+  "campaign": "sycamore_160131A_vegas208",
+  "event": "160131A",
+  "vegas_version": "2.0.8",
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 50,
+    "checkpoint_interval": 100
+  },
+  "cases": [
+    {
+      "array_id": 0,
+      "event": "160131A",
+      "variant": "wall",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 21,
+      "total_rows": 832,
+      "anchor_seconds": 0.01,
+      "case_dir": "campaigns/sycamore_160131A_vegas208/cases/160131A/wall",
+      "out_dir": "results/sycamore_160131A_vegas208/160131A/wall"
+    },
+    {
+      "array_id": 1,
+      "event": "160131A",
+      "variant": "wall_free_q_log",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 22,
+      "total_rows": 832,
+      "anchor_seconds": 0.01,
+      "case_dir": "campaigns/sycamore_160131A_vegas208/cases/160131A/wall_free_q_log",
+      "out_dir": "results/sycamore_160131A_vegas208/160131A/wall_free_q_log"
+    },
+    {
+      "array_id": 2,
+      "event": "160131A",
+      "variant": "wall_rs",
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 25,
+      "total_rows": 832,
+      "anchor_seconds": 0.01,
+      "case_dir": "campaigns/sycamore_160131A_vegas208/cases/160131A/wall_rs",
+      "out_dir": "results/sycamore_160131A_vegas208/160131A/wall_rs"
+    },
+    {
+      "array_id": 3,
+      "event": "160131A",
+      "variant": "powerlaw_rs",
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "dimension": 24,
+      "total_rows": 832,
+      "anchor_seconds": null,
+      "case_dir": "campaigns/sycamore_160131A_vegas208/cases/160131A/powerlaw_rs",
+      "out_dir": "results/sycamore_160131A_vegas208/160131A/powerlaw_rs"
+    }
+  ]
+}
