@@ -260,7 +260,10 @@ class CrossingOnCellEdgesTests(unittest.TestCase):
         obs = _Observation([C_ANGSTROM_PER_SECOND / band.pivot_wavelength_angstrom], ['syn-bins'])
         p = {'model': {'z': self.Z, 'slope': 1.5}, 'extinction': {}, 'absorption': {}}
         with patch('jetfit.mcmc.mcmc.get_bandpass', getter):
-            sel = MCMCModels(obs, _PowerLaw, bandpass_integration='verified', bandpass_nodes=None)
+            sel = MCMCModels(obs, _PowerLaw, bandpass_integration='verified', bandpass_nodes=None,
+                             bandpass_selective=True)
+            default = MCMCModels(obs, _PowerLaw, bandpass_integration='verified', bandpass_nodes=None)
+            self.assertFalse(default.bandpass_selective)   # integrate-all default (1ee3c215)
             alln = MCMCModels(obs, _PowerLaw, bandpass_integration='verified', bandpass_nodes=None,
                               bandpass_selective=False)
             self.assertTrue(sel.bandpass_selective)

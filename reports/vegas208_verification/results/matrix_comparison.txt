@@ -1,0 +1,64 @@
+arch_lyra    version=0.0.0            native_sha256=439f041209e4d19a cases=25 errors=0
+arch_207     version=2.0.7            native_sha256=8aad6903684f47a5 cases=25 errors=0
+arch_abl207  version=2.0.7            native_sha256=3470049e02af54ca cases=25 errors=0
+fork_here    version=2.0.1+vendored   native_sha256=9ad0fa407b17dfb3 cases=47 errors=6
+207_here     version=2.0.7            native_sha256=6b250a7c56bfeaf7 cases=47 errors=0
+208          version=2.0.8            native_sha256=4bb8551a1ce68cdc cases=47 errors=0
+208_adiab    version=2.0.8            native_sha256=4bb8551a1ce68cdc cases=47 errors=0
+
+max request-group drift (% vs 0.1%-time anchor)
+case                                 arch_lyra    arch_207 arch_abl207   fork_here    207_here         208   208_adiab
+saved_powerlaw                         36.8224      0.0659      0.0659     36.8224      0.0660      0.0658      0.0684
+saved_powerlaw_per_angle               36.8224     36.8124      0.0659     36.8224     36.8124      0.0059      0.0030
+angular_powerlaw                       36.8136     36.7975      0.0660     36.8136     36.7976      0.0041      0.0029
+angular_powerlaw_res120                36.8440     36.7987      0.0004     36.8440     36.7988      0.0003      0.0000
+angular_powerlaw_tophat                45.5045     45.8300      0.0698     45.5045     45.8300      0.0017      0.0048
+angular_powerlaw_on_axis                0.1317      0.0333      0.0738      0.1317      0.0332      0.0333      0.0051
+gamma_index_0.2                        12.5928      0.0358      0.0358     12.5928      0.0358      0.0358      0.0429
+gamma_index_0.5                        36.6183      0.0325      0.0325     36.6183      0.0325      0.0325      0.0357
+gamma_index_1.0                        35.2172      0.0598      0.0598     35.2172      0.0595      0.0598      0.0645
+gamma_index_4.0                        40.0446      0.0790      0.0790     40.0446      0.0790      0.0787      0.0850
+view_0.000000                           0.1242      0.0742      0.0742      0.1242      0.0742      0.0742      0.0731
+view_0.091416                          47.4362      0.0848      0.0848     47.4362      0.0848      0.0733      0.0776
+view_0.182833                          69.1692      0.0028      0.0028     69.1692      0.0028      0.0028      0.0024
+tophat                                 45.5111      0.0696      0.0696     45.5111      0.0696      0.0697      0.0645
+gaussian                               36.7371      0.0668      0.0668     36.7371      0.0668      0.0670      0.0688
+ism                                     0.0389      0.0622      0.0622      0.0389      0.0623      0.0621      0.0914
+wind                                    5.2521      0.0227      0.0227      5.2521      0.0227      0.0145      0.0163
+time_resolution_30.0                   36.8454      0.0085      0.0085     36.8454      0.0085      0.0083      0.0096
+time_resolution_60.0                   36.8515      0.0006      0.0006     36.8515      0.0006      0.0008      0.0009
+time_resolution_120.0                  36.8528      0.0003      0.0003     36.8528      0.0004      0.0003      0.0001
+frequency_1e+10                        34.5460      0.0334      0.0334     34.5460      0.0334      0.0333      0.0343
+frequency_1e+18                        37.2047      0.0042      0.0042     37.2047      0.0042      0.0041      0.0061
+epoch_100                              50.2322      0.0916      0.0916     50.2322      0.0916      0.0918      0.0897
+epoch_10000                             5.4930      0.0012      0.0012      5.4930      0.0011      0.0019      0.0029
+epoch_100000                            0.4577      0.0003      0.0003      0.4577      0.0003      0.0003      0.0004
+--- extended cases (new) ---
+tophat_per_angle                             -           -           -         ERR     45.8360      0.0017      0.0047
+tophat_angular                               -           -           -     45.5045     45.8300      0.0017      0.0048
+gaussian_per_angle                           -           -           -         ERR     36.4784      0.0065      0.0034
+gaussian_angular                             -           -           -     36.7263     36.4733      0.0064      0.0033
+view_0.000000_per_angle                      -           -           -         ERR      0.0330      0.0330      0.0049
+view_0.091416_per_angle                      -           -           -         ERR     47.1305      0.0637      0.0674
+view_0.182833_per_angle                      -           -           -         ERR     67.6690      0.0015      0.0009
+ism_view_0.0914                              -           -           -      0.0015      0.0036      0.0022      0.0043
+ism_view_0.1828                              -           -           -      0.0063      0.0052      0.0060      0.0044
+ism_view_0.2742                              -           -           -      0.0100      0.0022      0.0021      0.0019
+wind_view_0.0914                             -           -           -      2.5682      0.0016      0.0019      0.0018
+wind_view_0.1828                             -           -           -      0.1946      0.0050      0.0046      0.0046
+wind_view_0.2742                             -           -           -      0.0386      0.0087      0.0077      0.0082
+tophat_ism_spreading_offaxis                 -           -           -     34.6419     33.9338      0.1505      0.1487
+powerlaw_ism_spreading_offaxis               -           -           -     30.6831     28.5712      0.1202      0.1135
+saved_powerlaw_multi_nu                      -           -           -     37.8373      0.0660      0.0658      0.0684
+per_angle_multi_nu                           -           -           -         ERR     37.8114      0.0059      0.0030
+angular_multi_nu                             -           -           -     37.8277     37.7936      0.0041      0.0029
+angular_tophat_multi_nu                      -           -           -     46.2349     46.6080      0.0054      0.0050
+angular_time_resolution_5.0                  -           -           -     36.5634     36.7541      0.1068      0.0993
+angular_time_resolution_30.0                 -           -           -     36.8365     36.7991      0.0011      0.0004
+angular_time_resolution_60.0                 -           -           -     36.8426     36.7987      0.0004      0.0000
+fork_here tophat_per_angle TypeError: __init__(): incompatible constructor arguments. The following argument types ar
+fork_here gaussian_per_angle TypeError: __init__(): incompatible constructor arguments. The following argument types ar
+fork_here view_0.000000_per_angle TypeError: __init__(): incompatible constructor arguments. The following argument types ar
+fork_here view_0.091416_per_angle TypeError: __init__(): incompatible constructor arguments. The following argument types ar
+fork_here view_0.182833_per_angle TypeError: __init__(): incompatible constructor arguments. The following argument types ar
+fork_here per_angle_multi_nu TypeError: __init__(): incompatible constructor arguments. The following argument types ar

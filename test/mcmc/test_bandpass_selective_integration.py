@@ -69,15 +69,23 @@ def _zero_dust():
 
 
 class BandpassSelectiveIntegrationDefaultsTests(unittest.TestCase):
-    def test_selective_mode_defaults_on_and_is_configurable(self):
-        # Team decision (2026-10): integrate where the response crosses
-        # x = 3.3 um^-1, so selective mode is the default; it can be
-        # switched off (integrate every verified band) for comparison runs.
+    def test_selective_mode_defaults_off_and_is_configurable(self):
+        # Jonathan Keohane, 1ee3c215 (2026-10-07): every verified response is
+        # integrated by default; the x = 3.3 um^-1 selective shortcut is opt-in
+        # (bandpass_selective=True or JETFIT_BANDPASS_SELECTIVE=1).
         obs = _Observation([1.0], [1.0e15], ['uvw2'])
         with patch.dict(os.environ, {}, clear=False):
             os.environ.pop('JETFIT_BANDPASS_SELECTIVE', None)
             wrapper = MCMCModels(obs, _PowerLawAfterglow, ext_model=None)
-        self.assertTrue(wrapper.bandpass_selective)
+        self.assertFalse(wrapper.bandpass_selective)
+
+        wrapper_on = MCMCModels(
+            obs, _PowerLawAfterglow, ext_model=None, bandpass_selective=True,
+        )
+        self.assertTrue(wrapper_on.bandpass_selective)
+        with patch.dict(os.environ, {'JETFIT_BANDPASS_SELECTIVE': '1'}):
+            wrapper_env_on = MCMCModels(obs, _PowerLawAfterglow, ext_model=None)
+        self.assertTrue(wrapper_env_on.bandpass_selective)
 
         wrapper_off = MCMCModels(
             obs, _PowerLawAfterglow, ext_model=None, bandpass_selective=False,
