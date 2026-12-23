@@ -169,14 +169,15 @@ def _wall_entries(free_q_log: bool) -> list[dict]:
             "scale": "log",
             "value": 0.0,
         }
+    omega_lower = 0.001 if free_q_log else 0.02
     return [
         {
             "name": "R_bubble",
             "scale": "log",
             "prior": {
                 "type": "uniform",
-                "lower": 16.5,
-                "upper": 19.5,
+                "lower": 16.0,
+                "upper": 20.0,
                 "initial_guess": 17.8,
                 "initial_sigma": 0.5,
             },
@@ -188,7 +189,7 @@ def _wall_entries(free_q_log: bool) -> list[dict]:
             "prior": {
                 "type": "uniform",
                 "lower": -6.0,
-                "upper": 10.0,
+                "upper": 15.0,
                 "initial_guess": 3.0,
                 "initial_sigma": 1.0,
             },
@@ -198,7 +199,7 @@ def _wall_entries(free_q_log: bool) -> list[dict]:
             "scale": "linear",
             "prior": {
                 "type": "uniform",
-                "lower": 0.001,
+                "lower": omega_lower,
                 "upper": 0.5,
                 "initial_guess": 0.12,
                 "initial_sigma": 0.05,
