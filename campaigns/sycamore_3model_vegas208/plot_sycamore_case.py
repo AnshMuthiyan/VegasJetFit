@@ -39,11 +39,12 @@ PARAMETER_LABELS = {
     "reverse_eps_e": r"$\log_{10}(\epsilon_{e,r})$",
     "reverse_eps_b": r"$\log_{10}(\epsilon_{B,r})$",
     "reverse_p": r"$p_r$",
+    "n_inside": r"$\log_{10}(n_{\rm inside}/{\rm cm}^{-3})$",
 }
 TROTTER_CORNER_NAMES = ("av_source_frame", "c2", "c4")
 SYCAMORE_CORE_NAMES = (
     "E_j_core_52", "Gamma_0_core_avg", "eps_e", "eps_b", "p",
-    "theta_c", "theta_v", "s", "R_bubble", "q", "n_bubble", "omega", "n017", "k",
+    "theta_c", "theta_v", "s", "R_bubble", "q", "n_bubble", "n_inside", "omega", "n017", "k",
     "jet_duration", "reverse_eps_e", "reverse_eps_b", "reverse_p",
 )
 
@@ -551,6 +552,8 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         medium_names = ("R_bubble", "q", "n_bubble", "omega")
     else:
         medium_names = ("R_bubble", "n_bubble", "omega")
+    if not is_powerlaw and "n_inside" in names:
+        medium_names = (*medium_names, "n_inside")
     med_idx = [names.index(name) for name in medium_names if name in names]
     if len(med_idx) >= 2:
         save_corner(

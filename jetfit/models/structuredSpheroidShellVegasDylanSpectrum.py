@@ -13,6 +13,7 @@ from jetfit.models.spheroidShellVegas import (
     spheroid_shell_density_cgs,
     spheroid_shell_local_k,
     spheroid_shell_medium_native,
+    spheroid_shell_medium_native_floor,
     spheroid_shell_number_density_cm3,
 )
 
@@ -24,11 +25,12 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
 
     def __init__(
         self, *args, R_bubble, n_bubble, omega, q, hmf=0.7,
-        request_anchor_seconds=None, **kwargs,
+        n_inside=None, request_anchor_seconds=None, **kwargs,
     ):
         self.R_bubble = float(R_bubble)
         self.n_bubble = float(n_bubble)
-        self.n_inside = self.n_bubble * N_INSIDE_RATIO
+        self._custom_n_inside = n_inside is not None
+        self.n_inside = self.n_bubble * N_INSIDE_RATIO if n_inside is None else float(n_inside)
         self.omega = float(omega)
         self.q = float(q)
         self.request_anchor_seconds = (
@@ -82,7 +84,16 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
 
     def _custom_medium(self):
         mass_per_nucleus = self._PROTON_MASS_G * self.hmf
-        if spheroid_shell_medium_native is not None:
+        if self._custom_n_inside and spheroid_shell_medium_native_floor is not None:
+            rho_cb = spheroid_shell_medium_native_floor(
+                R_bubble=self.R_bubble,
+                n_bubble=self.n_bubble,
+                n_inside=self.n_inside,
+                omega=self.omega,
+                q=self.q,
+                m_mol=mass_per_nucleus,
+            )
+        elif not self._custom_n_inside and spheroid_shell_medium_native is not None:
             rho_cb = spheroid_shell_medium_native(
                 R_bubble=self.R_bubble,
                 n_bubble=self.n_bubble,
@@ -95,6 +106,7 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
                 return spheroid_shell_density_cgs(
                     radius, theta, self.R_bubble, self.n_bubble,
                     self.omega, self.q, mass_per_nucleus,
+                    n_inside=self.n_inside if self._custom_n_inside else None,
                 )
 
         return Medium(rho=rho_cb, isotropic=False)
@@ -105,6 +117,7 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
             super().is_valid
             and self.R_bubble > 0.0
             and self.n_bubble > 0.0
+            and 0.0 < self.n_inside <= 0.5 * self.n_bubble
             and self.omega > 0.0
             and self.q > 0.0
         )
@@ -113,12 +126,14 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
         return spheroid_shell_density_cgs(
             radius_cm, theta, self.R_bubble, self.n_bubble,
             self.omega, self.q, self._PROTON_MASS_G * self.hmf,
+            n_inside=self.n_inside if self._custom_n_inside else None,
         )
 
     def number_density_cm3(self, radius_cm, theta=0.0):
         return spheroid_shell_number_density_cm3(
             radius_cm, theta, self.R_bubble, self.n_bubble,
             self.omega, self.q,
+            n_inside=self.n_inside if self._custom_n_inside else None,
         )
 
     def radii(self, t, **kwargs):
@@ -134,6 +149,7 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
             n_bubble=self.n_bubble,
             omega=self.omega,
             q=self.q,
+            n_inside=self.n_inside if self._custom_n_inside else None,
         )
 
     def smooth(self, t, **kwargs):

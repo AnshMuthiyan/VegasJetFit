@@ -1,0 +1,220 @@
+{
+  "event": "080319B",
+  "variant": "wall_free_q_log",
+  "wave": 3,
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "lateral_spreading": true,
+  "free_n_inside": false,
+  "grid": [
+    0.15,
+    0.5,
+    15.0
+  ],
+  "dimension": 38,
+  "total_rows": 2372,
+  "seed_source": "results/sycamore_3model_vegas208/080319B/wall_free_q_log/pt_resume_state.npz",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "q",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "136fc55f192117c6bb5be3b4389e72b5641ca58c94bd47f748fb143adb62fa3e",
+    "model.toml": "51e3b0ea2a215d9795be0cf610dc73959f0d0f6d7d83abf165259d36341d39d2",
+    "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
+    "initial_positions.npy": "8c923e83de7ae23d2ab4f124f879539f9d4ab9ab04ccda6d8c5239042b9bb0be"
+  },
+  "array_id": 15
+}

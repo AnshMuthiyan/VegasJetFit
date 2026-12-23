@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the 4-job Sycamore VegasAfterglow 2.0.8 campaign for GRB 160131A.
 
-Tasks (50 cores each on lowpri, s = 4.0 fixed, CCM89, Meeting Book grid (0.15, 0.5, 15.0)):
+Tasks (25 cores each on small, s = 4.0 fixed, CCM89, Meeting Book grid (0.15, 0.5, 15.0)):
   0: 160131A / wall             (q = 1 fixed, 537 included rows, seeded from powerlaw_mb)
   1: 160131A / wall_free_q_log  (log10 q in [-1, 1], 537 included rows, seeded from powerlaw_mb)
   2: 160131A / wall_rs          (q = 1 fixed + reverse shock, 832 included rows, seeded from powerlaw_rs)
@@ -47,7 +47,7 @@ SYCAMORE_SAMPLER = {
     "burn_length": 1000,
     "run_length": 5000,
     "ntemps": 5,
-    "workers": 50,
+    "workers": 25,
     "checkpoint_interval": 100,
 }
 
@@ -169,7 +169,7 @@ def _wall_entries(free_q_log: bool) -> list[dict]:
             "scale": "log",
             "value": 0.0,
         }
-    omega_lower = 0.001 if free_q_log else 0.02
+    omega_lower = 0.01 if free_q_log else 0.02
     return [
         {
             "name": "R_bubble",

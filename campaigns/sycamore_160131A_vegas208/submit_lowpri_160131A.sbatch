@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Submit the 4-job GRB 160131A VegasAfterglow 2.0.8 campaign (wall, wall_free_q_log, wall_rs, powerlaw_rs[n017<=15]) on UNC Sycamore lowpri (50 cores each).
+# Submit the 4-job GRB 160131A VegasAfterglow 2.0.8 campaign (wall, wall_free_q_log, wall_rs, powerlaw_rs[n017<=15]) on UNC Sycamore small (25 cores each).
 #SBATCH --job-name=grb_160131A
-#SBATCH --partition=lowpri
-#SBATCH --requeue
+#SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=50
-#SBATCH --mem=160G
+#SBATCH --cpus-per-task=25
+#SBATCH --mem=80G
 #SBATCH --time=5-00:00:00
 #SBATCH --array=0-3
 #SBATCH --output=logs/%x_%A_%a.out
@@ -40,7 +39,7 @@ else
   exit 1
 fi
 
-# Pin BLAS/OpenMP to 1 thread inside each of the 50 multiprocessing worker processes.
+# Pin BLAS/OpenMP to 1 thread inside each of the 25 multiprocessing worker processes.
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
@@ -56,12 +55,12 @@ if [[ -z "$TASK_LINE" ]]; then
 fi
 IFS=$'\t' read -r EVENT VARIANT REL_CASE_DIR REL_OUT_DIR <<< "$TASK_LINE"
 
-echo "Production (160131A, s=4) array=$SLURM_ARRAY_TASK_ID event=$EVENT variant=$VARIANT host=$(hostname) cpus=${SLURM_CPUS_PER_TASK:-50}"
+echo "Production (160131A, s=4) array=$SLURM_ARRAY_TASK_ID event=$EVENT variant=$VARIANT host=$(hostname) cpus=${SLURM_CPUS_PER_TASK:-25}"
 # Filter repetitive C++ reverse-shock ODE warnings while preserving all Python errors and tracebacks.
 python -u "$RUNNER" \
   "$REPO_ROOT/$REL_CASE_DIR" \
   "$REPO_ROOT/$REL_OUT_DIR" \
-  --workers "${SLURM_CPUS_PER_TASK:-50}" \
+  --workers "${SLURM_CPUS_PER_TASK:-25}" \
   --start-method spawn \
   --resume \
   2> >(grep -v '^Warning: reverse shock ODE' >&2 || true)

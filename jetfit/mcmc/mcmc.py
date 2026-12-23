@@ -1693,6 +1693,25 @@ def log_prior_fn(theta, params) -> float:
             return -np.inf
         lp += igm_prior
 
+    m_dict = p_dict.get('model')
+    if m_dict is not None and 'n_inside' in m_dict and 'n_bubble' in m_dict:
+        n_in_param = next((p for p in params.fitting if p.category == 'model' and p.name == 'n_inside'), None)
+        if n_in_param is not None:
+            n_in = float(m_dict['n_inside'])
+            n_bub = float(m_dict['n_bubble'])
+            if not (np.isfinite(n_in) and np.isfinite(n_bub) and n_bub > 0.0 and 0.0 < n_in <= 0.5 * n_bub):
+                return -np.inf
+            prior = n_in_param.prior
+            if hasattr(prior, 'lower') and hasattr(prior, 'upper'):
+                lo = float(prior.lower)
+                upper = float(prior.upper)
+                scale_val = getattr(n_in_param.scale, 'value', n_in_param.scale)
+                cap = float(np.log10(0.5 * n_bub)) if str(scale_val) == 'log' else 0.5 * n_bub
+                hi_eff = min(upper, cap)
+                if not np.isfinite(hi_eff) or hi_eff <= lo:
+                    return -np.inf
+                lp -= float(np.log(hi_eff - lo))
+
     return lp
 
 
