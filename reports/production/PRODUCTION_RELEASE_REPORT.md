@@ -1,243 +1,385 @@
 # Filter integration, dust and hydrogen absorption: production release report
 
-23 December 2026 · branch `ethan/production-filter-vegas208` (base `0254add1`, team branch
-`codex/vegas208-wall-reproduction-20261201`, merged with `jetfit/jonathan-mac-version` @ `534fa384`).
-Measured results are marked as such; everything else is labelled as an estimate or an assumption.
+24 December 2026 (release closure; supersedes the 23 December report).
+
+- Branch: `ethan/production-filter-vegas208`.
+- Base: `0254add1`, team branch `codex/vegas208-wall-reproduction-20261201`, merged with
+  `jetfit/jonathan-mac-version` @ `534fa384`.
+- The exact commit is given in the handoff.
+
+Measured results are marked as such. Everything else is labelled as an estimate or an assumption.
 
 ## 1. Executive summary
 
-**Classification: CONDITIONALLY READY.**
+**Classification: the software is release-ready; science readiness is conditional.** The code paths are
+validated and the safeguards are in place. Whether a fit serves its intended scientific purpose still
+depends on the open items in §15.
 
-Production-ready (validated end to end, with `--production`):
+**Validated end to end with `--production` (measured):**
+
 - VEGAS-model and FireballModel fits whose photometric labels resolve to responses;
 - Swift/UVOT and HST bands (instrument responses);
-- generic optical/NIR labels through the canonical SDSS/Bessell/2MASS set, labelled as approximations;
+- generic optical/NIR labels through the canonical SDSS/Bessell/2MASS set, recorded as approximations;
 - Trotter or CCM source dust;
-- Inoue (2014) or Trotter (2011) IGM, optional Trotter host DLA.
+- Inoue (2014) IGM (baseline) or the continuous Trotter (2011) central relation, with an optional Trotter
+  host DLA;
+- host-flux terms (historical `intrinsic` default; `observed` available);
+- GRB 250129A through its migrated config;
+- GRB 220101A through its HST-corrected file.
 
-Usable, subject to documented approximations:
-- canonical responses for generic labels (instrument unknown);
-- Trotter continuous IGM as a central relation without sight-line scatter;
-- "DylanSpectrum" model names on VegasAfterglow 2.0.8, where the fork's spectrum and
-  `smooth_fast_to_slow_transition` are not implemented.
+**Not ready for the intended use until a decision or external input is received:**
 
-Blocked:
-- GRB 250129A (config does not load);
-- the historical 15-fit comparison (saved fits on Lyra);
-- fits with `[[host]]` terms until D5 is decided;
-- 220101A HST rows until D6;
-- plotting is uncertified here (network).
+| Configuration | What blocks it | Item |
+|---|---|---|
+| Any fit meant to reproduce or extend the fork/AMPy "DylanSpectrum" spectrum | 2.0.8 evaluates the official spectrum, about 2× brighter; the intended normalisation is under discussion with the VEGAS developers | S1 |
+| Absolute-flux interpretation of any event | per event: whether the CSV holds AB-converted magnitudes, and whether Milky Way extinction was already removed | E1 |
+| The 15-fit historical comparison | saved fits are on Lyra | E2 |
+| 220101A as the team's adopted data file | adoption of the corrected file, and whether to fit HST calibration offsets | S3 |
 
-## 2. Repository and dependency versions (measured)
+**Usable now with documented approximations:**
+
+- canonical responses for labels whose instrument is unknown;
+- the Trotter IGM without sight-line scatter;
+- `smooth_fast_to_slow_transition` / `cmb_cooling` requested but not applied (both reported).
+
+## 2. Repository and environment (measured)
 
 | Item | Value |
 |---|---|
-| Base | `codex/vegas208-wall-reproduction-20261201` @ `0254add1` (Ansh, 23 Dec) — team's active line with VEGAS 2.0.8 adapter |
-| Merged | `jonathan-mac-version` @ `534fa384` (Ethan's 9aac94f + Jonathan's two Oct 7 audit commits); merge was conflict-free |
-| Ethan's local checkout | fast-forwarded 9aac94f → 534fa38; 54 untracked suites/reports committed on this branch |
-| Python | CPython 3.13.18 (Linux x86-64) |
-| VegasAfterglow | 2.0.8 PyPI wheel; native `VegasAfterglowC…so` SHA-256 `4bb8551a…127a` (= team pin) |
-| Key libraries | numpy 2.5.5, scipy 1.18.1, astropy 8.0.3, emcee 3.1.6, ptemcee 1.0.0, dust_extinction 1.7 (`requirements-production.txt`) |
+| Base | `codex/vegas208-wall-reproduction-20261201` @ `0254add1` (Ansh, 23 Dec), the team's active line with the VEGAS 2.0.8 adapter |
+| Merged | `jonathan-mac-version` @ `534fa384`; the merge was conflict-free |
+| VegasAfterglow | 2.0.8 PyPI wheel; Linux native SHA-256 `4bb8551a…127a` (cp313, the team pin), `0358e6be…` (cp312) |
+| Python | supported 3.12–3.13; verified on Linux x86-64 with CPython 3.12.3 (clean install) and 3.13.18 |
+| Pins | `requirements-production.txt` (numpy 2.5.5, scipy 1.18.1, astropy 8.0.3, emcee 3.1.6, ptemcee 1.0.0, dust_extinction 1.7, synphot 1.9.0, arviz 0.23.4, typing_extensions 4.16.0, …) |
 
-## 3. Previous implementation status
+**Installability of the pins** (checked with `pip download --only-binary` for each platform tag):
 
-- **Still valid, unchanged:**
-  - attenuation-before-integration pipeline;
-  - photon/energy response measures;
-  - Trotter dust evaluator (float-precision agreement with the independent implementation);
-  - Inoue and continuous Trotter IGM, Trotter host DLA;
-  - independent dense-reference integration suites;
-  - Bessell Table 2 primary-source transcription.
+- Every pin has a wheel or is pure Python for 3.12/3.13 on Linux x86-64, Windows x64 and macOS arm64.
+  Windows and macOS were **not executed**.
+- macOS Intel has no numba 0.68.1 wheel.
+- Python 3.11 is impossible, because numpy 2.5.5 needs ≥ 3.12. The previous report's "3.11–3.13" was
+  wrong.
 
-  All suites re-run here: 27/27 standalone files pass.
-- **Adapted:**
-  - integrate-all is now the default (Jonathan, `1ee3c215`; accepted). Two tests that encoded the old
-    default were updated; the selective option and its tests remain.
-  - Jonathan's energy-weighted refinement and the "central-relation approximation" wording are preserved.
+**Two install defects** were found by the clean 3.12 install and fixed:
 
-## 4. New changes (this release)
+- `typing_extensions` was imported but not pinned.
+- arviz 1.x breaks `from_dict(posterior=…)`, so arviz is now pinned to 0.23.4.
 
-| Area | Change | Files |
-|---|---|---|
-| Response curves | SDSS ugriz, Bessell UBVRI, 2MASS JHKs bundled with provenance, conventions, checksums | `jetfit/resources/filters/{sdss,bessell,twomass}/`, `CANONICAL_RESPONSES.md`, `bandpass.py` (`Bandpass.from_ecsv`) |
-| Generic labels | Explicit, recorded `generic_filter_policy` (`none` / `canonical`); case-sensitive map; `[filter_overrides]`; radio channels never integrated; catalogue-frequency vs pivot check | `bandpass.py` (`resolve_response`), `mcmc.py`, `parameters.py`, `ampy.py`, `run.py` |
-| Preflight | `jetfit.core.preflight` (legacy: report; production: refuse) | new; wired in `run.py` (`--production`) |
-| Provenance | JetFit commit/branch/dirty, VEGAS version + package/native paths + SHA-256, library versions, preflight report → `run_provenance.json` and `best_fit.json` | `jetfit/core/runtime.py`, `run.py` |
-| Unsupported VEGAS options | `smooth_fast_to_slow_transition`, `cmb_cooling`: detected from the binding signature; warn once; record requested vs effective | `runtime.py`, `powerlawVegas.py`, `vegasafterglow.py` |
-| Host terms | `host_flux_convention` = `observed` / `intrinsic` (both paths consistent); unset = legacy, refused in production when host terms exist | `mcmc.py`, `preflight.py` |
-| Performance | Band samples evaluated with `Model.flux_density_grid` (identical values, ≈1.7× faster band integration) | `powerlawVegas.py`, `mcmc.py` |
-| VEGAS verification | Adapted team reproducer + 25-case matrix (+22 cases), JetFit grouping checks, fork-vs-2.0.8 note | `scripts/vegas208_verification/`, `reports/vegas208_verification/` |
-| Tooling | Filter inventory, e2e validation, Lyra packaging, smoke configs, pinned requirements | `scripts/production/`, `run_configs/production_smoke/` |
+## 3. Changes since the previous delivery (`f83b68c1`)
 
-## 5. Mathematical and architectural conventions
-
-- Band value = AB-equivalent mean ⟨F_ν⟩ = Σ F_ν(λᵢ) T_src T_HI T_MW (λᵢ) wᵢ. The weights are R dλ/λ for
-  photon responses and S dλ/λ² for energy responses. Attenuation is applied per node before the sum,
-  exactly once. Source-frame dust is evaluated at x = (1+z)/λ_obs[µm]; IGM at z_abs = λ/1215.67 − 1;
-  Milky Way at x = 1/λ_obs.
-- Integrated rows are skipped by the scalar extinction path (no double attenuation; tested).
-- Integrate-all is the default. The selective rule integrates when any response cell reaches
-  x ≥ 3.3 µm⁻¹.
-- Unknown convention → refuses to integrate. No curve is inferred, none is invented.
-
-## 6. Response-curve completeness and provenance
-
-`reports/production/filter_inventory.csv` covers 167 event/label pairs with included rows.
-
-Under `canonical`:
-- 50 use instrument responses;
-- 110 use canonical approximations;
-- 7 are radio (monochromatic by design);
-- **0 optical/NIR labels lack a response.**
-
-Provenance details:
-- **Bessell files:** identical to the primary-source Table 2 transcription (max |Δ| = 0); U = UX
-  (includes atmosphere), not mapped.
-- **SDSS (Doi+2010, airmass 1.3) and 2MASS (Cohen+2003):** not checked against primary tables offline.
-- **2MASS convention:** "energy" in JetFit's sense, per Maíz Apellániz 2014 §2 ("already multiplied
-  by λ").
-- **Source of the files:** SVO and HEASARC are blocked from this environment, so the curves come from
-  speclite 1.0.0 with unchanged bytes; `CANONICAL_RESPONSES.md` gives exact SVO replacement steps.
-- **Atmosphere:** recorded per family (SDSS includes it; Bessell B, V, R, I do not). No extra atmospheric
-  correction exists anywhere, so nothing is double-applied.
-
-## 7. VEGAS fix verification
-
-See `reports/vegas208_verification/VEGAS_2.0.8_VERIFICATION.md`.
-
-**Upstream fix:** `faaba870`, released in v2.0.8.
-
-**Standalone matrix, max request-group drift:**
-
-| Cases | Lyra (archived) | 2.0.7 | 2.0.8 |
-|---|---:|---:|---:|
-| 25 original | 69.17% | 45.83% | **0.092%** |
-| Per-angle and angular media, any jet | ≤45.8% | ≤45.8% | **≤0.064%** |
-
-**Through JetFit on 090424:**
-- per-filter grouping ≤2.6×10⁻⁴;
-- as-is vs anchored ΔlnL ≤0.13 (was 151 on the fork);
-- 0 of 607 rows change by more than 1%.
-
-**Residuals:**
-- **Lateral spreading:** 0.12–0.15% grouping dependence that does not converge with resolution.
-  Documented; no production config uses spreading.
-
-**Engine-change caveat:** the fork and 2.0.8 differ by about 2× in flux at fixed parameters. Most
-likely cause: the fork's synchrotron spectral normalization, not upstream physics
-(`FORK_VS_VEGAS208_NOTE.md`). Fixed-parameter likelihood changes do not predict best-fit or posterior
-changes; refits are required.
-
-## 8. Literature-reference validation
-
-These checks are unchanged from the October audit and were re-run here: all pass.
-- Trotter dust vs independent thesis implementation, Figs. 3.5/3.6.
-- Inoue coefficients, regimes and boundaries.
-- Trotter IGM central relation vs Fig. 3.24: only two values were read by eye from the published figure
-  (agree within 0.05 dex). The other checks are formula consistency, not figure reproduction.
-- Host DLA.
-- Lamb & Reichart: qualitative comparison (different spectrum and prescription).
-- Bessell Table 2.
-
-## 9. Numerical accuracy and convergence
-
-**Measured on real configurations:**
-
-| Comparison | Result |
+| Commit | Change |
 |---|---|
-| Compressed (16 nodes) vs dense full-resolution integral, all bands of 090424, 111228A, 050922C, 140506A | max relative error **2.5×10⁻⁶** |
-| FireballModel bands | evaluated at full resolution (`sharp`) |
-| 4, 6, 8 nodes (090424, 111228A) | ≤3.4×10⁻⁶ |
-| `flux_density_grid` vs paired requests | identical (0.0) |
+| `0d937df0` | **2MASS convention corrected** to photon (§6). Comparison script for the official tables; SDSS no-atmosphere curves bundled for the atmosphere check |
+| `91c9eec1` | 250129A migrated config (original kept), equivalence check against the 2025 code, e2e entry |
+| `877f67c8` | `host_flux_convention` defaults to the historical order (`intrinsic`); its origin is recorded |
+| `eeafd42e` | 220101A HST-corrected data file (4 rows) and its documentation |
+| `e43131d7` | earlier MCMC outputs are preserved before reruns and resumes; the model actually evaluated is identified in the console, preflight and provenance; response-file path and SHA-256 are recorded for every band; plotting labels work offline; one failing plot no longer stops the others |
+| `3734cad1` | cross-platform `verify_production.py`; clean-install fixes; console notice for unapplied VEGAS options |
+| final | Python 3.12–3.13 header, quick-start, this report, the upstream spectral comparison, refreshed e2e JSON |
 
-The earlier 0.76% sharp-spectrum issue does not arise for VEGAS spectra, which are smooth. Sharp models
-are already forced to full resolution. Adversarial undersampling tests remain in the suite and pass.
+## 4. Decisions applied
 
-## 10. Actual GRB validation
-
-Measured; `reports/production/e2e_validation.json`. Every evaluation is at an existing initialization
-(saved seed or campaign initial positions; prior initial guess where no saved position exists), **not
-at best fits**.
-
-| Event | z | Model | Notes |
-|---|---|---|---|
-| 090424 | 0.544 | VEGAS Dylan | production preflight passes. Integrated − mono ΔlnL = +13.1; Inoue/Trotter IGM changes ≤0.05 |
-| 111228A | 0.714 | VEGAS Dylan | passes; uvw2 mono/integrated 0.86 |
-| 050922C | 2.198 | VEGAS Dylan | passes; Rc/B/Ic canonical Bessell |
-| 140506A | 0.889 | VEGAS Dylan | passes; **uvw2 monochromatic flux is 0.055 × integrated**: with strong UV dust, the integrated band is dominated by its red leak, as the integration should show. Inoue IGM reduces uvw2 by 5% |
-| 160131A | 0.97 | FireballModel | evaluated (prior point) |
-| 220101A | 4.61 | FireballModel | Inoue transmits 0.36 of r and 0.62 of R (Ly-α inside the bands); Trotter 0.50 and 0.68 |
-| 210905A | 6.318 | FireballModel | i (wholly blueward of Ly-α, contains the Lyman limit) transmits 0.04, Ic 0.06, z 0.45; NIR integrated through 2MASS |
-| 250129A | 2.151 | — | **blocked**: config parameters `E`, `X` are not accepted by FireballModel (pre-existing) |
-
-All dust and hydrogen toggles produced finite likelihoods. Differences between Inoue and Trotter are
-model differences, not integration error.
-
-## 11. MCMC smoke tests (measured)
-
-| Run | Workflow | Result |
+| # | Decision | Implementation |
 |---|---|---|
-| 090424 Trotter config | emcee, 68 walkers, 2 burn + 3 production steps, `--production`, canonical + Inoue | finished; chain HDF5, `best_fit.json` with provenance and `run_class: production`; `--resume` continues from the last sample (the stored chain keeps only the latest segment, pre-existing behaviour) |
-| 220101A | parallel tempering, 3×40 walkers, 2 + 4 steps, `--production` | finished; `chain.npz`, checkpoint, resume OK |
-| Plotting | — | **not exercised**: `scripts/plot/visualize.py` downloads synphot filters from `ssb.stsci.edu` at import, which this environment blocks. Needs one online run to cache. |
+| D1 | Inoue (2014) is the initial IGM baseline | recommended in the quick-start; production refuses an unset IGM when bands reach Ly-α |
+| D2 | Continuous Trotter central relation kept as the alternative; sight-line scatter deferred | `igm_absorption_model = 'trotter2011'`; scatter not implemented |
+| D3 | Canonical SDSS/Bessell/2MASS for generic labels | `generic_filter_policy = 'canonical'`. Each band records `response_assignment = canonical_approximation`, the file path and SHA-256 |
+| D4 | Integrate-all by default | unchanged. Selective integration only with `JETFIT_BANDPASS_SELECTIVE=1` |
+| D5 | Keep both host conventions; default from history | `intrinsic` (§8.2); preflight warning when the key is unset |
+| D6 | 220101A: only the actual HST rows | `220101A_hst_corrected_20261224.csv` (§10) |
+| D7 | Do not modify VEGAS's spectral normalisation | not modified; bounded comparison prepared (§7) |
 
-These are workflow checks only, not convergence.
+## 5. Conventions
 
-## 12. Performance (measured; this machine, one core)
+- **Band value.** The band value is the AB-equivalent mean ⟨F_ν⟩ = Σ F_ν(λᵢ) T_src T_HI T_MW (λᵢ) wᵢ.
+  - Weights are R dλ/λ for photon responses and S dλ/λ² for energy responses.
+  - Attenuation is applied per node, before the sum, exactly once.
+- **Where each attenuation is evaluated.**
+  - Source-frame dust: x = (1+z)/λ_obs[µm].
+  - IGM: z_abs = λ/1215.67 − 1.
+  - Milky Way: x = 1/λ_obs.
+- **Integrated rows** are skipped by the scalar extinction path (tested).
+- **Unknown convention.** JetFit refuses to integrate; no curve is inferred.
 
-| Event | Monochromatic | Integrated (16 nodes) | Selective | Dense reference |
+## 6. Response validation and photometric normalisation
+
+**2MASS (a material defect, now corrected).** The bundled files (speclite copies of Cohen et al. 2003)
+are **not** the official IPAC tables. They equal the official relative spectral response **divided by
+λ**. The previous release labelled them "energy" (already multiplied by λ), which applied an extra λ
+weight.
+
+- Measured: official/bundled ∝ λ at 15 spot wavelengths, spread 0.07% (J) and 0.03% (Ks). If the
+  files were the official tables themselves, the spread would be 24% and 15%.
+- The convention is now photon, so the bundled curve with R dλ/λ reproduces the official response
+  integrated with S dλ/λ².
+- Pivots changed by +0.3%: J 12320 → 12355 Å, H 16420 → 16458 Å, Ks 21567 → 21603 Å.
+- Fluxes at fixed parameters change correspondingly little (§10).
+
+**SDSS.** The atmosphere convention was verified against the no-atmosphere curves. Airmass-1.3 ÷
+no-atmosphere = T₁^1.3 to 0.14% at 3205–3480 Å and 5380–5430 Å. The bundled values were not compared
+with Doi et al. Table 4 itself: the tables could not be fetched (network blocked).
+
+To compare the bundled curves with the full official tables, supply these files to
+`scripts/production/compare_response_tables.py`:
+
+- IPAC 2MASS `sec6_4a` tables 1–3 (J, H, Ks);
+- Doi et al. 2010 Table 4.
+
+Use `--twomass-j/-h/-ks FILE` and `--doi-table4 FILE`. Without the files, the script runs the
+spot-value checks.
+
+**Absolute calibration (not established by integration accuracy).**
+
+- JetFit's integrated value is the photon-weighted ⟨F_ν⟩, which is what an AB magnitude measures.
+- `scripts/sandbox/create_input.py` converts Vega magnitudes to AB with constant offsets: U 0.79,
+  B −0.09, V 0.02, R 0.21, I 0.45, J 0.91, H 1.39, K/Ks 1.85, and Breeveld's offsets for UVOT. These are
+  based on the same Bessell and 2MASS systems as the canonical curves, so the conventions agree **if**
+  the CSVs were built that way.
+- The script can also de-redden for Milky Way extinction at an effective wavelength. Combined with
+  `ebv_milky_way`, that would count the extinction twice.
+- The CSVs record neither step. Confirming both, per event, is external requirement **E1**.
+- A constant offset is itself an approximation for an afterglow spectrum that differs from Vega's. The
+  error is typically ≲0.02–0.05 mag for optical/NIR (an estimate, not measured here).
+
+## 7. VEGAS engine and the fork's spectrum
+
+- **Upstream fix** `faaba870` (v2.0.8): maximum request-group drift **0.092%**, against 45.8% in 2.0.7.
+  Details are in `reports/vegas208_verification/VEGAS_2.0.8_VERIFICATION.md`.
+- **Fork vs official.** Dynamics and electron parameters are identical. The flux differs:
+  - fork ÷ official 2.0.1 = 0.46–0.51 at optical to X-ray;
+  - official 2.0.1 ÷ 2.0.8 = 1.02–1.16.
+- **Where the codes differ.** Official VEGAS adds `log2_norm_ = 1/s`, so its smoothed spectrum passes
+  through I_ν,max at the break. The fork's AMPy/GS02 sum does not, so its asymptotes equal the sharp
+  spectrum normalised to I_ν,max.
+- **No verdict.** Neither convention is asserted correct. The bounded comparison and the questions for
+  the developers are in `reports/vegas208_verification/SPECTRAL_PRESCRIPTION_COMPARISON_FOR_UPSTREAM.md`.
+- **Effective spectrum.** "DylanSpectrum" classes on 2.0.8 evaluate the official spectrum. The console
+  prints `MODEL: configured … -> evaluates …` and a `MODEL WARNING`, and `provenance.model_identity`
+  records it with `name_matches_spectrum: false`.
+
+**090424 integrated-vs-monochromatic ΔlnL** (measured with the same seed file; walker 0 unless
+stated). The three numbers measure different things:
+
+| Configuration | Bands integrated | Host terms | Integrated − mono |
+|---|---|---|---:|
+| Earlier study, before the canonical curves | UVOT only | any | +0.859 (10 walkers: median \|Δ\| 1.37, max 2.02) |
+| Previous report (+13.1) | UVOT + SDSS r, i | legacy: MW dims host on monochromatic rows only | +13.145 |
+| This release, either consistent convention | UVOT + SDSS r, i | `intrinsic` / `observed` | **+20.855 / +20.818** |
+
+- **The +13.1 was an artefact.** The legacy host handling was inconsistent: the Milky Way dimmed host
+  light on monochromatic rows but not on integrated rows.
+  - That mismatch contributed −7.67 (6683.727 vs 6676.055 for the monochromatic lnL).
+  - With either consistent convention, integrating r and i contributes ≈ +20.0 and UVOT +0.86.
+  - Measured check: the old integrated value 6696.872 is reproduced exactly as
+    `observed`-integrated (6676.055 + 20.818).
+- **10 walkers, current default:** median +15.2, range −14.0 to +20.9.
+- **What this shows.** The difference comes from integrating r and i through the SDSS curves, which the
+  earlier study left monochromatic. It is not a discrepancy in the UVOT integration.
+- **What it does not show.** The SDSS curve is right for these data only if they are SDSS-like r, i
+  in AB (E1).
+
+## 8. Safeguards
+
+### 8.1 Preflight and provenance
+
+What the preflight distinguishes:
+
+| It tells apart | How |
+|---|---|
+| Intentional absorption choice vs omitted setting | each setting records its origin (`config` / `default`). An explicit `none` gives a warning; an unset IGM with bands blueward of Ly-α is a production error |
+| Canonical vs verified instrument response | each band records `response_assignment` (`instrument` / `canonical_approximation` / `override`), plus `response_file` and `response_file_sha256` |
+| Unsupported vs implemented VEGAS option | detected from the binding signature. Each option records requested vs effective values; a `VEGAS OPTION NOT APPLIED` console line appears |
+| Historical model name vs evaluated spectrum | `model_identity`, in the console and in `run_provenance.json` / `best_fit.json` |
+
+### 8.2 Host flux convention
+
+The historical definition is unambiguous. Commit `e6a8198d` (2025-06-11) documents the order:
+
+1. source-frame dust on the afterglow;
+2. add the host galaxy term;
+3. Milky Way dust on the sum.
+
+That is `intrinsic`. The host term is a flux density before Galactic extinction and is never dimmed by
+the GRB's own dust. It is now the default (`host_flux_convention_origin = default_historical`).
+
+- Monochromatic likelihoods are identical to historical fits (tested).
+- On integrated rows, the host is dimmed by the response-averaged Milky Way transmission. The legacy
+  code skipped that step, which was the inconsistency in §7.
+- `observed` (host added after all attenuation) remains available.
+- **Remaining check (S2).** A host prior taken from published host photometry must be in the same
+  sense, i.e. corrected for Galactic extinction for `intrinsic`. Otherwise use `observed` for that event.
+
+### 8.3 MCMC outputs on rerun and resume
+
+Behaviour **before** this release (measured):
+
+- A fresh emcee run reset the HDF5.
+- An emcee `--resume` also reset it after burn-in (`sampler.reset()`). Earlier samples were therefore
+  lost from the file, and the stored chain was only the latest production segment.
+- A fresh parallel-tempering run overwrote `chain.npz` and `pt_resume_state.npz`.
+- A parallel-tempering `--resume` already combined old and new samples (measured 4 + 2 = 6 steps).
+
+**Safeguard.** Before anything is written, these files are copied to `previous_runs/<UTC>/`, with
+`PRESERVED.json` recording why (resume or new run):
+
+- `<event>_chain.h5`, `chain.npz` and `pt_resume_state.npz`;
+- `best_fit.json`, `run_provenance.json` and `initial_positions.npz`.
+
+Nothing is deleted. Tested: the archived HDF5 differs from the new one, and the archived `chain.npz`
+keeps its shape. The procedure is in quick-start §3.
+
+### 8.4 Plotting
+
+- Importing the plotting code no longer needs the network. It falls back to the bundled pivots, and
+  the cache-population command is in quick-start §2.
+- Each plot is isolated, so a failing plot prints `PLOT SKIPPED`. Plotting failures cannot affect the
+  chain, `best_fit.json` or the likelihood.
+- Measured: the VEGAS 090424 run produced all plots.
+- One pre-existing failure remains: the FireballModel corner plot (`KeyError 'theta_c'` in
+  `derive_jet_energy_posterior`), now skipped and reported.
+
+## 9. Numerical accuracy
+
+| Comparison (measured) | Result |
+|---|---|
+| Compressed 16 nodes vs dense full resolution, all bands of 090424, 111228A, 050922C, 140506A (smooth VEGAS spectra) | max relative error 2.5×10⁻⁶ |
+| 4, 6, 8 nodes (090424, 111228A) | ≤3.4×10⁻⁶ |
+| Undeclared kinked spectra, 16 nodes, real curves (`FORENSIC_VALIDATION_REPORT.md`) | **up to 0.764%**; 204 of 1,920 cases above 0.1% |
+| Models with `sharp = True` (FireballModel) | integrated at every node |
+
+The smooth-spectrum result is **not** a universal guarantee. It holds for the spectra tested. A new
+model with broken power laws must set `sharp = True`, or it can see errors of up to ~0.8%.
+
+## 10. GRB validation (measured, `reports/production/e2e_validation.json`)
+
+All evaluations are at existing initialisations (saved seed or campaign positions, or the prior's
+initial guess), **not at best fits**.
+
+Columns: ΔlnL(int) = integrated − monochromatic; ΔlnL(IGM) = Inoue − integrated, without IGM.
+Ratios are per-band model flux at the middle epoch. Every event passes the production preflight.
+
+| Event | z | Model | ΔlnL(int) | ΔlnL(IGM) | Notes |
+|---|---|---|---:|---:|---|
+| 090424 | 0.544 | VEGAS Dylan | +20.9 | +0.04 | UVOT + SDSS r, i (§7) |
+| 111228A | 0.714 | VEGAS Dylan | +4603 | +138 | ≈450 optical rows; uvw2 mono/integrated 0.86 |
+| 050922C | 2.198 | VEGAS Dylan | −33.7 | −0.10 | Rc/B/Ic through Bessell; Inoue transmits 0.994 of B |
+| 140506A | 0.889 | VEGAS Dylan | −151 | +2.8 | **uvw2 mono/integrated 0.055**: with strong UV dust the integrated band is dominated by its red wing. Inoue 0.946, Trotter 0.728 of uvw2 |
+| 220101A | 4.61 | FireballModel | +0.02 | −0.06 | Inoue transmits 0.36 of r, 0.62 of R; Trotter 0.50, 0.68 |
+| 220101A (HST file) | 4.61 | FireballModel | +0.02 | −0.06 | F775W, F125W through WFC3. lnL differs from the original file by <10⁻⁴, because the prior point is far from the late data |
+| 210905A | 6.318 | FireballModel | +0.16 | −1.31 | i transmits 0.04, Ic 0.06, z 0.45 (Inoue); NIR through 2MASS (photon) |
+| 250129A | 2.151 | FireballModel | +0.48 | −0.01 | migrated config. At the prior point (E(B−V) = 0.5) mono/integrated is 0.022 for uvot-u, 0.57 for R and 1.59 for I. Inoue 0.886 of uvot-u |
+| 160131A | 0.97 | FireballModel | +227 | −1.3 | g mono/integrated 0.88 |
+
+- **Compressed vs dense integral:** largest per-band relative difference 2.5×10⁻⁶ (111228A).
+Changes in integrated lnL relative to the previous JSON:
+
+- **2MASS photon correction:**
+  - 111228A +66.8 (many J/H/K rows; total lnL ≈ −1.2×10⁵ at this point);
+  - 140506A −0.14;
+  - 210905A +0.001.
+- **Host default** (§7, §8.2): 090424 +7.7. It has no J/H/K bands.
+- **Unchanged:** monochromatic values everywhere, and every event without J/H/K or host terms.
+
+All dust and hydrogen toggles gave finite likelihoods. Inoue–Trotter differences are model
+differences, not integration error.
+
+**250129A.**
+
+- **History.** The original config was last edited at `f5b1b94b` (2025-06-23) for
+  `FireballModel(E, p, eps_b, eps_e, z, dL, rho0, k, X)`. FireballModel was later re-parameterised
+  (`fe75dafa`, `9c5f8436`).
+- **Diagnosis.** This was a migration problem, not a missing capability. The parameters map one-to-one
+  with the same units and meaning: E→E52, rho0→n017 (number density at 10¹⁷ cm), X→hmf (hydrogen mass
+  fraction), dL→dL28.
+- **Check.** `check_250129A_migration.py` compares against the 2025 code. f_peak, ν_m and ν_c agree to
+  ≤7×10⁻⁵. ν_a differs by up to 52% below 5×10¹⁰ Hz near the ν_a ≈ ν_m crossing, from a later
+  self-absorption change; 250129A has no radio rows.
+- **Files.** The migrated file is `parameters_migrated_20261224.toml`; the original is unchanged.
+
+**220101A HST.**
+
+- Only the two HST points changed: F775W at 36.97 d and F125W at 37.04 d. They now use the WFC3 curves,
+  with CalGroup set to `i_offset` / `J_offset`, and their exact generic i/J duplicates are excluded.
+- The other 23 i/J rows are untouched.
+- At the prior point, the model flux through HST is +7.6% (F775W vs SDSS i) and +9.5% (F125W vs 2MASS J).
+- Fitting calibration offsets is optional (S3). See `HST_CORRECTION_20261224.md`.
+
+## 11. MCMC smoke tests (measured; workflow checks, not convergence)
+
+| Run | Result |
+|---|---|
+| 090424 Trotter config, emcee 68 walkers, `--production`, canonical + Inoue, with plots (3.13) | finished; console model identity; provenance records the unapplied smoothing; all plots produced |
+| 090424 `--resume` and rerun | earlier outputs archived in `previous_runs/` |
+| 220101A, parallel tempering 3×40 and emcee (3.12 and 3.13) | finished; checkpoint and resume OK |
+
+## 12. Performance (measured, one core)
+
+| Event | Mono | Integrated (16 nodes) | Selective | Dense |
 |---|---:|---:|---:|---:|
-| 090424 | 0.13 s | 0.47 s | 0.36 s | 5.7 s |
-| 111228A (≈450 optical rows) | 1.2 s | 4.4 s | 2.9 s | 45 s |
-| 140506A | 1.3 s | 6.1 s | 5.0 s | 53 s |
+| 090424 | 0.13 s | 0.45 s | 0.35 s | 5.6 s |
+| 111228A | 1.1 s | 5.6 s | 2.8 s | — |
 | FireballModel events | ≤0.03 s | ≤0.03 s | — | — |
 
-The previously reported 1.74 s / 0.48 s for 090424 came from a different machine and engine. The
-cost is dominated by VegasAfterglow point evaluations. No caches of parameter-dependent results were
-added.
+## 13. Tests (measured on the final tree)
 
-## 13. Regression test results (measured)
+TEST_TABLE_PLACEHOLDER
 
-| Suite | Result |
-|---|---|
-| `pytest test/` (standalone scripts excluded, as before) | 280 passed, 3 failed, 6 errors |
-| `RUN_TESTS.sh` | 27/27 files pass |
-| New `test_production_infrastructure.py` | 21 tests, included in the pytest count |
+**The `pytest` failures are pre-existing.** All 7 fail identically on `jonathan-mac-version` @ `534fa384`.
 
-- **The 3 failures are pre-existing:**
-  - `test_values::from_csv` needs network;
-  - `test_vdh_wind` and `test_absorption_frequency_amc` are old characteristic-model numerics outside
-    the fitting path, unchanged by this work.
-- **The 6 errors are environment:** missing `scienceplots` and other optional plotting packages, or
-  network.
-- `test_bessell_table2_primary_source` still reports 5 UNAVAILABLE, because it looks for SVO XML files.
-  The bundled Bessell files are verified equal to Table 2 in the new test instead.
+- Failures:
+  - `test_values::test_from_csv` (CSV column format);
+  - `test_vdh_wind` and `test_absorption_frequency_amc` (characteristic-model numerics outside the
+    fitting path).
+- Collection errors:
+  - `test_priors` imports a non-existent `PowerLawPrior`;
+  - `test_original_jetfit` needs `jetfit.core.defns`;
+  - `test_jetsimpy` needs `jetsimpy`;
+  - `test_spectral_flux` needs `scienceplots`.
+
+The previous report's "6 errors" counted network/plotting errors that the offline-safe plotting labels
+removed.
 
 ## 14. Known limitations
 
-- Canonical responses are approximations for unknown instruments.
-- SDSS and 2MASS tables are not checked against their primary sources offline.
-- Trotter IGM is a central relation without scatter. It is extrapolated below its calibrated absorber
-  redshift (z_abs ≈ 2), which covers every z < 2 event, and has a 2.2% step at z_abs = 0. This matters only
-  if Trotter is selected.
-- Lateral-spreading residual of 0.12–0.15%.
-- "DylanSpectrum" models on 2.0.8 evaluate the official spectrum. The requested smoothing is not
-  applied: measured ≤2.2% X-ray at z = 0.54, ≤12% early X-ray at z ≈ 6.
-- `cmb_cooling` is unavailable (≤0.03% effect measured; no config requests it).
-- Integrated likelihoods are 3–5× slower than monochromatic for large VEGAS datasets.
-- Validated on Linux only.
+- Canonical responses are approximations for unknown instruments. The full-table comparison with
+  IPAC/Doi is pending (spot checks pass).
+- Trotter IGM is a central relation without scatter. It is extrapolated below z_abs ≈ 2 and has a 2.2%
+  step at z_abs = 0.
+- Lateral spreading shows a 0.12–0.15% grouping residual; no production config uses spreading.
+- "DylanSpectrum" models evaluate the official spectrum. The unapplied smoothing affects X-ray by ≤2.2%
+  at z = 0.54 and by ≤12% in early X-ray at z ≈ 6. `cmb_cooling` is unavailable (≤0.03%).
+- Undeclared kinked spectra: up to 0.76% (§9).
+- An emcee resume keeps only the latest segment in the HDF5. Earlier segments are archived, not merged.
+- The FireballModel corner plot fails (pre-existing; isolated).
+- Verified on Linux only.
 
-## 15. Decisions
+## 15. Remaining decisions, clarifications and external requirements
 
-Summarized in the handoff. Each lists the question, recommendation and consequences, and whether it
-blocks release.
+**Scientific clarifications:**
+
+- **S1 — Spectral normalisation.** Which convention is intended for VEGAS fits: the official smoothed
+  peak, or the sharp-asymptote/AMPy one? Raise with the developers using the comparison document. Until
+  then, 2.0.8 fits are not comparable with fork-based results.
+- **S2 — Host priors.** Where a host prior comes from published photometry, confirm it is
+  Galactic-extinction-corrected (`intrinsic`, the default) or set `observed` for that event. This is a
+  data-level check, not a code decision.
+- **S3 — 220101A.** Adopt the corrected file? Fit the HST calibration offsets (σ 0.03 / 0.04)?
+
+**External requirements:**
+
+- **E1 — Data provenance, per event.** Confirm AB conversion and Milky Way de-reddening status.
+- **E2 — Historical fits.** Provide the Lyra fits (`reports/production/LYRA_FILES_NEEDED.md`).
+- **E3 — Official tables.** Supply the IPAC 2MASS tables and Doi Table 4 for the full comparison.
+- **E4 — Other platforms.** Run `verify_production.py` once on Windows and macOS arm64.
+- **E5 — Push.** Push the branch (needs GitHub credentials).
+
+**Already decided (no action):** D1–D7 (§4). Trotter scatter is deferred until after the first production
+fits.
 
 ## 16. Release instructions
 
-`BOOTCAMP_QUICKSTART.md`.
-
-1. Push the branch: commands are in the handoff.
-2. Install `requirements-production.txt` on Python 3.11–3.13.
-3. Run the verification commands in quick-start §2.
+1. Push the branch (commands are in the handoff).
+2. Install `requirements-production.txt` on Python 3.12 or 3.13.
+3. Run `python scripts/production/verify_production.py`. It must report 30/30.
 4. Run fits with `--bandpass-integration verified --generic-filter-policy canonical
-   --igm-absorption-model <choice> --production`.
+   --igm-absorption-model inoue2014 --production` (quick-start §3).
