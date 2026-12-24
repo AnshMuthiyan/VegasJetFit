@@ -275,6 +275,8 @@ def log(ampy, out_dir, *, burn_length, run_length):
 
     out_params['photometry']['generic_filter_policy'] = getattr(
         models, 'generic_filter_policy', 'unrecorded')
+    out_params['photometry']['host_flux_convention'] = getattr(
+        models, 'host_flux_convention', 'unrecorded')
     out_params['photometry']['filter_overrides'] = dict(
         getattr(models, 'filter_overrides', {}) or {})
     out_params['provenance'] = runtime_provenance()

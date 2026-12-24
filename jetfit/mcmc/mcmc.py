@@ -1272,6 +1272,7 @@ class MCMCModels:
         source_extinction_model=None,
         igm_absorption_model=None, host_hi_absorption_model=None,
         generic_filter_policy=None, filter_overrides=None,
+        host_flux_convention=None,
     ):
         # Afterglow
         self.afg_model = afg_model
@@ -1414,6 +1415,12 @@ class MCMCModels:
             if generic_filter_policy is None else generic_filter_policy
         )
         self.filter_overrides = dict(filter_overrides or {})
+        self.host_flux_convention = str(
+            os.environ.get('JETFIT_HOST_FLUX_CONVENTION', '')
+            if host_flux_convention is None else host_flux_convention
+        ).strip().lower() or 'unspecified'
+        if self.host_flux_convention not in ('unspecified', 'intrinsic', 'observed'):
+            raise ValueError("host_flux_convention must be 'intrinsic', 'observed' or unset")
         arrays = getattr(obs, 'as_arrays', None)
         bands_all = np.asarray(getattr(arrays, 'bands', np.array([], dtype=str)))
         spectral = np.asarray(
@@ -1932,16 +1939,44 @@ class MCMCModels:
                 nhi_host_cm2=absorption.get('nhi_host'),
             )
 
-        # Apply host galaxy correction
-        if params.get('host') is not None and self.obs.hosts is not None:
-            for name, corr in params.get('host').items():
-                modeled[self.obs.hosts[name]] += corr
+        # Additive host-galaxy terms. Their meaning must be stated
+        # (``host_flux_convention``, 2026-12-23):
+        #   'intrinsic' -- host light is attenuated by the Milky Way like the
+        #                  afterglow: monochromatic rows by MW at the row
+        #                  wavelength, integrated rows by the response-averaged
+        #                  MW transmission (host taken flat in F_nu across the band);
+        #   'observed'  -- the host term is an observed flux density, added
+        #                  after every attenuation in both paths;
+        #   'unspecified' (default, legacy) -- historical behaviour: MW applied
+        #                  to host on monochromatic rows only. Production
+        #                  preflight refuses this when host terms are fitted.
+        hosts = params.get('host') if self.obs.hosts is not None else None
+        convention = self.host_flux_convention
+        if hosts and convention != 'observed':
+            for name, corr in hosts.items():
+                rows = np.asarray(self.obs.hosts[name], dtype=bool)
+                add = np.full(rows.sum(), float(corr))
+                if convention == 'intrinsic' and ebv_mw is not None:
+                    integrated_rows = skip_mask[rows]
+                    if np.any(integrated_rows):
+                        bands = np.asarray(self.obs.as_arrays.bands)[rows]
+                        for band in np.unique(bands[integrated_rows]):
+                            response = self.band_response(band)
+                            nodes, weights = response.quadrature(None)
+                            mw = self._node_milky_way_attenuation(1.0e4 / nodes, params)
+                            sel = integrated_rows & (bands == band)
+                            add[sel] *= float(np.sum(weights * mw))
+                modeled[np.flatnonzero(rows)] += add
 
         # Apply Milky Way extinction
         if ebv_mw is not None:
             p = {'init': {'Rv': ext.get('rv_milky_way') or 3.1}, 'eval': {'Ebv': ebv_mw}}
             pc = self._subset_precomputed_extinction(self.ext_mw_pc, all_pos, pos)
             modeled[pos] *= self._model_extinction(p, wn, pc)
+
+        if hosts and convention == 'observed':
+            for name, corr in hosts.items():
+                modeled[np.asarray(self.obs.hosts[name], dtype=bool)] += corr
 
         # return corrected flux.
         return modeled

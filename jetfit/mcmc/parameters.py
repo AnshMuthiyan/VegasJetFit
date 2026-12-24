@@ -331,6 +331,7 @@ class Parameters:
         configured_host_hi_model = d.pop('host_hi_absorption_model', None)
         # Response assignment for generic filter labels (jetfit.core.bandpass).
         configured_filter_policy = d.pop('generic_filter_policy', None)
+        configured_host_convention = d.pop('host_flux_convention', None)
         configured_filter_overrides = d.pop('filter_overrides', None) or {}
         if not isinstance(configured_filter_overrides, dict):
             raise ValueError("[filter_overrides] must be a table: label = 'response-name'")
@@ -380,6 +381,7 @@ class Parameters:
             ),
         )
         instance.generic_filter_policy = configured_filter_policy
+        instance.host_flux_convention = configured_host_convention
         instance.filter_overrides = {str(k): str(v) for k, v in configured_filter_overrides.items()}
         return instance
 

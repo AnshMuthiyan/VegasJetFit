@@ -96,7 +96,7 @@ class Ampy:
         bandpass_integration=None, bandpass_nodes=None,
         source_extinction_model=None,
         igm_absorption_model=None, host_hi_absorption_model=None,
-        generic_filter_policy=None, filter_overrides=None,
+        generic_filter_policy=None, filter_overrides=None, host_flux_convention=None,
     ):
 
         if isinstance(obs, (str, Path)):
@@ -142,6 +142,10 @@ class Ampy:
             generic_filter_policy=(
                 generic_filter_policy if generic_filter_policy is not None
                 else getattr(params, 'generic_filter_policy', None)
+            ),
+            host_flux_convention=(
+                host_flux_convention if host_flux_convention is not None
+                else getattr(params, 'host_flux_convention', None)
             ),
             filter_overrides={
                 **(getattr(params, 'filter_overrides', None) or {}),
