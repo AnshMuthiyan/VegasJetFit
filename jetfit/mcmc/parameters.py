@@ -329,6 +329,11 @@ class Parameters:
         configured_source_model = d.pop('source_extinction_model', None)
         configured_igm_model = d.pop('igm_absorption_model', None)
         configured_host_hi_model = d.pop('host_hi_absorption_model', None)
+        # Response assignment for generic filter labels (jetfit.core.bandpass).
+        configured_filter_policy = d.pop('generic_filter_policy', None)
+        configured_filter_overrides = d.pop('filter_overrides', None) or {}
+        if not isinstance(configured_filter_overrides, dict):
+            raise ValueError("[filter_overrides] must be a table: label = 'response-name'")
 
         params = []
         for cat, vals in d.items():
@@ -358,7 +363,7 @@ class Parameters:
             else:
                 source_model_origin = 'default'
 
-        return cls(
+        instance = cls(
             np.asarray(params, dtype=object),
             model,
             source_extinction_model=configured_source_model,
@@ -374,6 +379,9 @@ class Parameters:
                 else 'legacy_default_off'
             ),
         )
+        instance.generic_filter_policy = configured_filter_policy
+        instance.filter_overrides = {str(k): str(v) for k, v in configured_filter_overrides.items()}
+        return instance
 
     def set_source_extinction_model(self, value, origin='override'):
         """Apply and validate an explicit source-frame extinction-model override."""

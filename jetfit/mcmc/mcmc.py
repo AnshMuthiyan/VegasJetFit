@@ -14,6 +14,8 @@ from jetfit.core.bandpass import (
     C_ANGSTROM_PER_SECOND,
     X_INTEGRATION_THRESHOLD_INV_MICRON,
     get_bandpass,
+    normalize_generic_filter_policy,
+    resolve_response,
     quantile_nodes,
     refine_photon_cells,
     requires_bandpass_integration,
@@ -1269,6 +1271,7 @@ class MCMCModels:
         bandpass_selective=None, bandpass_x_threshold=None,
         source_extinction_model=None,
         igm_absorption_model=None, host_hi_absorption_model=None,
+        generic_filter_policy=None, filter_overrides=None,
     ):
         # Afterglow
         self.afg_model = afg_model
@@ -1342,6 +1345,17 @@ class MCMCModels:
             'JETFIT_BANDPASS_REFINE', '1'
         ).strip().lower() in ('1', 'true', 'yes', 'on')
         self.bandpass_refine_tolerance = 0.1
+        # Evaluate all bands' quadrature samples in one afterglow call
+        # (JETFIT_BANDPASS_BATCH=0 restores one call per band).
+        self.bandpass_batch = os.environ.get(
+            'JETFIT_BANDPASS_BATCH', '0'
+        ).strip().lower() in ('1', 'true', 'yes', 'on')
+        # Use the engine's outer-product evaluator (t x nu) for band samples
+        # when the afterglow model provides one (JETFIT_BANDPASS_ENGINE_GRID=0
+        # falls back to paired (t, nu) requests; results are identical).
+        self.bandpass_engine_grid = os.environ.get(
+            'JETFIT_BANDPASS_ENGINE_GRID', '1'
+        ).strip().lower() not in ('0', 'false', 'no', 'off')
         self.bandpass_refine_subdivisions = int(
             os.environ.get('JETFIT_BANDPASS_REFINE_SUBDIVISIONS', '8')
         )
@@ -1392,19 +1406,49 @@ class MCMCModels:
         # A response whose detector convention is unknown cannot be
         # integrated without inventing a measure; fail now with the reason
         # rather than turning every likelihood call into NaN later.
-        if self.bandpass_enabled:
-            spectral = np.asarray(
-                getattr(obs.as_arrays, 'sflux_loc', np.ones(obs.length, bool)),
-                dtype=bool,
+        # Which response each spectral label uses (2026-12-23). Generic labels
+        # follow an explicit, recorded policy (jetfit.core.bandpass); the
+        # catalogue frequency guards against a label naming a different band.
+        self.generic_filter_policy = normalize_generic_filter_policy(
+            os.environ.get('JETFIT_GENERIC_FILTER_POLICY', '')
+            if generic_filter_policy is None else generic_filter_policy
+        )
+        self.filter_overrides = dict(filter_overrides or {})
+        spectral = np.asarray(
+            getattr(obs.as_arrays, 'sflux_loc', np.ones(obs.length, bool)),
+            dtype=bool,
+        )
+        bands_all = np.asarray(obs.as_arrays.bands)
+        freqs_all = np.asarray(getattr(obs.as_arrays, 'frequencies',
+                                       np.full(obs.length, np.nan)), dtype=float)
+        self.band_resolution = {}
+        for band in np.unique(bands_all[spectral]):
+            rows = spectral & (bands_all == band)
+            values, counts = np.unique(freqs_all[rows], return_counts=True)
+            nominal = float(values[np.argmax(counts)]) if values.size else None
+            self.band_resolution[str(band)] = resolve_response(
+                str(band), nominal, self.generic_filter_policy, self.filter_overrides
             )
-            for band in np.unique(np.asarray(obs.as_arrays.bands)[spectral]):
-                response = get_bandpass(str(band))
+        # A response whose convention is unknown cannot be integrated without
+        # inventing a measure; fail now with the reason rather than turning
+        # every likelihood call into NaN later.
+        if self.bandpass_enabled:
+            for band, (response, _info) in self.band_resolution.items():
                 if response is not None and response.response_convention == 'unknown':
                     raise ValueError(
                         f'Band {band!r}: response convention unknown '
                         f'({response.convention_basis}); state it before '
                         'enabling bandpass integration.'
                     )
+
+    def band_response(self, band):
+        """The response assigned to a data label (``None``: monochromatic)."""
+        entry = self.band_resolution.get(str(band))
+        if entry is None:
+            entry = resolve_response(str(band), None, self.generic_filter_policy,
+                                     self.filter_overrides)
+            self.band_resolution[str(band)] = entry
+        return entry[0]
 
     def model(self, params):
         """
@@ -1476,9 +1520,10 @@ class MCMCModels:
         bands = self.obs.as_arrays.bands
         times = self.obs.as_arrays.times
         z = float((params.get('model') or {}).get('z') or 0.0)
+        plans = []
 
         for band in np.unique(bands[spectral]):
-            response = get_bandpass(str(band))
+            response = self.band_response(band)
             if response is None:
                 continue
             if self.bandpass_selective and not requires_bandpass_integration(
@@ -1487,10 +1532,30 @@ class MCMCModels:
                 continue
             rows = spectral & (bands == band)
             indices = np.flatnonzero(rows)
-            modeled[indices] = self.integrate_spectral_bandpass(
-                afterglow, str(band), times[indices], params
-            )
+            if not self.bandpass_batch:
+                modeled[indices] = self.integrate_spectral_bandpass(
+                    afterglow, str(band), times[indices], params
+                )
+            else:
+                plans.append((indices, self._band_plan(
+                    afterglow, str(band), times[indices], params)))
             integrated[indices] = True
+        if plans:
+            # One afterglow evaluation for every band's samples (ascending
+            # time, as VegasAfterglow requires), then split back per band.
+            eval_t = np.concatenate([plan['eval_times'] for _, plan in plans])
+            eval_nu = np.concatenate([plan['eval_frequencies'] for _, plan in plans])
+            order = np.lexsort((eval_nu, eval_t))
+            sampled_sorted = np.asarray(
+                afterglow.spectral_flux(eval_t[order], eval_nu[order]), dtype=float
+            )
+            sampled = np.empty_like(sampled_sorted)
+            sampled[order] = sampled_sorted
+            offset = 0
+            for indices, plan in plans:
+                n = plan['eval_times'].size
+                modeled[indices] = self._finish_band(plan, sampled[offset:offset + n])
+                offset += n
         return modeled, integrated
 
     def bandpass_treatment(self, z):
@@ -1507,19 +1572,27 @@ class MCMCModels:
         report = {}
         for band in np.unique(bands[spectral]):
             band = str(band)
-            source = response_source(band)
+            response, info = self.band_resolution.get(band) or (None, {})
+            kind = info.get('kind', 'monochromatic')
             entry = {
-                'response_source': source['kind'],
-                'response_file': source.get('file'),
-                'response_convention': source.get('response_convention'),
+                'response_source': {'instrument': 'instrument', 'override': 'override',
+                                    'canonical_approximation': 'canonical_system'}.get(
+                                        kind, 'monochromatic'),
+                'response_assignment': kind,
+                'response_name': info.get('response'),
+                'response_file': info.get('file'),
+                'response_convention': info.get('response_convention'),
+                'generic_filter_policy': self.generic_filter_policy,
             }
+            if info.get('problem'):
+                entry['assignment_problem'] = info['problem']
             if not self.bandpass_enabled:
                 entry.update(treatment='monochromatic',
                              reason='bandpass integration disabled')
-            elif source['kind'] == 'monochromatic':
-                entry.update(treatment='monochromatic', reason=source['reason'])
+            elif response is None:
+                entry.update(treatment='monochromatic', reason=info.get('reason', ''))
             elif self.bandpass_selective and not requires_bandpass_integration(
-                get_bandpass(band), float(z or 0.0),
+                response, float(z or 0.0),
                 x_threshold=self.bandpass_x_threshold,
             ):
                 entry.update(
@@ -1528,7 +1601,7 @@ class MCMCModels:
                            f'x={self.bandpass_x_threshold:g} um^-1 at z={float(z or 0.0):g}',
                 )
             else:
-                entry.update(treatment='integrated', reason='verified response')
+                entry.update(treatment='integrated', reason=info.get('reason', 'verified response'))
             report[band] = entry
         return report
 
@@ -1559,7 +1632,32 @@ class MCMCModels:
         response, T dlambda/lambda^2 for an energy-counting one, normalized
         -- so <F_nu> is the AB-equivalent mean the detector would report.
         """
-        response = get_bandpass(str(band))
+        plan = self._band_plan(afterglow, band, times, params)
+        grid = getattr(afterglow, 'spectral_flux_grid', None)
+        if grid is not None and self.bandpass_engine_grid:
+            # Same samples, outer-product evaluation (one pass per time).
+            sampled = np.asarray(grid(
+                plan['times'], C_ANGSTROM_PER_SECOND / plan['sample_wavelength']
+            ), dtype=float).reshape(-1)
+        else:
+            sampled = np.asarray(
+                afterglow.spectral_flux(plan['eval_times'], plan['eval_frequencies']),
+                dtype=float,
+            )
+        return self._finish_band(plan, sampled)
+
+    def _band_plan(self, afterglow, band, times, params):
+        """Quadrature, attenuation and the (t, nu) samples one band needs.
+
+        Split from :meth:`integrate_spectral_bandpass` (2026-12-23) so that
+        :meth:`model_bandpasses` can evaluate the samples of every band in ONE
+        afterglow call. VegasAfterglow solves the blast-wave dynamics once per
+        call, so per-band calls repeated that solve for every filter; with the
+        2.0.8 time-grid fix the result no longer depends on how requests are
+        grouped (verified to <= 2.6e-4 per band; see
+        reports/vegas208_verification).
+        """
+        response = self.band_response(band)
         if response is None:
             raise ValueError(f'No verified response curve for {band!r}.')
 
@@ -1601,13 +1699,24 @@ class MCMCModels:
                 wavelength[:1], compressed_wavelength, wavelength[-1:]
             )))
         frequencies = C_ANGSTROM_PER_SECOND / sample_wavelength
+        return {
+            'band': band, 'times': times, 'wavelength': wavelength,
+            'weights': weights, 'attenuation': attenuation,
+            'sample_wavelength': sample_wavelength,
+            'full_resolution': full_resolution,
+            'eval_times': np.repeat(times, sample_wavelength.size),
+            'eval_frequencies': np.tile(frequencies, times.size),
+        }
 
-        eval_times = np.repeat(times, sample_wavelength.size)
-        eval_frequencies = np.tile(frequencies, times.size)
-        sampled_intrinsic = np.asarray(
-            afterglow.spectral_flux(eval_times, eval_frequencies), dtype=float
-        ).reshape(times.size, sample_wavelength.size)
-        if full_resolution:
+    def _finish_band(self, plan, sampled):
+        """Interpolate the sampled intrinsic spectrum and form the band sum."""
+        times = plan['times']
+        sample_wavelength = plan['sample_wavelength']
+        wavelength = plan['wavelength']
+        sampled_intrinsic = np.asarray(sampled, dtype=float).reshape(
+            times.size, sample_wavelength.size
+        )
+        if plan['full_resolution']:
             intrinsic = sampled_intrinsic
         else:
             if np.any(sampled_intrinsic <= 0.0):
@@ -1625,7 +1734,8 @@ class MCMCModels:
                 ]))
 
         return np.sum(
-            intrinsic * attenuation[np.newaxis, :] * weights[np.newaxis, :],
+            intrinsic * plan['attenuation'][np.newaxis, :]
+            * plan['weights'][np.newaxis, :],
             axis=1,
         )
 

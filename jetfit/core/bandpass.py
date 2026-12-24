@@ -211,6 +211,34 @@ class Bandpass:
         return cls(canonical_name, wavelength, response, path,
                    response_convention=convention, convention_basis=basis)
 
+    @classmethod
+    def from_ecsv(cls, path: str | Path, canonical_name: str, response_convention: str,
+                  convention_basis: str):
+        """Load a peak-normalized ``wavelength response`` ECSV table (speclite format).
+
+        These files carry no machine-readable detector tag, so the convention
+        and its literature basis must be stated by the caller (the registry
+        below does so for every bundled file; see
+        ``resources/filters/CANONICAL_RESPONSES.md``). Values are kept exactly
+        as published; wavelengths are in Angstrom.
+        """
+        from astropy.table import Table
+
+        if response_convention not in ("photon", "energy"):
+            raise ValueError("from_ecsv needs an explicit 'photon' or 'energy' convention.")
+        path = Path(path)
+        table = Table.read(path, format="ascii.ecsv")
+        if not {"wavelength", "response"}.issubset(table.colnames):
+            raise ValueError(f"{path} is missing 'wavelength'/'response' columns")
+        unit = getattr(table["wavelength"], "unit", None)
+        if unit is not None and str(unit) not in ("Angstrom", "AA", ""):
+            raise ValueError(f"{path}: wavelength unit {unit} is not Angstrom")
+        wavelength = np.asarray(table["wavelength"], dtype=float)
+        response = np.asarray(table["response"], dtype=float)
+        return cls(canonical_name, wavelength, response, path,
+                   response_convention=response_convention,
+                   convention_basis=convention_basis)
+
     @property
     def frequency_hz(self):
         return C_ANGSTROM_PER_SECOND / self.wavelength_angstrom
@@ -532,29 +560,34 @@ _HST_FILES = {
 _SDSS_RESOURCE_DIR = _FILTER_RESOURCE_DIR / "sdss"
 _BESSELL_RESOURCE_DIR = _FILTER_RESOURCE_DIR / "bessell"
 
-_SDSS_FILES = {
-    "sdss-u": "SLOAN_SDSS.u.xml",
-    "sdss-g": "SLOAN_SDSS.g.xml",
-    "sdss-r": "SLOAN_SDSS.r.xml",
-    "sdss-i": "SLOAN_SDSS.i.xml",
-    "sdss-z": "SLOAN_SDSS.z.xml",
+_TWOMASS_RESOURCE_DIR = _FILTER_RESOURCE_DIR / "twomass"
+
+# Canonical standard-system curves (2026-12-23). Bundled from speclite 1.0.0,
+# bytes unchanged; sources, conventions, atmosphere and checksums are in
+# resources/filters/CANONICAL_RESPONSES.md. An SVO VOTable dropped in under
+# the listed SVO name takes precedence and is cross-checked against the
+# convention given here.
+_CANONICAL_BASIS_SDSS = ("Doi et al. 2010 Table 4 (QE x throughput, airmass 1.3): "
+                         "photon-counting")
+_CANONICAL_BASIS_BESSELL = ("Bessell 1990 Table 2; energy measure per Bessell & Murphy "
+                            "2012 Eq. A9, Maiz Apellaniz 2014 Sec. 2, SVO DetectorType=0")
+_CANONICAL_BASIS_2MASS = ("Cohen et al. 2003 RSRs, already lambda-weighted per Maiz "
+                          "Apellaniz 2014 Sec. 2 -> energy measure")
+# name: (directory, ecsv file, SVO file, convention, basis)
+_CANONICAL_FILES = {
+    **{f"sdss-{b}": (_SDSS_RESOURCE_DIR, f"sdss2010-{b}.ecsv", f"SLOAN_SDSS.{b}.xml",
+                     "photon", _CANONICAL_BASIS_SDSS) for b in "ugriz"},
+    **{f"bessell-{b.lower()}": (_BESSELL_RESOURCE_DIR, f"bessell-{b}.ecsv",
+                                f"Generic_Bessell.{b}.xml", "energy", _CANONICAL_BASIS_BESSELL)
+       for b in "UBVRI"},
+    **{f"2mass-{b.lower()}": (_TWOMASS_RESOURCE_DIR, f"twomass-{b}.ecsv",
+                              f"2MASS_2MASS.{b}.xml", "energy", _CANONICAL_BASIS_2MASS)
+       for b in ("J", "H", "Ks")},
 }
-# Bessell (1990) UBVRI, served by SVO FPS as Generic/Bessell.<band> (tagged
-# DetectorType=0, energy counter) -- loaded with response_convention="energy",
-# which from_svo_votable cross-checks against that tag, and integrated with
-# the energy-counter measure T/lambda^2 (see the module docstring and
-# jetfit/core/bessell_convention.py for why that is the right measure). Note: SVO's
-# Bessell.U is Bessell's "UX", which INCLUDES atmospheric extinction (1.0
-# air mass at 2.5 km); Bessell (1990, Sec. 9) says UX and BX are for (U-B)
-# colors and B, V, R, I for other colors and magnitudes. See
-# RESPONSE_CURVE_PROVENANCE.md before using bessell-u.
-_BESSELL_FILES = {
-    "bessell-u": "Generic_Bessell.U.xml",
-    "bessell-b": "Generic_Bessell.B.xml",
-    "bessell-v": "Generic_Bessell.V.xml",
-    "bessell-r": "Generic_Bessell.R.xml",
-    "bessell-i": "Generic_Bessell.I.xml",
-}
+# Backwards-compatible views used by older tests/scripts.
+_SDSS_FILES = {k: v[1] for k, v in _CANONICAL_FILES.items() if k.startswith("sdss-")}
+_BESSELL_FILES = {k: v[1] for k, v in _CANONICAL_FILES.items() if k.startswith("bessell-")}
+_TWOMASS_FILES = {k: v[1] for k, v in _CANONICAL_FILES.items() if k.startswith("2mass-")}
 # Swift/UVOT White: listed in the HEASARC Swift/UVOTA CALDB index
 # (cif_swift_uvota_20170130) as swuwh_20041120v104.arf, "WHITE FILTER SPECTRAL
 # RESPONSE" -- the same 20041120/v104 family as the bundled V, B and U files.
@@ -567,13 +600,8 @@ _UVOT_WHITE_FILES = {
     "uvot-white": "swuwh_20041120v104.arf",
 }
 
-_ALIASES.update({
-    "sdss-u": "sdss-u", "sdss-g": "sdss-g", "sdss-r": "sdss-r",
-    "sdss-i": "sdss-i", "sdss-z": "sdss-z",
-    "bessell-u": "bessell-u", "bessell-b": "bessell-b", "bessell-v": "bessell-v",
-    "bessell-r": "bessell-r", "bessell-i": "bessell-i",
-    "uvot-white": "uvot-white",
-})
+_ALIASES.update({name: name for name in _CANONICAL_FILES})
+_ALIASES.update({"uvot-white": "uvot-white", "2mass-k": "2mass-ks"})
 
 
 @lru_cache(maxsize=None)
@@ -601,18 +629,14 @@ def get_bandpass(name: str) -> Bandpass | None:
         return Bandpass.from_svo_votable(
             _HST_RESOURCE_DIR / _HST_FILES[canonical], canonical
         )
-    if canonical in _SDSS_FILES:
-        # Convention follows the file's SVO DetectorType tag (not yet
-        # confirmed for SDSS: no SDSS file has been available to inspect). An
-        # untagged file loads as "unknown" and refuses to integrate.
-        path = _SDSS_RESOURCE_DIR / _SDSS_FILES[canonical]
-        return Bandpass.from_svo_votable(path, canonical) if path.exists() else None
-    if canonical in _BESSELL_FILES:
-        path = _BESSELL_RESOURCE_DIR / _BESSELL_FILES[canonical]
-        return (
-            Bandpass.from_svo_votable(path, canonical, response_convention="energy")
-            if path.exists() else None
-        )
+    if canonical in _CANONICAL_FILES:
+        directory, ecsv, svo, convention, basis = _CANONICAL_FILES[canonical]
+        if (directory / svo).exists():
+            return Bandpass.from_svo_votable(directory / svo, canonical,
+                                             response_convention=convention)
+        path = directory / ecsv
+        return (Bandpass.from_ecsv(path, canonical, convention, basis)
+                if path.exists() else None)
     if canonical in _UVOT_WHITE_FILES:
         path = _UVOT_RESOURCE_DIR / _UVOT_WHITE_FILES[canonical]
         return Bandpass.from_ogip_arf(path, canonical) if path.exists() else None
@@ -653,9 +677,16 @@ def response_source(name: str) -> dict:
         (_UVOT_FILES, _UVOT_RESOURCE_DIR, "instrument"),
         (_HST_FILES, _HST_RESOURCE_DIR, "instrument"),
         (_UVOT_WHITE_FILES, _UVOT_RESOURCE_DIR, "instrument"),
-        (_SDSS_FILES, _SDSS_RESOURCE_DIR, "canonical_system"),
-        (_BESSELL_FILES, _BESSELL_RESOURCE_DIR, "canonical_system"),
     )
+    if canonical in _CANONICAL_FILES:
+        band = get_bandpass(canonical)
+        if band is None:
+            return {"kind": "monochromatic", "canonical_name": canonical,
+                    "reason": f"registered response file {_CANONICAL_FILES[canonical][1]} is absent"}
+        return {"kind": "canonical_system", "canonical_name": canonical,
+                "file": band.source_file.name,
+                "response_convention": band.response_convention,
+                "convention_basis": band.convention_basis}
     for files, directory, kind in families:
         if canonical in files:
             path = directory / files[canonical]
@@ -675,3 +706,114 @@ def response_source(name: str) -> dict:
 def available_bandpasses():
     """Return the filter labels recognized in campaign observation files."""
     return ('F125W', 'F775W', 'uvm2', 'uvot-b', 'uvot-u', 'uvot-v', 'uvw1', 'uvw2')
+
+
+# ---------------------------------------------------------------------------
+# Generic-label policy (2026-12-23)
+# ---------------------------------------------------------------------------
+# Observation files use generic labels (g, r, R, Ic, J, ...) whose observing
+# instrument is not recorded. Under integration a label must name an actual
+# response, so the choice is an explicit, recorded policy:
+#
+#   "none"      -- historical behaviour: generic labels stay monochromatic at
+#                  their catalogue frequency (intentional legacy runs).
+#   "canonical" -- the team's canonical standard-system set (2026-09-22 sync,
+#                  Dan): SDSS 2.5 m for lower-case ugriz, the Bessell (1990)
+#                  realization of Johnson-Cousins for upper-case BVRI (R = Rc,
+#                  I = Ic), and 2MASS (Cohen et al. 2003) for J/H/K(s).
+#                  Every such row is reported as a canonical APPROXIMATION.
+#
+# Labels are case-sensitive here ('r' is SDSS r, 'R' is Cousins R). Upper-case
+# 'U' is deliberately unmapped: Bessell's only U passband (UX) includes
+# atmospheric extinction and is meant for U-B colours (Bessell 1990 Sec. 9).
+# ``filter_overrides`` (label -> registered response name) take precedence,
+# e.g. {"i": "hst-wfc3-uvis2-f775w"} for rows known to be HST photometry.
+GENERIC_FILTER_POLICIES = ("none", "canonical")
+
+CANONICAL_GENERIC_MAP = {
+    "u": "sdss-u", "g": "sdss-g", "r": "sdss-r", "i": "sdss-i", "z": "sdss-z",
+    "B": "bessell-b", "V": "bessell-v", "R": "bessell-r", "Rc": "bessell-r",
+    "I": "bessell-i", "Ic": "bessell-i",
+    "J": "2mass-j", "H": "2mass-h", "K": "2mass-ks", "Ks": "2mass-ks",
+}
+
+# A label whose catalogue frequency is further than this factor from the
+# assigned response's pivot is not the band the policy assumes (e.g. radio
+# 'K' = 22 GHz, 'W' = 97 GHz); it is never silently integrated.
+LABEL_FREQUENCY_TOLERANCE = 1.25
+RADIO_FREQUENCY_LIMIT_HZ = 1.0e13
+
+
+def normalize_generic_filter_policy(value) -> str:
+    policy = "none" if value is None or str(value).strip() == "" else str(value).strip().lower()
+    if policy not in GENERIC_FILTER_POLICIES:
+        raise ValueError(f"generic_filter_policy must be one of {GENERIC_FILTER_POLICIES}, "
+                         f"not {value!r}")
+    return policy
+
+
+def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=None):
+    """Decide which response (if any) a data label uses, and say why.
+
+    Returns ``(bandpass_or_None, info)`` where ``info`` has
+    ``kind`` in {"instrument", "canonical_approximation", "override",
+    "monochromatic"}, ``response`` (registered name or None), ``reason`` and,
+    for responses, ``response_convention``/``convention_basis``/``file``.
+    ``info["problem"]`` is set when the assignment is suspect (frequency far
+    from the response pivot, unknown override): preflight turns that into an
+    error for production runs. Never invents a response.
+    """
+    policy = normalize_generic_filter_policy(policy)
+    overrides = dict(overrides or {})
+    label = str(label).strip()
+    nu = None if nominal_frequency_hz is None else float(nominal_frequency_hz)
+
+    def describe(band, kind, reason):
+        info = {"kind": kind, "response": band.canonical_name, "reason": reason,
+                "file": band.source_file.name,
+                "response_convention": band.response_convention,
+                "convention_basis": band.convention_basis,
+                "pivot_wavelength_angstrom": band.pivot_wavelength_angstrom}
+        if nu is not None and band.response_convention != "unknown":
+            nu_pivot = C_ANGSTROM_PER_SECOND / band.pivot_wavelength_angstrom
+            ratio = max(nu, nu_pivot) / min(nu, nu_pivot)
+            info["catalogue_to_pivot_frequency_ratio"] = nu / nu_pivot
+            if ratio > LABEL_FREQUENCY_TOLERANCE:
+                info["problem"] = (f"catalogue frequency {nu:.3e} Hz is a factor {ratio:.2f} "
+                                   f"from the {band.canonical_name} pivot {nu_pivot:.3e} Hz")
+        return band, info
+
+    if label in overrides:
+        target = str(overrides[label]).strip()
+        band = get_bandpass(target)
+        if band is None:
+            return None, {"kind": "monochromatic", "response": None,
+                          "reason": f"override names unknown response {target!r}",
+                          "problem": f"filter_overrides[{label!r}] = {target!r} is not a "
+                                     "registered response with a file present"}
+        return describe(band, "override", f"filter_overrides[{label!r}]")
+
+    band = get_bandpass(label)
+    if band is not None:
+        source = response_source(label)["kind"]
+        kind = "instrument" if source == "instrument" else "canonical_approximation"
+        return describe(band, kind, "label names a registered response")
+
+    if nu is not None and nu < RADIO_FREQUENCY_LIMIT_HZ:
+        return None, {"kind": "monochromatic", "response": None,
+                      "reason": "radio/sub-mm channel (catalogue frequency < 1e13 Hz)"}
+
+    if policy == "canonical" and label in CANONICAL_GENERIC_MAP:
+        band = get_bandpass(CANONICAL_GENERIC_MAP[label])
+        if band is not None:
+            return describe(band, "canonical_approximation",
+                            f"generic_filter_policy='canonical': {label!r} -> "
+                            f"{CANONICAL_GENERIC_MAP[label]}")
+
+    reason = ("generic label; generic_filter_policy='none' keeps the catalogue frequency"
+              if label in CANONICAL_GENERIC_MAP or label == "U"
+              else "no response registered for this label")
+    info = {"kind": "monochromatic", "response": None, "reason": reason}
+    if policy == "canonical" and (label not in CANONICAL_GENERIC_MAP):
+        info["unresolved_under_policy"] = True
+    return None, info

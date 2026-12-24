@@ -1,5 +1,8 @@
 import argparse
 import json
+
+from jetfit.core.preflight import run_preflight
+from jetfit.core.runtime import provenance as runtime_provenance
 import os
 import shutil
 import sys
@@ -58,6 +61,26 @@ def parse_args():
         default='none',
         choices=('none', 'verified', 'swift_uvot'),
         help='Integrate supported photometry through verified response curves.',
+    )
+    parser.add_argument(
+        '--generic-filter-policy',
+        default=None,
+        choices=('none', 'canonical'),
+        help=(
+            "Response assignment for generic labels (g, r, R, Ic, J ...). Overrides "
+            "generic_filter_policy in the model TOML. 'canonical' = SDSS 2.5 m / "
+            "Bessell 1990 / 2MASS standard-system approximations; 'none' keeps them "
+            "monochromatic (legacy)."
+        ),
+    )
+    parser.add_argument(
+        '--production',
+        action='store_true',
+        help=(
+            'Run the strict production preflight: refuse to start if any optical/NIR '
+            'band lacks a response, bandpass integration is off, absorption settings '
+            'are inconsistent, or the model is non-finite at the starting point.'
+        ),
     )
     parser.add_argument(
         '--bandpass-nodes',
@@ -215,6 +238,8 @@ def log(ampy, out_dir, *, burn_length, run_length):
         'bandpass_interpolation': getattr(
             models, 'bandpass_interpolation', 'unrecorded'
         ),
+        'bandpass_batched_engine_call': bool(getattr(models, 'bandpass_batch', False)),
+        'bandpass_engine_grid': bool(getattr(models, 'bandpass_engine_grid', False)),
         'bandpass_node_placement': getattr(
             models, 'bandpass_node_placement', 'unrecorded'
         ),
@@ -248,8 +273,18 @@ def log(ampy, out_dir, *, burn_length, run_length):
         ),
     }
 
+    out_params['photometry']['generic_filter_policy'] = getattr(
+        models, 'generic_filter_policy', 'unrecorded')
+    out_params['photometry']['filter_overrides'] = dict(
+        getattr(models, 'filter_overrides', {}) or {})
+    out_params['provenance'] = runtime_provenance()
+    preflight = getattr(ampy, '_jetfit_preflight', None)
+    if isinstance(preflight, dict):
+        out_params['run_class'] = preflight.get('run_class')
+        out_params['preflight'] = {k: preflight.get(k) for k in ('mode', 'errors', 'warnings')}
+
     with open(out_dir / 'best_fit.json', "w") as f:
-        json.dump(out_params, f, indent=4)  # type: ignore
+        json.dump(out_params, f, indent=4, default=str)  # type: ignore
 
 
 def plot_results(ampy, results_dir, event):
@@ -318,6 +353,7 @@ def main(
     initial_positions_path=None, bandpass_integration='none', bandpass_nodes=16,
     source_extinction_model=None,
     igm_absorption_model=None, host_hi_absorption_model=None,
+    generic_filter_policy=None, production=False,
 ):
     """
     Run MCMC using AMPy.
@@ -371,6 +407,7 @@ def main(
         source_extinction_model=source_extinction_model,
         igm_absorption_model=igm_absorption_model,
         host_hi_absorption_model=host_hi_absorption_model,
+        generic_filter_policy=generic_filter_policy,
     )
     print(f"DEBUG: Ampy object created successfully!")
     print(
@@ -397,6 +434,31 @@ def main(
             raise ValueError(f'Initial-position parameters do not match: {seed_names} != {fitting_names}')
         shutil.copy2(seed_path, results_dir / 'initial_positions.npz')
         print(f"DEBUG: Using posterior-informed initial positions: {seed_path}")
+
+    # Preflight and provenance (written before sampling so a failed or killed
+    # run still records what it was configured to compute).
+    reference_theta = None
+    if initial_positions is not None:
+        reference_theta = np.asarray(initial_positions).reshape(-1, len(ampy.mcmc.params.fitting))[0]
+    else:
+        try:
+            reference_theta = np.asarray(
+                [p.prior.initial_guess for p in ampy.mcmc.params.fitting], dtype=float)
+        except Exception:
+            reference_theta = None
+    preflight_report = run_preflight(
+        ampy.mcmc.models, ampy.mcmc.params,
+        mode='production' if production else 'legacy',
+        reference_theta=reference_theta,
+    )
+    for message in preflight_report['warnings']:
+        print(f"PREFLIGHT WARNING: {message}")
+    for message in preflight_report['errors']:
+        print(f"PREFLIGHT ERROR (legacy mode, not enforced): {message}")
+    ampy._jetfit_preflight = preflight_report
+    with open(Path(results_dir) / 'run_provenance.json', 'w') as handle:
+        json.dump({'provenance': runtime_provenance(), 'preflight': preflight_report},
+                  handle, indent=2, default=str)
 
     # Prepare the MCMC run
     print(f"DEBUG: Preparing MCMC run...")
@@ -544,6 +606,12 @@ if __name__ == "__main__":
 
             'host_hi_absorption_model':
                 args.host_hi_absorption_model,
+
+            'generic_filter_policy':
+                args.generic_filter_policy,
+
+            'production':
+                bool(args.production),
         }
     )
     print(results_path)
