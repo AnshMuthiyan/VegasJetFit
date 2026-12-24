@@ -71,11 +71,11 @@ depends on the open items in §15.
 |---|---|
 | `0d937df0` | **2MASS convention corrected** to photon (§6). Comparison script for the official tables; SDSS no-atmosphere curves bundled for the atmosphere check |
 | `91c9eec1` | 250129A migrated config (original kept), equivalence check against the 2025 code, e2e entry |
-| `877f67c8` | `host_flux_convention` defaults to the historical order (`intrinsic`); its origin is recorded |
+| `877f67c8` | `host_flux_convention` defaults to the historical order (`intrinsic`); its origin is recorded. This also removes the legacy inconsistency in which integrated rows left the host term undimmed by the Milky Way (§7) |
 | `eeafd42e` | 220101A HST-corrected data file (4 rows) and its documentation |
 | `e43131d7` | earlier MCMC outputs are preserved before reruns and resumes; the model actually evaluated is identified in the console, preflight and provenance; response-file path and SHA-256 are recorded for every band; plotting labels work offline; one failing plot no longer stops the others |
 | `3734cad1` | cross-platform `verify_production.py`; clean-install fixes; console notice for unapplied VEGAS options |
-| final | Python 3.12–3.13 header, quick-start, this report, the upstream spectral comparison, refreshed e2e JSON |
+| `0f553114`, `367dbaba`, closing commit | Python 3.12–3.13 header, quick-start, this report, the upstream spectral comparison, refreshed e2e JSON |
 
 ## 4. Decisions applied
 
@@ -322,7 +322,15 @@ differences, not integration error.
 
 ## 13. Tests (measured on the final tree)
 
-TEST_TABLE_PLACEHOLDER
+| Suite | Python 3.12.3 (clean install) | Python 3.13.18 |
+|---|---|---|
+| `scripts/production/verify_production.py` | **30/30 checks passed** | **30/30 checks passed** |
+| `RUN_TESTS.sh` | — | 27/27 files pass |
+| `pytest test/` (standalone scripts excluded, as before) | 290 passed, 3 failed, 4 errors, 2 skipped | 291 passed, 3 failed, 4 errors, 1 skipped |
+| `test_production_infrastructure.py` | 27 tests pass (included above) | 27 |
+
+`test_bessell_table2_primary_source` reports 5 UNAVAILABLE, because it looks for SVO XML files. The bundled
+Bessell curves are checked against Table 2 in `test_production_infrastructure` instead.
 
 **The `pytest` failures are pre-existing.** All 7 fail identically on `jonathan-mac-version` @ `534fa384`.
 
@@ -336,8 +344,9 @@ TEST_TABLE_PLACEHOLDER
   - `test_jetsimpy` needs `jetsimpy`;
   - `test_spectral_flux` needs `scienceplots`.
 
-The previous report's "6 errors" counted network/plotting errors that the offline-safe plotting labels
-removed.
+The previous report's 6 errors included two network errors at import of the plotting code
+(`test_hydrogen_absorption_campaign`, `test_plot_extinction`). These are gone now that the import is
+offline-safe.
 
 ## 14. Known limitations
 
