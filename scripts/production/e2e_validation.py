@@ -120,6 +120,8 @@ def main():
     ap.add_argument("--events", nargs="*", default=list(EVENTS))
     args = ap.parse_args()
     out = {"provenance": provenance(), "events": {}}
+    if args.out.exists():   # add to / refresh an earlier run
+        out["events"] = json.loads(args.out.read_text()).get("events", {})
     for event in args.events:
         obs, toml, seed, purpose = EVENTS[event]
         rec = {"purpose": purpose, "obs": str(obs.relative_to(ROOT)), "config": str(toml.relative_to(ROOT))}
@@ -150,7 +152,14 @@ def main():
             try:
                 a = build(obs, toml, **v)
                 ll, flux, dt = evaluate(a, theta, selective=sel, zero_dust=zd)
-                results[name] = {"lnL": ll, "model_seconds": dt, "finite": bool(np.all(np.isfinite(flux)))}
+                results[name] = {"lnL": ll, "model_seconds": dt,
+                                 "finite": bool(flux.size == spectral.size and np.all(np.isfinite(flux)))}
+                if not results[name]["finite"]:
+                    try:
+                        m = a.mcmc.models
+                        m.afg_model(**a.mcmc.params.samples_to_dict(np.asarray(theta, float))["model"], **m.afg_kw)
+                    except Exception as exc:  # report why the model is unusable
+                        results[name]["model_error"] = f"{type(exc).__name__}: {exc}"
                 fluxes[name] = flux
                 if name == "igm_inoue":
                     try:
@@ -172,10 +181,11 @@ def main():
             s = spectral & (bands == b)
             row = {}
             for name in ("mono", "selective", "igm_inoue", "igm_trotter", "igm_host", "no_dust"):
-                if name in fluxes and ref is not None:
+                if name in fluxes and ref is not None and fluxes[name].size == ref.size == spectral.size:
                     r = fluxes[name][s] / ref[s]
                     row[f"{name}_over_integ"] = [float(np.min(r)), float(np.median(r)), float(np.max(r))]
-            if "dense_ref" in fluxes and "igm_inoue" in fluxes:
+            if ("dense_ref" in fluxes and "igm_inoue" in fluxes
+                    and fluxes["dense_ref"].size == fluxes["igm_inoue"].size == spectral.size):
                 d = fluxes["igm_inoue"][s] - fluxes["dense_ref"][s]
                 row["compressed_vs_dense_max_rel"] = float(np.max(np.abs(d / fluxes["dense_ref"][s])))
                 row["compressed_vs_dense_max_abs_mJy"] = float(np.max(np.abs(d)))

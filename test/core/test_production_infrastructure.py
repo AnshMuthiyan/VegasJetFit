@@ -188,3 +188,38 @@ import unittest.mock  # noqa: E402
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HostFluxConvention(unittest.TestCase):
+    """GRB 090424 FireballModel config: fitted r_host/i_host terms, E(B-V)_MW = 0.022."""
+
+    def _ampy(self, convention, bandpass="none"):
+        from jetfit.ampy import Ampy
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return Ampy(ROOT / "jetfit/resources/grbs/090424/090424.csv",
+                        ROOT / "jetfit/resources/grbs/090424/parameters.toml",
+                        bandpass_integration=bandpass, generic_filter_policy="canonical",
+                        host_flux_convention=convention)
+
+    def test_observed_and_intrinsic_differ_by_mw_on_host_term(self):
+        a_obs, a_int = self._ampy("observed"), self._ampy("intrinsic")
+        p = a_obs.mcmc.params
+        theta = np.array([q.prior.initial_guess if getattr(q.prior, "initial_guess", None) is not None
+                          else 0.5 * (q.prior.lower + q.prior.upper) for q in p.fitting])
+        sample = p.samples_to_dict(theta)
+        f_obs = a_obs.mcmc.models.model(sample)
+        f_int = a_int.mcmc.models.model(sample)
+        rows = np.zeros(f_obs.size, bool)
+        for name, mask in a_obs.mcmc.models.obs.hosts.items():
+            rows |= np.asarray(mask, bool)
+        self.assertTrue(rows.any())
+        np.testing.assert_allclose(f_obs[~rows], f_int[~rows], rtol=1e-12)
+        self.assertTrue(np.all(f_obs[rows] > f_int[rows]))   # MW dims the intrinsic host only
+
+    def test_production_requires_a_stated_convention(self):
+        from jetfit.core.preflight import PreflightError, run_preflight
+        a = self._ampy(None, bandpass="verified")
+        with self.assertRaises(PreflightError) as ctx:
+            run_preflight(a.mcmc.models, a.mcmc.params, mode="production")
+        self.assertIn("host_flux_convention", str(ctx.exception))
