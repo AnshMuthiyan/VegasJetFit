@@ -1415,12 +1415,16 @@ class MCMCModels:
             if generic_filter_policy is None else generic_filter_policy
         )
         self.filter_overrides = dict(filter_overrides or {})
-        self.host_flux_convention = str(
+        requested_host = str(
             os.environ.get('JETFIT_HOST_FLUX_CONVENTION', '')
             if host_flux_convention is None else host_flux_convention
-        ).strip().lower() or 'unspecified'
-        if self.host_flux_convention not in ('unspecified', 'intrinsic', 'observed'):
+        ).strip().lower()
+        if requested_host not in ('', 'intrinsic', 'observed'):
             raise ValueError("host_flux_convention must be 'intrinsic', 'observed' or unset")
+        # Unset -> the documented historical definition (see model_extinction).
+        self.host_flux_convention = requested_host or 'intrinsic'
+        self.host_flux_convention_origin = (
+            'config' if requested_host else 'default_historical')
         arrays = getattr(obs, 'as_arrays', None)
         bands_all = np.asarray(getattr(arrays, 'bands', np.array([], dtype=str)))
         spectral = np.asarray(
@@ -1939,17 +1943,19 @@ class MCMCModels:
                 nhi_host_cm2=absorption.get('nhi_host'),
             )
 
-        # Additive host-galaxy terms. Their meaning must be stated
-        # (``host_flux_convention``, 2026-12-23):
-        #   'intrinsic' -- host light is attenuated by the Milky Way like the
-        #                  afterglow: monochromatic rows by MW at the row
-        #                  wavelength, integrated rows by the response-averaged
-        #                  MW transmission (host taken flat in F_nu across the band);
-        #   'observed'  -- the host term is an observed flux density, added
-        #                  after every attenuation in both paths;
-        #   'unspecified' (default, legacy) -- historical behaviour: MW applied
-        #                  to host on monochromatic rows only. Production
-        #                  preflight refuses this when host terms are fitted.
+        # Additive host-galaxy terms (``host_flux_convention``):
+        #   'intrinsic' -- DEFAULT. The documented historical definition
+        #                  (commit e6a8198d, 2025-06-11, model_extinction
+        #                  docstring: "1. Source-frame dust extinction.
+        #                  2. Host galaxy contribution. 3. Milky Way dust
+        #                  extinction."): the host term is added before
+        #                  Galactic extinction, so the Milky Way dims it like
+        #                  the afterglow. Monochromatic rows: MW at the row
+        #                  wavelength (unchanged from all historical fits).
+        #                  Integrated rows: response-averaged MW transmission
+        #                  (host taken flat in F_nu across the band).
+        #   'observed'  -- alternative: the host term is an observed flux
+        #                  density added after every attenuation, both paths.
         hosts = params.get('host') if self.obs.hosts is not None else None
         convention = self.host_flux_convention
         if hosts and convention != 'observed':

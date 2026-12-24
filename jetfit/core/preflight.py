@@ -141,11 +141,11 @@ def run_preflight(models, params, mode="legacy", reference_theta=None):
             # reported; an unmarked legacy default is refused in production.
             (errors if (mode == "production" and not explicit) else warnings_).append(msg)
     host_terms = sorted(p.name for p in params.all if getattr(p, "category", "") == "host")
-    settings["host_flux_convention"] = getattr(models, "host_flux_convention", "unspecified")
-    if host_terms and settings["host_flux_convention"] == "unspecified":
-        msg = (f"host terms {host_terms} are fitted but host_flux_convention is unset; "
-               "set 'intrinsic' or 'observed' (the two paths differ in Milky Way treatment)")
-        (errors if mode == "production" else warnings_).append(msg)
+    settings["host_flux_convention"] = getattr(models, "host_flux_convention", "intrinsic")
+    settings["host_flux_convention_origin"] = getattr(models, "host_flux_convention_origin", "")
+    if host_terms and settings["host_flux_convention_origin"] == "default_historical":
+        warnings_.append(f"host terms {host_terms}: host_flux_convention not set; using 'intrinsic' "
+                         "(documented historical order: source dust, host, Milky Way)")
     names = {p.name for p in params.all}
     deprecated = sorted(n for n in names if n.startswith(("delta_igm", "trotter_igm_")))
     if deprecated:

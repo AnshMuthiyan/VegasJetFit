@@ -237,9 +237,21 @@ class HostFluxConvention(unittest.TestCase):
         np.testing.assert_allclose(f_obs[~rows], f_int[~rows], rtol=1e-12)
         self.assertTrue(np.all(f_obs[rows] > f_int[rows]))   # MW dims the intrinsic host only
 
-    def test_production_requires_a_stated_convention(self):
-        from jetfit.core.preflight import PreflightError, run_preflight
+    def test_unset_convention_defaults_to_historical_intrinsic_and_is_reported(self):
+        from jetfit.core.preflight import run_preflight
         a = self._ampy(None, bandpass="verified")
-        with self.assertRaises(PreflightError) as ctx:
-            run_preflight(a.mcmc.models, a.mcmc.params, mode="production")
-        self.assertIn("host_flux_convention", str(ctx.exception))
+        m = a.mcmc.models
+        self.assertEqual((m.host_flux_convention, m.host_flux_convention_origin),
+                         ("intrinsic", "default_historical"))
+        rep = run_preflight(m, a.mcmc.params, mode="legacy")
+        self.assertTrue(any("host_flux_convention not set" in w for w in rep["warnings"]))
+
+    def test_monochromatic_rows_unchanged_from_historical_order(self):
+        # Historical code: host added, then MW on every row. With integration
+        # off, the default must reproduce that exactly.
+        a_def, a_int = self._ampy(None), self._ampy("intrinsic")
+        p = a_def.mcmc.params
+        theta = np.array([q.prior.initial_guess if getattr(q.prior, "initial_guess", None) is not None
+                          else 0.5 * (q.prior.lower + q.prior.upper) for q in p.fitting])
+        sample = p.samples_to_dict(theta)
+        np.testing.assert_array_equal(a_def.mcmc.models.model(sample), a_int.mcmc.models.model(sample))
