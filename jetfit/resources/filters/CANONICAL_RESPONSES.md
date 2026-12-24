@@ -22,14 +22,17 @@ tables with their citations in the file headers. Bytes are copied unchanged.
 | `sdss-u/g/r/i/z` | `sdss/sdss2010-<b>.ecsv` | Doi et al. 2010, AJ 139, 1628, Table 4 (2.5 m imager; product of filter and atmosphere columns) | photon | Doi+2010 Table 4 tabulates quantum efficiency × throughput, i.e. a per-photon detection probability (SVO's tag not checked offline) | **included** (airmass 1.3, the SDSS reference definition) |
 | `bessell-b/v/r/i` | `bessell/bessell-<B>.ecsv` | Bessell 1990, PASP 102, 1181, Table 2 columns B, V, R, I | energy | Bessell & Murphy 2012 App. A; SVO DetectorType = 0 for Generic/Bessell (`jetfit/core/bessell_convention.py`) | not included (Table 2 B, V, R, I) |
 | `bessell-u` | `bessell/bessell-U.ecsv` | Bessell 1990 Table 2 column **UX** | energy | as above | **included** (1.0 airmass at 2.5 km; Bessell §9: UX is for U−B colours). No current observation uses `U`; not mapped by the canonical policy. |
-| `2mass-j/h/ks` | `twomass/twomass-<b>.ecsv` | Cohen, Wheaton & Megeath 2003, AJ 126, 1090 (via kcorrect) | **energy** (JetFit sense: already λ-weighted) | Maíz Apellániz 2014, MNRAS 444, 392, §2: "both Bessell (1990b) and Cohen et al. (2003) system response functions are photon-counting, i.e., they are already multiplied by λ … T (not λT) must be used". In JetFit's terms that is the energy measure T/λ², exactly as for Bessell. The header's phrase "photon-counting RSRs" carries the same meaning; it is not JetFit's photon convention. | not re-verified from the primary source |
+| `2mass-j/h/ks` | `twomass/twomass-<b>.ecsv` | Cohen, Wheaton & Megeath 2003 via kcorrect/speclite | **photon** | The official IPAC tables (Explanatory Supplement §6.4a, tbl1–3) are already multiplied by λ (energy measure, as the IPAC text and Maíz Apellániz 2014 §2 state). **The bundled copies are not those tables: they equal official ÷ λ.** Checked at 15 wavelengths (2026-12-24): bundled×λ/official is constant to 0.07% (J) and 0.03% (Ks), while bundled/official varies by 24% and 15%. Dividing by λ makes them a per-photon response, so the photon measure applied to them reproduces the official energy measure applied to the official tables. | included (PLEXUS model, IPAC §6.4a) |
 
 Verification performed here:
 - Bessell: all five files equal the primary-source transcription of Bessell (1990) Table 2 in
   `test/reference/bessell1990_table2.py` on the same wavelength grid, max |Δ| = 0.0000 (U = UX, B = B, not BX).
   This is an independent check of the redistribution against the paper.
-- SDSS and 2MASS: **not** checked against the primary tables (unavailable offline); provenance rests on
-  the speclite headers and checksums below. Replace with the SVO files when network access allows
+- 2MASS: spot-checked against the official IPAC tables (above). Shapes agree once the λ factor is accounted for.
+- SDSS: the airmass-1.3 curves equal speclite's no-atmosphere Doi reference × T₁(λ)^1.3, where T₁ is the SDSS
+  published APO one-airmass transparency. Agreement is within 0.14% at 3205–3480 Å and 5380–5430 Å; the steep
+  ozone edge below 3200 Å is limited by the 20–25 Å grids. The Doi Table 4 itself has not been compared;
+  `scripts/production/compare_response_tables.py --doi-table4` does it when the table is supplied. Replace with the SVO files when network access allows
   (instructions below); `tests` compare pivot wavelengths with published values to 1%.
 
 ## Checksums (SHA-256)

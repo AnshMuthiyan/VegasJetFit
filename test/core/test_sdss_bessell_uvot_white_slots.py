@@ -47,7 +47,7 @@ print("   UVOT White still has no file and returns None")
 print("=" * 100)
 expected = {**{f"sdss-{b}": "photon" for b in "ugriz"},
             **{f"bessell-{b}": "energy" for b in "ubvri"},
-            **{f"2mass-{b}": "energy" for b in ("j", "h", "ks")}}
+            **{f"2mass-{b}": "photon" for b in ("j", "h", "ks")}}
 for label, convention in expected.items():
     result = get_bandpass(label)
     check(f"get_bandpass({label!r}) loads with convention {convention!r}",

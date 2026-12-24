@@ -571,8 +571,13 @@ _CANONICAL_BASIS_SDSS = ("Doi et al. 2010 Table 4 (QE x throughput, airmass 1.3)
                          "photon-counting")
 _CANONICAL_BASIS_BESSELL = ("Bessell 1990 Table 2; energy measure per Bessell & Murphy "
                             "2012 Eq. A9, Maiz Apellaniz 2014 Sec. 2, SVO DetectorType=0")
-_CANONICAL_BASIS_2MASS = ("Cohen et al. 2003 RSRs, already lambda-weighted per Maiz "
-                          "Apellaniz 2014 Sec. 2 -> energy measure")
+# The official 2MASS RSR tables (Cohen et al. 2003; IPAC Explanatory
+# Supplement sec. 6.4a, tbl1-3) are already multiplied by lambda (energy
+# measure). The bundled speclite/kcorrect copies are NOT those tables: they
+# equal official / lambda[A] (checked at 17 wavelengths, 2026-12-24), i.e. the
+# lambda factor has been removed, so they are a per-photon response.
+_CANONICAL_BASIS_2MASS = ("Cohen et al. 2003 RSR divided by lambda in the bundled speclite "
+                          "copy (official IPAC tables x 1e-4/lambda[um], verified) -> photon measure")
 # name: (directory, ecsv file, SVO file, convention, basis)
 _CANONICAL_FILES = {
     **{f"sdss-{b}": (_SDSS_RESOURCE_DIR, f"sdss2010-{b}.ecsv", f"SLOAN_SDSS.{b}.xml",
@@ -581,7 +586,7 @@ _CANONICAL_FILES = {
                                 f"Generic_Bessell.{b}.xml", "energy", _CANONICAL_BASIS_BESSELL)
        for b in "UBVRI"},
     **{f"2mass-{b.lower()}": (_TWOMASS_RESOURCE_DIR, f"twomass-{b}.ecsv",
-                              f"2MASS_2MASS.{b}.xml", "energy", _CANONICAL_BASIS_2MASS)
+                              f"2MASS_2MASS.{b}.xml", "photon", _CANONICAL_BASIS_2MASS)
        for b in ("J", "H", "Ks")},
 }
 # Backwards-compatible views used by older tests/scripts.

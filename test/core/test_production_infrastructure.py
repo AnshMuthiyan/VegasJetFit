@@ -41,17 +41,37 @@ class CanonicalResponseFiles(unittest.TestCase):
     def test_conventions_and_pivots(self):
         for b in "ugriz":
             self.assertEqual(get_bandpass(f"sdss-{b}").response_convention, "photon")
-        # 2MASS RSRs are already lambda-weighted (Maiz Apellaniz 2014 Sec. 2).
+        # The official 2MASS RSRs are lambda-weighted (energy measure), but the
+        # bundled speclite copies equal official / lambda (verified against the
+        # IPAC tables, scripts/production/compare_response_tables.py), so they
+        # are per-photon responses.
         iso = {"2mass-j": 12350.0, "2mass-h": 16620.0, "2mass-ks": 21590.0}
         for name, lam in iso.items():
             band = get_bandpass(name)
-            self.assertEqual(band.response_convention, "energy")
+            self.assertEqual(band.response_convention, "photon")
             self.assertLess(abs(band.pivot_wavelength_angstrom / lam - 1.0), 0.02, name)
         self.assertLess(abs(get_bandpass("bessell-v").pivot_wavelength_angstrom - 5478) , 15)
 
     def test_bundled_curves_never_unknown(self):
         for name in bp._CANONICAL_FILES:
             self.assertIn(get_bandpass(name).response_convention, ("photon", "energy"))
+
+
+class PrimaryTableSpotChecks(unittest.TestCase):
+    def test_twomass_bundled_equals_official_divided_by_lambda(self):
+        from scripts.production.compare_response_tables import twomass_spot
+        for band, r in twomass_spot().items():
+            self.assertLess(r["spread_if_divided_by_lambda"], 0.01, band)
+            self.assertGreater(r["spread_if_same_table"], 0.1, band)
+
+    def test_sdss_airmass_13_matches_published_transparency(self):
+        try:
+            import speclite  # noqa: F401  (no-atmosphere reference lives there)
+        except ImportError:
+            self.skipTest("speclite not installed")
+        from scripts.production.compare_response_tables import sdss_atmosphere_spot
+        for band, dev in sdss_atmosphere_spot().items():
+            self.assertLess(dev, 0.005, band)
 
 
 class GenericLabelPolicy(unittest.TestCase):
