@@ -3,6 +3,7 @@ import json
 
 from jetfit.core.preflight import run_preflight
 from jetfit.core.runtime import model_identity as runtime_model_identity
+from jetfit.core.runtime import unsupported_options as runtime_unsupported_options
 from jetfit.core.runtime import provenance as runtime_provenance
 import os
 import shutil
@@ -510,6 +511,10 @@ def main(
     if identity.get('name_matches_spectrum') is False:
         print("MODEL WARNING: the configured class name does not describe the spectrum "
               "this engine evaluates (recorded in run_provenance.json).")
+    for option, record in runtime_unsupported_options().items():
+        if record['nondefault_requested_but_not_applied']:
+            print(f"VEGAS OPTION NOT APPLIED: {option}={record['requested_values']} requested; "
+                  f"VegasAfterglow does not implement it. Effective: {record['effective_behaviour']}")
     for message in preflight_report['warnings']:
         print(f"PREFLIGHT WARNING: {message}")
     for message in preflight_report['errors']:

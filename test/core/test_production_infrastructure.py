@@ -13,7 +13,15 @@ from jetfit.core.bandpass import (
     CANONICAL_GENERIC_MAP, get_bandpass, normalize_generic_filter_policy,
     resolve_response,
 )
-from test.reference.bessell1990_table2 import TABLE2_NM
+import importlib.util as _ilu
+
+# Load the primary-source table by path: some Python builds ship a stdlib
+# package named ``test`` that would shadow this repository's test/ directory.
+_spec = _ilu.spec_from_file_location(
+    "bessell1990_table2", Path(__file__).resolve().parents[1] / "reference" / "bessell1990_table2.py")
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+TABLE2_NM = _mod.TABLE2_NM
 
 ROOT = Path(__file__).resolve().parents[2]
 FILTERS = ROOT / "jetfit" / "resources" / "filters"
