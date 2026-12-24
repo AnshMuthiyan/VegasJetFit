@@ -57,6 +57,8 @@ EVENTS = {
                 SY / "140506A/powerlaw/initial_positions.npy", "strong UV attenuation, Lyman limit in UVOT bands"),
     "220101A": (GR / "220101A/220101A.csv", GR / "220101A/parameters.toml", None,
                 "z=4.6: optical bands across Ly-alpha; FireballModel"),
+    "220101A_hst": (GR / "220101A/220101A_hst_corrected_20261224.csv", GR / "220101A/parameters.toml", None,
+                    "z=4.6 with the two HST rows under F775W/F125W instead of generic i/J duplicates"),
     "210905A": (GR / "210905A/210905A.csv", GR / "210905A/parameters.toml", None,
                 "z=6.3: optical absorbed, NIR integration; FireballModel"),
     "250129A": (GR / "250129A/250129A.csv", GR / "250129A/parameters_migrated_20261224.toml", None,
