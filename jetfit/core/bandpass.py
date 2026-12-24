@@ -752,7 +752,8 @@ def normalize_generic_filter_policy(value) -> str:
     return policy
 
 
-def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=None):
+def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=None,
+                     getter=None):
     """Decide which response (if any) a data label uses, and say why.
 
     Returns ``(bandpass_or_None, info)`` where ``info`` has
@@ -765,6 +766,7 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
     """
     policy = normalize_generic_filter_policy(policy)
     overrides = dict(overrides or {})
+    getter = get_bandpass if getter is None else getter
     label = str(label).strip()
     nu = None if nominal_frequency_hz is None else float(nominal_frequency_hz)
 
@@ -773,7 +775,8 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
                 "file": band.source_file.name,
                 "response_convention": band.response_convention,
                 "convention_basis": band.convention_basis,
-                "pivot_wavelength_angstrom": band.pivot_wavelength_angstrom}
+                "pivot_wavelength_angstrom": (band.pivot_wavelength_angstrom
+                                              if band.response_convention != "unknown" else None)}
         if nu is not None and band.response_convention != "unknown":
             nu_pivot = C_ANGSTROM_PER_SECOND / band.pivot_wavelength_angstrom
             ratio = max(nu, nu_pivot) / min(nu, nu_pivot)
@@ -785,7 +788,7 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
 
     if label in overrides:
         target = str(overrides[label]).strip()
-        band = get_bandpass(target)
+        band = getter(target)
         if band is None:
             return None, {"kind": "monochromatic", "response": None,
                           "reason": f"override names unknown response {target!r}",
@@ -793,10 +796,10 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
                                      "registered response with a file present"}
         return describe(band, "override", f"filter_overrides[{label!r}]")
 
-    band = get_bandpass(label)
+    band = getter(label)
     if band is not None:
-        source = response_source(label)["kind"]
-        kind = "instrument" if source == "instrument" else "canonical_approximation"
+        canonical = _ALIASES.get(label.lower())
+        kind = ("canonical_approximation" if canonical in _CANONICAL_FILES else "instrument")
         return describe(band, kind, "label names a registered response")
 
     if nu is not None and nu < RADIO_FREQUENCY_LIMIT_HZ:
@@ -804,7 +807,7 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
                       "reason": "radio/sub-mm channel (catalogue frequency < 1e13 Hz)"}
 
     if policy == "canonical" and label in CANONICAL_GENERIC_MAP:
-        band = get_bandpass(CANONICAL_GENERIC_MAP[label])
+        band = getter(CANONICAL_GENERIC_MAP[label])
         if band is not None:
             return describe(band, "canonical_approximation",
                             f"generic_filter_policy='canonical': {label!r} -> "

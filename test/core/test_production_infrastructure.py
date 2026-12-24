@@ -1,0 +1,190 @@
+"""Production infrastructure (2026-12-23): canonical responses, generic-label
+policy, preflight, VEGAS runtime provenance and unsupported-option disclosure,
+engine grid evaluation of band samples."""
+import hashlib
+import unittest
+import warnings
+from pathlib import Path
+
+import numpy as np
+
+from jetfit.core import bandpass as bp
+from jetfit.core.bandpass import (
+    CANONICAL_GENERIC_MAP, get_bandpass, normalize_generic_filter_policy,
+    resolve_response,
+)
+from test.reference.bessell1990_table2 import TABLE2_NM
+
+ROOT = Path(__file__).resolve().parents[2]
+FILTERS = ROOT / "jetfit" / "resources" / "filters"
+
+
+class CanonicalResponseFiles(unittest.TestCase):
+    def test_checksums_match_manifest(self):
+        for family in ("sdss", "bessell", "twomass"):
+            manifest = (FILTERS / family / "SHA256SUMS").read_text().split("\n")
+            for line in filter(None, manifest):
+                digest, name = line.split()
+                data = (FILTERS / family / name).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), digest, name)
+
+    def test_bessell_files_equal_primary_source_table2(self):
+        # U is Bessell's UX column; B is B (not BX).
+        for name, column in (("bessell-u", "UX"), ("bessell-b", "B"), ("bessell-v", "V"),
+                             ("bessell-r", "R"), ("bessell-i", "I")):
+            band = get_bandpass(name)
+            ref = np.asarray(TABLE2_NM[column], float)
+            np.testing.assert_allclose(band.wavelength_angstrom, ref[:, 0] * 10.0)
+            np.testing.assert_allclose(band.effective_area_cm2, ref[:, 1], atol=1e-12)
+            self.assertEqual(band.response_convention, "energy")
+
+    def test_conventions_and_pivots(self):
+        for b in "ugriz":
+            self.assertEqual(get_bandpass(f"sdss-{b}").response_convention, "photon")
+        # 2MASS RSRs are already lambda-weighted (Maiz Apellaniz 2014 Sec. 2).
+        iso = {"2mass-j": 12350.0, "2mass-h": 16620.0, "2mass-ks": 21590.0}
+        for name, lam in iso.items():
+            band = get_bandpass(name)
+            self.assertEqual(band.response_convention, "energy")
+            self.assertLess(abs(band.pivot_wavelength_angstrom / lam - 1.0), 0.02, name)
+        self.assertLess(abs(get_bandpass("bessell-v").pivot_wavelength_angstrom - 5478) , 15)
+
+    def test_bundled_curves_never_unknown(self):
+        for name in bp._CANONICAL_FILES:
+            self.assertIn(get_bandpass(name).response_convention, ("photon", "energy"))
+
+
+class GenericLabelPolicy(unittest.TestCase):
+    def test_none_policy_keeps_generic_labels_monochromatic(self):
+        band, info = resolve_response("r", 4.8e14, "none")
+        self.assertIsNone(band)
+        self.assertEqual(info["kind"], "monochromatic")
+
+    def test_canonical_policy_is_case_sensitive(self):
+        self.assertEqual(resolve_response("r", 4.8e14, "canonical")[1]["response"], "sdss-r")
+        self.assertEqual(resolve_response("R", 4.6e14, "canonical")[1]["response"], "bessell-r")
+        self.assertEqual(resolve_response("Rc", 4.6e14, "canonical")[1]["response"], "bessell-r")
+        self.assertEqual(resolve_response("Ic", 3.7e14, "canonical")[1]["response"], "bessell-i")
+        self.assertEqual(resolve_response("K", 1.4e14, "canonical")[1]["response"], "2mass-ks")
+        for label, info in ((l, resolve_response(l, None, "canonical")[1]) for l in CANONICAL_GENERIC_MAP):
+            self.assertEqual(info["kind"], "canonical_approximation", label)
+
+    def test_upper_case_U_is_never_mapped(self):
+        band, info = resolve_response("U", 8.3e14, "canonical")
+        self.assertIsNone(band)
+
+    def test_radio_labels_never_integrated(self):
+        for label, nu in (("K", 2.2e10), ("W", 9.7e10), ("Ka", 2.29e11)):
+            band, info = resolve_response(label, nu, "canonical")
+            self.assertIsNone(band, label)
+            self.assertIn("radio", info["reason"])
+
+    def test_frequency_mismatch_is_a_problem(self):
+        band, info = resolve_response("r", 1.4e14, "canonical")   # r label at K-band frequency
+        self.assertIn("problem", info)
+
+    def test_instrument_labels_unchanged(self):
+        band, info = resolve_response("uvot-u", 8.6e14, "canonical")
+        self.assertEqual(info["kind"], "instrument")
+
+    def test_override_takes_precedence_and_unknown_override_flagged(self):
+        band, info = resolve_response("i", 3.9e14, "canonical", {"i": "hst-wfc3-uvis2-f775w"})
+        self.assertEqual((info["kind"], info["response"]), ("override", "hst-wfc3-uvis2-f775w"))
+        band, info = resolve_response("i", 3.9e14, "canonical", {"i": "no-such-filter"})
+        self.assertIsNone(band)
+        self.assertIn("problem", info)
+
+    def test_policy_names(self):
+        self.assertEqual(normalize_generic_filter_policy(None), "none")
+        with self.assertRaises(ValueError):
+            normalize_generic_filter_policy("sdss")
+
+
+class UnsupportedVegasOptions(unittest.TestCase):
+    def setUp(self):
+        from jetfit.core import runtime
+        self.runtime = runtime
+        runtime._RECORD.clear()
+
+    def test_unsupported_nondefault_option_warns_and_is_recorded(self):
+        rt = self.runtime
+        with unittest.mock.patch.object(rt, "engine_supports", lambda opt: False):
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                kw = rt.radiation_kwargs({"eps_e": 0.1},
+                                         {"smooth_fast_to_slow_transition": True, "cmb_cooling": False})
+        self.assertEqual(kw, {"eps_e": 0.1})
+        self.assertEqual(sum(isinstance(w.message, rt.VegasOptionWarning) for w in caught), 1)
+        rec = rt.unsupported_options()
+        self.assertTrue(rec["smooth_fast_to_slow_transition"]["nondefault_requested_but_not_applied"])
+        self.assertFalse(rec["cmb_cooling"]["nondefault_requested_but_not_applied"])
+
+    def test_supported_option_is_passed(self):
+        rt = self.runtime
+        with unittest.mock.patch.object(rt, "engine_supports", lambda opt: True):
+            kw = rt.radiation_kwargs({}, {"cmb_cooling": True})
+        self.assertEqual(kw, {"cmb_cooling": True})
+
+    def test_runtime_identifies_native_binary(self):
+        info = self.runtime.vegas_runtime()
+        if not info.get("available"):
+            self.skipTest("VegasAfterglow not installed")
+        self.assertEqual(len(info["native_sha256"]), 64)
+        self.assertTrue(info["package_and_native_same_directory"])
+
+
+class Preflight(unittest.TestCase):
+    """Preflight on a real configuration (GRB 220101A, FireballModel: no VEGAS needed)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from jetfit.ampy import Ampy
+        cls.Ampy = Ampy
+        cls.obs = ROOT / "jetfit/resources/grbs/220101A/220101A.csv"
+        cls.toml = ROOT / "jetfit/resources/grbs/220101A/parameters.toml"
+
+    def _ampy(self, **kw):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return self.Ampy(self.obs, self.toml, **kw)
+
+    def test_legacy_mode_reports_but_does_not_raise(self):
+        from jetfit.core.preflight import run_preflight
+        a = self._ampy(bandpass_integration="none")
+        rep = run_preflight(a.mcmc.models, a.mcmc.params, mode="legacy")
+        self.assertEqual(rep["run_class"], "legacy_or_exploratory")
+
+    def test_production_refuses_monochromatic_generic_labels_and_missing_igm(self):
+        from jetfit.core.preflight import PreflightError, run_preflight
+        a = self._ampy(bandpass_integration="verified", generic_filter_policy="none")
+        with self.assertRaises(PreflightError) as ctx:
+            run_preflight(a.mcmc.models, a.mcmc.params, mode="production")
+        text = str(ctx.exception)
+        self.assertIn("generic labels", text)
+        self.assertIn("Ly-alpha", text)
+
+    def test_production_passes_with_canonical_policy_and_igm(self):
+        from jetfit.core.preflight import run_preflight
+        a = self._ampy(bandpass_integration="verified", generic_filter_policy="canonical",
+                       igm_absorption_model="inoue2014")
+        theta = [p.prior.initial_guess if getattr(p.prior, "initial_guess", None) is not None
+                 else 0.5 * (p.prior.lower + p.prior.upper) for p in a.mcmc.params.fitting]
+        rep = run_preflight(a.mcmc.models, a.mcmc.params, mode="production", reference_theta=theta)
+        self.assertEqual(rep["run_class"], "production")
+        self.assertTrue(rep["finite_at_reference"])
+        kinds = {b: e["assignment"] for b, e in rep["bands"].items()}
+        self.assertEqual(kinds["r"], "canonical_approximation")
+
+    def test_band_treatment_reports_assignment(self):
+        a = self._ampy(bandpass_integration="verified", generic_filter_policy="canonical",
+                       igm_absorption_model="inoue2014")
+        rep = a.mcmc.models.bandpass_treatment(4.61)
+        self.assertEqual(rep["J"]["response_name"], "2mass-j")
+        self.assertEqual(rep["J"]["treatment"], "integrated")
+        self.assertEqual(rep["J"]["response_assignment"], "canonical_approximation")
+
+
+import unittest.mock  # noqa: E402
+
+if __name__ == "__main__":
+    unittest.main()

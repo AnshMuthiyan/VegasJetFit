@@ -41,16 +41,18 @@ def check(label, condition):
 
 
 print("=" * 100)
-print("1. New aliases are registered and return None (not a crash) without real files")
+print("1. Canonical SDSS/Bessell/2MASS files are now bundled (2026-12-23; see")
+print("   resources/filters/CANONICAL_RESPONSES.md) and load with a stated convention;")
+print("   UVOT White still has no file and returns None")
 print("=" * 100)
-new_labels = (
-    "sdss-u", "sdss-g", "sdss-r", "sdss-i", "sdss-z",
-    "bessell-u", "bessell-b", "bessell-v", "bessell-r", "bessell-i",
-    "uvot-white",
-)
-for label in new_labels:
+expected = {**{f"sdss-{b}": "photon" for b in "ugriz"},
+            **{f"bessell-{b}": "energy" for b in "ubvri"},
+            **{f"2mass-{b}": "energy" for b in ("j", "h", "ks")}}
+for label, convention in expected.items():
     result = get_bandpass(label)
-    check(f"get_bandpass({label!r}) returns None (no file present yet)", result is None)
+    check(f"get_bandpass({label!r}) loads with convention {convention!r}",
+          result is not None and result.response_convention == convention)
+check("get_bandpass('uvot-white') returns None (no file present)", get_bandpass("uvot-white") is None)
 
 print()
 print("=" * 100)

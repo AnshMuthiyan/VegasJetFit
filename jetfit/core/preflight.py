@@ -116,12 +116,30 @@ def run_preflight(models, params, mode="legacy", reference_theta=None):
         errors.append(f"redshift z={z} outside [0, 20)")
     if models.host_hi_absorption_model != "none" and _param_value(params, "nhi_host") is None:
         errors.append("host_hi_absorption_model is set but no 'nhi_host' parameter exists")
-    if models.igm_absorption_model == "none" and z is not None and float(z) > 2.0:
-        any_blue = np.any(spectral & (freqs > 2.99792458e18 / (1215.67 * (1.0 + float(z)))))
-        if any_blue:
-            msg = (f"z={float(z):.2f} and some photometry lies blueward of observed Ly-alpha, "
-                   "but igm_absorption_model='none'")
-            (errors if mode == "production" else warnings_).append(msg)
+    if z is not None and models.igm_absorption_model == "none":
+        # Any photometry whose response (or catalogue wavelength) reaches
+        # blueward of observed Ly-alpha needs an IGM model; with none, flux
+        # passes the Ly-alpha forest and the source Lyman limit unattenuated.
+        lya = 1215.67 * (1.0 + float(z))
+        lyl = 911.75 * (1.0 + float(z))
+        affected = []
+        for band, (response, _info) in models.band_resolution.items():
+            rows = spectral & (bands == band)
+            if response is not None and models.bandpass_enabled:
+                blue = response.support_angstrom()[0]
+            else:
+                blue = float(np.min(2.99792458e18 / freqs[rows]))
+            if blue < lya and np.any(freqs[rows] >= OPTICAL_NIR_MIN_HZ):
+                affected.append(f"{band}{' (reaches Lyman limit)' if blue < lyl else ''}")
+        if affected:
+            explicit = getattr(params, "igm_absorption_model_origin", "") in ("config",
+                                                                            "command_line_override")
+            msg = (f"igm_absorption_model='none'{' (explicitly configured)' if explicit else ' (legacy default)'}"
+                   f" but bands reach blueward of observed Ly-alpha ({lya:.0f} A) at z={float(z):.3f}: "
+                   f"{sorted(affected)}")
+            # An explicit 'none' is an intentional scientific choice and is
+            # reported; an unmarked legacy default is refused in production.
+            (errors if (mode == "production" and not explicit) else warnings_).append(msg)
     names = {p.name for p in params.all}
     deprecated = sorted(n for n in names if n.startswith(("delta_igm", "trotter_igm_")))
     if deprecated:

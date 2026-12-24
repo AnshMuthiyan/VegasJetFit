@@ -1414,20 +1414,23 @@ class MCMCModels:
             if generic_filter_policy is None else generic_filter_policy
         )
         self.filter_overrides = dict(filter_overrides or {})
+        arrays = getattr(obs, 'as_arrays', None)
+        bands_all = np.asarray(getattr(arrays, 'bands', np.array([], dtype=str)))
         spectral = np.asarray(
-            getattr(obs.as_arrays, 'sflux_loc', np.ones(obs.length, bool)),
-            dtype=bool,
+            getattr(arrays, 'sflux_loc', np.ones(bands_all.size, bool)), dtype=bool,
         )
-        bands_all = np.asarray(obs.as_arrays.bands)
-        freqs_all = np.asarray(getattr(obs.as_arrays, 'frequencies',
-                                       np.full(obs.length, np.nan)), dtype=float)
+        freqs_all = np.asarray(getattr(arrays, 'frequencies',
+                                       np.full(bands_all.size, np.nan)), dtype=float)
         self.band_resolution = {}
+        self._band_nominal_frequency = {}
         for band in np.unique(bands_all[spectral]):
             rows = spectral & (bands_all == band)
             values, counts = np.unique(freqs_all[rows], return_counts=True)
             nominal = float(values[np.argmax(counts)]) if values.size else None
+            self._band_nominal_frequency[str(band)] = nominal
             self.band_resolution[str(band)] = resolve_response(
-                str(band), nominal, self.generic_filter_policy, self.filter_overrides
+                str(band), nominal, self.generic_filter_policy, self.filter_overrides,
+                getter=get_bandpass,
             )
         # A response whose convention is unknown cannot be integrated without
         # inventing a measure; fail now with the reason rather than turning
@@ -1442,13 +1445,15 @@ class MCMCModels:
                     )
 
     def band_response(self, band):
-        """The response assigned to a data label (``None``: monochromatic)."""
-        entry = self.band_resolution.get(str(band))
-        if entry is None:
-            entry = resolve_response(str(band), None, self.generic_filter_policy,
-                                     self.filter_overrides)
-            self.band_resolution[str(band)] = entry
-        return entry[0]
+        """The response assigned to a data label (``None``: monochromatic).
+
+        Resolved on each call through this module's ``get_bandpass`` (cached
+        loader), so the assignment always matches the current registry.
+        """
+        band = str(band)
+        nominal = self._band_nominal_frequency.get(band)
+        return resolve_response(band, nominal, self.generic_filter_policy,
+                                self.filter_overrides, getter=get_bandpass)[0]
 
     def model(self, params):
         """
@@ -1572,7 +1577,9 @@ class MCMCModels:
         report = {}
         for band in np.unique(bands[spectral]):
             band = str(band)
-            response, info = self.band_resolution.get(band) or (None, {})
+            response, info = resolve_response(
+                band, self._band_nominal_frequency.get(band), self.generic_filter_policy,
+                self.filter_overrides, getter=get_bandpass)
             kind = info.get('kind', 'monochromatic')
             entry = {
                 'response_source': {'instrument': 'instrument', 'override': 'override',
