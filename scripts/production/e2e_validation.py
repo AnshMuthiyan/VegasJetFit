@@ -59,8 +59,8 @@ EVENTS = {
                 "z=4.6: optical bands across Ly-alpha; FireballModel"),
     "210905A": (GR / "210905A/210905A.csv", GR / "210905A/parameters.toml", None,
                 "z=6.3: optical absorbed, NIR integration; FireballModel"),
-    "250129A": (GR / "250129A/250129A.csv", GR / "250129A/parameters.toml", None,
-                "z=2.15: UVOT across Lyman limit, many generic bands; FireballModel"),
+    "250129A": (GR / "250129A/250129A.csv", GR / "250129A/parameters_migrated_20261224.toml", None,
+                "z=2.15: UVOT across Lyman limit, many generic bands; FireballModel (migrated config)"),
     "160131A": (GR / "160131A/160131A.csv", GR / "160131A/parameters.toml", None,
                 "historical time-grid case; FireballModel config (no VEGAS config in repo)"),
 }

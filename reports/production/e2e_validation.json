@@ -2,7 +2,7 @@
  "provenance": {
   "jetfit": {
    "root": "/home/claude/repo/vjf",
-   "commit": "d4eb17f66f3c1bb0f15e2077f8bab6f782cfa1d6",
+   "commit": "0d937df073c47da3f168d1dfdd2c2479bce31f94",
    "branch": "ethan/production-filter-vegas208",
    "tracked_changes": true
   },
@@ -2845,39 +2845,44 @@
    }
   },
   "250129A": {
-   "purpose": "z=2.15: UVOT across Lyman limit, many generic bands; FireballModel",
+   "purpose": "z=2.15: UVOT across Lyman limit, many generic bands; FireballModel (migrated config)",
    "obs": "jetfit/resources/grbs/250129A/250129A.csv",
-   "config": "jetfit/resources/grbs/250129A/parameters.toml",
+   "config": "jetfit/resources/grbs/250129A/parameters_migrated_20261224.toml",
    "parameter_point": "prior_initial_guess",
    "model": "FireballModel",
    "z": 2.151,
    "variants": {
     "mono": {
-     "lnL": -Infinity,
-     "model_seconds": 9.105499975703424e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.7465418065,
+     "model_seconds": 0.015815464000013435,
+     "finite": true
     },
     "integ": {
-     "lnL": -Infinity,
-     "model_seconds": 5.240299969955231e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.26629402753,
+     "model_seconds": 0.023581777999993392,
+     "finite": true
     },
     "selective": {
-     "lnL": -Infinity,
-     "model_seconds": 8.481700024276506e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.26629402753,
+     "model_seconds": 0.020980690999977014,
+     "finite": true
     },
     "igm_inoue": {
-     "lnL": -Infinity,
-     "model_seconds": 5.0584000291564735e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'",
+     "lnL": -105083.27311793258,
+     "model_seconds": 0.028862998999954925,
+     "finite": true,
      "production_preflight": {
-      "verdict": "refused",
-      "errors": "Preflight failed:\n  - model returned non-finite or wrong-length fluxes at the reference point"
+      "verdict": "production",
+      "warnings": [
+       "band 'B' uses canonical bessell-b (standard-system approximation, not the observing instrument)",
+       "band 'I' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'V' uses canonical bessell-v (standard-system approximation, not the observing instrument)",
+       "band 'g' uses canonical sdss-g (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)"
+      ]
      },
      "band_treatment": {
       "B": {
@@ -2993,42 +2998,401 @@
      }
     },
     "igm_trotter": {
-     "lnL": -Infinity,
-     "model_seconds": 5.462699982672348e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.27131571234,
+     "model_seconds": 0.022249897999984114,
+     "finite": true
     },
     "igm_host": {
-     "lnL": -Infinity,
-     "model_seconds": 7.043100004011649e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.27563067505,
+     "model_seconds": 0.02786895799999911,
+     "finite": true
     },
     "no_dust": {
-     "lnL": -Infinity,
-     "model_seconds": 6.330799988063518e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -104955.82491908461,
+     "model_seconds": 0.02052622200000087,
+     "finite": true
     },
     "dense_ref": {
-     "lnL": -Infinity,
-     "model_seconds": 5.007900017517386e-05,
-     "finite": false,
-     "model_error": "TypeError: FireballModel.__init__() got an unexpected keyword argument 'E'"
+     "lnL": -105083.27311793245,
+     "model_seconds": 0.027116142000011223,
+     "finite": true
     }
    },
    "per_band": {
-    "B": {},
-    "I": {},
-    "R": {},
-    "V": {},
-    "g": {},
-    "i": {},
-    "r": {},
-    "uvot-b": {},
-    "uvot-u": {},
-    "uvot-v": {},
-    "z": {}
+    "B": {
+     "mono_over_integ": [
+      1.0273852886069366,
+      1.0274808944252765,
+      1.027534963723599
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.999096423807466,
+      0.9990967591759622,
+      0.9990973509813241
+     ],
+     "igm_trotter_over_integ": [
+      0.999187711715138,
+      0.9991880134024154,
+      0.9991885457720453
+     ],
+     "igm_host_over_integ": [
+      0.989553812016092,
+      0.9895569370219984,
+      0.9895624525444529
+     ],
+     "no_dust_over_integ": [
+      61.55879938081028,
+      61.56505041815868,
+      61.56859063061288
+     ],
+     "compressed_vs_dense_max_rel": 4.628382729288928e-12,
+     "compressed_vs_dense_max_abs_mJy": 6.047476430216803e-17
+    },
+    "I": {
+     "mono_over_integ": [
+      1.5900279020152768,
+      1.5902160045525475,
+      1.590955488680641
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999947863677688,
+      0.999994786530464,
+      0.9999947871697951
+     ],
+     "no_dust_over_integ": [
+      24.735602873912786,
+      24.73890088587015,
+      24.73974023587885
+     ],
+     "compressed_vs_dense_max_rel": 4.733971860701778e-13,
+     "compressed_vs_dense_max_abs_mJy": 2.151463686025923e-17
+    },
+    "R": {
+     "mono_over_integ": [
+      0.5671525162744041,
+      0.5676478409469934,
+      0.5681001047067306
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999724326361097,
+      0.999972457174716,
+      0.9999724788163387
+     ],
+     "no_dust_over_integ": [
+      50.088579686374636,
+      50.0888296125844,
+      50.08912175177859
+     ],
+     "compressed_vs_dense_max_rel": 3.892467645997789e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.458360342210252e-15
+    },
+    "V": {
+     "mono_over_integ": [
+      1.0666391584203865,
+      1.0666718814562577,
+      1.066726377837808
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.999907898877846,
+      0.9999079125342673,
+      0.9999079354682054
+     ],
+     "no_dust_over_integ": [
+      38.11626248574644,
+      38.11695590252174,
+      38.118122988926444
+     ],
+     "compressed_vs_dense_max_rel": 1.9976417240816214e-11,
+     "compressed_vs_dense_max_abs_mJy": 4.620090388821746e-16
+    },
+    "g": {
+     "mono_over_integ": [
+      1.1035769190672327,
+      1.1035928368844372,
+      1.103607405702107
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999519327544368,
+      0.9999519802976833,
+      0.9999520314486572
+     ],
+     "igm_trotter_over_integ": [
+      0.9999567216813507,
+      0.9999567645232892,
+      0.9999568106161225
+     ],
+     "igm_host_over_integ": [
+      0.9985114427741707,
+      0.9985124182531877,
+      0.9985134682344228
+     ],
+     "no_dust_over_integ": [
+      47.35054947035089,
+      47.35483817174377,
+      47.358819771143565
+     ],
+     "compressed_vs_dense_max_rel": 1.3938670210093897e-11,
+     "compressed_vs_dense_max_abs_mJy": 5.441392592720829e-18
+    },
+    "i": {
+     "mono_over_integ": [
+      1.1416688651809384,
+      1.1416790439099262,
+      1.1417241877624422
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999924367527963,
+      0.9999924380159135,
+      0.9999924382981271
+     ],
+     "no_dust_over_integ": [
+      39.431060492566964,
+      39.43326168471367,
+      39.443114478758936
+     ],
+     "compressed_vs_dense_max_rel": 7.415859935031087e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.0598076236045806e-17
+    },
+    "r": {
+     "mono_over_integ": [
+      0.9766785480329203,
+      0.9768429565502268,
+      0.9769877253682193
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999633435844246,
+      0.9999633482394499,
+      0.999963352341974
+     ],
+     "no_dust_over_integ": [
+      51.319409372923126,
+      51.32476358140275,
+      51.329484075366544
+     ],
+     "compressed_vs_dense_max_rel": 7.882285095747868e-13,
+     "compressed_vs_dense_max_abs_mJy": 3.3939551405295747e-19
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      1.066246667254218,
+      1.066311602834827,
+      1.0663443835422746
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9987683043248985,
+      0.9987705949817436,
+      0.9987750731247398
+     ],
+     "igm_trotter_over_integ": [
+      0.9985139880675431,
+      0.9985172793276165,
+      0.9985237106780266
+     ],
+     "igm_host_over_integ": [
+      0.9887903149030582,
+      0.9887979251279164,
+      0.9888128590692586
+     ],
+     "no_dust_over_integ": [
+      62.18862062160356,
+      62.197056204429856,
+      62.201337135614494
+     ],
+     "compressed_vs_dense_max_rel": 4.5362173173565373e-10,
+     "compressed_vs_dense_max_abs_mJy": 7.295603194918537e-15
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      0.022288123650345534,
+      0.02231367916754443,
+      0.022345130760232854
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.8863275328652482,
+      0.8863280695712693,
+      0.8863287327975633
+     ],
+     "igm_trotter_over_integ": [
+      0.9170164575521266,
+      0.917017481616122,
+      0.9170183148163875
+     ],
+     "igm_host_over_integ": [
+      0.8814902414131867,
+      0.8814993019123161,
+      0.8815066481400234
+     ],
+     "no_dust_over_integ": [
+      9.157782267438034,
+      9.168121370594687,
+      9.180858203767446
+     ],
+     "compressed_vs_dense_max_rel": 1.56348449727366e-09,
+     "compressed_vs_dense_max_abs_mJy": 1.200925752072035e-13
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.031854836594709,
+      1.0319345648156961,
+      1.032037698819578
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9997889659831191,
+      0.9997904880832125,
+      0.9997926750365749
+     ],
+     "igm_trotter_over_integ": [
+      0.9996743401466077,
+      0.9996767584516602,
+      0.9996802407894613
+     ],
+     "igm_host_over_integ": [
+      0.9995737665919971,
+      0.9995762435065287,
+      0.9995798045808716
+     ],
+     "no_dust_over_integ": [
+      36.70374640450544,
+      36.70379605743943,
+      36.70387181047989
+     ],
+     "compressed_vs_dense_max_rel": 1.2629329079575346e-09,
+     "compressed_vs_dense_max_abs_mJy": 4.960087245445277e-13
+    },
+    "z": {
+     "mono_over_integ": [
+      1.109163426161784,
+      1.1091678748088687,
+      1.1091723234559534
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999969555057936,
+      0.9999969555170807,
+      0.9999969555283676
+     ],
+     "no_dust_over_integ": [
+      15.816367000157395,
+      15.8164004512812,
+      15.816433902405008
+     ],
+     "compressed_vs_dense_max_rel": 1.1541835996274556e-11,
+     "compressed_vs_dense_max_abs_mJy": 1.839014407607493e-18
+    }
    }
   },
   "160131A": {
