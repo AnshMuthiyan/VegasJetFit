@@ -1598,7 +1598,8 @@ class MCMCModels:
                                         kind, 'monochromatic'),
                 'response_assignment': kind,
                 'response_name': info.get('response'),
-                'response_file': info.get('file'),
+                'response_file': info.get('file_relative') or info.get('file'),
+                'response_file_sha256': info.get('file_sha256'),
                 'response_convention': info.get('response_convention'),
                 'generic_filter_policy': self.generic_filter_policy,
             }

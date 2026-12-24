@@ -255,3 +255,41 @@ class HostFluxConvention(unittest.TestCase):
                           else 0.5 * (q.prior.lower + q.prior.upper) for q in p.fitting])
         sample = p.samples_to_dict(theta)
         np.testing.assert_array_equal(a_def.mcmc.models.model(sample), a_int.mcmc.models.model(sample))
+
+
+class OutputPreservationAndIdentity(unittest.TestCase):
+    def test_existing_outputs_are_copied_before_a_rerun(self):
+        import json as _json
+        import tempfile
+        from jetfit.run import preserve_previous_outputs
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            self.assertIsNone(preserve_previous_outputs(d, "X", resume=False))
+            (d / "X_chain.h5").write_bytes(b"chain-v1")
+            (d / "chain.npz").write_bytes(b"pt-v1")
+            (d / "pt_resume_state.npz").write_bytes(b"state-v1")
+            archive = preserve_previous_outputs(d, "X", resume=True)
+            self.assertEqual((archive / "X_chain.h5").read_bytes(), b"chain-v1")
+            self.assertEqual((archive / "chain.npz").read_bytes(), b"pt-v1")
+            self.assertTrue((d / "pt_resume_state.npz").exists())   # original kept for --resume
+            manifest = _json.loads((archive / "PRESERVED.json").read_text())
+            self.assertEqual(manifest["reason"], "resume")
+
+    def test_dylan_class_on_official_engine_is_labelled(self):
+        from jetfit.core import runtime
+        try:
+            from jetfit.models.powerlawJetVegasDylanSpectrum import PowerlawJetVegasDylanSpectrumModel
+        except Exception:
+            self.skipTest("VegasAfterglow model unavailable")
+        with unittest.mock.patch.object(runtime, "engine_supports", lambda opt: False):
+            ident = runtime.model_identity(PowerlawJetVegasDylanSpectrumModel)
+        self.assertFalse(ident["name_matches_spectrum"])
+        self.assertIn("NOT available", ident["effective_spectrum"])
+        from jetfit.models.fireball import FireballModel
+        self.assertNotIn("name_matches_spectrum", runtime.model_identity(FireballModel))
+
+    def test_band_metadata_carries_file_and_checksum(self):
+        band, info = resolve_response("r", 4.8e14, "canonical")
+        self.assertEqual(info["file_relative"], "jetfit/resources/filters/sdss/sdss2010-r.ecsv")
+        self.assertEqual(info["file_sha256"],
+                         hashlib.sha256((FILTERS / "sdss" / "sdss2010-r.ecsv").read_bytes()).hexdigest())

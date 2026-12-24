@@ -28,17 +28,34 @@ from jetfit.models.jetsim import JetSimpy
 from scripts.plot.base import OPTION_MAP, Profiler
 from scripts.plot.histogram import SpectralIndexPlot
 
+def _standard_pivots():
+    """Plot-label wavelengths for Johnson/Cousins/NIR labels.
+
+    synphot downloads these filter files from ssb.stsci.edu the first time
+    (then reads its astropy cache). Offline, fall back to the pivots of the
+    curves bundled with JetFit (Bessell 1990 for UBVRI/Rc/Ic, 2MASS for JHK)
+    and say so, instead of failing at import. Plot positions only: no
+    likelihood quantity depends on these numbers.
+    """
+    names = {'U': 'johnson_u', 'B': 'johnson_b', 'V': 'johnson_v', 'R': 'johnson_r',
+             'I': 'johnson_i', 'J': 'bessel_j', 'H': 'bessel_h', 'K': 'bessel_k',
+             'Rc': 'cousins_r', 'Ic': 'cousins_i'}
+    try:
+        return {label: SpectralElement.from_filter(name).pivot() for label, name in names.items()}
+    except Exception as exc:  # network unavailable and nothing cached
+        import warnings
+        from jetfit.core.bandpass import get_bandpass
+        fallback = {'U': 'bessell-u', 'B': 'bessell-b', 'V': 'bessell-v', 'R': 'bessell-r',
+                    'I': 'bessell-i', 'J': '2mass-j', 'H': '2mass-h', 'K': '2mass-ks',
+                    'Rc': 'bessell-r', 'Ic': 'bessell-i'}
+        warnings.warn(f"synphot filter download unavailable ({type(exc).__name__}); plot labels "
+                      "for UBVRI/JHK use JetFit's bundled Bessell/2MASS pivots instead.")
+        return {label: u.Quantity(get_bandpass(name).pivot_wavelength_angstrom, unit='AA')
+                for label, name in fallback.items()}
+
+
 EFF_WL = {
-    'U': SpectralElement.from_filter('johnson_u').pivot(),
-    'B': SpectralElement.from_filter('johnson_b').pivot(),
-    'V': SpectralElement.from_filter('johnson_v').pivot(),
-    'R': SpectralElement.from_filter('johnson_r').pivot(),  # 6899 AA
-    'I': SpectralElement.from_filter('johnson_i').pivot(),
-    'J': SpectralElement.from_filter('bessel_j').pivot(),
-    'H': SpectralElement.from_filter('bessel_h').pivot(),
-    'K': SpectralElement.from_filter('bessel_k').pivot(),
-    'Rc': SpectralElement.from_filter('cousins_r').pivot(),
-    'Ic': SpectralElement.from_filter('cousins_i').pivot(),
+    **_standard_pivots(),
 
     # SDSS
     'u' : u.Quantity(3540.0, unit='AA'),

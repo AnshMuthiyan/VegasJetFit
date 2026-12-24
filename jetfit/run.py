@@ -2,6 +2,7 @@ import argparse
 import json
 
 from jetfit.core.preflight import run_preflight
+from jetfit.core.runtime import model_identity as runtime_model_identity
 from jetfit.core.runtime import provenance as runtime_provenance
 import os
 import shutil
@@ -281,7 +282,7 @@ def log(ampy, out_dir, *, burn_length, run_length):
         models, 'host_flux_convention_origin', 'unrecorded')
     out_params['photometry']['filter_overrides'] = dict(
         getattr(models, 'filter_overrides', {}) or {})
-    out_params['provenance'] = runtime_provenance()
+    out_params['provenance'] = runtime_provenance(getattr(models, 'afg_model', None))
     preflight = getattr(ampy, '_jetfit_preflight', None)
     if isinstance(preflight, dict):
         out_params['run_class'] = preflight.get('run_class')
@@ -289,6 +290,38 @@ def log(ampy, out_dir, *, burn_length, run_length):
 
     with open(out_dir / 'best_fit.json', "w") as f:
         json.dump(out_params, f, indent=4, default=str)  # type: ignore
+
+
+PRESERVED_OUTPUTS = (
+    '{event}_chain.h5', 'chain.npz', 'pt_resume_state.npz', 'best_fit.json',
+    'run_provenance.json', 'initial_positions.npz',
+)
+
+
+def preserve_previous_outputs(results_dir, event, resume):
+    """Copy existing sampler outputs to ``previous_runs/<UTC timestamp>/``.
+
+    Returns the archive directory, or ``None`` when nothing existed. Files are
+    copied with their metadata and a small manifest; the originals are left in
+    place for ``--resume``.
+    """
+    import datetime
+    import shutil
+
+    names = [n.format(event=event) for n in PRESERVED_OUTPUTS]
+    existing = [results_dir / n for n in names if (results_dir / n).exists()]
+    if not existing:
+        return None
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    archive = results_dir / 'previous_runs' / stamp
+    archive.mkdir(parents=True, exist_ok=False)
+    for path in existing:
+        shutil.copy2(path, archive / path.name)
+    with open(archive / 'PRESERVED.json', 'w') as handle:
+        json.dump({'copied_at_utc': stamp, 'files': [p.name for p in existing],
+                   'reason': 'resume' if resume else 'new run in an existing results directory'},
+                  handle, indent=2)
+    return archive
 
 
 def plot_results(ampy, results_dir, event):
@@ -318,37 +351,44 @@ def plot_results(ampy, results_dir, event):
     from scripts.generate_postfit_products import derive_jet_energy_posterior
 
     params = ampy.mcmc.params
+    failures = []
+
+    def attempt(label, fn, *args, **kwargs):
+        # Each product is independent: one unsupported plot (e.g. jet-angle
+        # plots for a model without theta_c) must not suppress the others.
+        try:
+            fn(*args, **kwargs)
+        except Exception as exc:
+            failures.append(f"{label}: {type(exc).__name__}: {exc}")
 
     # Plot the lines!
-    visualize.plot_frequencies_ampy(ampy, out_dir=results_dir)
-    visualize.plot_spectrum_timeseries_ampy(
-        ampy,
-        out_dir=results_dir,
-        output_path=results_dir / 'spectrum_timeseries.pdf',
-    )
+    attempt('frequencies', visualize.plot_frequencies_ampy, ampy, out_dir=results_dir)
+    attempt('spectrum_timeseries', visualize.plot_spectrum_timeseries_ampy,
+            ampy, out_dir=results_dir, output_path=results_dir / 'spectrum_timeseries.pdf')
     # frequencies.pdf is the standard frequency diagnostic for the final
     # Share_Folder products. Do not alias or regenerate spectral_plot.* here.
-    visualize.plot_light_curve_ampy(ampy, title=f'GRB {event}', out_dir=results_dir)
-    visualize.plot_density_profile_ampy(ampy, out_dir=results_dir)
+    attempt('light_curve', visualize.plot_light_curve_ampy, ampy, title=f'GRB {event}',
+            out_dir=results_dir)
+    attempt('density_profile', visualize.plot_density_profile_ampy, ampy, out_dir=results_dir)
 
     # Plot the histograms!
-    histogram.plot_spectral_indices_ampy(ampy, out_dir=results_dir)
-    histogram.plot_jet_correction_ampy(ampy, out_dir=results_dir)
+    attempt('spectral_indices', histogram.plot_spectral_indices_ampy, ampy, out_dir=results_dir)
+    attempt('jet_correction', histogram.plot_jet_correction_ampy, ampy, out_dir=results_dir)
 
     # Plot the MCMC diagnostics!
-    flat_chain = ampy.mcmc.sampler.get_chain(flat=True)
-    derived, _ = derive_jet_energy_posterior(flat_chain, params, str(params.model))
-    diagnose.plot_corner(
-        flat_chain,
-        params.fitting,
-        derived=derived,
-        out_dir=results_dir,
-    )
+    def corner():
+        flat_chain = ampy.mcmc.sampler.get_chain(flat=True)
+        derived, _ = derive_jet_energy_posterior(flat_chain, params, str(params.model))
+        diagnose.plot_corner(flat_chain, params.fitting, derived=derived, out_dir=results_dir)
+    attempt('corner', corner)
 
     if ampy.mcmc.burn_chain is not None:
-        diagnose.plot_trace(params, out_dir=results_dir, chain=ampy.mcmc.burn_chain)
-
-    diagnose.plot_trace(params, out_dir=results_dir, sampler=ampy.mcmc.sampler)
+        attempt('trace_burn', diagnose.plot_trace, params, out_dir=results_dir,
+                chain=ampy.mcmc.burn_chain)
+    attempt('trace', diagnose.plot_trace, params, out_dir=results_dir, sampler=ampy.mcmc.sampler)
+    for message in failures:
+        print(f"PLOT SKIPPED -- {message}")
+    return failures
 
 
 def main(
@@ -389,6 +429,15 @@ def main(
     """
     if not os.path.exists(results_dir):
         os.makedirs(results_dir)
+
+    # Never lose an earlier run's samples: emcee's HDF5 backend is reset on a
+    # fresh run AND again after burn-in on --resume (sampler.reset()), and a
+    # fresh parallel-tempered run overwrites chain.npz / pt_resume_state.npz.
+    # Copy (not move, so --resume still finds its state) every existing
+    # output into previous_runs/<timestamp>/ before anything writes.
+    preserved = preserve_previous_outputs(Path(results_dir), event, resume)
+    if preserved is not None:
+        print(f"Preserved earlier outputs in {preserved}")
 
     # Stamp all generated figures with event + run folder for easy identification.
     run_folder = Path(results_dir).name
@@ -455,13 +504,20 @@ def main(
         mode='production' if production else 'legacy',
         reference_theta=reference_theta,
     )
+    identity = runtime_model_identity(ampy.mcmc.models.afg_model)
+    print(f"MODEL: configured {identity['configured_model']} -> evaluates "
+          f"{identity['effective_spectrum']}")
+    if identity.get('name_matches_spectrum') is False:
+        print("MODEL WARNING: the configured class name does not describe the spectrum "
+              "this engine evaluates (recorded in run_provenance.json).")
     for message in preflight_report['warnings']:
         print(f"PREFLIGHT WARNING: {message}")
     for message in preflight_report['errors']:
         print(f"PREFLIGHT ERROR (legacy mode, not enforced): {message}")
     ampy._jetfit_preflight = preflight_report
     with open(Path(results_dir) / 'run_provenance.json', 'w') as handle:
-        json.dump({'provenance': runtime_provenance(), 'preflight': preflight_report},
+        json.dump({'provenance': runtime_provenance(ampy.mcmc.models.afg_model),
+                   'preflight': preflight_report},
                   handle, indent=2, default=str)
 
     # Prepare the MCMC run
@@ -535,9 +591,13 @@ def main(
         run_length=mcmc_params.run_length,
     )
 
-    # Plot some things
+    # Plot some things. Plotting is post-processing: a failure here must not
+    # discard or mask a finished fit (chains and best_fit.json are already written).
     if not skip_plots:
-        plot_results(ampy, results_dir, event)
+        try:
+            plot_results(ampy, results_dir, event)
+        except Exception as exc:
+            print(f"PLOTTING FAILED (fit outputs are complete and saved): {type(exc).__name__}: {exc}")
 
     return ampy
 

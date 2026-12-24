@@ -176,7 +176,41 @@ def environment() -> dict:
     return out
 
 
-def provenance() -> dict:
+def model_identity(model_class) -> dict:
+    """What a configured afterglow model actually evaluates with this engine.
+
+    The "DylanSpectrum" classes were written for the AnshVegas v2.0.1 fork, whose
+    compiled spectrum (AMPy/Dutton GS02 smoothing and normalisation) and
+    ``smooth_fast_to_slow_transition`` option official VegasAfterglow does not
+    have. On an engine without that option the name no longer describes the
+    spectrum, so the effective prescription is stated explicitly.
+    """
+    name = getattr(model_class, "__name__", str(model_class))
+    module = getattr(model_class, "__module__", "")
+    uses_vegas = "vegas" in module.lower() or "vegas" in name.lower()
+    out = {"configured_model": name, "module": module, "uses_vegasafterglow": uses_vegas}
+    if not uses_vegas:
+        out["effective_spectrum"] = f"{name} (JetFit analytic model; VegasAfterglow not used)"
+        return out
+    version = vegas_runtime().get("version")
+    fork_spectrum = engine_supports("smooth_fast_to_slow_transition")
+    if "dylan" in name.lower() and not fork_spectrum:
+        out["effective_spectrum"] = (
+            f"official VegasAfterglow {version} synchrotron spectrum (uniform smoothing s=1, "
+            "smoothed-peak normalisation); the Dylan/AMPy fork spectrum named by the class is "
+            "NOT available in this engine")
+        out["name_matches_spectrum"] = False
+    else:
+        out["effective_spectrum"] = (f"VegasAfterglow {version} spectrum"
+                                     + (" with fork smoothing options" if fork_spectrum else ""))
+        out["name_matches_spectrum"] = True
+    return out
+
+
+def provenance(model_class=None) -> dict:
     """Everything needed to tie a run to its code and native engine."""
-    return {"jetfit": jetfit_source(), "vegas": vegas_runtime(), "environment": environment(),
-            "vegas_radiation_options": unsupported_options()}
+    out = {"jetfit": jetfit_source(), "vegas": vegas_runtime(), "environment": environment(),
+           "vegas_radiation_options": unsupported_options()}
+    if model_class is not None:
+        out["model_identity"] = model_identity(model_class)
+    return out

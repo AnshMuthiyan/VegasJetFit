@@ -172,6 +172,16 @@ def run_preflight(models, params, mode="legacy", reference_theta=None):
         if finite is False and not any("model evaluation" in e for e in errors):
             errors.append("model returned non-finite or wrong-length fluxes at the reference point")
 
+    try:
+        from jetfit.core.runtime import model_identity, unsupported_options
+        identity = model_identity(models.afg_model)
+        settings["model_identity"] = identity
+        if identity.get("name_matches_spectrum") is False:
+            warnings_.append(f"{identity['configured_model']} evaluates {identity['effective_spectrum']}")
+        settings["vegas_radiation_options"] = unsupported_options()
+    except Exception as exc:  # pragma: no cover - reported, not fatal
+        warnings_.append(f"could not determine model identity: {exc}")
+
     out = {"mode": mode, "errors": errors, "warnings": warnings_, "bands": report,
            "settings": settings, "finite_at_reference": finite,
            "run_class": ("production" if mode == "production" and not errors

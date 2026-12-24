@@ -749,6 +749,23 @@ LABEL_FREQUENCY_TOLERANCE = 1.25
 RADIO_FREQUENCY_LIMIT_HZ = 1.0e13
 
 
+@lru_cache(maxsize=None)
+def _file_sha256(path: str):
+    import hashlib
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def _relative_resource_path(path) -> str:
+    path = Path(path)
+    try:
+        return str(path.resolve().relative_to(_FILTER_RESOURCE_DIR.resolve().parents[2]))
+    except ValueError:
+        return str(path)
+
+
 def normalize_generic_filter_policy(value) -> str:
     policy = "none" if value is None or str(value).strip() == "" else str(value).strip().lower()
     if policy not in GENERIC_FILTER_POLICIES:
@@ -778,6 +795,8 @@ def resolve_response(label, nominal_frequency_hz=None, policy="none", overrides=
     def describe(band, kind, reason):
         info = {"kind": kind, "response": band.canonical_name, "reason": reason,
                 "file": band.source_file.name,
+                "file_relative": _relative_resource_path(band.source_file),
+                "file_sha256": _file_sha256(str(band.source_file)),
                 "response_convention": band.response_convention,
                 "convention_basis": band.convention_basis,
                 "pivot_wavelength_angstrom": (band.pivot_wavelength_angstrom
