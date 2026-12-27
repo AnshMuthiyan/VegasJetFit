@@ -115,6 +115,8 @@ automatically. Remove `previous_runs/` yourself when you no longer need it.
   not set, the preflight prints a warning naming the default. It does not refuse.
 - **Lyman-limit cut.** There is no separate switch. The cut is part of the IGM models (Trotter: zero
   below the source Lyman limit; Inoue: Lyman-continuum opacity) and of the Trotter host model.
+  **Inoue alone does not remove flux emitted blueward of the source Lyman limit.** At the 140506A seed
+  that is 24% of the UVW2 band flux. Whether to impose it is open decision S5.
 - **Missing IGM choice.** With the IGM model unset, production refuses any band that reaches blueward of
   observed Ly-α. Writing `igm_absorption_model = 'none'` explicitly is accepted as an intentional choice
   and reported as a warning.
@@ -219,8 +221,9 @@ On Linux with VegasAfterglow 2.0.8:
 **Smooth-spectrum validation is not universal.** The compressed 16-node integration agrees with the
 dense integral to 2.5×10⁻⁶ for the smooth VEGAS spectra tested. For spectra with a kink that the model
 does **not** declare `sharp = True`, it errs by up to 0.76%: 204 of 1,920 cases exceeded 0.1%
-(`FORENSIC_VALIDATION_REPORT.md`). Models with `sharp = True` (FireballModel) are integrated at full
-resolution. A new model with broken power laws must set `sharp = True`.
+(`FORENSIC_VALIDATION_REPORT.md`). Only models with `sharp = True` (currently `boosted`) are integrated at
+full resolution. FireballModel is not declared sharp; at the e2e points its 16-node and full-resolution
+band values agree to ≤ 1.8×10⁻⁷. A new model with broken power laws must set `sharp = True`.
 
 **Compare like with like.** Fits made with the old vendored fork are about 2× fainter than
 VegasAfterglow 2.0.8 at the same parameters. The two codes use different conventions for normalising

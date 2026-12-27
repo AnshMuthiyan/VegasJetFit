@@ -32,9 +32,10 @@ depends on the open items in §15.
 | Configuration | What blocks it | Item |
 |---|---|---|
 | Any fit meant to reproduce or extend the fork/AMPy "DylanSpectrum" spectrum | 2.0.8 evaluates the official spectrum, about 2× brighter; the intended normalisation is under discussion with the VEGAS developers | S1 |
-| Absolute-flux interpretation of any event | per event: whether the CSV holds AB-converted magnitudes, and whether Milky Way extinction was already removed | E1 |
+| Absolute-flux interpretation of any event | per event: whether the CSV holds AB-converted magnitudes, and whether Milky Way extinction was already removed | S2 / E1 |
 | The 15-fit historical comparison | saved fits are on Lyra | E2 |
-| 220101A as the team's adopted data file | adoption of the corrected file, and whether to fit HST calibration offsets | S3 |
+| 220101A as the team's adopted data file | adoption of the corrected file, and whether to fit HST calibration offsets | S4 |
+| Low-z UV bands under the Inoue-only baseline (140506A UVW2, 160131A UVW1) | whether to impose total absorption blueward of the source Lyman limit | S5 |
 
 **Usable now with documented approximations:**
 
@@ -206,7 +207,7 @@ the GRB's own dust. It is now the default (`host_flux_convention_origin = defaul
 - On integrated rows, the host is dimmed by the response-averaged Milky Way transmission. The legacy
   code skipped that step, which was the inconsistency in §7.
 - `observed` (host added after all attenuation) remains available.
-- **Remaining check (S2).** A host prior taken from published host photometry must be in the same
+- **Remaining check (S3).** A host prior taken from published host photometry must be in the same
   sense, i.e. corrected for Galactic extinction for `intrinsic`. Otherwise use `observed` for that event.
 
 ### 8.3 MCMC outputs on rerun and resume
@@ -245,7 +246,8 @@ keeps its shape. The procedure is in quick-start §3.
 | Compressed 16 nodes vs dense full resolution, all bands of 090424, 111228A, 050922C, 140506A (smooth VEGAS spectra) | max relative error 2.5×10⁻⁶ |
 | 4, 6, 8 nodes (090424, 111228A) | ≤3.4×10⁻⁶ |
 | Undeclared kinked spectra, 16 nodes, real curves (`FORENSIC_VALIDATION_REPORT.md`) | **up to 0.764%**; 204 of 1,920 cases above 0.1% |
-| Models with `sharp = True` (FireballModel) | integrated at every node |
+| Models with `sharp = True` (only `boosted`) | integrated at every node |
+| FireballModel (not declared sharp; smooth GS02 spectrum), 16 nodes vs full resolution at the e2e points | ≤ 1.8×10⁻⁷ (corrected 27 Dec: an earlier version of this table wrongly listed FireballModel as `sharp`) |
 
 The smooth-spectrum result is **not** a universal guarantee. It holds for the spectra tested. A new
 model with broken power laws must set `sharp = True`, or it can see errors of up to ~0.8%.
@@ -302,7 +304,7 @@ differences, not integration error.
   with CalGroup set to `i_offset` / `J_offset`, and their exact generic i/J duplicates are excluded.
 - The other 23 i/J rows are untouched.
 - At the prior point, the model flux through HST is +7.6% (F775W vs SDSS i) and +9.5% (F125W vs 2MASS J).
-- Fitting calibration offsets is optional (S3). See `HST_CORRECTION_20261224.md`.
+- Fitting calibration offsets is optional (S4). See `HST_CORRECTION_20261224.md`.
 
 ## 11. MCMC smoke tests (measured; workflow checks, not convergence)
 
@@ -354,7 +356,9 @@ offline-safe.
   IPAC/Doi is pending (spot checks pass).
 - Trotter IGM is a central relation without scatter. It is extrapolated below z_abs ≈ 2 and has a 2.2%
   step at z_abs = 0.
-- Lateral spreading shows a 0.12–0.15% grouping residual; no production config uses spreading.
+- Lateral spreading shows a 0.12–0.15% grouping residual. No configuration in this branch's e2e or smoke
+  set uses spreading, but the team's `campaigns/sycamore_wave_v2_vegas208` has 16 configs with
+  `lateral_spreading = true` (corrected 27 Dec).
 - "DylanSpectrum" models evaluate the official spectrum. The unapplied smoothing affects X-ray by ≤2.2%
   at z = 0.54 and by ≤12% in early X-ray at z ≈ 6. `cmb_cooling` is unavailable (≤0.03%).
 - Undeclared kinked spectra: up to 0.76% (§9).
@@ -364,15 +368,22 @@ offline-safe.
 
 ## 15. Remaining decisions, clarifications and external requirements
 
-**Scientific clarifications:**
+**Scientific clarifications** (numbering aligned on 27 Dec with
+`reports/ETHAN_RESEARCH_IMPLEMENTATION_AND_VALIDATION_REPORT.md` §16, which expands each item):
 
 - **S1 — Spectral normalisation.** Which convention is intended for VEGAS fits: the official smoothed
   peak, or the sharp-asymptote/AMPy one? Raise with the developers using the comparison document. Until
   then, 2.0.8 fits are not comparable with fork-based results.
-- **S2 — Host priors.** Where a host prior comes from published photometry, confirm it is
+- **S2 — Data preparation, per event.** AB conversion, Milky Way de-reddening, photometric system,
+  recoverable instrument (needs E1).
+- **S3 — Host priors.** Where a host prior comes from published photometry, confirm it is
   Galactic-extinction-corrected (`intrinsic`, the default) or set `observed` for that event. This is a
   data-level check, not a code decision.
-- **S3 — 220101A.** Adopt the corrected file? Fit the HST calibration offsets (σ 0.03 / 0.04)?
+- **S4 — 220101A.** Adopt the corrected file? Fit the HST calibration offsets (σ 0.03 / 0.04)?
+- **S5 — Source Lyman limit with Inoue.** The Inoue IGM applies only intervening Lyman-continuum
+  opacity. With host H I off, flux emitted blueward of rest 911.8 Å is not removed (Trotter assumes total
+  absorption): 24% of 140506A UVW2 at its seed (`reports/production/lyman_limit_share_20261227.py`).
+  Decide whether to impose it, e.g. via the Trotter host model.
 
 **External requirements:**
 

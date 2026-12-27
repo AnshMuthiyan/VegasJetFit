@@ -574,7 +574,7 @@ _CANONICAL_BASIS_BESSELL = ("Bessell 1990 Table 2; energy measure per Bessell & 
 # The official 2MASS RSR tables (Cohen et al. 2003; IPAC Explanatory
 # Supplement sec. 6.4a, tbl1-3) are already multiplied by lambda (energy
 # measure). The bundled speclite/kcorrect copies are NOT those tables: they
-# equal official / lambda[A] (checked at 17 wavelengths, 2026-12-24), i.e. the
+# equal official / lambda[A] (checked at 15 J and Ks wavelengths, 2026-12-24; H assumed to share the provenance), i.e. the
 # lambda factor has been removed, so they are a per-photon response.
 _CANONICAL_BASIS_2MASS = ("Cohen et al. 2003 RSR divided by lambda in the bundled speclite "
                           "copy (official IPAC tables x 1e-4/lambda[um], verified) -> photon measure")

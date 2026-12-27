@@ -25,7 +25,7 @@ Normalisation never affects a band average (it cancels), so curves are compared
 after peak normalisation; shape and support are what matter.
 
 Without arguments it runs the spot checks recorded on 2026-12-24 from the
-official IPAC and SDSS web pages (17 IPAC values, 9 SDSS transparency values).
+official IPAC and SDSS web pages (15 IPAC values: 9 J, 6 Ks; 7 SDSS transparency values).
 """
 from __future__ import annotations
 
