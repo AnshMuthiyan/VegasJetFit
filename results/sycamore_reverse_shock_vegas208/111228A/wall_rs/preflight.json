@@ -1,0 +1,32 @@
+{
+  "event": "111228A",
+  "variant": "wall_rs",
+  "array_id": 1,
+  "host": "nep15090404",
+  "slurm_job_id": "5618960",
+  "slurm_array_task_id": "1",
+  "vegas_version": "2.0.8",
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "mp_start_method": "spawn",
+  "workers": 50,
+  "dimension": 38,
+  "pilot": false,
+  "repaired_initial_walkers": 0,
+  "first_walker_log_posterior_by_temperature": [
+    -5754.263200401363,
+    -3023.2752156864835,
+    -854.3044384552495,
+    -362.63143398213094,
+    -1119.7762833375157
+  ],
+  "sampler": {
+    "name": "parallel_tempered",
+    "num_walkers": 100,
+    "burn_length": 1000,
+    "run_length": 5000,
+    "ntemps": 5,
+    "workers": 50,
+    "checkpoint_interval": 100
+  },
+  "omp_num_threads": "1"
+}

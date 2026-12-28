@@ -1,0 +1,72 @@
+{
+  "event": "221009A",
+  "variant": "wall_free_q_log",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spheroidal wall (free log10 q, CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 36527.06187855835,
+  "included_points": 1653,
+  "finite_error_points": 1653,
+  "observer_time_min_days": 0.0391946875,
+  "observer_time_max_days": 171.2400355324074,
+  "model_mapped_radius_min_pc": null,
+  "model_mapped_radius_max_pc": null,
+  "median_abs_residual_in_quoted_sigma": 0.8701262443232491,
+  "p90_abs_residual_in_quoted_sigma": 2.3455099739119647,
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "chain_sha256": "3daab856912ec14c9ca2f216de900e22471e5743019f698839867b6bdd7fa92b",
+  "selected_wall_radius_pc": 0.10878526073758486,
+  "selected_q": 1.393783373097208,
+  "selected_equatorial_wall_radius_pc": 0.07805033611202201,
+  "wall_radius_over_last_model_mapped_radius": null,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
+    "selected": null,
+    "walkers": {
+      "count": 63,
+      "k_eff_loglog_fit_q16_50_84": [
+        -3.2484765547414375e-29,
+        0.0,
+        3.116436631777536e-29
+      ],
+      "k_eff_loglog_fit_mean": -2.879988820019143e-30,
+      "k_eff_loglog_fit_std": 3.479408233919659e-29,
+      "k_eff_endpoint_q16_50_84": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "k_eff_endpoint_mean": 0.0,
+      "k_eff_endpoint_std": 0.0,
+      "k_local_at_geom_mid_q16_50_84": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "spectral_breaks": {
+    "source": "VegasAfterglow details via critical_frequencies()",
+    "break_frequency_mode": "eats_weighted",
+    "posterior_samples_plotted": 30,
+    "has_spectral_index_data": false,
+    "time_range_days": [
+      0.026129791666666666,
+      256.8600532986111
+    ],
+    "nu_a_range_hz": [
+      19601334829.137203,
+      2149764633580.759
+    ],
+    "nu_m_range_hz": [
+      43492.420182117196,
+      669526007.4507638
+    ],
+    "nu_c_range_hz": [
+      2.335714756443884e+16,
+      1.4346780156519856e+19
+    ]
+  }
+}
