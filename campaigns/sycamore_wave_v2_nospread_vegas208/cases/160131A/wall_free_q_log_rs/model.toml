@@ -178,6 +178,47 @@ upper = 0.5
 initial_guess = 0.12
 initial_sigma = 0.05
 
+[[model]]
+name = "reverse_shock"
+scale = "linear"
+value = true
+
+[[model]]
+name = "jet_duration"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -1.0
+upper = 3.0
+
+[[model]]
+name = "reverse_eps_e"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -6.0
+upper = 0.0
+
+[[model]]
+name = "reverse_eps_b"
+scale = "log"
+
+[model.prior]
+type = "uniform"
+lower = -10.0
+upper = 0.0
+
+[[model]]
+name = "reverse_p"
+scale = "linear"
+
+[model.prior]
+type = "uniform"
+lower = 2.0
+upper = 3.5
+
 [[extinction]]
 name = "ebv_source_frame"
 scale = "linear"

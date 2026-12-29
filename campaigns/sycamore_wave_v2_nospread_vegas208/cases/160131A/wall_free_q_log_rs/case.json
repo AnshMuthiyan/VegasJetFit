@@ -1,9 +1,9 @@
 {
   "array_id": 7,
   "event": "160131A",
-  "variant": "wall_free_q_log",
+  "variant": "wall_free_q_log_rs",
   "priority": 1,
-  "order_rank": 32,
+  "order_rank": 20,
   "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
   "source_extinction_model": "ccm89",
   "igm_absorption_model": "none",
@@ -17,9 +17,9 @@
     0.5,
     15.0
   ],
-  "dimension": 23,
+  "dimension": 27,
   "total_rows": 832,
-  "seed_source": "results/sycamore_160131A_vegas208/160131A/wall_free_q_log/pt_resume_state.npz",
+  "seed_source": "results/sycamore_160131A_vegas208/160131A/wall_rs/pt_resume_state.npz",
   "fitting_parameters": [
     {
       "category": "model",
@@ -82,6 +82,26 @@
       "scale": "linear"
     },
     {
+      "category": "model",
+      "name": "jet_duration",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_p",
+      "scale": "linear"
+    },
+    {
       "category": "extinction",
       "name": "ebv_source_frame",
       "scale": "linear"
@@ -138,9 +158,9 @@
     }
   ],
   "sha256": {
-    "obs.csv": "160a81a102126046f1853855b5f1807766ac9279d65cb4ffdb6422a2cffd354d",
-    "model.toml": "f959e9b128a7f56f2b099250598b70fdde6b408454335c8fe60e2024823ed365",
+    "obs.csv": "258034883442cb60f9c3e80bd52c520287050814ed87da8816e41d705734b10e",
+    "model.toml": "8e8b07cdc3deee617b018b94a2221634d4f013fbb22d3b865cf257d4ac670e7f",
     "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
-    "initial_positions.npy": "32b69ca7a35a1aed8c66699240a4e5b47eea1f45cbb5399d2bf603b55c6b4d8e"
+    "initial_positions.npy": "753eb5289764c231dda33942f0444fc4b19a8a93c096302bdf78f6fec4636c9a"
   }
 }

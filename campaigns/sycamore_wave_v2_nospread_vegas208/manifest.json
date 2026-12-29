@@ -2,14 +2,14 @@
   "campaign": "sycamore_wave_v2_nospread_vegas208",
   "vegas_version": "2.0.8",
   "lateral_spreading": false,
-  "total_jobs": 14,
-  "max_cpus_peak": 200,
+  "total_jobs": 17,
+  "max_cpus_peak": 250,
   "batch_50c_jobs": [
     {
       "event": "111228A",
       "variant": "wall_rs",
       "priority": 1,
-      "order_rank": 20,
+      "order_rank": 30,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 39,
       "total_rows": 731,
@@ -28,30 +28,9 @@
     },
     {
       "event": "221009A",
-      "variant": "powerlaw_rs",
-      "priority": 2,
-      "order_rank": 22,
-      "model_name": "PowerlawJetVegasDylanSpectrumModel",
-      "dimension": 25,
-      "total_rows": 1656,
-      "anchor_seconds": null,
-      "free_n_inside": false,
-      "grid": [
-        0.2,
-        0.75,
-        20.0
-      ],
-      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/221009A/powerlaw_rs",
-      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/221009A/powerlaw_rs",
-      "partition": "batch",
-      "cpus": 50,
-      "array_id": 1
-    },
-    {
-      "event": "221009A",
       "variant": "wall_rs",
       "priority": 2,
-      "order_rank": 23,
+      "order_rank": 32,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 26,
       "total_rows": 1656,
@@ -66,13 +45,34 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/221009A/wall_rs",
       "partition": "batch",
       "cpus": 50,
+      "array_id": 1
+    },
+    {
+      "event": "221009A",
+      "variant": "powerlaw_rs",
+      "priority": 2,
+      "order_rank": 33,
+      "model_name": "PowerlawJetVegasDylanSpectrumModel",
+      "dimension": 25,
+      "total_rows": 1656,
+      "anchor_seconds": null,
+      "free_n_inside": false,
+      "grid": [
+        0.2,
+        0.75,
+        20.0
+      ],
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/221009A/powerlaw_rs",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/221009A/powerlaw_rs",
+      "partition": "batch",
+      "cpus": 50,
       "array_id": 2
     },
     {
       "event": "080413B",
       "variant": "wall_free_q_log",
       "priority": 2,
-      "order_rank": 33,
+      "order_rank": 42,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 30,
       "total_rows": 481,
@@ -176,31 +176,115 @@
       "array_id": 3
     },
     {
-      "event": "111228A",
-      "variant": "powerlaw_rs",
+      "event": "080413B",
+      "variant": "wall",
       "priority": 1,
-      "order_rank": 21,
-      "model_name": "PowerlawJetVegasDylanSpectrumModel",
-      "dimension": 37,
-      "total_rows": 731,
-      "anchor_seconds": null,
-      "free_n_inside": false,
+      "order_rank": 14,
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 29,
+      "total_rows": 481,
+      "anchor_seconds": 0.01,
+      "free_n_inside": true,
       "grid": [
-        0.3,
-        1.0,
-        30.0
+        0.2,
+        2.0,
+        20.0
       ],
-      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/111228A/powerlaw_rs",
-      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/111228A/powerlaw_rs",
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/080413B/wall",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/080413B/wall",
       "partition": "small",
       "cpus": 25,
       "array_id": 4
     },
     {
+      "event": "140506A",
+      "variant": "wall",
+      "priority": 1,
+      "order_rank": 15,
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 27,
+      "total_rows": 695,
+      "anchor_seconds": 0.01,
+      "free_n_inside": true,
+      "grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/140506A/wall",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/140506A/wall",
+      "partition": "small",
+      "cpus": 25,
+      "array_id": 5
+    },
+    {
+      "event": "221009A",
+      "variant": "wall",
+      "priority": 1,
+      "order_rank": 16,
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 22,
+      "total_rows": 1656,
+      "anchor_seconds": 0.01,
+      "free_n_inside": false,
+      "grid": [
+        0.2,
+        3.0,
+        20.0
+      ],
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/221009A/wall",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/221009A/wall",
+      "partition": "small",
+      "cpus": 25,
+      "array_id": 6
+    },
+    {
+      "event": "160131A",
+      "variant": "wall_free_q_log_rs",
+      "priority": 1,
+      "order_rank": 20,
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 27,
+      "total_rows": 832,
+      "anchor_seconds": 0.01,
+      "free_n_inside": true,
+      "grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/160131A/wall_free_q_log_rs",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/160131A/wall_free_q_log_rs",
+      "partition": "small",
+      "cpus": 25,
+      "array_id": 7
+    },
+    {
+      "event": "160131A",
+      "variant": "wall_rs",
+      "priority": 1,
+      "order_rank": 31,
+      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+      "dimension": 26,
+      "total_rows": 832,
+      "anchor_seconds": 0.01,
+      "free_n_inside": true,
+      "grid": [
+        0.15,
+        0.5,
+        15.0
+      ],
+      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/160131A/wall_rs",
+      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/160131A/wall_rs",
+      "partition": "small",
+      "cpus": 25,
+      "array_id": 8
+    },
+    {
       "event": "050525A",
       "variant": "wall_free_q_log",
-      "priority": 1,
-      "order_rank": 30,
+      "priority": 2,
+      "order_rank": 40,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 24,
       "total_rows": 110,
@@ -215,13 +299,13 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/050525A/wall_free_q_log",
       "partition": "small",
       "cpus": 25,
-      "array_id": 5
+      "array_id": 9
     },
     {
       "event": "080319B",
       "variant": "wall_free_q_log",
-      "priority": 1,
-      "order_rank": 31,
+      "priority": 2,
+      "order_rank": 41,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 38,
       "total_rows": 2372,
@@ -236,34 +320,13 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/080319B/wall_free_q_log",
       "partition": "small",
       "cpus": 25,
-      "array_id": 6
-    },
-    {
-      "event": "160131A",
-      "variant": "wall_free_q_log",
-      "priority": 1,
-      "order_rank": 32,
-      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
-      "dimension": 23,
-      "total_rows": 832,
-      "anchor_seconds": 0.01,
-      "free_n_inside": true,
-      "grid": [
-        0.15,
-        0.5,
-        15.0
-      ],
-      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/160131A/wall_free_q_log",
-      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/160131A/wall_free_q_log",
-      "partition": "small",
-      "cpus": 25,
-      "array_id": 7
+      "array_id": 10
     },
     {
       "event": "090618",
       "variant": "wall_free_q_log",
       "priority": 2,
-      "order_rank": 34,
+      "order_rank": 43,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 17,
       "total_rows": 1026,
@@ -278,13 +341,13 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/090618/wall_free_q_log",
       "partition": "small",
       "cpus": 25,
-      "array_id": 8
+      "array_id": 11
     },
     {
       "event": "130612A",
       "variant": "wall_free_q_log",
       "priority": 2,
-      "order_rank": 35,
+      "order_rank": 44,
       "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
       "dimension": 17,
       "total_rows": 51,
@@ -299,7 +362,7 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/130612A/wall_free_q_log",
       "partition": "small",
       "cpus": 25,
-      "array_id": 9
+      "array_id": 12
     }
   ]
 }

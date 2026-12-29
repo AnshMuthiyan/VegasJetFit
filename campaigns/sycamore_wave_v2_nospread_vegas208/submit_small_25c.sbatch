@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Submit the 10 remaining non-spreading Wave v2 VegasAfterglow 2.0.8 jobs on UNC Sycamore small (25 cores, 6 concurrent = 150 CPUs peak).
-# Combined with submit_batch_50c.sbatch (50 CPUs peak), new jobs cap at 200 CPUs peak.
+# Submit the 13 remaining non-spreading Wave v2 VegasAfterglow 2.0.8 jobs on UNC Sycamore small (25 cores, 7 concurrent = 175 CPUs peak).
+# Combined with submit_batch_50c.sbatch (50 CPUs) and the 1 remaining non-spreading 050922C/wall_free_q_log job (25 CPUs), total peak = 250 CPUs.
 #SBATCH --job-name=grb_wv2ns_s25
 #SBATCH --partition=small
 #SBATCH --nodes=1
@@ -8,7 +8,7 @@
 #SBATCH --cpus-per-task=25
 #SBATCH --mem=80G
 #SBATCH --time=5-00:00:00
-#SBATCH --array=0-9%6
+#SBATCH --array=0-12%7
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --error=logs/%x_%A_%a.err
 
