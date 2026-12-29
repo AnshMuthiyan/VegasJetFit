@@ -849,6 +849,33 @@ class powerlawVegasModel:
         # Convert to mJy: 1 mJy = 1e-26 erg/cm^2/s/Hz
         return flux_cgs / 1e-26
 
+    def spectral_flux_grid(self, t, nu, **kwargs):
+        """
+        Calculate spectral flux density on a (nu, t) grid.
+
+        Parameters
+        ----------
+        t : np.ndarray of float
+            Observer times [days].
+
+        nu : np.ndarray of float
+            Frequencies [Hz].
+
+        Returns
+        -------
+        np.ndarray of float
+            Spectral flux density [mJy] with shape (nu.size, t.size).
+        """
+        times = np.atleast_1d(np.asarray(t, dtype=float))
+        nu_arr = np.atleast_1d(np.asarray(nu, dtype=float))
+        if times.size == 0 or not np.all(np.isfinite(times)):
+            raise ValueError("observer times must be finite and nonempty")
+        if nu_arr.size == 0 or not np.all(np.isfinite(nu_arr)):
+            raise ValueError("frequencies must be finite and nonempty")
+        t_sec = days_to_sec(times)
+        flux_dict = self.vegas_model.flux_density_grid(t_sec, nu_arr)
+        return np.asarray(flux_dict.total, dtype=float) / 1e-26
+
     def integrated_flux(self, t, lower, upper, **kwargs):
         """
         Calculate integrated flux over a frequency band.
@@ -931,24 +958,65 @@ class powerlawVegasModel:
                 obs.times()[sfm], obs.freqs()[sfm]
             )
 
-        # Model integrated flux
-        if (ifm := obs.as_arrays.iflux_loc).any():
-            if subset is not None:
-                ifm = np.logical_and(ifm, subset)
-            res[ifm] = self.integrated_flux(
-                obs.times()[ifm],
-                obs.int_lowers()[ifm],
-                obs.int_uppers()[ifm]
-            )
+        # Model integrated flux & spectral indices
+        ifm = obs.as_arrays.iflux_loc
+        if subset is not None and ifm.any():
+            ifm = np.logical_and(ifm, subset)
+        sim = obs.as_arrays.sindex_loc
+        if subset is not None and sim.any():
+            sim = np.logical_and(sim, subset)
 
-        # Model spectral indices
-        if (sim := obs.as_arrays.sindex_loc).any():
-            if subset is not None:
-                sim = np.logical_and(sim, subset)
-            res[sim] = self.spectral_index(
-                obs.times()[sim],
-                obs.int_lowers()[sim],
-                obs.int_uppers()[sim]
-            )
+        has_ifm = bool(ifm.any())
+        has_sim = bool(sim.any())
+        if has_ifm or has_sim:
+            mask_b = np.logical_or(ifm, sim)
+            t_b = obs.times()[mask_b]
+            lo_b = obs.int_lowers()[mask_b]
+            hi_b = obs.int_uppers()[mask_b]
+            uniq_nu = np.unique(np.concatenate((lo_b, hi_b)))
+            if (
+                uniq_nu.size <= 8
+                and np.all(np.isfinite(t_b))
+                and np.all(np.isfinite(uniq_nu))
+            ):
+                uniq_t = np.unique(t_b)
+                grid = self.spectral_flux_grid(uniq_t, uniq_nu)
+                if has_ifm:
+                    lo = obs.int_lowers()[ifm]
+                    hi = obs.int_uppers()[ifm]
+                    ti = np.searchsorted(uniq_t, obs.times()[ifm])
+                    lo_i = np.searchsorted(uniq_nu, lo)
+                    hi_i = np.searchsorted(uniq_nu, hi)
+                    f_lo = grid[lo_i, ti]
+                    f_hi = grid[hi_i, ti]
+                    with np.errstate(divide='ignore', invalid='ignore'):
+                        beta = np.log10(f_hi / f_lo) / np.log10(hi / lo)
+                        res[ifm] = 1e-26 * (
+                            (f_lo * lo / (beta + 1)) *
+                            (((hi / lo) ** (beta + 1)) - 1)
+                        )
+                if has_sim:
+                    lo = obs.int_lowers()[sim]
+                    hi = obs.int_uppers()[sim]
+                    ti = np.searchsorted(uniq_t, obs.times()[sim])
+                    lo_i = np.searchsorted(uniq_nu, lo)
+                    hi_i = np.searchsorted(uniq_nu, hi)
+                    f_lo = grid[lo_i, ti]
+                    f_hi = grid[hi_i, ti]
+                    with np.errstate(divide='ignore', invalid='ignore'):
+                        res[sim] = np.log10(f_hi / f_lo) / np.log10(hi / lo)
+            else:
+                if has_ifm:
+                    res[ifm] = self.integrated_flux(
+                        obs.times()[ifm],
+                        obs.int_lowers()[ifm],
+                        obs.int_uppers()[ifm]
+                    )
+                if has_sim:
+                    res[sim] = self.spectral_index(
+                        obs.times()[sim],
+                        obs.int_lowers()[sim],
+                        obs.int_uppers()[sim]
+                    )
 
         return res

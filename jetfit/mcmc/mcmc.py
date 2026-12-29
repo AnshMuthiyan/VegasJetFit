@@ -1771,6 +1771,31 @@ def log_likelihood_fn(theta, params, models) -> float:
     ):
         return -np.inf
 
+    rs_enabled = bool(
+        m.get('reverse_shock')
+        or getattr(models, 'afg_kw', {}).get('reverse_shock')
+    )
+    if rs_enabled or any(k in m for k in ('reverse_eps_e', 'reverse_eps_b', 'reverse_p')):
+        r_eps_e = m.get('reverse_eps_e', eps_e)
+        r_eps_b = m.get('reverse_eps_b', eps_b)
+        if (
+            r_eps_e is not None
+            and r_eps_b is not None
+            and np.isfinite(r_eps_e)
+            and np.isfinite(r_eps_b)
+            and (r_eps_e + r_eps_b) >= 1.0
+        ):
+            return -np.inf
+
+        r_p = m.get('reverse_p', p_idx)
+        if r_p is not None and np.isfinite(r_p) and r_p < 2.0:
+            return -np.inf
+
+    if rs_enabled:
+        jet_dur = m.get('jet_duration')
+        if jet_dur is not None and np.isfinite(jet_dur) and jet_dur <= 0.0:
+            return -np.inf
+
     # Model the observed afterglow
     modeled = models.model(p)
 

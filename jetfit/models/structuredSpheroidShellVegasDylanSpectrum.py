@@ -82,6 +82,30 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
         result[order] = flux
         return result
 
+    def spectral_flux_grid(self, t, nu, **kwargs):
+        if self.request_anchor_seconds is None:
+            return super().spectral_flux_grid(t, nu, **kwargs)
+
+        times = np.atleast_1d(np.asarray(t, dtype=float))
+        frequencies = np.atleast_1d(np.asarray(nu, dtype=float))
+        if times.size == 0 or not np.all(np.isfinite(times)):
+            raise ValueError("observer times must be finite and nonempty")
+        if frequencies.size == 0 or not np.all(np.isfinite(frequencies)):
+            raise ValueError("frequencies must be finite and nonempty")
+
+        anchor_days = self.request_anchor_seconds / 86400.0
+        if anchor_days >= float(times.min()):
+            raise ValueError("request anchor must precede all requested times")
+        order = np.argsort(times, kind="stable")
+        anchored_times = np.concatenate(([anchor_days], times[order]))
+        flux = np.asarray(
+            super().spectral_flux_grid(anchored_times, frequencies, **kwargs),
+            dtype=float,
+        )[:, 1:]
+        result = np.empty_like(flux)
+        result[:, order] = flux
+        return result
+
     def _custom_medium(self):
         mass_per_nucleus = self._PROTON_MASS_G * self.hmf
         if self._custom_n_inside and spheroid_shell_medium_native_floor is not None:
