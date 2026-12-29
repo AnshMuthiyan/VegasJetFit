@@ -56,20 +56,18 @@ JOB_SPECS = [
     ("111228A", "powerlaw_rs", 1),
     ("050525A", "wall_free_q_log", 1),
     ("080319B", "wall_free_q_log", 1),
-    ("111228A", "wall_free_q_log", 1),
     # Priority 2: remaining unstarted spreading Wave v2 jobs
     ("221009A", "wall_rs", 2),
     ("221009A", "powerlaw_rs", 2),
     ("080413B", "wall_free_q_log", 2),
     ("130612A", "wall_free_q_log", 2),
-    ("221009A", "wall_free_q_log", 2),
 ]
 
 DEFAULT_BATCH_KEYS = (
     "111228A/wall_rs",
-    "111228A/wall",
     "221009A/powerlaw_rs",
     "221009A/wall_rs",
+    "080413B/wall_free_q_log",
 )
 
 
@@ -111,8 +109,8 @@ def _write_task_tables(all_records: list[dict], batch_keys: set[str]) -> None:
     batch_recs = sorted([r for r in all_records if f"{r['event']}/{r['variant']}" in batch_keys], key=sort_key)
     small_recs = sorted([r for r in all_records if f"{r['event']}/{r['variant']}" not in batch_keys], key=sort_key)
 
-    if len(batch_recs) != 4 or len(small_recs) != 9:
-        raise ValueError(f"Expected 4 batch + 9 small jobs, got {len(batch_recs)} batch + {len(small_recs)} small")
+    if len(batch_recs) != 4 or len(small_recs) != 7:
+        raise ValueError(f"Expected 4 batch + 7 small jobs, got {len(batch_recs)} batch + {len(small_recs)} small")
 
     batch_lines = ["array_id\tevent\tvariant\tcase_dir\tout_dir\tpriority"]
     for idx, rec in enumerate(batch_recs):
@@ -268,7 +266,7 @@ def main() -> None:
         )
 
     _write_task_tables(all_records, batch_keys)
-    print(f"DONE -> {CAMPAIGN_DIR} (4 batch + 9 small = 13 jobs, max 200 new CPUs)")
+    print(f"DONE -> {CAMPAIGN_DIR} (4 batch + 7 small = 11 jobs, max 200 new CPUs)")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
   "campaign": "sycamore_wave_v2_nospread_vegas208",
   "vegas_version": "2.0.8",
   "lateral_spreading": false,
-  "total_jobs": 13,
+  "total_jobs": 11,
   "max_cpus_peak": 200,
   "batch_50c_jobs": [
     {
@@ -208,26 +208,6 @@
       "array_id": 5
     },
     {
-      "event": "111228A",
-      "variant": "wall_free_q_log",
-      "priority": 1,
-      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
-      "dimension": 36,
-      "total_rows": 731,
-      "anchor_seconds": 0.01,
-      "free_n_inside": true,
-      "grid": [
-        0.3,
-        3.0,
-        30.0
-      ],
-      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/111228A/wall_free_q_log",
-      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/111228A/wall_free_q_log",
-      "partition": "small",
-      "cpus": 25,
-      "array_id": 6
-    },
-    {
       "event": "130612A",
       "variant": "wall_free_q_log",
       "priority": 2,
@@ -245,27 +225,7 @@
       "out_dir": "results/sycamore_wave_v2_nospread_vegas208/130612A/wall_free_q_log",
       "partition": "small",
       "cpus": 25,
-      "array_id": 7
-    },
-    {
-      "event": "221009A",
-      "variant": "wall_free_q_log",
-      "priority": 2,
-      "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
-      "dimension": 23,
-      "total_rows": 1656,
-      "anchor_seconds": 0.01,
-      "free_n_inside": false,
-      "grid": [
-        0.2,
-        3.0,
-        20.0
-      ],
-      "case_dir": "campaigns/sycamore_wave_v2_nospread_vegas208/cases/221009A/wall_free_q_log",
-      "out_dir": "results/sycamore_wave_v2_nospread_vegas208/221009A/wall_free_q_log",
-      "partition": "small",
-      "cpus": 25,
-      "array_id": 8
+      "array_id": 6
     }
   ]
 }
