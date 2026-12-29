@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the 13-job non-spreading Wave v2 VegasAfterglow 2.0.8 campaign.
+"""Build the 14-job non-spreading Wave v2 VegasAfterglow 2.0.8 campaign.
 
-Clones the exact updated-bound / fine-grid / free-n_inside / reverse-shock cases from
-campaigns/sycamore_wave_v2_vegas208/cases/ with lateral_spreading removed (OFF).
+Includes:
+  - Fixed-q=1 wall runs first (050525A, 080319B, 111228A [free n_in], 160131A [free n_in])
+  - Reverse-shock runs next (111228A/wall_rs [batch], 111228A/powerlaw_rs, 221009A/*rs [batch])
+  - Free-q runs last (050525A, 080319B, 160131A [free n_in], 090618 [2nd-lowest], 130612A [lowest, free n_in],
+    plus 080413B [batch, free n_in]; 111228A/wall_free_q_log is explicitly excluded)
+
 Writes to results/sycamore_wave_v2_nospread_vegas208/<EVENT>/<VARIANT> so existing
-spreading results are preserved untouched.
-
-Priority order:
-  P1 (top priority): 050525A, 080319B, 111228A (wall -> *rs -> wall_free_q_log)
-  P2: remaining unstarted spreading Wave v2 jobs (*rs -> wall_free_q_log)
+results are preserved untouched.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -36,7 +37,9 @@ from campaigns.sycamore_3model_vegas208.build_sycamore_campaign import (
 from jetfit.mcmc.parameters import Parameters
 
 CAMPAIGN_DIR = Path(__file__).resolve().parent
-SRC_CASES_DIR = _REPO_ROOT / "campaigns" / "sycamore_wave_v2_vegas208" / "cases"
+WAVE_V2_CASES_DIR = _REPO_ROOT / "campaigns" / "sycamore_wave_v2_vegas208" / "cases"
+C160131A_CASES_DIR = _REPO_ROOT / "campaigns" / "sycamore_160131A_vegas208" / "cases"
+C160131A_RESULTS_DIR = _REPO_ROOT / "results" / "sycamore_160131A_vegas208"
 CASES_DIR = CAMPAIGN_DIR / "cases"
 RESULTS_ROOT = "results/sycamore_wave_v2_nospread_vegas208"
 
@@ -46,21 +49,25 @@ BURN_LENGTH = 1000
 RUN_LENGTH = 5000
 CHECKPOINT_INTERVAL = 100
 
-# (event, variant, priority)
+# Explicit ordering: (event, variant, priority, order_rank, source_kind, add_n_inside, rng_seed)
 JOB_SPECS = [
-    # Priority 1: 050525A, 080319B, 111228A
-    ("050525A", "wall", 1),
-    ("080319B", "wall", 1),
-    ("111228A", "wall", 1),
-    ("111228A", "wall_rs", 1),
-    ("111228A", "powerlaw_rs", 1),
-    ("050525A", "wall_free_q_log", 1),
-    ("080319B", "wall_free_q_log", 1),
-    # Priority 2: remaining unstarted spreading Wave v2 jobs
-    ("221009A", "wall_rs", 2),
-    ("221009A", "powerlaw_rs", 2),
-    ("080413B", "wall_free_q_log", 2),
-    ("130612A", "wall_free_q_log", 2),
+    # --- Fixed-q=1 wall (always BEFORE free-q) ---
+    ("050525A", "wall", 1, 10, "wave_v2", False, 0),
+    ("080319B", "wall", 1, 11, "wave_v2", False, 0),
+    ("111228A", "wall", 1, 12, "wave_v2", True, 0),
+    ("160131A", "wall", 1, 13, "160131A", True, 2026122801),
+    # --- Reverse shock ---
+    ("111228A", "wall_rs", 1, 20, "wave_v2", True, 0),
+    ("111228A", "powerlaw_rs", 1, 21, "wave_v2", False, 0),
+    ("221009A", "powerlaw_rs", 2, 22, "wave_v2", False, 0),
+    ("221009A", "wall_rs", 2, 23, "wave_v2", False, 0),
+    # --- Free-q (090618 is second-lowest priority; 111228A/wall_free_q_log excluded) ---
+    ("050525A", "wall_free_q_log", 1, 30, "wave_v2", False, 0),
+    ("080319B", "wall_free_q_log", 1, 31, "wave_v2", False, 0),
+    ("160131A", "wall_free_q_log", 1, 32, "160131A", True, 2026122802),
+    ("080413B", "wall_free_q_log", 2, 33, "wave_v2", True, 0),
+    ("090618",  "wall_free_q_log", 2, 34, "wave_v2", False, 0),
+    ("130612A", "wall_free_q_log", 2, 35, "wave_v2", True, 0),
 ]
 
 DEFAULT_BATCH_KEYS = (
@@ -84,12 +91,74 @@ def _dump_mcmc_settings_toml(workers: int) -> str:
     ]) + "\n"
 
 
-def _variant_rank(var: str) -> int:
-    if var == "wall":
-        return 0
-    if var.endswith("_rs"):
-        return 1
-    return 2
+def _insert_n_inside_after_n_bubble(entries: list[dict]) -> None:
+    if any(e.get("name") == "n_inside" for e in entries):
+        return
+    entry_obj = {
+        "name": "n_inside",
+        "scale": "log",
+        "prior": {
+            "type": "uniform",
+            "lower": -10.0,
+            "upper": 10.0,
+            "initial_guess": -3.0,
+            "initial_sigma": 1.0,
+        },
+    }
+    for i, e in enumerate(entries):
+        if e.get("name") == "n_bubble":
+            entries.insert(i + 1, entry_obj)
+            return
+    entries.append(entry_obj)
+
+
+def _build_160131A_positions(src_dir: Path, ckpt_path: Path, tgt_params: Parameters, rng_seed: int) -> np.ndarray:
+    src_cfg = tomllib.loads((src_dir / "model.toml").read_text(encoding="utf-8"))
+    src_params = Parameters.from_toml(src_cfg)
+    src_names = [(p.category, p.name) for p in src_params.fitting]
+    src_idx = {key: i for i, key in enumerate(src_names)}
+
+    if not ckpt_path.exists():
+        raise FileNotFoundError(f"Missing 160131A checkpoint: {ckpt_path}")
+    with np.load(ckpt_path, allow_pickle=False) as archive:
+        src_pos = np.asarray(archive["last_pos"], dtype=float)
+    expected_src = (NTEMPS, NWALKERS, len(src_names))
+    if src_pos.shape != expected_src or not np.isfinite(src_pos).all():
+        raise ValueError(f"Invalid last_pos {src_pos.shape} (expected {expected_src}) in {ckpt_path}")
+
+    rng = np.random.default_rng(rng_seed)
+    pos = np.empty((NTEMPS, NWALKERS, len(tgt_params.fitting)), dtype=float)
+    n_bubble_col = None
+
+    for j, param in enumerate(tgt_params.fitting):
+        if param.name == "n_inside":
+            continue
+        key = (param.category, param.name)
+        if key not in src_idx:
+            raise ValueError(f"160131A unseeded parameter: {key}")
+        col = src_pos[:, :, src_idx[key]].copy()
+        prior = param.prior
+        if hasattr(prior, "lower") and hasattr(prior, "upper"):
+            eps = 1e-4
+            col = np.clip(col, float(prior.lower) + eps, float(prior.upper) - eps)
+        pos[:, :, j] = col
+        if param.name == "n_bubble":
+            n_bubble_col = col
+
+    for j, param in enumerate(tgt_params.fitting):
+        if param.name != "n_inside":
+            continue
+        assert n_bubble_col is not None
+        hi_cap = np.minimum(9.9, n_bubble_col - 0.35)
+        col = n_bubble_col - 4.0 + rng.normal(0.0, 0.35, size=(NTEMPS, NWALKERS))
+        col = np.clip(col, -9.9, hi_cap)
+        if not np.all(col < (n_bubble_col - math.log10(2.0))):
+            raise ValueError("160131A n_inside constraint violated during seeding")
+        pos[:, :, j] = col
+
+    if not np.isfinite(pos).all():
+        raise ValueError("Non-finite initial positions for 160131A")
+    return pos
 
 
 def _refresh_case_metadata(case_dir: Path, workers: int, array_id: int) -> None:
@@ -103,14 +172,14 @@ def _refresh_case_metadata(case_dir: Path, workers: int, array_id: int) -> None:
 
 
 def _write_task_tables(all_records: list[dict], batch_keys: set[str]) -> None:
-    def sort_key(rec: dict) -> tuple[int, int, str, str]:
-        return (rec["priority"], _variant_rank(rec["variant"]), rec["event"], rec["variant"])
+    def sort_key(rec: dict) -> tuple[int, str, str]:
+        return (rec["order_rank"], rec["event"], rec["variant"])
 
     batch_recs = sorted([r for r in all_records if f"{r['event']}/{r['variant']}" in batch_keys], key=sort_key)
     small_recs = sorted([r for r in all_records if f"{r['event']}/{r['variant']}" not in batch_keys], key=sort_key)
 
-    if len(batch_recs) != 4 or len(small_recs) != 7:
-        raise ValueError(f"Expected 4 batch + 7 small jobs, got {len(batch_recs)} batch + {len(small_recs)} small")
+    if len(batch_recs) != 4 or len(small_recs) != 10:
+        raise ValueError(f"Expected 4 batch + 10 small jobs, got {len(batch_recs)} batch + {len(small_recs)} small")
 
     batch_lines = ["array_id\tevent\tvariant\tcase_dir\tout_dir\tpriority"]
     for idx, rec in enumerate(batch_recs):
@@ -166,8 +235,8 @@ def main() -> None:
     CASES_DIR.mkdir(parents=True, exist_ok=True)
     all_records: list[dict] = []
 
-    for ev, var, prio in JOB_SPECS:
-        src_dir = SRC_CASES_DIR / ev / var
+    for ev, var, prio, order_rank, src_kind, free_nin, rng_seed in JOB_SPECS:
+        src_dir = (WAVE_V2_CASES_DIR if src_kind == "wave_v2" else C160131A_CASES_DIR) / ev / var
         case_dir = CASES_DIR / ev / var
         rel_case = os.path.relpath(case_dir, _REPO_ROOT).replace("\\", "/")
         rel_out = f"{RESULTS_ROOT}/{ev}/{var}"
@@ -178,6 +247,7 @@ def main() -> None:
                 "event": ev,
                 "variant": var,
                 "priority": prio,
+                "order_rank": order_rank,
                 "model_name": meta["model_name"],
                 "dimension": meta["dimension"],
                 "total_rows": meta["total_rows"],
@@ -197,25 +267,40 @@ def main() -> None:
         src_cfg = tomllib.loads((src_dir / "model.toml").read_text(encoding="utf-8"))
         tgt_cfg = copy.deepcopy(src_cfg)
         tgt_cfg["model"] = [e for e in tgt_cfg["model"] if e.get("name") != "lateral_spreading"]
+        if free_nin:
+            _insert_n_inside_after_n_bubble(tgt_cfg["model"])
         model_text = dump_model_toml(tgt_cfg)
         assert "lateral_spreading" not in model_text, f"lateral_spreading remained in {ev}/{var}"
         write_text_lf(case_dir / "model.toml", model_text)
 
-        # Copy obs.csv (pure LF) and initial_positions.npy identically.
+        # Copy obs.csv (pure LF).
         obs_raw = (src_dir / "obs.csv").read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
         write_text_lf(case_dir / "obs.csv", obs_raw)
-        shutil.copy2(src_dir / "initial_positions.npy", case_dir / "initial_positions.npy")
 
         workers = 50 if f"{ev}/{var}" in batch_keys else 25
         write_text_lf(case_dir / "mcmc_settings.toml", _dump_mcmc_settings_toml(workers))
 
         tgt_params = Parameters.from_toml(tomllib.loads(model_text))
-        init_pos = np.load(case_dir / "initial_positions.npy", allow_pickle=False)
+        if src_kind == "160131A":
+            ckpt_path = C160131A_RESULTS_DIR / ev / var / "pt_resume_state.npz"
+            init_pos = _build_160131A_positions(src_dir, ckpt_path, tgt_params, rng_seed)
+            np.save(case_dir / "initial_positions.npy", init_pos)
+            seed_source = os.path.relpath(ckpt_path, _REPO_ROOT).replace("\\", "/")
+        else:
+            shutil.copy2(src_dir / "initial_positions.npy", case_dir / "initial_positions.npy")
+            init_pos = np.load(case_dir / "initial_positions.npy", allow_pickle=False)
+            seed_source = os.path.relpath(src_dir / "initial_positions.npy", _REPO_ROOT).replace("\\", "/")
+
         expected_shape = (NTEMPS, NWALKERS, len(tgt_params.fitting))
         if init_pos.shape != expected_shape or not np.isfinite(init_pos).all():
             raise ValueError(f"Invalid initial_positions shape {init_pos.shape} vs {expected_shape} for {ev}/{var}")
 
         src_meta = json.loads((src_dir / "case.json").read_text(encoding="utf-8"))
+        grid = src_meta.get("grid")
+        if grid is None:
+            g_map = {e["name"]: float(e["value"]) for e in tgt_cfg["model"] if e.get("name", "").startswith("vegas_resolution_")}
+            grid = [g_map["vegas_resolution_phi"], g_map["vegas_resolution_theta"], g_map["vegas_resolution_t"]]
+
         fitting_meta = [
             {"category": p.category, "name": p.name, "scale": str(p.scale.value)}
             for p in tgt_params.fitting
@@ -229,6 +314,7 @@ def main() -> None:
             "event": ev,
             "variant": var,
             "priority": prio,
+            "order_rank": order_rank,
             "model_name": src_meta["model_name"],
             "source_extinction_model": src_meta["source_extinction_model"],
             "igm_absorption_model": src_meta["igm_absorption_model"],
@@ -236,11 +322,11 @@ def main() -> None:
             "anchor_seconds": src_meta["anchor_seconds"],
             "bandpass_integration": src_meta["bandpass_integration"],
             "lateral_spreading": False,
-            "free_n_inside": bool(src_meta.get("free_n_inside", False)),
-            "grid": src_meta["grid"],
+            "free_n_inside": bool(free_nin),
+            "grid": grid,
             "dimension": len(fitting_meta),
             "total_rows": src_meta["total_rows"],
-            "seed_source": os.path.relpath(src_dir / "initial_positions.npy", _REPO_ROOT).replace("\\", "/"),
+            "seed_source": seed_source,
             "fitting_parameters": fitting_meta,
             "sha256": sha_map,
         }
@@ -250,6 +336,7 @@ def main() -> None:
             "event": ev,
             "variant": var,
             "priority": prio,
+            "order_rank": order_rank,
             "model_name": case_meta["model_name"],
             "dimension": len(fitting_meta),
             "total_rows": case_meta["total_rows"],
@@ -260,13 +347,13 @@ def main() -> None:
             "out_dir": rel_out,
         })
         print(
-            f"BUILT P{prio} {ev:7s}/{var:15s} dim={len(fitting_meta):2d} "
+            f"BUILT #{order_rank} P{prio} {ev:7s}/{var:15s} dim={len(fitting_meta):2d} "
             f"rows={case_meta['total_rows']:4d} grid={tuple(case_meta['grid'])} "
             f"spread=False n_in={case_meta['free_n_inside']}"
         )
 
     _write_task_tables(all_records, batch_keys)
-    print(f"DONE -> {CAMPAIGN_DIR} (4 batch + 7 small = 11 jobs, max 200 new CPUs)")
+    print(f"DONE -> {CAMPAIGN_DIR} (4 batch + 10 small = 14 jobs, max 200 new CPUs)")
 
 
 if __name__ == "__main__":
