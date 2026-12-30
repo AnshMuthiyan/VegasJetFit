@@ -1,0 +1,9 @@
+# Production smoke test: genuine emcee run, tiny length (workflow check, not convergence).
+[sampler]
+name = 'ensemble'
+num_walkers = 68
+burn_length = 2
+run_length = 3
+ntemps = 1
+workers = 1
+checkpoint_interval = 1

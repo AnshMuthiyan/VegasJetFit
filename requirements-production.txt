@@ -1,0 +1,26 @@
+# JetFit production environment (filter integration + attenuation + VEGAS 2.0.8).
+# SUPPORTED: CPython 3.12 and 3.13 (numpy 2.5.5 requires >= 3.12; Python 3.11 cannot install these pins).
+# VERIFIED (installed from this file and `scripts/production/verify_production.py` 30/30 passed):
+#   Linux x86-64, CPython 3.12.3 (clean venv) and 3.13.18, 2026-12-24.
+# WHEELS CONFIRMED BUT NOT EXECUTED: Windows x64 and macOS arm64 (3.12/3.13).
+#   dust_extinction and ptemcee are pure-Python source distributions (built locally by pip).
+# NOT INSTALLABLE AS PINNED: macOS Intel (no numba 0.68.1 wheel; jetfit/models/base.py imports numba).
+# The old Windows .venv (Python 3.9, numpy 1.23) cannot run VegasAfterglow 2.0.8.
+VegasAfterglow==2.0.8
+numpy==2.5.5
+scipy==1.18.1
+astropy==8.0.3
+emcee==3.1.6
+h5py==3.16.0
+pandas==3.1.2
+matplotlib==3.11.2
+dust_extinction==1.7
+synphot==1.9.0
+numba==0.68.1
+ptemcee==1.0.0
+corner==2.3.0
+arviz==0.23.4
+toml==0.10.2
+typing_extensions==4.16.0
+tomli==2.5.0
+pytest==9.2.0

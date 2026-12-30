@@ -101,9 +101,9 @@ class StructuredSpheroidShellVegasDylanSpectrumModel(
         flux = np.asarray(
             super().spectral_flux_grid(anchored_times, frequencies, **kwargs),
             dtype=float,
-        )[:, 1:]
+        )[1:, :]
         result = np.empty_like(flux)
-        result[:, order] = flux
+        result[order, :] = flux
         return result
 
     def _custom_medium(self):

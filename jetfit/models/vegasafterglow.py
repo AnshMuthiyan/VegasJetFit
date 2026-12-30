@@ -1,5 +1,6 @@
 import numpy as np
 
+from jetfit.core.runtime import radiation_kwargs as _vegas_radiation_kwargs
 from jetfit.core.utils import days_to_sec
 from jetfit.models.jet_energy import resolve_e_iso52, resolve_gamma0_axis
 from jetfit.models.vegas_resolution import (
@@ -412,12 +413,10 @@ class VegasAfterglowModel:
             theta_obs=self.theta_v
         )
 
-        radiation = Radiation(
-            eps_e=self.eps_e,
-            eps_B=self.eps_B,
-            p=self.p,
-            smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
-        )
+        radiation = Radiation(**_vegas_radiation_kwargs(
+            dict(eps_e=self.eps_e, eps_B=self.eps_B, p=self.p),
+            {'smooth_fast_to_slow_transition': self.smooth_fast_to_slow_transition},
+        ))
 
         # Create the model - Note: Model expects (jet, medium, observer, fwd_rad)
         # print(f"DEBUG: Creating VegasAfterglow Model...")

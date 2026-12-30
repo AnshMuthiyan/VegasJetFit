@@ -2,6 +2,7 @@ import os
 
 import numpy as np
 
+from jetfit.core.runtime import radiation_kwargs as _vegas_radiation_kwargs
 from jetfit.core.utils import days_to_sec
 from jetfit.models.jet_energy import resolve_e_iso52, resolve_gamma0_axis
 from jetfit.models.vegas_resolution import (
@@ -504,33 +505,25 @@ class powerlawVegasModel:
             theta_obs=self.theta_v
         )
 
-        radiation_kwargs = dict(
-            eps_e=self.eps_e,
-            eps_B=self.eps_b,
-            p=self.p,
-            xi_e=self.xi_e,
-            ssc=self.ssc,
-            kn=self.kn,
+        # Optional physics the installed engine may not implement (official
+        # 2.0.7/2.0.8 lack both): passed only when supported; otherwise warned
+        # once and recorded for run metadata (jetfit.core.runtime).
+        radiation_kwargs = _vegas_radiation_kwargs(
+            dict(eps_e=self.eps_e, eps_B=self.eps_b, p=self.p,
+                 xi_e=self.xi_e, ssc=self.ssc, kn=self.kn),
+            {'cmb_cooling': self.cmb_cooling,
+             'smooth_fast_to_slow_transition': self.smooth_fast_to_slow_transition},
         )
-        if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
-            radiation_kwargs.update(
-                cmb_cooling=self.cmb_cooling,
-                smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
-            )
         radiation = Radiation(**radiation_kwargs)
 
         reverse_radiation = None
         if self.reverse_shock:
-            reverse_radiation_kwargs = dict(
-                eps_e=self.reverse_eps_e,
-                eps_B=self.reverse_eps_b,
-                p=self.reverse_p,
-                xi_e=self.reverse_xi_e,
-                ssc=self.reverse_ssc,
-                kn=self.reverse_kn,
+            reverse_radiation_kwargs = _vegas_radiation_kwargs(
+                dict(eps_e=self.reverse_eps_e, eps_B=self.reverse_eps_b,
+                     p=self.reverse_p, xi_e=self.reverse_xi_e,
+                     ssc=self.reverse_ssc, kn=self.reverse_kn),
+                {'smooth_fast_to_slow_transition': self.smooth_fast_to_slow_transition},
             )
-            if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
-                reverse_radiation_kwargs['smooth_fast_to_slow_transition'] = self.smooth_fast_to_slow_transition
             reverse_radiation = Radiation(**reverse_radiation_kwargs)
 
         # Create the model - Note: Model expects (jet, medium, observer, fwd_rad)
@@ -849,32 +842,29 @@ class powerlawVegasModel:
         # Convert to mJy: 1 mJy = 1e-26 erg/cm^2/s/Hz
         return flux_cgs / 1e-26
 
-    def spectral_flux_grid(self, t, nu, **kwargs):
-        """
-        Calculate spectral flux density on a (nu, t) grid.
+    def spectral_flux_grid(self, t, nu):
+        """Spectral flux density [mJy] on the outer product ``t x nu``.
 
-        Parameters
-        ----------
-        t : np.ndarray of float
-            Observer times [days].
-
-        nu : np.ndarray of float
-            Frequencies [Hz].
-
-        Returns
-        -------
-        np.ndarray of float
-            Spectral flux density [mJy] with shape (nu.size, t.size).
+        Returns an array of shape ``(t.size, nu.size)``. Uses
+        ``Model.flux_density_grid``, which evaluates every frequency at each
+        time in one pass; for a band integral (many nodes per observation
+        time) it is >10x faster than the equivalent paired
+        ``flux_density`` call and gives identical values (checked to machine
+        precision with VegasAfterglow 2.0.8). Times may be in any order.
         """
         times = np.atleast_1d(np.asarray(t, dtype=float))
-        nu_arr = np.atleast_1d(np.asarray(nu, dtype=float))
+        nu = np.atleast_1d(np.asarray(nu, dtype=float))
         if times.size == 0 or not np.all(np.isfinite(times)):
             raise ValueError("observer times must be finite and nonempty")
-        if nu_arr.size == 0 or not np.all(np.isfinite(nu_arr)):
+        if nu.size == 0 or not np.all(np.isfinite(nu)):
             raise ValueError("frequencies must be finite and nonempty")
         t_sec = days_to_sec(times)
-        flux_dict = self.vegas_model.flux_density_grid(t_sec, nu_arr)
-        return np.asarray(flux_dict.total, dtype=float) / 1e-26
+        order = np.argsort(t_sec, kind='stable')
+        grid = np.asarray(self.vegas_model.flux_density_grid(t_sec[order], nu).total,
+                          dtype=float)            # (nu.size, t.size)
+        out = np.empty((t_sec.size, nu.size))
+        out[order] = grid.T / 1e-26
+        return out
 
     def integrated_flux(self, t, lower, upper, **kwargs):
         """
@@ -987,8 +977,8 @@ class powerlawVegasModel:
                     ti = np.searchsorted(uniq_t, obs.times()[ifm])
                     lo_i = np.searchsorted(uniq_nu, lo)
                     hi_i = np.searchsorted(uniq_nu, hi)
-                    f_lo = grid[lo_i, ti]
-                    f_hi = grid[hi_i, ti]
+                    f_lo = grid[ti, lo_i]
+                    f_hi = grid[ti, hi_i]
                     with np.errstate(divide='ignore', invalid='ignore'):
                         beta = np.log10(f_hi / f_lo) / np.log10(hi / lo)
                         res[ifm] = 1e-26 * (
@@ -1001,8 +991,8 @@ class powerlawVegasModel:
                     ti = np.searchsorted(uniq_t, obs.times()[sim])
                     lo_i = np.searchsorted(uniq_nu, lo)
                     hi_i = np.searchsorted(uniq_nu, hi)
-                    f_lo = grid[lo_i, ti]
-                    f_hi = grid[hi_i, ti]
+                    f_lo = grid[ti, lo_i]
+                    f_hi = grid[ti, hi_i]
                     with np.errstate(divide='ignore', invalid='ignore'):
                         res[sim] = np.log10(f_hi / f_lo) / np.log10(hi / lo)
             else:

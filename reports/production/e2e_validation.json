@@ -1,0 +1,4457 @@
+{
+ "provenance": {
+  "jetfit": {
+   "root": "/home/claude/repo/vjf",
+   "commit": "3734cad1561eef1dd51f6520bbeaa5ec71a168e5",
+   "branch": "ethan/production-filter-vegas208",
+   "tracked_changes": true
+  },
+  "vegas": {
+   "available": true,
+   "version": "2.0.8",
+   "python_package": "/home/claude/venv208/lib/python3.13/site-packages/VegasAfterglow/__init__.py",
+   "native_extension": "/home/claude/venv208/lib/python3.13/site-packages/VegasAfterglow/VegasAfterglowC.cpython-313-x86_64-linux-gnu.so",
+   "native_sha256": "4bb8551a1ce68cdc36ccc760f888c714da1271f098f6e9d94e2273fb5a44127a",
+   "package_and_native_same_directory": true,
+   "radiation_options_supported": {
+    "smooth_fast_to_slow_transition": false,
+    "cmb_cooling": false
+   }
+  },
+  "environment": {
+   "python": "3.13.18",
+   "executable": "/home/claude/venv208/bin/python",
+   "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "astropy": "8.0.3",
+   "emcee": "3.1.6"
+  },
+  "vegas_radiation_options": {}
+ },
+ "events": {
+  "090424": {
+   "purpose": "original time-grid case; VEGAS Dylan model, Trotter dust",
+   "obs": "run_configs/bandpass_integration/090424_trotter/obs.csv",
+   "config": "run_configs/bandpass_integration/090424_trotter/model.toml",
+   "parameter_point": "initial_positions_long.npz[0,0]",
+   "model": "PowerlawJetVegasDylanSpectrumModel",
+   "z": 0.544,
+   "variants": {
+    "mono": {
+     "lnL": 6683.727127229429,
+     "model_seconds": 0.1314513289999013,
+     "finite": true
+    },
+    "integ": {
+     "lnL": 6704.581874734069,
+     "model_seconds": 0.4467112260003887,
+     "finite": true
+    },
+    "selective": {
+     "lnL": 6684.585922605815,
+     "model_seconds": 0.35340376500016646,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": 6704.6178623772175,
+     "model_seconds": 0.6606599229999119,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'r': 2 distinct catalogue frequencies share one response",
+       "host terms ['i_host', 'r_host']: host_flux_convention not set; using 'intrinsic' (documented historical order: source dust, host, Milky Way)",
+       "PowerlawJetVegasDylanSpectrumModel evaluates official VegasAfterglow 2.0.8 synchrotron spectrum (uniform smoothing s=1, smoothed-peak normalisation); the Dylan/AMPy fork spectrum named by the class is NOT available in this engine"
+      ]
+     },
+     "band_treatment": {
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "uvm2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvm2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swum2_20041120v105.arf",
+       "response_file_sha256": "19f75c2e812784b193fc94518aa64f16a35da9aa0a2cea1a6395ba4a048b1113",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-b": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-b",
+       "response_file": "jetfit/resources/filters/swift_uvot/swubb_20041120v104.arf",
+       "response_file_sha256": "9f40ea2174922f48cdeed69f2c6b336b8a8d10dffb4c44a052b6e633e8d7532c",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-u": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-u",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuuu_20041120v104.arf",
+       "response_file_sha256": "0eeb76f208863a62e06d37c1ed2cd41fbb151541458b3cca74ad6ecf9e082644",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-v": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-v",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuvv_20041120v104.arf",
+       "response_file_sha256": "250da525bfeae25cd54cd2af828c1b27c518bc2e8ecc3d41958a2061fa0012a1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw1": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw1",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw1_20041120v106.arf",
+       "response_file_sha256": "9f30a3a4fd430ef9903009457d3fd4e5db876296e2f97de3797e3ea6164cb3d2",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw2_20041120v105.arf",
+       "response_file_sha256": "c7190c561d146398dc1d2376e5a95d115cd859eb482a2459c20f93029fd6c6d7",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": 6704.625627995574,
+     "model_seconds": 0.4436687570000686,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": 6704.974735819618,
+     "model_seconds": 0.6923296009999831,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": 6138.789698738131,
+     "model_seconds": 0.663593887999923,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": 6704.61786106798,
+     "model_seconds": 5.575542679999671,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "i": {
+     "mono_over_integ": [
+      1.0015828177786814,
+      1.0027009590844882,
+      1.0087676281506373
+     ],
+     "selective_over_integ": [
+      1.0015828177786814,
+      1.0027009590844882,
+      1.0087676281506373
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999487851248,
+      0.9999999899767469,
+      0.999999997572075
+     ],
+     "no_dust_over_integ": [
+      1.0334308636431109,
+      1.138014676943441,
+      1.705208183515352
+     ],
+     "compressed_vs_dense_max_rel": 8.210955548982035e-13,
+     "compressed_vs_dense_max_abs_mJy": 7.634518017773928e-15
+    },
+    "r": {
+     "mono_over_integ": [
+      1.0007732932146367,
+      1.001371377972287,
+      1.4601408239777645
+     ],
+     "selective_over_integ": [
+      1.0007732932146367,
+      1.001371377972287,
+      1.4601408239777645
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999995249319977,
+      0.9999999719748776,
+      0.9999999995538955
+     ],
+     "no_dust_over_integ": [
+      1.0033451587588749,
+      1.2101587725671514,
+      4.562411353679606
+     ],
+     "compressed_vs_dense_max_rel": 1.8220211806420247e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.0150214002635494e-13
+    },
+    "uvm2": {
+     "mono_over_integ": [
+      1.0440652950312501,
+      1.0441180469911555,
+      1.045174087552744
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9997490367097543,
+      0.999759701446672,
+      0.999760084519406
+     ],
+     "igm_trotter_over_integ": [
+      0.9996946367463087,
+      0.9997076091193239,
+      0.9997080750922295
+     ],
+     "igm_host_over_integ": [
+      0.9941915168380696,
+      0.9943806424588508,
+      0.9943875413899135
+     ],
+     "no_dust_over_integ": [
+      5.1982417367698845,
+      5.1985512704459955,
+      5.206923446986471
+     ],
+     "compressed_vs_dense_max_rel": 2.1168216856704456e-08,
+     "compressed_vs_dense_max_abs_mJy": 2.6013848630768166e-08
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      1.0001953599801492,
+      1.0029680454426042,
+      1.00414598425373
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999958856680027,
+      0.9999960183065293,
+      0.9999960739241094
+     ],
+     "no_dust_over_integ": [
+      5.899393348618306,
+      5.900022223341169,
+      5.900343097550737
+     ],
+     "compressed_vs_dense_max_rel": 1.868557330405927e-08,
+     "compressed_vs_dense_max_abs_mJy": 3.0578268139791476e-08
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      0.9818037943451062,
+      0.9824042698742901,
+      0.9831030221176206
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999864324825372,
+      0.9999864854444871,
+      0.9999866326846113
+     ],
+     "no_dust_over_integ": [
+      5.75871400865297,
+      5.759725199820482,
+      5.762492765189491
+     ],
+     "compressed_vs_dense_max_rel": 1.234539066352393e-07,
+     "compressed_vs_dense_max_abs_mJy": 2.0197996786208705e-07
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.005414815145024,
+      1.0071665711973088,
+      1.008305043655247
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999990033481392,
+      0.9999990064247178,
+      0.9999990084905617
+     ],
+     "no_dust_over_integ": [
+      5.516619759665849,
+      5.51756793802689,
+      5.518856581993178
+     ],
+     "compressed_vs_dense_max_rel": 9.485864929625554e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.4660941505262315e-07
+    },
+    "uvw1": {
+     "mono_over_integ": [
+      1.0909299461318238,
+      1.0920738029132557,
+      1.0921965358521903
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9994452732086475,
+      0.999471733833952,
+      0.9994863443143075
+     ],
+     "igm_trotter_over_integ": [
+      0.999325813983518,
+      0.9993579657715105,
+      0.9993757191075465
+     ],
+     "igm_host_over_integ": [
+      0.9939003125982402,
+      0.9941541538940721,
+      0.9942961936389166
+     ],
+     "no_dust_over_integ": [
+      5.1774378957491205,
+      5.17977932247582,
+      5.184577838769383
+     ],
+     "compressed_vs_dense_max_rel": 6.311033147966155e-07,
+     "compressed_vs_dense_max_abs_mJy": 8.221497540539247e-07
+    },
+    "uvw2": {
+     "mono_over_integ": [
+      0.9527591732818136,
+      0.9554218545326503,
+      0.958084535783487
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9944210992315581,
+      0.9944500307163124,
+      0.9944789622010668
+     ],
+     "igm_trotter_over_integ": [
+      0.9932203462724103,
+      0.9932554869128375,
+      0.9932906275532647
+     ],
+     "igm_host_over_integ": [
+      0.945045970634211,
+      0.9452581620057896,
+      0.9454703533773683
+     ],
+     "no_dust_over_integ": [
+      6.6962251326577995,
+      6.704244663549831,
+      6.712264194441864
+     ],
+     "compressed_vs_dense_max_rel": 3.9431067192271623e-07,
+     "compressed_vs_dense_max_abs_mJy": 2.2693957901775974e-07
+    }
+   }
+  },
+  "111228A": {
+   "purpose": "largest historical time-grid shift; VEGAS 2.0.8",
+   "obs": "campaigns/sycamore_3model_vegas208/cases/111228A/powerlaw/obs.csv",
+   "config": "campaigns/sycamore_3model_vegas208/cases/111228A/powerlaw/model.toml",
+   "parameter_point": "initial_positions.npy[0,0]",
+   "model": "PowerlawJetVegasDylanSpectrumModel",
+   "z": 0.714,
+   "variants": {
+    "mono": {
+     "lnL": -121629.80505421183,
+     "model_seconds": 1.1416991129999587,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -117026.96676684816,
+     "model_seconds": 5.62776045199962,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -121027.63911952647,
+     "model_seconds": 2.78935785900012,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -116889.42288768347,
+     "model_seconds": 4.529215512000064,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'B' uses canonical bessell-b (standard-system approximation, not the observing instrument)",
+       "band 'H' uses canonical 2mass-h (standard-system approximation, not the observing instrument)",
+       "band 'J' uses canonical 2mass-j (standard-system approximation, not the observing instrument)",
+       "band 'K' uses canonical 2mass-ks (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'V' uses canonical bessell-v (standard-system approximation, not the observing instrument)",
+       "band 'g' uses canonical sdss-g (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)",
+       "20 spectral rows duplicated exactly (time, band, value)",
+       "PowerlawJetVegasDylanSpectrumModel evaluates official VegasAfterglow 2.0.8 synchrotron spectrum (uniform smoothing s=1, smoothed-peak normalisation); the Dylan/AMPy fork spectrum named by the class is NOT available in this engine"
+      ]
+     },
+     "band_treatment": {
+      "B": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-b",
+       "response_file": "jetfit/resources/filters/bessell/bessell-B.ecsv",
+       "response_file_sha256": "ff2efcfc94ab95faf7ecfec02e2f2b0d0b4557c6aced93e83faec9c343c98438",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'B' -> bessell-b"
+      },
+      "H": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-h",
+       "response_file": "jetfit/resources/filters/twomass/twomass-H.ecsv",
+       "response_file_sha256": "e896e2e038af8bb037188f0d2905d60972bb311f4992a2532d9536167ef0cb0d",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'H' -> 2mass-h"
+      },
+      "J": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-j",
+       "response_file": "jetfit/resources/filters/twomass/twomass-J.ecsv",
+       "response_file_sha256": "6e57c6a9bd4f64f001f0cfbb2c6a683105cdaf3d52bcbf64507f1018db876aeb",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'J' -> 2mass-j"
+      },
+      "K": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-ks",
+       "response_file": "jetfit/resources/filters/twomass/twomass-Ks.ecsv",
+       "response_file_sha256": "f59ac4314a7805220a2a7c65c43fba881ef73bc579de8c3c7d7dd9a99665f7a4",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'K' -> 2mass-ks"
+      },
+      "R": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'R' -> bessell-r"
+      },
+      "V": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-v",
+       "response_file": "jetfit/resources/filters/bessell/bessell-V.ecsv",
+       "response_file_sha256": "20e8d89346b5bc71f848ff3eee054a92e1ba53872fb048ac670151b52dac99a1",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'V' -> bessell-v"
+      },
+      "g": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-g",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-g.ecsv",
+       "response_file_sha256": "3341c95c692868c80732f3f1d8e4e1262fa5ac604cb75c779ec3bb7a54f464c3",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'g' -> sdss-g"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "uvm2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvm2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swum2_20041120v105.arf",
+       "response_file_sha256": "19f75c2e812784b193fc94518aa64f16a35da9aa0a2cea1a6395ba4a048b1113",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-b": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-b",
+       "response_file": "jetfit/resources/filters/swift_uvot/swubb_20041120v104.arf",
+       "response_file_sha256": "9f40ea2174922f48cdeed69f2c6b336b8a8d10dffb4c44a052b6e633e8d7532c",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-u": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-u",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuuu_20041120v104.arf",
+       "response_file_sha256": "0eeb76f208863a62e06d37c1ed2cd41fbb151541458b3cca74ad6ecf9e082644",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-v": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-v",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuvv_20041120v104.arf",
+       "response_file_sha256": "250da525bfeae25cd54cd2af828c1b27c518bc2e8ecc3d41958a2061fa0012a1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw1": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw1",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw1_20041120v106.arf",
+       "response_file_sha256": "9f30a3a4fd430ef9903009457d3fd4e5db876296e2f97de3797e3ea6164cb3d2",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw2_20041120v105.arf",
+       "response_file_sha256": "c7190c561d146398dc1d2376e5a95d115cd859eb482a2459c20f93029fd6c6d7",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -116871.83803277157,
+     "model_seconds": 6.04232281800023,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -116347.99870916469,
+     "model_seconds": 4.5265820719996555,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -174026.2375245733,
+     "model_seconds": 4.466932412000006,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -116889.41874827359,
+     "model_seconds": 39.03060923199973,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "B": {
+     "mono_over_integ": [
+      1.0155716103558938,
+      1.0155751468945038,
+      1.0155765106085834
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999940600719309,
+      0.9999940600829254,
+      0.9999940602544932
+     ],
+     "no_dust_over_integ": [
+      1.4348193157002407,
+      1.4348243366596742,
+      1.434824658361632
+     ],
+     "compressed_vs_dense_max_rel": 3.2578104188696046e-12,
+     "compressed_vs_dense_max_abs_mJy": 7.186959360971912e-14
+    },
+    "H": {
+     "mono_over_integ": [
+      1.0021768346406554,
+      1.0021808627968387,
+      1.0021829021946778
+     ],
+     "selective_over_integ": [
+      1.0021768346406554,
+      1.0021808627968387,
+      1.0021829021946778
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999900954277,
+      0.9999999900955625,
+      0.9999999900959238
+     ],
+     "no_dust_over_integ": [
+      1.0699903331935454,
+      1.0699913377483967,
+      1.069991708329194
+     ],
+     "compressed_vs_dense_max_rel": 1.1615813736128086e-10,
+     "compressed_vs_dense_max_abs_mJy": 1.91473503718953e-11
+    },
+    "J": {
+     "mono_over_integ": [
+      0.9998695611822355,
+      0.9998760124403143,
+      0.9998816525846373
+     ],
+     "selective_over_integ": [
+      0.9998695611822355,
+      0.9998760124403143,
+      0.9998816525846373
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999653426743,
+      0.99999996534333,
+      0.9999999653444475
+     ],
+     "no_dust_over_integ": [
+      1.1184935001128693,
+      1.1184948958857979,
+      1.1184957145053172
+     ],
+     "compressed_vs_dense_max_rel": 2.6354811162092132e-11,
+     "compressed_vs_dense_max_abs_mJy": 3.8912761901599424e-12
+    },
+    "K": {
+     "mono_over_integ": [
+      1.018080045517416,
+      1.0181334907971558,
+      1.0182143303706321
+     ],
+     "selective_over_integ": [
+      1.018080045517416,
+      1.0181334907971558,
+      1.0182143303706321
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.99999999690261,
+      0.9999999969026698,
+      0.9999999969027547
+     ],
+     "no_dust_over_integ": [
+      1.044573741435703,
+      1.0445742188585596,
+      1.0445745533400042
+     ],
+     "compressed_vs_dense_max_rel": 2.791645318994618e-11,
+     "compressed_vs_dense_max_abs_mJy": 6.616790448887855e-12
+    },
+    "R": {
+     "mono_over_integ": [
+      1.0266335422741724,
+      1.050875916996957,
+      1.0639744508610196
+     ],
+     "selective_over_integ": [
+      1.0266335422741724,
+      1.050875916996957,
+      1.0639744508610196
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999992540297903,
+      0.9999992643862434,
+      0.9999992703216434
+     ],
+     "no_dust_over_integ": [
+      1.2659964400730845,
+      1.2664254610288832,
+      1.2671581133733874
+     ],
+     "compressed_vs_dense_max_rel": 6.049918503601178e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.399793290168816e-07
+    },
+    "V": {
+     "mono_over_integ": [
+      1.0049380106413672,
+      1.0049744764568853,
+      1.0050968112575733
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999983397577308,
+      0.9999983433565284,
+      0.9999983439669812
+     ],
+     "no_dust_over_integ": [
+      1.3081815540671693,
+      1.3082045354646106,
+      1.3083399443304138
+     ],
+     "compressed_vs_dense_max_rel": 3.1410043548351837e-09,
+     "compressed_vs_dense_max_abs_mJy": 1.519426695573145e-09
+    },
+    "g": {
+     "mono_over_integ": [
+      1.0289872719183444,
+      1.0325919073802554,
+      1.0326379121251927
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.999995964894919,
+      0.9999960129032164,
+      0.999996013484207
+     ],
+     "no_dust_over_integ": [
+      1.3784278543837374,
+      1.3784444158044598,
+      1.3798125367207361
+     ],
+     "compressed_vs_dense_max_rel": 1.3952938187884495e-08,
+     "compressed_vs_dense_max_abs_mJy": 2.8378861927080834e-08
+    },
+    "i": {
+     "mono_over_integ": [
+      1.0153689268201371,
+      1.020427846378018,
+      1.0204919191127901
+     ],
+     "selective_over_integ": [
+      1.0153689268201371,
+      1.020427846378018,
+      1.0204919191127901
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999996598651937,
+      0.9999996610754669,
+      0.999999661091895
+     ],
+     "no_dust_over_integ": [
+      1.231399069921814,
+      1.2314021915272764,
+      1.231632137525039
+     ],
+     "compressed_vs_dense_max_rel": 1.6533068884749697e-09,
+     "compressed_vs_dense_max_abs_mJy": 4.080126903005521e-09
+    },
+    "r": {
+     "mono_over_integ": [
+      1.0079249032497462,
+      1.0105201335435603,
+      1.0105509403899933
+     ],
+     "selective_over_integ": [
+      1.0079249032497462,
+      1.0105201335435603,
+      1.0105509403899933
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.999999111773693,
+      0.9999991159555506,
+      0.9999991160079088
+     ],
+     "no_dust_over_integ": [
+      1.277813591287105,
+      1.277815798943658,
+      1.2779921575658117
+     ],
+     "compressed_vs_dense_max_rel": 1.8917963285179823e-09,
+     "compressed_vs_dense_max_abs_mJy": 4.394593577927708e-09
+    },
+    "uvm2": {
+     "mono_over_integ": [
+      1.0017177416137877,
+      1.00177322759855,
+      1.00265678002168
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9936767393617775,
+      0.9939936112763392,
+      0.994001538816753
+     ],
+     "igm_trotter_over_integ": [
+      0.9922302689945502,
+      0.9926154402426912,
+      0.9926250865515787
+     ],
+     "igm_host_over_integ": [
+      0.9266838432197011,
+      0.9292296346127242,
+      0.9292948471730705
+     ],
+     "no_dust_over_integ": [
+      1.6367295931209083,
+      1.6368212222007572,
+      1.640408072688358
+     ],
+     "compressed_vs_dense_max_rel": 3.225699226598826e-07,
+     "compressed_vs_dense_max_abs_mJy": 4.6789345931053106e-07
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      1.0224648797381173,
+      1.0261589000864642,
+      1.0262732993965982
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999995503321221,
+      0.9999996817154801,
+      0.9999996860276079
+     ],
+     "igm_trotter_over_integ": [
+      0.9999994438885574,
+      0.9999996063343286,
+      0.999999611666396
+     ],
+     "igm_host_over_integ": [
+      0.9999906207230582,
+      0.9999916475241102,
+      0.9999916824898428
+     ],
+     "no_dust_over_integ": [
+      1.4352893890245495,
+      1.4353961045543726,
+      1.4377814842382777
+     ],
+     "compressed_vs_dense_max_rel": 4.875905898507604e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.190848486487539e-07
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      0.9964819013359948,
+      0.9978889323711124,
+      0.9978992043145226
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999718729238894,
+      0.9999723282233133,
+      0.9999723465286284
+     ],
+     "no_dust_over_integ": [
+      1.5654459485329513,
+      1.567225306600701,
+      1.5672957218897843
+     ],
+     "compressed_vs_dense_max_rel": 8.523694385943599e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.786014185434226e-07
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.0024266744289811,
+      1.0087969692929069,
+      1.0114166176876984
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999982254414836,
+      0.9999982658525736,
+      0.999998278175405
+     ],
+     "no_dust_over_integ": [
+      1.3100692004706571,
+      1.3102732006045046,
+      1.3106938466066171
+     ],
+     "compressed_vs_dense_max_rel": 1.0011682073852794e-07,
+     "compressed_vs_dense_max_abs_mJy": 2.3978488883358295e-07
+    },
+    "uvw1": {
+     "mono_over_integ": [
+      1.0501557581070902,
+      1.0524472293859508,
+      1.0528635788458618
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9971732865020637,
+      0.9975244260144854,
+      0.9975406717251512
+     ],
+     "igm_trotter_over_integ": [
+      0.9968100606427415,
+      0.997196416554677,
+      0.9972143538261902
+     ],
+     "igm_host_over_integ": [
+      0.9857453552880663,
+      0.9870767172555347,
+      0.9871404768624725
+     ],
+     "no_dust_over_integ": [
+      1.5434064290250438,
+      1.5436001915857762,
+      1.5474797400883424
+     ],
+     "compressed_vs_dense_max_rel": 1.161454802571083e-06,
+     "compressed_vs_dense_max_abs_mJy": 1.7040922908329037e-06
+    },
+    "uvw2": {
+     "mono_over_integ": [
+      0.8596067315781755,
+      0.8607967258826099,
+      0.8834518799578497
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9800914905794523,
+      0.9810109720316211,
+      0.981054271596411
+     ],
+     "igm_trotter_over_integ": [
+      0.9781133321132391,
+      0.9790305803520228,
+      0.9790743522682058
+     ],
+     "igm_host_over_integ": [
+      0.9367394707334716,
+      0.9374049646763644,
+      0.9374467662743753
+     ],
+     "no_dust_over_integ": [
+      1.669375868635648,
+      1.6694762710153528,
+      1.6706880282585634
+     ],
+     "compressed_vs_dense_max_rel": 2.5426193928095764e-06,
+     "compressed_vs_dense_max_abs_mJy": 3.260055440046372e-06
+    },
+    "z": {
+     "mono_over_integ": [
+      1.0278943164677379,
+      1.0299430565772976,
+      1.0300531971036486
+     ],
+     "selective_over_integ": [
+      1.0278943164677379,
+      1.0299430565772976,
+      1.0300531971036486
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999998481026154,
+      0.9999998482626768,
+      0.9999998482709471
+     ],
+     "no_dust_over_integ": [
+      1.182780531873681,
+      1.1827835842742582,
+      1.182842716172509
+     ],
+     "compressed_vs_dense_max_rel": 2.2881528244410756e-09,
+     "compressed_vs_dense_max_abs_mJy": 2.365037055085395e-09
+    }
+   }
+  },
+  "050922C": {
+   "purpose": "z=2.2, Cousins-only optical; VEGAS 2.0.8",
+   "obs": "campaigns/sycamore_3model_vegas208/cases/050922C/powerlaw/obs.csv",
+   "config": "campaigns/sycamore_3model_vegas208/cases/050922C/powerlaw/model.toml",
+   "parameter_point": "initial_positions.npy[0,0]",
+   "model": "PowerlawJetVegasDylanSpectrumModel",
+   "z": 2.198,
+   "variants": {
+    "mono": {
+     "lnL": 2702.6038733029513,
+     "model_seconds": 0.1834719319999749,
+     "finite": true
+    },
+    "integ": {
+     "lnL": 2668.8711348198226,
+     "model_seconds": 0.4665765400000055,
+     "finite": true
+    },
+    "selective": {
+     "lnL": 2668.8711348198226,
+     "model_seconds": 0.47773391900000206,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": 2668.7730290720096,
+     "model_seconds": 0.47054860700018253,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'B' uses canonical bessell-b (standard-system approximation, not the observing instrument)",
+       "band 'Ic' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'Rc' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "PowerlawJetVegasDylanSpectrumModel evaluates official VegasAfterglow 2.0.8 synchrotron spectrum (uniform smoothing s=1, smoothed-peak normalisation); the Dylan/AMPy fork spectrum named by the class is NOT available in this engine"
+      ]
+     },
+     "band_treatment": {
+      "B": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-b",
+       "response_file": "jetfit/resources/filters/bessell/bessell-B.ecsv",
+       "response_file_sha256": "ff2efcfc94ab95faf7ecfec02e2f2b0d0b4557c6aced93e83faec9c343c98438",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'B' -> bessell-b"
+      },
+      "Ic": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-i",
+       "response_file": "jetfit/resources/filters/bessell/bessell-I.ecsv",
+       "response_file_sha256": "6126e81ca91e643bffe012c981c1e0d968b450b5304bb5e2b8d5b80a0c9efcdc",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'Ic' -> bessell-i"
+      },
+      "Rc": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'Rc' -> bessell-r"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": 2668.7922671065608,
+     "model_seconds": 0.8688648380002633,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": 2664.450062417845,
+     "model_seconds": 0.4899131040001521,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": 1358.1834404684323,
+     "model_seconds": 0.699574059999577,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": 2668.773039905998,
+     "model_seconds": 0.7408371349997651,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "B": {
+     "mono_over_integ": [
+      1.0049342013103475,
+      1.00506915826473,
+      1.0053533731561526
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9936691706827021,
+      0.993710850322629,
+      0.9937367577810425
+     ],
+     "igm_trotter_over_integ": [
+      0.9943774156415027,
+      0.9944144576690863,
+      0.9944374826612191
+     ],
+     "igm_host_over_integ": [
+      0.954863785560886,
+      0.9551221523403793,
+      0.9552828290491023
+     ],
+     "no_dust_over_integ": [
+      1.2629091000392925,
+      1.26297581874122,
+      1.2630829295352173
+     ],
+     "compressed_vs_dense_max_rel": 1.9190913836346792e-11,
+     "compressed_vs_dense_max_abs_mJy": 9.530709554894656e-13
+    },
+    "Ic": {
+     "mono_over_integ": [
+      0.975290022023238,
+      0.975847528744541,
+      0.976864496428275
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999936991094117,
+      0.9999937050633173,
+      0.999993708129937
+     ],
+     "no_dust_over_integ": [
+      1.2029982298337054,
+      1.203036780932587,
+      1.2031116273952527
+     ],
+     "compressed_vs_dense_max_rel": 1.2047036438078457e-13,
+     "compressed_vs_dense_max_abs_mJy": 5.620504062164855e-15
+    },
+    "Rc": {
+     "mono_over_integ": [
+      0.98846629952465,
+      0.9892403712723477,
+      0.9902395522661943
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999711693836354,
+      0.9999715090027508,
+      0.9999717168290935
+     ],
+     "no_dust_over_integ": [
+      1.244193253670414,
+      1.2443697019706494,
+      1.2444742912921762
+     ],
+     "compressed_vs_dense_max_rel": 3.8442690541444936e-08,
+     "compressed_vs_dense_max_abs_mJy": 5.984906059630646e-08
+    }
+   }
+  },
+  "140506A": {
+   "purpose": "strong UV attenuation, Lyman limit in UVOT bands",
+   "obs": "campaigns/sycamore_3model_vegas208/cases/140506A/powerlaw/obs.csv",
+   "config": "campaigns/sycamore_3model_vegas208/cases/140506A/powerlaw/model.toml",
+   "parameter_point": "initial_positions.npy[0,0]",
+   "model": "PowerlawJetVegasDylanSpectrumModel",
+   "z": 0.889,
+   "variants": {
+    "mono": {
+     "lnL": 1897.5172719637212,
+     "model_seconds": 1.1406846459999542,
+     "finite": true
+    },
+    "integ": {
+     "lnL": 1746.423232156832,
+     "model_seconds": 3.810463072999937,
+     "finite": true
+    },
+    "selective": {
+     "lnL": 1743.7345825456316,
+     "model_seconds": 3.216947335000441,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": 1749.2447090140447,
+     "model_seconds": 3.7915183950003666,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'H' uses canonical 2mass-h (standard-system approximation, not the observing instrument)",
+       "band 'J' uses canonical 2mass-j (standard-system approximation, not the observing instrument)",
+       "band 'K' uses canonical 2mass-ks (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'g' uses canonical sdss-g (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)",
+       "PowerlawJetVegasDylanSpectrumModel evaluates official VegasAfterglow 2.0.8 synchrotron spectrum (uniform smoothing s=1, smoothed-peak normalisation); the Dylan/AMPy fork spectrum named by the class is NOT available in this engine"
+      ]
+     },
+     "band_treatment": {
+      "H": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-h",
+       "response_file": "jetfit/resources/filters/twomass/twomass-H.ecsv",
+       "response_file_sha256": "e896e2e038af8bb037188f0d2905d60972bb311f4992a2532d9536167ef0cb0d",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'H' -> 2mass-h"
+      },
+      "J": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-j",
+       "response_file": "jetfit/resources/filters/twomass/twomass-J.ecsv",
+       "response_file_sha256": "6e57c6a9bd4f64f001f0cfbb2c6a683105cdaf3d52bcbf64507f1018db876aeb",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'J' -> 2mass-j"
+      },
+      "K": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-ks",
+       "response_file": "jetfit/resources/filters/twomass/twomass-Ks.ecsv",
+       "response_file_sha256": "f59ac4314a7805220a2a7c65c43fba881ef73bc579de8c3c7d7dd9a99665f7a4",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'K' -> 2mass-ks"
+      },
+      "R": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'R' -> bessell-r"
+      },
+      "g": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-g",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-g.ecsv",
+       "response_file_sha256": "3341c95c692868c80732f3f1d8e4e1262fa5ac604cb75c779ec3bb7a54f464c3",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'g' -> sdss-g"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "uvm2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvm2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swum2_20041120v105.arf",
+       "response_file_sha256": "19f75c2e812784b193fc94518aa64f16a35da9aa0a2cea1a6395ba4a048b1113",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-b": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-b",
+       "response_file": "jetfit/resources/filters/swift_uvot/swubb_20041120v104.arf",
+       "response_file_sha256": "9f40ea2174922f48cdeed69f2c6b336b8a8d10dffb4c44a052b6e633e8d7532c",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-u": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-u",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuuu_20041120v104.arf",
+       "response_file_sha256": "0eeb76f208863a62e06d37c1ed2cd41fbb151541458b3cca74ad6ecf9e082644",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-v": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-v",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuvv_20041120v104.arf",
+       "response_file_sha256": "250da525bfeae25cd54cd2af828c1b27c518bc2e8ecc3d41958a2061fa0012a1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw1": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw1",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw1_20041120v106.arf",
+       "response_file_sha256": "9f30a3a4fd430ef9903009457d3fd4e5db876296e2f97de3797e3ea6164cb3d2",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw2_20041120v105.arf",
+       "response_file_sha256": "c7190c561d146398dc1d2376e5a95d115cd859eb482a2459c20f93029fd6c6d7",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": 1758.532482840471,
+     "model_seconds": 5.203501426999992,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": 1762.6937621119384,
+     "model_seconds": 5.129860899999585,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": 1156.7294824089743,
+     "model_seconds": 4.071566142999927,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": 1749.2446928106583,
+     "model_seconds": 38.009847610999714,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "H": {
+     "mono_over_integ": [
+      1.005558563218754,
+      1.005558563218754,
+      1.005558563218754
+     ],
+     "selective_over_integ": [
+      1.005558563218754,
+      1.005558563218754,
+      1.005558563218754
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999850229905,
+      0.9999999850229905,
+      0.9999999850229905
+     ],
+     "no_dust_over_integ": [
+      1.4832226445107823,
+      1.4832226445107823,
+      1.4832226445107823
+     ],
+     "compressed_vs_dense_max_rel": 7.467030900214193e-12,
+     "compressed_vs_dense_max_abs_mJy": 5.773576061685048e-13
+    },
+    "J": {
+     "mono_over_integ": [
+      0.9981471275215966,
+      0.9981471275215966,
+      0.9981471275215966
+     ],
+     "selective_over_integ": [
+      0.9981471275215966,
+      0.9981471275215966,
+      0.9981471275215966
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999470566981,
+      0.9999999470566981,
+      0.9999999470566981
+     ],
+     "no_dust_over_integ": [
+      1.8827316380346846,
+      1.8827316380346846,
+      1.8827316380346846
+     ],
+     "compressed_vs_dense_max_rel": 2.8412430838824054e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.3916645613676337e-13
+    },
+    "K": {
+     "mono_over_integ": [
+      1.0240451165189655,
+      1.0240451165189655,
+      1.0240451165189655
+     ],
+     "selective_over_integ": [
+      1.0240451165189655,
+      1.0240451165189655,
+      1.0240451165189655
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999999953372152,
+      0.9999999953372152,
+      0.9999999953372152
+     ],
+     "no_dust_over_integ": [
+      1.2864284483508048,
+      1.2864284483508048,
+      1.2864284483508048
+     ],
+     "compressed_vs_dense_max_rel": 4.0790151973605606e-13,
+     "compressed_vs_dense_max_abs_mJy": 4.428402089473593e-14
+    },
+    "R": {
+     "mono_over_integ": [
+      1.1128625405967223,
+      1.1129122440437453,
+      1.1138822413221903
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999988413718459,
+      0.9999988414055045,
+      0.9999988421476306
+     ],
+     "no_dust_over_integ": [
+      3.4977331155681397,
+      3.498181665967653,
+      3.4982020104893263
+     ],
+     "compressed_vs_dense_max_rel": 1.214565212371948e-10,
+     "compressed_vs_dense_max_abs_mJy": 1.0954834261944768e-11
+    },
+    "g": {
+     "mono_over_integ": [
+      1.0974613621148057,
+      1.0974850348497815,
+      1.0975087075847574
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999938374178142,
+      0.9999938383245444,
+      0.9999938392312744
+     ],
+     "no_dust_over_integ": [
+      6.179759623107563,
+      6.1802952988227275,
+      6.1808309745378915
+     ],
+     "compressed_vs_dense_max_rel": 6.041484079641343e-11,
+     "compressed_vs_dense_max_abs_mJy": 2.649035504842523e-13
+    },
+    "i": {
+     "mono_over_integ": [
+      1.0288440495393938,
+      1.0288991048920562,
+      1.0289541602447185
+     ],
+     "selective_over_integ": [
+      1.0288440495393938,
+      1.0288991048920562,
+      1.0289541602447185
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999994625781703,
+      0.9999994625991968,
+      0.9999994626202233
+     ],
+     "no_dust_over_integ": [
+      3.1011420829541176,
+      3.101165553027577,
+      3.1011890231010364
+     ],
+     "compressed_vs_dense_max_rel": 6.373119000560445e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.2337700305842247e-13
+    },
+    "r": {
+     "mono_over_integ": [
+      1.0286876179128701,
+      1.028714602886215,
+      1.0287415878595603
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999985691336392,
+      0.9999985692114486,
+      0.9999985692892581
+     ],
+     "no_dust_over_integ": [
+      3.6578776507993287,
+      3.6579201185877084,
+      3.6579625863760876
+     ],
+     "compressed_vs_dense_max_rel": 3.298178625165165e-11,
+     "compressed_vs_dense_max_abs_mJy": 4.5151382632724335e-13
+    },
+    "uvm2": {
+     "mono_over_integ": [
+      0.7136357551520683,
+      0.7138521047816567,
+      0.714231685053526
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9784259492379623,
+      0.9784701183668292,
+      0.9785342164667771
+     ],
+     "igm_trotter_over_integ": [
+      0.9537705421510758,
+      0.9539157706011006,
+      0.9541319653922978
+     ],
+     "igm_host_over_integ": [
+      0.8998074310110452,
+      0.8999221991625277,
+      0.9000899602057806
+     ],
+     "no_dust_over_integ": [
+      12.239506021244686,
+      12.243618640601909,
+      12.250182819008918
+     ],
+     "compressed_vs_dense_max_rel": 4.981376393863995e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.0929625732236659e-08
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      0.9728210281964583,
+      0.9730244912341695,
+      0.9734528844163196
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999998980541149,
+      0.9999999011437504,
+      0.9999999031630312
+     ],
+     "igm_trotter_over_integ": [
+      0.9999998836873328,
+      0.9999998871968836,
+      0.9999998894877428
+     ],
+     "igm_host_over_integ": [
+      0.9999898458764439,
+      0.999989863950119,
+      0.9999898743231074
+     ],
+     "no_dust_over_integ": [
+      8.2404751165569,
+      8.244229213371884,
+      8.251017016745829
+     ],
+     "compressed_vs_dense_max_rel": 1.7357854144626163e-08,
+     "compressed_vs_dense_max_abs_mJy": 1.1586366088778277e-08
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      1.0610333747085747,
+      1.0611267942441844,
+      1.0613845824143835
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999391703628067,
+      0.9999392050658418,
+      0.9999393487873923
+     ],
+     "no_dust_over_integ": [
+      7.502695517838202,
+      7.503331121827933,
+      7.505973871966098
+     ],
+     "compressed_vs_dense_max_rel": 1.0720729615244677e-07,
+     "compressed_vs_dense_max_abs_mJy": 7.438400317916205e-08
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.0240874984647637,
+      1.0260480903383051,
+      1.0262431094789635
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999999261498721,
+      0.9999999418359335,
+      0.9999999431447797
+     ],
+     "igm_trotter_over_integ": [
+      0.9999999052891744,
+      0.9999999254053504,
+      0.9999999270838451
+     ],
+     "igm_host_over_integ": [
+      0.999996851621671,
+      0.9999969285018446,
+      0.9999969349862936
+     ],
+     "no_dust_over_integ": [
+      4.337333460472568,
+      4.337696223534381,
+      4.3416841020310315
+     ],
+     "compressed_vs_dense_max_rel": 2.8040402247982856e-08,
+     "compressed_vs_dense_max_abs_mJy": 2.1598875310502308e-07
+    },
+    "uvw1": {
+     "mono_over_integ": [
+      0.8144473510183249,
+      0.8156499922637168,
+      0.8168207208269275
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9820068380087437,
+      0.9821330014286657,
+      0.9822397881392175
+     ],
+     "igm_trotter_over_integ": [
+      0.915036077840366,
+      0.9157066479910421,
+      0.9162828146873767
+     ],
+     "igm_host_over_integ": [
+      0.8999327663696541,
+      0.9006364611299864,
+      0.9012366101462777
+     ],
+     "no_dust_over_integ": [
+      7.227503248664746,
+      7.239066974263664,
+      7.249254290275527
+     ],
+     "compressed_vs_dense_max_rel": 3.205147007945847e-07,
+     "compressed_vs_dense_max_abs_mJy": 1.440854845990991e-07
+    },
+    "uvw2": {
+     "mono_over_integ": [
+      0.05467305688930099,
+      0.05473001326268679,
+      0.054807334245894346
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9461709269619308,
+      0.946214038270019,
+      0.9462727410656829
+     ],
+     "igm_trotter_over_integ": [
+      0.7278496970427285,
+      0.7282314167505384,
+      0.7287665370885735
+     ],
+     "igm_host_over_integ": [
+      0.7171017478457885,
+      0.7174707439464862,
+      0.717988085202959
+     ],
+     "no_dust_over_integ": [
+      2.5499556951959654,
+      2.555618783902359,
+      2.5632786355164403
+     ],
+     "compressed_vs_dense_max_rel": 7.957195558307438e-07,
+     "compressed_vs_dense_max_abs_mJy": 7.701729549669523e-07
+    },
+    "z": {
+     "mono_over_integ": [
+      1.05929976512921,
+      1.0593769628145677,
+      1.0594541604999255
+     ],
+     "selective_over_integ": [
+      1.05929976512921,
+      1.0593769628145677,
+      1.0594541604999255
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999997644972901,
+      0.9999997645067819,
+      0.9999997645162736
+     ],
+     "no_dust_over_integ": [
+      2.55129418060512,
+      2.5513218532655437,
+      2.5513495259259673
+     ],
+     "compressed_vs_dense_max_rel": 2.049520759498993e-11,
+     "compressed_vs_dense_max_abs_mJy": 4.696451560981529e-13
+    }
+   }
+  },
+  "220101A": {
+   "purpose": "z=4.6: optical bands across Ly-alpha; FireballModel",
+   "obs": "jetfit/resources/grbs/220101A/220101A.csv",
+   "config": "jetfit/resources/grbs/220101A/parameters.toml",
+   "parameter_point": "prior_initial_guess",
+   "model": "FireballModel",
+   "z": 4.61,
+   "variants": {
+    "mono": {
+     "lnL": -23005.915907551655,
+     "model_seconds": 0.026728081999863207,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -23005.89311712272,
+     "model_seconds": 0.015480353999919316,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -23005.893071894607,
+     "model_seconds": 0.015240319999975327,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -23005.94826501107,
+     "model_seconds": 0.02528658400024142,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'H' uses canonical 2mass-h (standard-system approximation, not the observing instrument)",
+       "band 'I' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'J' uses canonical 2mass-j (standard-system approximation, not the observing instrument)",
+       "band 'K' uses canonical 2mass-ks (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)",
+       "1 spectral rows duplicated exactly (time, band, value)"
+      ]
+     },
+     "band_treatment": {
+      "H": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-h",
+       "response_file": "jetfit/resources/filters/twomass/twomass-H.ecsv",
+       "response_file_sha256": "e896e2e038af8bb037188f0d2905d60972bb311f4992a2532d9536167ef0cb0d",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'H' -> 2mass-h"
+      },
+      "I": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-i",
+       "response_file": "jetfit/resources/filters/bessell/bessell-I.ecsv",
+       "response_file_sha256": "6126e81ca91e643bffe012c981c1e0d968b450b5304bb5e2b8d5b80a0c9efcdc",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'I' -> bessell-i"
+      },
+      "J": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-j",
+       "response_file": "jetfit/resources/filters/twomass/twomass-J.ecsv",
+       "response_file_sha256": "6e57c6a9bd4f64f001f0cfbb2c6a683105cdaf3d52bcbf64507f1018db876aeb",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'J' -> 2mass-j"
+      },
+      "K": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-ks",
+       "response_file": "jetfit/resources/filters/twomass/twomass-Ks.ecsv",
+       "response_file_sha256": "f59ac4314a7805220a2a7c65c43fba881ef73bc579de8c3c7d7dd9a99665f7a4",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'K' -> 2mass-ks"
+      },
+      "R": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'R' -> bessell-r"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -23005.93685962267,
+     "model_seconds": 0.021913721000146325,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -23005.951042393906,
+     "model_seconds": 0.025759656999980507,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -23003.67345831798,
+     "model_seconds": 0.01939057400022648,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -23005.94826501107,
+     "model_seconds": 0.02319508800019321,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "H": {
+     "mono_over_integ": [
+      1.0066422065354648,
+      1.0066427410318735,
+      1.006643275528282
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999974693193027,
+      0.9999974693353313,
+      0.9999974693513598
+     ],
+     "no_dust_over_integ": [
+      3.7752685820201872,
+      3.7752745264505037,
+      3.77528047088082
+     ],
+     "compressed_vs_dense_max_rel": 5.43635734965446e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.8417672646860693e-19
+    },
+    "I": {
+     "mono_over_integ": [
+      1.0300759308907232,
+      1.0300763056241133,
+      1.030078321161948
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9988492571543571,
+      0.9988495220678848,
+      0.9988495698323122
+     ],
+     "no_dust_over_integ": [
+      7.367433373357836,
+      7.367469176404693,
+      7.367667726034538
+     ],
+     "compressed_vs_dense_max_rel": 1.680361959607652e-13,
+     "compressed_vs_dense_max_abs_mJy": 4.31563286626066e-19
+    },
+    "J": {
+     "mono_over_integ": [
+      0.9137044028708943,
+      0.9137128713903541,
+      0.913717964686647
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999859211927552,
+      0.9999859215494458,
+      0.9999859217641114
+     ],
+     "no_dust_over_integ": [
+      8.229258152935575,
+      8.22928236003694,
+      8.22932257561172
+     ],
+     "compressed_vs_dense_max_rel": 1.2484532378787955e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.5752165840969817e-19
+    },
+    "K": {
+     "mono_over_integ": [
+      1.027617864226356,
+      1.027632709011385,
+      1.0276365825357645
+     ],
+     "selective_over_integ": [
+      1.027617864226356,
+      1.027632709011385,
+      1.0276365825357645
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999993790980636,
+      0.9999993791018152,
+      0.9999993791027942
+     ],
+     "no_dust_over_integ": [
+      2.9253522002820276,
+      2.9253528831549285,
+      2.9253555000420604
+     ],
+     "compressed_vs_dense_max_rel": 3.1560298748845996e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.6548906206980893e-19
+    },
+    "R": {
+     "mono_over_integ": [
+      0.9061557981153034,
+      0.906157621525553,
+      0.9061676679834345
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.6149440806823041,
+      0.6150575786022094,
+      0.615077757432178
+     ],
+     "igm_trotter_over_integ": [
+      0.6774065567928481,
+      0.6774891574280638,
+      0.6775038451464875
+     ],
+     "igm_host_over_integ": [
+      0.5798656580600604,
+      0.5799738159516526,
+      0.5799930467517457
+     ],
+     "no_dust_over_integ": [
+      12.924509084615254,
+      12.924674505273067,
+      12.925604200934082
+     ],
+     "compressed_vs_dense_max_rel": 7.108300168649315e-12,
+     "compressed_vs_dense_max_abs_mJy": 5.277968173459952e-18
+    },
+    "i": {
+     "mono_over_integ": [
+      1.0690238919892883,
+      1.069033765024843,
+      1.0690615687714256
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9962893684327024,
+      0.9962898178827599,
+      0.996291084545431
+     ],
+     "igm_trotter_over_integ": [
+      0.9964541946501565,
+      0.9964546240464891,
+      0.996455834192877
+     ],
+     "igm_host_over_integ": [
+      0.9788431578999952,
+      0.9788451995318461,
+      0.9788509537602261
+     ],
+     "no_dust_over_integ": [
+      8.643054346204488,
+      8.64325696519014,
+      8.643328842151952
+     ],
+     "compressed_vs_dense_max_rel": 3.151238202957172e-13,
+     "compressed_vs_dense_max_abs_mJy": 2.0964065444543933e-19
+    },
+    "r": {
+     "mono_over_integ": [
+      0.6017423043587946,
+      0.6017757701607732,
+      0.6018595530247773
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.3584973571211065,
+      0.3585014994684596,
+      0.35850315317149484
+     ],
+     "igm_trotter_over_integ": [
+      0.4984335997287044,
+      0.4984565298814686,
+      0.49846568542833075
+     ],
+     "igm_host_over_integ": [
+      0.3488007165421628,
+      0.34880839651273343,
+      0.34881146233629384
+     ],
+     "no_dust_over_integ": [
+      11.412887721132662,
+      11.413380670653481,
+      11.414615016573896
+     ],
+     "compressed_vs_dense_max_rel": 2.306214341412478e-13,
+     "compressed_vs_dense_max_abs_mJy": 6.140988867593677e-20
+    },
+    "z": {
+     "mono_over_integ": [
+      1.0552364589620562,
+      1.0552814073820203,
+      1.0553063944295364
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9997844045178368,
+      0.9997844158338756,
+      0.9997844221266651
+     ],
+     "no_dust_over_integ": [
+      6.355703718495312,
+      6.355718591501386,
+      6.355745337596182
+     ],
+     "compressed_vs_dense_max_rel": 1.4001533938521897e-11,
+     "compressed_vs_dense_max_abs_mJy": 1.357709111153918e-17
+    }
+   }
+  },
+  "220101A_hst": {
+   "purpose": "z=4.6 with the two HST rows under F775W/F125W instead of generic i/J duplicates",
+   "obs": "jetfit/resources/grbs/220101A/220101A_hst_corrected_20261224.csv",
+   "config": "jetfit/resources/grbs/220101A/parameters.toml",
+   "parameter_point": "prior_initial_guess",
+   "model": "FireballModel",
+   "z": 4.61,
+   "variants": {
+    "mono": {
+     "lnL": -23005.915891788685,
+     "model_seconds": 0.000972484000158147,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -23005.89303134963,
+     "model_seconds": 0.01943034499981877,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -23005.89298612152,
+     "model_seconds": 0.018131908000214025,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -23005.94817771895,
+     "model_seconds": 0.03580588400018314,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'H' uses canonical 2mass-h (standard-system approximation, not the observing instrument)",
+       "band 'I' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'J' uses canonical 2mass-j (standard-system approximation, not the observing instrument)",
+       "band 'K' uses canonical 2mass-ks (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)",
+       "1 spectral rows duplicated exactly (time, band, value)"
+      ]
+     },
+     "band_treatment": {
+      "F125W": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "hst-wfc3-ir-f125w",
+       "response_file": "jetfit/resources/filters/hst_wfc3/HST_WFC3_IR_F125W.xml",
+       "response_file_sha256": "ed4920096926f81957d186130eeebeff2fcac39e59f8e12f81f50f1278905585",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "F775W": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "hst-wfc3-uvis2-f775w",
+       "response_file": "jetfit/resources/filters/hst_wfc3/HST_WFC3_UVIS2_F775W.xml",
+       "response_file_sha256": "4d2e9a437c8424b6ba2ab0675f9af959f558c77a3a45015394306055f76bf5e1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "H": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-h",
+       "response_file": "jetfit/resources/filters/twomass/twomass-H.ecsv",
+       "response_file_sha256": "e896e2e038af8bb037188f0d2905d60972bb311f4992a2532d9536167ef0cb0d",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'H' -> 2mass-h"
+      },
+      "I": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-i",
+       "response_file": "jetfit/resources/filters/bessell/bessell-I.ecsv",
+       "response_file_sha256": "6126e81ca91e643bffe012c981c1e0d968b450b5304bb5e2b8d5b80a0c9efcdc",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'I' -> bessell-i"
+      },
+      "J": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-j",
+       "response_file": "jetfit/resources/filters/twomass/twomass-J.ecsv",
+       "response_file_sha256": "6e57c6a9bd4f64f001f0cfbb2c6a683105cdaf3d52bcbf64507f1018db876aeb",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'J' -> 2mass-j"
+      },
+      "K": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-ks",
+       "response_file": "jetfit/resources/filters/twomass/twomass-Ks.ecsv",
+       "response_file_sha256": "f59ac4314a7805220a2a7c65c43fba881ef73bc579de8c3c7d7dd9a99665f7a4",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'K' -> 2mass-ks"
+      },
+      "R": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'R' -> bessell-r"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -23005.93677239804,
+     "model_seconds": 0.022829612999885285,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -23005.95094992042,
+     "model_seconds": 0.03607169899987639,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -23003.67336635808,
+     "model_seconds": 0.019764394000048924,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -23005.94817771895,
+     "model_seconds": 0.03184009500000684,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "F125W": {
+     "mono_over_integ": [
+      0.8346113022652153,
+      0.8346113022652153,
+      0.8346113022652153
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999865804073437,
+      0.9999865804073437,
+      0.9999865804073437
+     ],
+     "no_dust_over_integ": [
+      7.5670212195273185,
+      7.5670212195273185,
+      7.5670212195273185
+     ],
+     "compressed_vs_dense_max_rel": 9.44808728576106e-15,
+     "compressed_vs_dense_max_abs_mJy": 2.740035779081904e-24
+    },
+    "F775W": {
+     "mono_over_integ": [
+      1.033079312328656,
+      1.033079312328656,
+      1.033079312328656
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999664998995591,
+      0.9999664998995591,
+      0.9999664998995591
+     ],
+     "igm_trotter_over_integ": [
+      0.9999679482950222,
+      0.9999679482950222,
+      0.9999679482950222
+     ],
+     "igm_host_over_integ": [
+      0.995384398605844,
+      0.995384398605844,
+      0.995384398605844
+     ],
+     "no_dust_over_integ": [
+      8.198654285290571,
+      8.198654285290571,
+      8.198654285290571
+     ],
+     "compressed_vs_dense_max_rel": 1.8957778139746927e-13,
+     "compressed_vs_dense_max_abs_mJy": 3.4896682092080855e-23
+    },
+    "H": {
+     "mono_over_integ": [
+      1.0066422065354648,
+      1.0066427410318735,
+      1.006643275528282
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999974693193027,
+      0.9999974693353313,
+      0.9999974693513598
+     ],
+     "no_dust_over_integ": [
+      3.7752685820201872,
+      3.7752745264505037,
+      3.77528047088082
+     ],
+     "compressed_vs_dense_max_rel": 5.43635734965446e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.8417672646860693e-19
+    },
+    "I": {
+     "mono_over_integ": [
+      1.0300759308907232,
+      1.0300763056241133,
+      1.030078321161948
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9988492571543571,
+      0.9988495220678848,
+      0.9988495698323122
+     ],
+     "no_dust_over_integ": [
+      7.367433373357836,
+      7.367469176404693,
+      7.367667726034538
+     ],
+     "compressed_vs_dense_max_rel": 1.680361959607652e-13,
+     "compressed_vs_dense_max_abs_mJy": 4.31563286626066e-19
+    },
+    "J": {
+     "mono_over_integ": [
+      0.9137044028708943,
+      0.9137120019513738,
+      0.9137143986155541
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999859211927552,
+      0.9999859215128137,
+      0.9999859216138021
+     ],
+     "no_dust_over_integ": [
+      8.229275103106255,
+      8.229286490540407,
+      8.22932257561172
+     ],
+     "compressed_vs_dense_max_rel": 1.2432911472940779e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.5752165840969817e-19
+    },
+    "K": {
+     "mono_over_integ": [
+      1.027617864226356,
+      1.027632709011385,
+      1.0276365825357645
+     ],
+     "selective_over_integ": [
+      1.027617864226356,
+      1.027632709011385,
+      1.0276365825357645
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999993790980636,
+      0.9999993791018152,
+      0.9999993791027942
+     ],
+     "no_dust_over_integ": [
+      2.9253522002820276,
+      2.9253528831549285,
+      2.9253555000420604
+     ],
+     "compressed_vs_dense_max_rel": 3.1560298748845996e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.6548906206980893e-19
+    },
+    "R": {
+     "mono_over_integ": [
+      0.9061557981153034,
+      0.906157621525553,
+      0.9061676679834345
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.6149440806823041,
+      0.6150575786022094,
+      0.615077757432178
+     ],
+     "igm_trotter_over_integ": [
+      0.6774065567928481,
+      0.6774891574280638,
+      0.6775038451464875
+     ],
+     "igm_host_over_integ": [
+      0.5798656580600604,
+      0.5799738159516526,
+      0.5799930467517457
+     ],
+     "no_dust_over_integ": [
+      12.924509084615254,
+      12.924674505273067,
+      12.925604200934082
+     ],
+     "compressed_vs_dense_max_rel": 7.108300168649315e-12,
+     "compressed_vs_dense_max_abs_mJy": 5.277968173459952e-18
+    },
+    "i": {
+     "mono_over_integ": [
+      1.0690238919892883,
+      1.069027984542181,
+      1.0690563848992827
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9962893684327024,
+      0.9962895546991553,
+      0.9962908482542195
+     ],
+     "igm_trotter_over_integ": [
+      0.9964541946501565,
+      0.9964543726057002,
+      0.996455608444551
+     ],
+     "igm_host_over_integ": [
+      0.9788431578999952,
+      0.9788440040011659,
+      0.9788498802767059
+     ],
+     "no_dust_over_integ": [
+      8.64309215097116,
+      8.643299056149663,
+      8.643328842151952
+     ],
+     "compressed_vs_dense_max_rel": 3.151238202957172e-13,
+     "compressed_vs_dense_max_abs_mJy": 2.0964065444543933e-19
+    },
+    "r": {
+     "mono_over_integ": [
+      0.6017423043587946,
+      0.6017757701607732,
+      0.6018595530247773
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.3584973571211065,
+      0.3585014994684596,
+      0.35850315317149484
+     ],
+     "igm_trotter_over_integ": [
+      0.4984335997287044,
+      0.4984565298814686,
+      0.49846568542833075
+     ],
+     "igm_host_over_integ": [
+      0.3488007165421628,
+      0.34880839651273343,
+      0.34881146233629384
+     ],
+     "no_dust_over_integ": [
+      11.412887721132662,
+      11.413380670653481,
+      11.414615016573896
+     ],
+     "compressed_vs_dense_max_rel": 2.306214341412478e-13,
+     "compressed_vs_dense_max_abs_mJy": 6.140988867593677e-20
+    },
+    "z": {
+     "mono_over_integ": [
+      1.0552364589620562,
+      1.0552814073820203,
+      1.0553063944295364
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9997844045178368,
+      0.9997844158338756,
+      0.9997844221266651
+     ],
+     "no_dust_over_integ": [
+      6.355703718495312,
+      6.355718591501386,
+      6.355745337596182
+     ],
+     "compressed_vs_dense_max_rel": 1.4001533938521897e-11,
+     "compressed_vs_dense_max_abs_mJy": 1.357709111153918e-17
+    }
+   }
+  },
+  "210905A": {
+   "purpose": "z=6.3: optical absorbed, NIR integration; FireballModel",
+   "obs": "jetfit/resources/grbs/210905A/210905A.csv",
+   "config": "jetfit/resources/grbs/210905A/parameters.toml",
+   "parameter_point": "prior_initial_guess",
+   "model": "FireballModel",
+   "z": 6.318,
+   "variants": {
+    "mono": {
+     "lnL": -3783.847765440226,
+     "model_seconds": 0.000745288999951299,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -3783.6921293654455,
+     "model_seconds": 0.01195348200008084,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -3783.6921293654455,
+     "model_seconds": 0.012112104000152613,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -3784.999190440427,
+     "model_seconds": 0.017090710000047693,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'H' uses canonical 2mass-h (standard-system approximation, not the observing instrument)",
+       "band 'Ic' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'J' uses canonical 2mass-j (standard-system approximation, not the observing instrument)",
+       "band 'K' uses canonical 2mass-ks (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)"
+      ]
+     },
+     "band_treatment": {
+      "H": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-h",
+       "response_file": "jetfit/resources/filters/twomass/twomass-H.ecsv",
+       "response_file_sha256": "e896e2e038af8bb037188f0d2905d60972bb311f4992a2532d9536167ef0cb0d",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'H' -> 2mass-h"
+      },
+      "Ic": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-i",
+       "response_file": "jetfit/resources/filters/bessell/bessell-I.ecsv",
+       "response_file_sha256": "6126e81ca91e643bffe012c981c1e0d968b450b5304bb5e2b8d5b80a0c9efcdc",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'Ic' -> bessell-i"
+      },
+      "J": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-j",
+       "response_file": "jetfit/resources/filters/twomass/twomass-J.ecsv",
+       "response_file_sha256": "6e57c6a9bd4f64f001f0cfbb2c6a683105cdaf3d52bcbf64507f1018db876aeb",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'J' -> 2mass-j"
+      },
+      "K": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "2mass-ks",
+       "response_file": "jetfit/resources/filters/twomass/twomass-Ks.ecsv",
+       "response_file_sha256": "f59ac4314a7805220a2a7c65c43fba881ef73bc579de8c3c7d7dd9a99665f7a4",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'K' -> 2mass-ks"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -3784.92111749596,
+     "model_seconds": 0.01409088199989128,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -3785.0534630574502,
+     "model_seconds": 0.01777343399999154,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -3782.435950721202,
+     "model_seconds": 0.02497394300007727,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -3784.9991904404233,
+     "model_seconds": 0.029299431999788794,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "H": {
+     "mono_over_integ": [
+      0.9882949035378756,
+      0.9883003505084276,
+      0.9883011939123618
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999877909356583,
+      0.9999877919078305,
+      0.9999877920610254
+     ],
+     "no_dust_over_integ": [
+      1.51919561341804,
+      1.5191975345806457,
+      1.5192097237089928
+     ],
+     "compressed_vs_dense_max_rel": 6.803426134273943e-13,
+     "compressed_vs_dense_max_abs_mJy": 6.35613523619627e-18
+    },
+    "Ic": {
+     "mono_over_integ": [
+      0.9269372912420448,
+      0.9269428989110357,
+      0.9269539205708142
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.05634608972255289,
+      0.05634714956949804,
+      0.05634768873756484
+     ],
+     "igm_trotter_over_integ": [
+      0.07940928440858001,
+      0.07940957895669018,
+      0.07941015830188858
+     ],
+     "igm_host_over_integ": [
+      0.044242035065368286,
+      0.044242165986502595,
+      0.04424223261476344
+     ],
+     "no_dust_over_integ": [
+      1.7633685835059294,
+      1.7633695300221928,
+      1.7633700111797501
+     ],
+     "compressed_vs_dense_max_rel": 4.709016516292315e-13,
+     "compressed_vs_dense_max_abs_mJy": 5.855115247895351e-19
+    },
+    "J": {
+     "mono_over_integ": [
+      1.0035614154028043,
+      1.0035615743378496,
+      1.0035636797078127
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9998831679806923,
+      0.9998831694881944,
+      0.9998831909298921
+     ],
+     "no_dust_over_integ": [
+      1.436521350266874,
+      1.4365232495816622,
+      1.436523383153201
+     ],
+     "compressed_vs_dense_max_rel": 1.4623383475443947e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.3762591326987872e-17
+    },
+    "K": {
+     "mono_over_integ": [
+      1.0193692445562588,
+      1.0193753509522094,
+      1.019447111602246
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999975438663515,
+      0.9999975438727784,
+      0.9999975439483325
+     ],
+     "no_dust_over_integ": [
+      1.302303825927416,
+      1.3023057442761163,
+      1.3023059074803789
+     ],
+     "compressed_vs_dense_max_rel": 2.4831141737018483e-13,
+     "compressed_vs_dense_max_abs_mJy": 4.391018798566293e-18
+    },
+    "i": {
+     "mono_over_integ": [
+      0.7360907454008057,
+      0.7361183552970862,
+      0.7361459651933668
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.041137629456757245,
+      0.04113798770780841,
+      0.041138345958859575
+     ],
+     "igm_trotter_over_integ": [
+      0.14848053693082597,
+      0.1484852844600312,
+      0.14849003198923644
+     ],
+     "igm_host_over_integ": [
+      0.04106041887924185,
+      0.04106077445269111,
+      0.04106113002614037
+     ],
+     "no_dust_over_integ": [
+      1.4351802158221052,
+      1.4352041502028272,
+      1.4352280845835492
+     ],
+     "compressed_vs_dense_max_rel": 2.6166437152345134e-13,
+     "compressed_vs_dense_max_abs_mJy": 2.0921713797181218e-19
+    },
+    "z": {
+     "mono_over_integ": [
+      1.0423752087425469,
+      1.042466301136765,
+      1.0425698680135014
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.45166503152569937,
+      0.4517513832126975,
+      0.4518496390311737
+     ],
+     "igm_trotter_over_integ": [
+      0.4485492558844769,
+      0.4486361124548754,
+      0.4487349427645347
+     ],
+     "igm_host_over_integ": [
+      0.39701300046741533,
+      0.3970980538791915,
+      0.39719483680766693
+     ],
+     "no_dust_over_integ": [
+      1.6541870421712186,
+      1.6542056752955032,
+      1.654222050503592
+     ],
+     "compressed_vs_dense_max_rel": 3.589812944048113e-11,
+     "compressed_vs_dense_max_abs_mJy": 1.0933162469979607e-16
+    }
+   }
+  },
+  "250129A": {
+   "purpose": "z=2.15: UVOT across Lyman limit, many generic bands; FireballModel (migrated config)",
+   "obs": "jetfit/resources/grbs/250129A/250129A.csv",
+   "config": "jetfit/resources/grbs/250129A/parameters_migrated_20261224.toml",
+   "parameter_point": "prior_initial_guess",
+   "model": "FireballModel",
+   "z": 2.151,
+   "variants": {
+    "mono": {
+     "lnL": -105083.7465418065,
+     "model_seconds": 0.000825633999738784,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -105083.26629402753,
+     "model_seconds": 0.02399410899988652,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -105083.26629402753,
+     "model_seconds": 0.023705788999905053,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -105083.27311793258,
+     "model_seconds": 0.029379315999904065,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'B' uses canonical bessell-b (standard-system approximation, not the observing instrument)",
+       "band 'I' uses canonical bessell-i (standard-system approximation, not the observing instrument)",
+       "band 'R' uses canonical bessell-r (standard-system approximation, not the observing instrument)",
+       "band 'V' uses canonical bessell-v (standard-system approximation, not the observing instrument)",
+       "band 'g' uses canonical sdss-g (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)"
+      ]
+     },
+     "band_treatment": {
+      "B": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-b",
+       "response_file": "jetfit/resources/filters/bessell/bessell-B.ecsv",
+       "response_file_sha256": "ff2efcfc94ab95faf7ecfec02e2f2b0d0b4557c6aced93e83faec9c343c98438",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'B' -> bessell-b"
+      },
+      "I": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-i",
+       "response_file": "jetfit/resources/filters/bessell/bessell-I.ecsv",
+       "response_file_sha256": "6126e81ca91e643bffe012c981c1e0d968b450b5304bb5e2b8d5b80a0c9efcdc",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'I' -> bessell-i"
+      },
+      "R": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-r",
+       "response_file": "jetfit/resources/filters/bessell/bessell-R.ecsv",
+       "response_file_sha256": "e6fe6cfe4925e75fd21b918e54ddf3eed961731fe16a0c340a0aeb6b9d34f464",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'R' -> bessell-r"
+      },
+      "V": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "bessell-v",
+       "response_file": "jetfit/resources/filters/bessell/bessell-V.ecsv",
+       "response_file_sha256": "20e8d89346b5bc71f848ff3eee054a92e1ba53872fb048ac670151b52dac99a1",
+       "response_convention": "energy",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'V' -> bessell-v"
+      },
+      "g": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-g",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-g.ecsv",
+       "response_file_sha256": "3341c95c692868c80732f3f1d8e4e1262fa5ac604cb75c779ec3bb7a54f464c3",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'g' -> sdss-g"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "uvot-b": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-b",
+       "response_file": "jetfit/resources/filters/swift_uvot/swubb_20041120v104.arf",
+       "response_file_sha256": "9f40ea2174922f48cdeed69f2c6b336b8a8d10dffb4c44a052b6e633e8d7532c",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-u": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-u",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuuu_20041120v104.arf",
+       "response_file_sha256": "0eeb76f208863a62e06d37c1ed2cd41fbb151541458b3cca74ad6ecf9e082644",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-v": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-v",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuvv_20041120v104.arf",
+       "response_file_sha256": "250da525bfeae25cd54cd2af828c1b27c518bc2e8ecc3d41958a2061fa0012a1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -105083.27131571234,
+     "model_seconds": 0.02874706599959609,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -105083.27563067505,
+     "model_seconds": 0.030551413000011962,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -104955.82491908461,
+     "model_seconds": 0.02167634600027668,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -105083.27311793245,
+     "model_seconds": 0.03248391699980857,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "B": {
+     "mono_over_integ": [
+      1.0273852886069366,
+      1.0274808944252765,
+      1.027534963723599
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.999096423807466,
+      0.9990967591759622,
+      0.9990973509813241
+     ],
+     "igm_trotter_over_integ": [
+      0.999187711715138,
+      0.9991880134024154,
+      0.9991885457720453
+     ],
+     "igm_host_over_integ": [
+      0.989553812016092,
+      0.9895569370219984,
+      0.9895624525444529
+     ],
+     "no_dust_over_integ": [
+      61.55879938081028,
+      61.56505041815868,
+      61.56859063061288
+     ],
+     "compressed_vs_dense_max_rel": 4.628382729288928e-12,
+     "compressed_vs_dense_max_abs_mJy": 6.047476430216803e-17
+    },
+    "I": {
+     "mono_over_integ": [
+      1.5900279020152768,
+      1.5902160045525475,
+      1.590955488680641
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999947863677688,
+      0.999994786530464,
+      0.9999947871697951
+     ],
+     "no_dust_over_integ": [
+      24.735602873912786,
+      24.73890088587015,
+      24.73974023587885
+     ],
+     "compressed_vs_dense_max_rel": 4.733971860701778e-13,
+     "compressed_vs_dense_max_abs_mJy": 2.151463686025923e-17
+    },
+    "R": {
+     "mono_over_integ": [
+      0.5671525162744041,
+      0.5676478409469934,
+      0.5681001047067306
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999724326361097,
+      0.999972457174716,
+      0.9999724788163387
+     ],
+     "no_dust_over_integ": [
+      50.088579686374636,
+      50.0888296125844,
+      50.08912175177859
+     ],
+     "compressed_vs_dense_max_rel": 3.892467645997789e-12,
+     "compressed_vs_dense_max_abs_mJy": 1.458360342210252e-15
+    },
+    "V": {
+     "mono_over_integ": [
+      1.0666391584203865,
+      1.0666718814562577,
+      1.066726377837808
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.999907898877846,
+      0.9999079125342673,
+      0.9999079354682054
+     ],
+     "no_dust_over_integ": [
+      38.11626248574644,
+      38.11695590252174,
+      38.118122988926444
+     ],
+     "compressed_vs_dense_max_rel": 1.9976417240816214e-11,
+     "compressed_vs_dense_max_abs_mJy": 4.620090388821746e-16
+    },
+    "g": {
+     "mono_over_integ": [
+      1.1035769190672327,
+      1.1035928368844372,
+      1.103607405702107
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999519327544368,
+      0.9999519802976833,
+      0.9999520314486572
+     ],
+     "igm_trotter_over_integ": [
+      0.9999567216813507,
+      0.9999567645232892,
+      0.9999568106161225
+     ],
+     "igm_host_over_integ": [
+      0.9985114427741707,
+      0.9985124182531877,
+      0.9985134682344228
+     ],
+     "no_dust_over_integ": [
+      47.35054947035089,
+      47.35483817174377,
+      47.358819771143565
+     ],
+     "compressed_vs_dense_max_rel": 1.3938670210093897e-11,
+     "compressed_vs_dense_max_abs_mJy": 5.441392592720829e-18
+    },
+    "i": {
+     "mono_over_integ": [
+      1.1416688651809384,
+      1.1416790439099262,
+      1.1417241877624422
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999924367527963,
+      0.9999924380159135,
+      0.9999924382981271
+     ],
+     "no_dust_over_integ": [
+      39.431060492566964,
+      39.43326168471367,
+      39.443114478758936
+     ],
+     "compressed_vs_dense_max_rel": 7.415859935031087e-13,
+     "compressed_vs_dense_max_abs_mJy": 1.0598076236045806e-17
+    },
+    "r": {
+     "mono_over_integ": [
+      0.9766785480329203,
+      0.9768429565502268,
+      0.9769877253682193
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999633435844246,
+      0.9999633482394499,
+      0.999963352341974
+     ],
+     "no_dust_over_integ": [
+      51.319409372923126,
+      51.32476358140275,
+      51.329484075366544
+     ],
+     "compressed_vs_dense_max_rel": 7.882285095747868e-13,
+     "compressed_vs_dense_max_abs_mJy": 3.3939551405295747e-19
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      1.066246667254218,
+      1.066311602834827,
+      1.0663443835422746
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9987683043248985,
+      0.9987705949817436,
+      0.9987750731247398
+     ],
+     "igm_trotter_over_integ": [
+      0.9985139880675431,
+      0.9985172793276165,
+      0.9985237106780266
+     ],
+     "igm_host_over_integ": [
+      0.9887903149030582,
+      0.9887979251279164,
+      0.9888128590692586
+     ],
+     "no_dust_over_integ": [
+      62.18862062160356,
+      62.197056204429856,
+      62.201337135614494
+     ],
+     "compressed_vs_dense_max_rel": 4.5362173173565373e-10,
+     "compressed_vs_dense_max_abs_mJy": 7.295603194918537e-15
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      0.022288123650345534,
+      0.02231367916754443,
+      0.022345130760232854
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.8863275328652482,
+      0.8863280695712693,
+      0.8863287327975633
+     ],
+     "igm_trotter_over_integ": [
+      0.9170164575521266,
+      0.917017481616122,
+      0.9170183148163875
+     ],
+     "igm_host_over_integ": [
+      0.8814902414131867,
+      0.8814993019123161,
+      0.8815066481400234
+     ],
+     "no_dust_over_integ": [
+      9.157782267438034,
+      9.168121370594687,
+      9.180858203767446
+     ],
+     "compressed_vs_dense_max_rel": 1.56348449727366e-09,
+     "compressed_vs_dense_max_abs_mJy": 1.200925752072035e-13
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.031854836594709,
+      1.0319345648156961,
+      1.032037698819578
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9997889659831191,
+      0.9997904880832125,
+      0.9997926750365749
+     ],
+     "igm_trotter_over_integ": [
+      0.9996743401466077,
+      0.9996767584516602,
+      0.9996802407894613
+     ],
+     "igm_host_over_integ": [
+      0.9995737665919971,
+      0.9995762435065287,
+      0.9995798045808716
+     ],
+     "no_dust_over_integ": [
+      36.70374640450544,
+      36.70379605743943,
+      36.70387181047989
+     ],
+     "compressed_vs_dense_max_rel": 1.2629329079575346e-09,
+     "compressed_vs_dense_max_abs_mJy": 4.960087245445277e-13
+    },
+    "z": {
+     "mono_over_integ": [
+      1.109163426161784,
+      1.1091678748088687,
+      1.1091723234559534
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999969555057936,
+      0.9999969555170807,
+      0.9999969555283676
+     ],
+     "no_dust_over_integ": [
+      15.816367000157395,
+      15.8164004512812,
+      15.816433902405008
+     ],
+     "compressed_vs_dense_max_rel": 1.1541835996274556e-11,
+     "compressed_vs_dense_max_abs_mJy": 1.839014407607493e-18
+    }
+   }
+  },
+  "160131A": {
+   "purpose": "historical time-grid case; FireballModel config (no VEGAS config in repo)",
+   "obs": "jetfit/resources/grbs/160131A/160131A.csv",
+   "config": "jetfit/resources/grbs/160131A/parameters.toml",
+   "parameter_point": "prior_initial_guess",
+   "model": "FireballModel",
+   "z": 0.97,
+   "variants": {
+    "mono": {
+     "lnL": -101361.73569479752,
+     "model_seconds": 0.0015414899999086629,
+     "finite": true
+    },
+    "integ": {
+     "lnL": -101135.20649376263,
+     "model_seconds": 0.020201154000005772,
+     "finite": true
+    },
+    "selective": {
+     "lnL": -101150.25647212057,
+     "model_seconds": 0.016854976000104216,
+     "finite": true
+    },
+    "igm_inoue": {
+     "lnL": -101136.50541290919,
+     "model_seconds": 0.02945089300010295,
+     "finite": true,
+     "production_preflight": {
+      "verdict": "production",
+      "warnings": [
+       "band 'g' uses canonical sdss-g (standard-system approximation, not the observing instrument)",
+       "band 'i' uses canonical sdss-i (standard-system approximation, not the observing instrument)",
+       "band 'r' uses canonical sdss-r (standard-system approximation, not the observing instrument)",
+       "band 'z' uses canonical sdss-z (standard-system approximation, not the observing instrument)",
+       "11 spectral rows duplicated exactly (time, band, value)"
+      ]
+     },
+     "band_treatment": {
+      "g": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-g",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-g.ecsv",
+       "response_file_sha256": "3341c95c692868c80732f3f1d8e4e1262fa5ac604cb75c779ec3bb7a54f464c3",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'g' -> sdss-g"
+      },
+      "i": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-i",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-i.ecsv",
+       "response_file_sha256": "dd01eb39d649e7ef0bfa7f551c601f8c79f65096a23e692d4f6571ae149cea44",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'i' -> sdss-i"
+      },
+      "r": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-r",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-r.ecsv",
+       "response_file_sha256": "5aa2b0862d392e273135d6001a41a28673fdd46633b10cbf2bf8113b32e56f36",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'r' -> sdss-r"
+      },
+      "uvm2": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvm2",
+       "response_file": "jetfit/resources/filters/swift_uvot/swum2_20041120v105.arf",
+       "response_file_sha256": "19f75c2e812784b193fc94518aa64f16a35da9aa0a2cea1a6395ba4a048b1113",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-b": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-b",
+       "response_file": "jetfit/resources/filters/swift_uvot/swubb_20041120v104.arf",
+       "response_file_sha256": "9f40ea2174922f48cdeed69f2c6b336b8a8d10dffb4c44a052b6e633e8d7532c",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-u": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-u",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuuu_20041120v104.arf",
+       "response_file_sha256": "0eeb76f208863a62e06d37c1ed2cd41fbb151541458b3cca74ad6ecf9e082644",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvot-v": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvot-v",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuvv_20041120v104.arf",
+       "response_file_sha256": "250da525bfeae25cd54cd2af828c1b27c518bc2e8ecc3d41958a2061fa0012a1",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "uvw1": {
+       "response_source": "instrument",
+       "response_assignment": "instrument",
+       "response_name": "uvw1",
+       "response_file": "jetfit/resources/filters/swift_uvot/swuw1_20041120v106.arf",
+       "response_file_sha256": "9f30a3a4fd430ef9903009457d3fd4e5db876296e2f97de3797e3ea6164cb3d2",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "label names a registered response"
+      },
+      "z": {
+       "response_source": "canonical_system",
+       "response_assignment": "canonical_approximation",
+       "response_name": "sdss-z",
+       "response_file": "jetfit/resources/filters/sdss/sdss2010-z.ecsv",
+       "response_file_sha256": "8a981808a7687c1e797753de79f075d1fc6894c637b8a26dffecd47b47a2f188",
+       "response_convention": "photon",
+       "generic_filter_policy": "canonical",
+       "treatment": "integrated",
+       "reason": "generic_filter_policy='canonical': 'z' -> sdss-z"
+      }
+     }
+    },
+    "igm_trotter": {
+     "lnL": -101140.61938858365,
+     "model_seconds": 0.021744102999946335,
+     "finite": true
+    },
+    "igm_host": {
+     "lnL": -101141.95002207745,
+     "model_seconds": 0.0431909099997938,
+     "finite": true
+    },
+    "no_dust": {
+     "lnL": -73409.67510896927,
+     "model_seconds": 0.022089116999723046,
+     "finite": true
+    },
+    "dense_ref": {
+     "lnL": -101136.50540941581,
+     "model_seconds": 0.03806706599971221,
+     "finite": true
+    }
+   },
+   "per_band": {
+    "g": {
+     "mono_over_integ": [
+      0.8806098927077745,
+      0.8806592623696824,
+      0.880753552883735
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.999991845461701,
+      0.9999918463646107,
+      0.9999918467570797
+     ],
+     "no_dust_over_integ": [
+      6.074260874477909,
+      6.074408603557769,
+      6.074737065524319
+     ],
+     "compressed_vs_dense_max_rel": 3.728229887347161e-11,
+     "compressed_vs_dense_max_abs_mJy": 7.408795799079826e-13
+    },
+    "i": {
+     "mono_over_integ": [
+      0.9836765696048485,
+      0.9837117780898337,
+      0.9839515243418856
+     ],
+     "selective_over_integ": [
+      0.9836765696048485,
+      0.9837117780898337,
+      0.9839515243418856
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999993373928902,
+      0.9999993375793006,
+      0.9999993376053165
+     ],
+     "no_dust_over_integ": [
+      2.9451543337865314,
+      2.9451717668995463,
+      2.945296256176453
+     ],
+     "compressed_vs_dense_max_rel": 3.248251249242905e-12,
+     "compressed_vs_dense_max_abs_mJy": 4.906075545818567e-13
+    },
+    "r": {
+     "mono_over_integ": [
+      0.9801516050722959,
+      0.9801944461252984,
+      0.9804558033882915
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999982176922185,
+      0.9999982182155716,
+      0.999998218294689
+     ],
+     "no_dust_over_integ": [
+      3.4679652465926165,
+      3.4679996434118374,
+      3.4682267739952337
+     ],
+     "compressed_vs_dense_max_rel": 5.3138699009624475e-12,
+     "compressed_vs_dense_max_abs_mJy": 5.837691441357151e-13
+    },
+    "uvm2": {
+     "mono_over_integ": [
+      0.470448086506879,
+      0.4705617037054719,
+      0.4706265390502431
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9658507758643943,
+      0.9658603115887032,
+      0.9658668728044689
+     ],
+     "igm_trotter_over_integ": [
+      0.9182042704844103,
+      0.9182517331550817,
+      0.9182814150001115
+     ],
+     "igm_host_over_integ": [
+      0.8726950045961656,
+      0.8727251011664126,
+      0.8727434787810396
+     ],
+     "no_dust_over_integ": [
+      8.559373605779196,
+      8.561326818954418,
+      8.562553281807737
+     ],
+     "compressed_vs_dense_max_rel": 9.107369748504039e-09,
+     "compressed_vs_dense_max_abs_mJy": 1.238881358611721e-10
+    },
+    "uvot-b": {
+     "mono_over_integ": [
+      0.8679653020847735,
+      0.8679791945105074,
+      0.8680100698700873
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.999998235530976,
+      0.9999984769571837,
+      0.9999984811829167
+     ],
+     "igm_trotter_over_integ": [
+      0.9999985136461523,
+      0.999998716783436,
+      0.9999987203326333
+     ],
+     "igm_host_over_integ": [
+      0.9999840688426145,
+      0.9999844281342612,
+      0.9999844330427496
+     ],
+     "no_dust_over_integ": [
+      7.782454682662532,
+      7.782607807092462,
+      7.79723143494686
+     ],
+     "compressed_vs_dense_max_rel": 4.537344333805531e-10,
+     "compressed_vs_dense_max_abs_mJy": 2.087880979217971e-10
+    },
+    "uvot-u": {
+     "mono_over_integ": [
+      1.0417950686936108,
+      1.0417996989629508,
+      1.042172185337729
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999136964523432,
+      0.9999146674760613,
+      0.999914679204296
+     ],
+     "no_dust_over_integ": [
+      6.210769635690789,
+      6.213191327151378,
+      6.213221601802043
+     ],
+     "compressed_vs_dense_max_rel": 3.148403018073748e-09,
+     "compressed_vs_dense_max_abs_mJy": 2.133881293886475e-09
+    },
+    "uvot-v": {
+     "mono_over_integ": [
+      1.0257992975505377,
+      1.0258350701030559,
+      1.025847824924984
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.9999999502675441,
+      0.9999999505513006,
+      0.9999999507423621
+     ],
+     "igm_trotter_over_integ": [
+      0.9999999362171158,
+      0.9999999365810485,
+      0.9999999368260681
+     ],
+     "igm_host_over_integ": [
+      0.9999963865262904,
+      0.9999963875327872,
+      0.999996387852245
+     ],
+     "no_dust_over_integ": [
+      4.152559962972686,
+      4.152586571895857,
+      4.152816784260072
+     ],
+     "compressed_vs_dense_max_rel": 2.51223873258639e-09,
+     "compressed_vs_dense_max_abs_mJy": 2.2908029639889804e-10
+    },
+    "uvw1": {
+     "mono_over_integ": [
+      0.7356458240411876,
+      0.7360441722600055,
+      0.7363793460951229
+     ],
+     "selective_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_inoue_over_integ": [
+      0.971693844965698,
+      0.9717383436871243,
+      0.9717627355460835
+     ],
+     "igm_trotter_over_integ": [
+      0.8570216042308996,
+      0.8572807743635318,
+      0.8574240414416248
+     ],
+     "igm_host_over_integ": [
+      0.8332152797536508,
+      0.8334754559162466,
+      0.8336185392336289
+     ],
+     "no_dust_over_integ": [
+      6.172270348767411,
+      6.175371937387881,
+      6.177216303764738
+     ],
+     "compressed_vs_dense_max_rel": 1.821760792588103e-07,
+     "compressed_vs_dense_max_abs_mJy": 4.005573622789527e-09
+    },
+    "z": {
+     "mono_over_integ": [
+      0.9997121502907305,
+      0.9997786496759657,
+      0.9998990506787975
+     ],
+     "selective_over_integ": [
+      0.9997121502907305,
+      0.9997786496759657,
+      0.9998990506787975
+     ],
+     "igm_inoue_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_trotter_over_integ": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "igm_host_over_integ": [
+      0.9999997125223836,
+      0.9999997126080727,
+      0.9999997126458897
+     ],
+     "no_dust_over_integ": [
+      2.4917286612277216,
+      2.491813058023806,
+      2.4920036351367427
+     ],
+     "compressed_vs_dense_max_rel": 1.5664362765839164e-10,
+     "compressed_vs_dense_max_abs_mJy": 3.192057729251019e-11
+    }
+   }
+  }
+ }
+}
