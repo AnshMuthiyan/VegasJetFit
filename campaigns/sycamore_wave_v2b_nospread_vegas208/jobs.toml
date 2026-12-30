@@ -1,0 +1,27 @@
+[project]
+name = "wv2b"
+cwd = "../.."
+venv = "../../.venv_sycamore_vegas208"
+requirements = "../sycamore_3model_vegas208/requirements_sycamore_vegas208.txt"
+check = "import VegasAfterglow; assert VegasAfterglow.__version__ == '2.0.8'"
+code = ["jetfit", "campaigns/sycamore_3model_vegas208", "campaigns/sycamore_wave_v2b_nospread_vegas208"]
+
+[job.batch_50c]
+cpus = 50
+mem = "160G"
+time = "5-00:00:00"
+partition = "batch"
+array = "0-3%1"
+tasks_tsv = "tasks_batch_50c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_batch_50c.tsv --workers {cpus}"
+about = "4 slowest Wave v2b runs (50c, 1 concurrent)"
+
+[job.small_25c]
+cpus = 25
+mem = "80G"
+time = "5-00:00:00"
+partition = "small"
+array = "0-4%7"
+tasks_tsv = "tasks_small_25c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_small_25c.tsv --workers {cpus}"
+about = "5 Wave v2b runs on small (25c, up to 7 concurrent)"

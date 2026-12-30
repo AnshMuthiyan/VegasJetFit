@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+if [[ -n ${FAKE_SQUEUE_FAILS_FROM:-} ]]; then
+    echo >>"$FAKE/squeues"; (( $(wc -l <"$FAKE/squeues") < FAKE_SQUEUE_FAILS_FROM )) || FAKE_SQUEUE_FAILS=1
+fi
+[[ -z ${FAKE_SQUEUE_FAILS:-} ]] || { echo "Unable to contact slurm controller" >&2; exit 1; }
+[[ $* == *%L* ]] && { echo "${FAKE_LEFT:-1-02:03:04}"; exit; }
+cat "$FAKE/queue" 2>/dev/null; exit 0

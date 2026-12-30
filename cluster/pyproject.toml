@@ -1,0 +1,10 @@
+[project]
+name = "slurmkit"
+version = "0.1.0"
+description = "Slurm jobs on Sycamore for VegasJetFit campaigns"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

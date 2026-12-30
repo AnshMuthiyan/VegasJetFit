@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# -G prints the login; otherwise the script runs here, with the Sycamore clone replaced by $FAKE_CLONE.
+[[ $1 == -G ]] && { echo "hostname $2"; echo "user ab_onyen"; exit; }
+echo "ssh $1" >>"$FAKE/calls"
+export COPYFILE_DISABLE=1
+exec sh -c "${2//\/nas\/sycamore\/home\/ab_onyen\/VegasJetFit\/VegasJetFit/$FAKE_CLONE}"

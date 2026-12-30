@@ -1,0 +1,17 @@
+[project]
+name = "wv2ns"
+cwd = "../.."
+venv = "../../.venv_sycamore_vegas208"
+requirements = "../sycamore_3model_vegas208/requirements_sycamore_vegas208.txt"
+check = "import VegasAfterglow; assert VegasAfterglow.__version__ == '2.0.8'"
+code = ["jetfit", "campaigns/sycamore_3model_vegas208", "campaigns/sycamore_wave_v2_nospread_vegas208"]
+
+[job.small_25c]
+cpus = 25
+mem = "80G"
+time = "5-00:00:00"
+partition = "small"
+array = "0-6%7"
+tasks_tsv = "tasks_small_25c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2_nospread_vegas208/tasks_small_25c.tsv --workers {cpus}"
+about = "Active array 0-6: 7 fixed-q=1 non-spreading Wall v2 runs (TSV also lists legacy rows 7-12)"

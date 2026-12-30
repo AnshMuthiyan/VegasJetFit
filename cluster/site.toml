@@ -1,0 +1,16 @@
+# Sycamore cluster configuration for VegasJetFit.
+# Environment overrides: SYCAMORE_HOST, SYCAMORE_PARTITION, SYCAMORE_ACCOUNT,
+# SYCAMORE_PYTHON_MODULE, SYCAMORE_CLONE (legacy SORT_* names also accepted).
+host = "sycamore.unc.edu"          # laptop side; set SYCAMORE_HOST=<onyen>@sycamore.unc.edu or ssh alias
+partition = "small"                # default partition
+account = ""                       # empty: your Slurm default account
+python_module = "python/3.12"      # also the default in lib/common.sh
+clone = "/nas/sycamore/home/{onyen}/VegasJetFit/VegasJetFit"   # supports {onyen}, {o1}, {o2}
+
+# CPUs per job and wall time; Slurm rejects or never starts what is outside them.
+[partitions]
+small = {min_cpus = 2, max_cpus = 192, max_time = "5-00:00:00"}     # 192 is also the cap per user
+batch = {min_cpus = 48, max_cpus = 5000, max_time = "5-00:00:00"}
+lowpri = {min_cpus = 48, max_cpus = 5000, max_time = "5-00:00:00"}
+inter = {min_cpus = 2, max_time = "08:00:00"}
+debug = {min_cpus = 2, max_time = "04:00:00"}

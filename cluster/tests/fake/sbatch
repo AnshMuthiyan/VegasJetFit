@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Records its arguments; job IDs count from 1001. With FAKE_RUN=1 it runs the job at once, else the job stays queued.
+echo "sbatch $*" >>"$FAKE/calls"
+[[ -z ${FAKE_SBATCH_FAILS:-} ]] || { echo "Invalid qos" >&2; exit 1; }
+id=$((1001 + $(cat "$FAKE/count" 2>/dev/null || echo 0))); echo $((id - 1000)) >"$FAKE/count"
+while (($#)); do
+    case $1 in
+        --wrap=*) wrap=${1#--wrap=} ;; --array=*) array=1 ;; -o) log=$2; shift ;; -c) cpus=$2; shift ;; -J) name=$2; shift ;; -p) part=$2; shift ;;
+        --output=*) log=${1#*=} ;; --cpus-per-task=*) cpus=${1#*=} ;; --job-name=*) name=${1#*=} ;; --partition=*) part=${1#*=} ;;
+    esac; shift
+done
+if [[ -n ${FAKE_RUN:-} ]]; then
+    if [[ -n ${array:-} ]]; then export SLURM_ARRAY_JOB_ID=$id SLURM_ARRAY_TASK_ID=0; log=${log/\%A_%a/${id}_0}; fi
+    SLURM_JOB_ID=$id SLURM_CPUS_PER_TASK=$cpus sh -c "$wrap" >"${log/\%j/$id}" 2>&1
+else
+    echo "$id|$id|$part|PENDING|$name|0:00|(Priority)" >>"$FAKE/queue"
+fi
+echo "$id;sycamore"

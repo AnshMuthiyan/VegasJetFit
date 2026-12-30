@@ -1,0 +1,6 @@
+# Keep shell scripts and fake Slurm executables in LF for Sycamore Linux nodes.
+bin/cluster text eol=lf
+lib/common.sh text eol=lf
+*.sh text eol=lf
+tests/fake/* text eol=lf
+bin/cluster.cmd text eol=crlf
