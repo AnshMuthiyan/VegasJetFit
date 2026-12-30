@@ -35,10 +35,10 @@ $env:SYCAMORE_HOST = "sycamore"
 | `setup` | login node | Creates or updates the project's venv (`venv` in `jobs.toml` or `work/venv`) and runs `check`. |
 | `run JOB` | login node | Runs one job in the foreground (`srun`) and returns its exit code. Not recorded. |
 | `submit JOB...` | login node | Checks partition limits, refuses duplicate active jobs, submits in order (with `after` deps), records commit & IDs in `work/jobs.json`. |
-| `status [-f [S]]` | login node | Shows Slurm queue/ended state, per-task MCMC checkpoint progress (`BURN`/`PROD`/`DONE`, even for legacy `.sbatch` runs), and end of newest log. `-f` polls every `S` s (default 60, min 30). |
+| `status [-f [S]]` | login node | Shows Slurm queue/ended state, per-task MCMC checkpoint progress (`BURN`/`PROD`/`NO_PLOTS`/`DONE`, even for legacy `.sbatch` runs), and end of newest log. `-f` polls every `S` s (default 60, min 30). |
 | `log JOB` | login node | Prints the latest log of a job. |
 | `cancel JOB` | login node | Runs `scancel` on queued/running submissions of `JOB`. |
-| `fetch JOB [--task X] [--light] [--force]` | laptop | Pulls finished output folders over **one SSH connection** (automatically creates missing parent directories and backs up replaced local folders to `work/replaced/`). |
+| `fetch JOB [--task X] [--light] [--force] [--allow-missing-plots]` | laptop | Pulls finished output folders over **one SSH connection** (verifies complete `plots/` by default so you get plots on the first pull, creates missing parent directories, and backs up replaced local folders to `work/replaced/`). |
 
 `run` and `submit` also accept `--cpus`, `--mem`, `--time`, `--partition`, `--array`, and `--dry-run`.
 
@@ -67,7 +67,7 @@ $env:SYCAMORE_HOST = "muthiyan@sycamore.unc.edu"
 .\WallVegasAMpy\VegasJetFit\cluster\bin\cluster.cmd -C WallVegasAMpy\VegasJetFit\campaigns\sycamore_wave_v2_nospread_vegas208 fetch small_25c --light
 ```
 
-> `fetch` automatically works for **both** jobs submitted via `cluster submit` (using `work/done/JOB.<task>.files`) **and** legacy `.sbatch` runs (falling back to `<out_dir>/completed.json`).
+> `fetch` automatically works for **both** jobs submitted via `cluster submit` (using `work/done/JOB.<task>.files`) **and** legacy `.sbatch` runs (falling back to `<out_dir>/completed.json`). By default it checks that `plots/fit_diagnostics.json`, `plots/light_curve.pdf`, and `plots/corner_core.pdf` are all present before fetching or replacing local files (runs with `completed.json` but missing/incomplete `plots/` show as `NO_PLOTS` in `status` and are skipped unless you pass `--allow-missing-plots`).
 
 ### Dry-run / submit a future campaign
 ```bash

@@ -41,6 +41,11 @@ def parser():
     s.add_argument("--task", metavar="ID_OR_LABEL", help="array task ID (e.g. 3) or EVENT/VARIANT (e.g. 160131A/wall)")
     s.add_argument("--light", action="store_true", help="skip large chain.npz and pt_resume_state.npz files")
     s.add_argument("--force", action="store_true", help="replace even if local output folder has uncommitted git changes")
+    s.add_argument(
+        "--allow-missing-plots",
+        action="store_true",
+        help="allow fetching completed tasks even if plots/ is missing or incomplete on Sycamore",
+    )
     s = add("_run", "used inside a job", None)
     s.add_argument("--no-record", action="store_true")
     return p
@@ -93,7 +98,15 @@ def command(a):
         queue.scancel(ids)
         print(f"cancelled {', '.join(ids)}" if ids else f"no {a.job} job queued or running")
     elif a.command == "fetch":
-        remote.fetch(project, project.job(a.job), facts, task=a.task, light=a.light, force=a.force)
+        remote.fetch(
+            project,
+            project.job(a.job),
+            facts,
+            task=a.task,
+            light=a.light,
+            force=a.force,
+            require_plots=not a.allow_missing_plots,
+        )
     elif a.command == "_run":
         return node.run(project, project.job(a.job), keep_record=not a.no_record)
     return 0

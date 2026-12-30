@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import Error, registry
+from .remote import REQUIRED_PLOT_FILES
 
 FMT = "%F|%i|%P|%T|%j|%M|%R"
 MIN_REFRESH = 30   # seconds; Slurm's controller is shared
@@ -113,7 +114,9 @@ def checkpoint_progress(out_dir):
                 nmap_txt = f" (nmap={nmap:.1f})"
         except (OSError, ValueError):
             pass
-        return f"DONE{nmap_txt}", _fmt_mtime(comp)
+        plots_ok = all((d / rel).is_file() for rel in REQUIRED_PLOT_FILES)
+        label = f"DONE{nmap_txt}" if plots_ok else f"NO_PLOTS{nmap_txt}"
+        return label, _fmt_mtime(comp)
 
     ck = d / "pt_resume_state.npz"
     if ck.exists():

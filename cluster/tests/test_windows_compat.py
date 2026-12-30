@@ -15,7 +15,7 @@ REPO_ROOT = CLUSTER_ROOT.parent
 if str(CLUSTER_ROOT) not in sys.path:
     sys.path.insert(0, str(CLUSTER_ROOT))
 
-from slurmkit import Error, env, jobs, queue, remote, site, slurm, submit  # noqa: E402
+from slurmkit import Error, cli, env, jobs, queue, remote, site, slurm, submit  # noqa: E402
 
 WAVE_V2B = REPO_ROOT / "campaigns/sycamore_wave_v2b_nospread_vegas208"
 WAVE_V2NS = REPO_ROOT / "campaigns/sycamore_wave_v2_nospread_vegas208"
@@ -214,8 +214,14 @@ class TestCheckpointProgress(unittest.TestCase):
             lbl, _ = queue.checkpoint_progress(d)
             self.assertEqual(lbl, "PROD 2900/5000")
 
-            # Completed overrides checkpoint
+            # Completed without plots is flagged NO_PLOTS; DONE requires required plots.
             (d / "completed.json").write_text(json.dumps({"nmap": -1234.56}), encoding="utf-8")
+            lbl, _ = queue.checkpoint_progress(d)
+            self.assertEqual(lbl, "NO_PLOTS (nmap=-1234.6)")
+            for rel in remote.REQUIRED_PLOT_FILES:
+                p = d / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("ok", encoding="utf-8")
             lbl, _ = queue.checkpoint_progress(d)
             self.assertEqual(lbl, "DONE (nmap=-1234.6)")
 
@@ -276,6 +282,134 @@ class TestRemoteAndRunner(unittest.TestCase):
             self.assertTrue((dest / "plots/lc.pdf").exists())
             self.assertFalse((dest / "old.txt").exists())
             self.assertTrue((kept / "results/demo/old.txt").exists())
+
+    def test_cli_fetch_allow_missing_plots_flag(self):
+        a_default = cli.parser().parse_args(["fetch", "small_25c"])
+        self.assertFalse(a_default.allow_missing_plots)
+        a_allow = cli.parser().parse_args(["fetch", "small_25c", "--allow-missing-plots"])
+        self.assertTrue(a_allow.allow_missing_plots)
+
+    def test_download_tasks_plot_checks_and_exit4(self):
+        p = jobs.load(WAVE_V2NS)
+        j = p.job("small_25c")
+        rows = [p.resolve_task(j, "160131A/wall")]
+        facts = site.load({"SYCAMORE_HOST": "muthiyan@sycamore.unc.edu"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            scripts = []
+            with mock.patch.object(remote, "_stream_tar", side_effect=lambda h, s, into: scripts.append(s)):
+                remote._download_tasks(p, j, rows, facts, Path(tmp), require_all=True, require_plots=True)
+                remote._download_tasks(p, j, rows, facts, Path(tmp), require_all=True, require_plots=False)
+
+        self.assertEqual(len(scripts), 2)
+        with_plots, without_plots = scripts
+        for rel in remote.REQUIRED_PLOT_FILES:
+            self.assertIn(rel, with_plots)
+            self.assertNotIn(rel, without_plots)
+        self.assertIn("exit 4", with_plots)
+        self.assertIn("missing_plots=1", with_plots)
+
+        class FakeProcExit4:
+            stdout = io.BytesIO(b"")
+            returncode = 4
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(remote.subprocess, "Popen", return_value=FakeProcExit4()):
+                with self.assertRaises(Error) as ctx:
+                    remote._stream_tar("muthiyan@sycamore.unc.edu", "echo mock", Path(tmp))
+        self.assertIn("missing plots/", str(ctx.exception))
+        self.assertIn("--allow-missing-plots", str(ctx.exception))
+
+    def test_fetch_requires_plots_before_replacing_local(self):
+        def make_tar(entries):
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+                for rel, data in entries:
+                    info = tarfile.TarInfo(name=rel)
+                    info.size = len(data)
+                    tf.addfile(info, io.BytesIO(data))
+            buf.seek(0)
+            return buf
+
+        def make_fake_proc(tar_buf):
+            class FakeProc:
+                stdout = tar_buf
+                returncode = 0
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return False
+
+            return FakeProc()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            camp = repo / "campaigns/demo"
+            camp.mkdir(parents=True)
+            (camp / "tasks.tsv").write_text(
+                "array_id\tevent\tvariant\tcase_dir\tout_dir\tpriority\n"
+                "0\t080319B\twall\tcampaigns/demo/case\tresults/demo/080319B/wall\t1\n",
+                encoding="utf-8",
+            )
+            (camp / "jobs.toml").write_text(
+                '[project]\nname = "demo"\ncwd = "../.."\n\n'
+                '[job.s25]\ncpus = 25\nmem = "80G"\ntime = "1-00:00:00"\npartition = "small"\n'
+                'tasks_tsv = "tasks.tsv"\nrun = "echo ok"\nabout = "demo"\n',
+                encoding="utf-8",
+            )
+            out_dir = repo / "results/demo/080319B/wall"
+            out_dir.mkdir(parents=True)
+            (out_dir / "keep.txt").write_text("original", encoding="utf-8")
+
+            with mock.patch.object(jobs, "git", return_value=str(repo)):
+                p = jobs.load(camp)
+            j = p.job("s25")
+            facts = site.load({"SYCAMORE_HOST": "muthiyan@sycamore.unc.edu"})
+
+            # 1) Tarball missing plots/ fails and leaves local folder untouched when require_plots=True.
+            no_plot_entries = [("results/demo/080319B/wall/completed.json", b'{"nmap": -1.0}\n')]
+            msgs = []
+            with (
+                mock.patch.object(remote, "_check_dirty_outputs"),
+                mock.patch.object(remote.subprocess, "Popen", return_value=make_fake_proc(make_tar(no_plot_entries))),
+            ):
+                with self.assertRaises(Error) as ctx:
+                    remote.fetch(p, j, facts, task="080319B/wall", require_plots=True, say=msgs.append)
+            self.assertIn("without required plot files", str(ctx.exception))
+            self.assertTrue((out_dir / "keep.txt").exists())
+
+            # 2) Same tarball succeeds with warning when require_plots=False.
+            msgs = []
+            with (
+                mock.patch.object(remote, "_check_dirty_outputs"),
+                mock.patch.object(remote.subprocess, "Popen", return_value=make_fake_proc(make_tar(no_plot_entries))),
+            ):
+                remote.fetch(p, j, facts, task="080319B/wall", require_plots=False, say=msgs.append)
+            self.assertTrue(any("WARNING: 0 plot files" in m for m in msgs))
+            self.assertFalse((out_dir / "keep.txt").exists())
+
+            # 3) Complete tarball with all 3 required plots succeeds and reports "(3 plot files)".
+            full_entries = [
+                ("results/demo/080319B/wall/completed.json", b'{"nmap": -1.0}\n'),
+                *((f"results/demo/080319B/wall/{rel}", b"ok\n") for rel in remote.REQUIRED_PLOT_FILES),
+            ]
+            msgs = []
+            with (
+                mock.patch.object(remote, "_check_dirty_outputs"),
+                mock.patch.object(remote.subprocess, "Popen", return_value=make_fake_proc(make_tar(full_entries))),
+            ):
+                remote.fetch(p, j, facts, task="080319B/wall", require_plots=True, say=msgs.append)
+            self.assertTrue(any("(3 plot files)" in m for m in msgs))
+            for rel in remote.REQUIRED_PLOT_FILES:
+                self.assertTrue((out_dir / rel).is_file())
 
     def test_runner_dry_run_all_tasks(self):
         for tsv, count in (
