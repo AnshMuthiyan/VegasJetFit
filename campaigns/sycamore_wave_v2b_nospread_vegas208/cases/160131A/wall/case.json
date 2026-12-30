@@ -1,0 +1,144 @@
+{
+  "array_id": 0,
+  "event": "160131A",
+  "variant": "wall",
+  "priority": 1,
+  "order_rank": 13,
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "lateral_spreading": false,
+  "free_n_inside": true,
+  "grid": [
+    0.15,
+    0.5,
+    15.0
+  ],
+  "dimension": 22,
+  "total_rows": 832,
+  "seed_source": "results/sycamore_wave_v2_nospread_vegas208/160131A/wall/pt_resume_state.npz",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_inside",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "160a81a102126046f1853855b5f1807766ac9279d65cb4ffdb6422a2cffd354d",
+    "model.toml": "e6a15ab999afad984f44414b1582f55fab63cb84a5ed78968da80bca83cda48b",
+    "mcmc_settings.toml": "46087aa23e9fb0efabc7ddf51247759737cc6fa6837c012101f4e2ce707fd694",
+    "initial_positions.npy": "c082187f5673aece3953939df2d982f279b5717a3f049778861b80765e6e1b0a"
+  },
+  "omega_upper": 1.0,
+  "burn_length": 0,
+  "note": "Wave v2b omega<=1.0 non-spreading rerun (burn=0, workers=25)"
+}

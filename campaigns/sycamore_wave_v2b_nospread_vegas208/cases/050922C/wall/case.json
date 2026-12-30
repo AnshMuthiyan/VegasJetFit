@@ -1,0 +1,109 @@
+{
+  "event": "050922C",
+  "variant": "wall",
+  "wave": 1,
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "lateral_spreading": false,
+  "free_n_inside": false,
+  "grid": [
+    0.15,
+    1.0,
+    15.0
+  ],
+  "dimension": 15,
+  "total_rows": 255,
+  "seed_source": "results/sycamore_wave_v2_vegas208/050922C/wall/pt_resume_state.npz",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "Rc_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "Ic_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "b50e66aa81bd35523f35ef574a43f314fe008b8fb1fe366b29a3c7e84853d258",
+    "model.toml": "d3d1d94d4f6c4e86acac4a76155539a0845c43e6551f4d7d8634fd45ab56349d",
+    "mcmc_settings.toml": "f42cb8354669ba70f1731870b48352271c789729c8a957b4870887584b6ce1cd",
+    "initial_positions.npy": "4ccb906af79c847f879e3f3106fcc04cf17d8f88b0c9e5305e2865dbc29d4384"
+  },
+  "array_id": 1,
+  "priority": 1,
+  "omega_upper": 1.0,
+  "burn_length": 400,
+  "note": "Wave v2b omega<=1.0 non-spreading rerun (burn=400, workers=50)"
+}

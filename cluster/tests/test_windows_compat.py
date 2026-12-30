@@ -95,18 +95,24 @@ class TestJobsAndSubmit(unittest.TestCase):
         self.assertEqual(p_v2b.name, "wv2b")
         self.assertEqual(
             set(p_v2b.jobs),
-            {"wall_140506A", "wall_130612A", "rs_batch_50c", "rs_small_25c", "freeq_batch_50c", "freeq_small_25c"},
+            {
+                "wall_140506A", "wall_om1_small_25c", "wall_om1_batch_50c", "wall_080319B_50c",
+                "rs_batch_50c", "rs_small_25c", "freeq_batch_50c", "freeq_small_25c",
+            },
         )
         self.assertTrue(p_v2b.venv_dir.as_posix().endswith("/VegasJetFit/.venv_sycamore_vegas208"))
         w_rows = p_v2b.task_rows(p_v2b.job("wall_140506A"))
-        w13_rows = p_v2b.task_rows(p_v2b.job("wall_130612A"))
+        ws_rows = p_v2b.task_rows(p_v2b.job("wall_om1_small_25c"))
+        wb_rows = p_v2b.task_rows(p_v2b.job("wall_om1_batch_50c"))
+        w08_rows = p_v2b.task_rows(p_v2b.job("wall_080319B_50c"))
         rb_rows = p_v2b.task_rows(p_v2b.job("rs_batch_50c"))
         rs_rows = p_v2b.task_rows(p_v2b.job("rs_small_25c"))
         fb_rows = p_v2b.task_rows(p_v2b.job("freeq_batch_50c"))
         fs_rows = p_v2b.task_rows(p_v2b.job("freeq_small_25c"))
-        self.assertEqual((len(w_rows), len(w13_rows), len(rb_rows), len(rs_rows), len(fb_rows), len(fs_rows)), (1, 1, 3, 1, 1, 4))
+        self.assertEqual((len(w_rows), len(ws_rows), len(wb_rows), len(w08_rows), len(rb_rows), len(rs_rows), len(fb_rows), len(fs_rows)), (1, 4, 5, 1, 3, 1, 1, 4))
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_140506A"), "0")["out_dir"], "results/sycamore_wave_v2b_nospread_vegas208/140506A/wall")
-        self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_130612A"), "0")["out_dir"], "results/sycamore_wave_v2b_nospread_vegas208/130612A/wall")
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_om1_batch_50c"), "130612A/wall")["array_id"], "0")
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_080319B_50c"), "0")["label"], "080319B/wall")
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("rs_batch_50c"), "0")["label"], "080319B/wall_rs")
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("freeq_small_25c"), "050525A/wall_free_q_log")["array_id"], "0")
 
@@ -274,7 +280,9 @@ class TestRemoteAndRunner(unittest.TestCase):
     def test_runner_dry_run_all_tasks(self):
         for tsv, count in (
             (WAVE_V2B / "tasks_wall_small_25c.tsv", 1),
-            (WAVE_V2B / "tasks_wall_130612A_25c.tsv", 1),
+            (WAVE_V2B / "tasks_wall_om1_small_25c.tsv", 4),
+            (WAVE_V2B / "tasks_wall_om1_batch_50c.tsv", 5),
+            (WAVE_V2B / "tasks_wall_080319B_50c.tsv", 1),
             (WAVE_V2B / "tasks_rs_batch_50c.tsv", 3),
             (WAVE_V2B / "tasks_rs_small_25c.tsv", 1),
             (WAVE_V2B / "tasks_freeq_batch_50c.tsv", 1),
@@ -292,6 +300,44 @@ class TestRemoteAndRunner(unittest.TestCase):
                 self.assertIn("[DRY-RUN]", res.stdout)
                 self.assertIn("--resume", res.stdout)
                 self.assertIn("--start-method spawn", res.stdout)
+
+    def test_seed_ckpt_staging_and_resume_reuse(self):
+        import importlib.util
+        import numpy as np
+
+        spec = importlib.util.spec_from_file_location("run_task_from_tsv", RUNNER)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case_dir = root / "case"
+            out_dir = root / "out"
+            case_dir.mkdir()
+            out_dir.mkdir()
+            orig = np.zeros((2, 3, 2), dtype=float)
+            np.save(case_dir / "initial_positions.npy", orig)
+            for fname in ("model.toml", "mcmc_settings.toml", "obs.csv"):
+                (case_dir / fname).write_text("x\n", encoding="utf-8")
+            (case_dir / "case.json").write_text(json.dumps({"sha256": {"initial_positions.npy": "old"}}), encoding="utf-8")
+
+            ckpt_pos = np.full((2, 3, 2), 1.5, dtype=float)
+            ckpt_path = root / "seed.npz"
+            np.savez(ckpt_path, last_pos=ckpt_pos, phase="production", completed_iterations=3000)
+
+            staged = mod._prepare_seeded_case_dir(case_dir, out_dir, ckpt_path)
+            self.assertEqual(staged, out_dir / "_runtime_case")
+            loaded = np.load(staged / "initial_positions.npy")
+            self.assertTrue(np.allclose(loaded, 1.5))
+            cj = json.loads((staged / "case.json").read_text(encoding="utf-8"))
+            self.assertEqual(cj["sha256"]["initial_positions.npy"], mod._sha256(staged / "initial_positions.npy"))
+            self.assertEqual(cj["runtime_seed_completed_iterations"], 3000)
+
+            # Once out_dir has its own resume checkpoint, reuse _runtime_case untouched.
+            np.savez(out_dir / "pt_resume_state.npz", last_pos=np.full((2, 3, 2), 9.0))
+            staged_again = mod._prepare_seeded_case_dir(case_dir, out_dir, root / "missing.npz")
+            self.assertEqual(staged_again, staged)
+            self.assertTrue(np.allclose(np.load(staged_again / "initial_positions.npy"), 1.5))
 
 
 class TestLineEndings(unittest.TestCase):

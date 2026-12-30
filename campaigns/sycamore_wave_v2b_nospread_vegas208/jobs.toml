@@ -16,15 +16,35 @@ tasks_tsv = "tasks_wall_small_25c.tsv"
 run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_small_25c.tsv --workers {cpus}"
 about = "P1: 140506A/wall rerun with omega <= 1.0 (free n_in, no spread)"
 
-[job.wall_130612A]
+[job.wall_om1_small_25c]
 cpus = 25
 mem = "80G"
 time = "5-00:00:00"
 partition = "small"
+array = "0-3%4"
+tasks_tsv = "tasks_wall_om1_small_25c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_om1_small_25c.tsv --workers {cpus}"
+about = "P1: 4 wall omega<=1 reruns on small (25c, burn=0: 160131A, 050525A, 090618, 080413B)"
+
+[job.wall_om1_batch_50c]
+cpus = 50
+mem = "160G"
+time = "5-00:00:00"
+partition = "batch"
+array = "0-4%5"
+tasks_tsv = "tasks_wall_om1_batch_50c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_om1_batch_50c.tsv --workers {cpus}"
+about = "P1: 5 wall omega<=1 reruns on batch (50c: 130612A b=1000, 050922C b=400, 131030A/111228A/221009A b=0)"
+
+[job.wall_080319B_50c]
+cpus = 50
+mem = "160G"
+time = "5-00:00:00"
+partition = "batch"
 array = "0"
-tasks_tsv = "tasks_wall_130612A_25c.tsv"
-run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_130612A_25c.tsv --workers {cpus}"
-about = "P1: 130612A/wall non-spreading rerun with omega <= 1.0 (free n_in)"
+tasks_tsv = "tasks_wall_080319B_50c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_080319B_50c.tsv --workers {cpus}"
+about = "P1: 080319B/wall omega<=1 rerun on batch (50c, burn=0, submit --after afterany:5671310)"
 
 [job.rs_batch_50c]
 cpus = 50

@@ -1,0 +1,121 @@
+{
+  "array_id": 2,
+  "event": "131030A",
+  "variant": "wall",
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "dimension": 19,
+  "seed_source": "results/sycamore_wall_hires_vegas208/131030A/wall_hires/pt_resume_state.npz",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "2aaac824eaaf6896e06e5b9a406f95940b6beef8c11c033ac37afb3c4dee757c",
+    "model.toml": "e073059dfe3de90b91126be9243ab18d4a08655166738be02972e6d6bbb9ba7f",
+    "mcmc_settings.toml": "32a165971c4f7b49565171e63cdf12cbca9de1cfd61953eeb00d8339c8ce0e8f",
+    "initial_positions.npy": "4e8dfd5ecceca0572a4528a9254c85163f228c36604fb01ba674085b24cb5fae"
+  },
+  "priority": 1,
+  "lateral_spreading": false,
+  "omega_upper": 1.0,
+  "burn_length": 0,
+  "note": "Wave v2b omega<=1.0 rerun seeded from wall_hires (R_bubble [16,20], n_bubble [-6,15], omega [0.001,1.0])"
+}

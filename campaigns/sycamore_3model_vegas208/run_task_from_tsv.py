@@ -5,9 +5,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import socket
 import subprocess
 import sys
@@ -24,6 +27,64 @@ def _load_task(tsv_path: Path, task_id: str) -> dict[str, str]:
             if str(row.get("array_id", "")).strip() == task_id:
                 return row
     raise SystemExit(f"ERROR: No task entry for array_id={task_id!r} in {tsv_path}")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _prepare_seeded_case_dir(case_dir: Path, out_dir: Path, seed_ckpt_path: Path) -> Path:
+    """Stage a runtime case dir seeded with `last_pos` from `seed_ckpt_path` when starting fresh."""
+    runtime_dir = out_dir / "_runtime_case"
+    if (out_dir / "pt_resume_state.npz").exists():
+        if (runtime_dir / "case.json").exists():
+            return runtime_dir
+        return case_dir
+
+    if not seed_ckpt_path.is_file():
+        print(f"WARNING: seed_ckpt not found ({seed_ckpt_path}); using bundled initial_positions.npy", flush=True)
+        return case_dir
+
+    import numpy as np
+
+    runtime_dir.mkdir(parents=True, exist_ok=True)
+    for fname in ("case.json", "model.toml", "mcmc_settings.toml", "obs.csv", "initial_positions.npy"):
+        shutil.copy2(case_dir / fname, runtime_dir / fname)
+
+    orig_pos = np.load(runtime_dir / "initial_positions.npy")
+    with np.load(seed_ckpt_path, allow_pickle=False) as ckpt:
+        if "last_pos" not in ckpt.files:
+            raise ValueError(f"seed_ckpt {seed_ckpt_path} is missing 'last_pos' (keys: {ckpt.files})")
+        last_pos = np.asarray(ckpt["last_pos"], dtype=float)
+        if last_pos.shape != orig_pos.shape:
+            raise ValueError(
+                f"seed_ckpt {seed_ckpt_path} last_pos shape {last_pos.shape} != expected {orig_pos.shape}"
+            )
+        if not np.all(np.isfinite(last_pos)):
+            raise ValueError(f"seed_ckpt {seed_ckpt_path} contains non-finite values in last_pos")
+        phase = str(np.asarray(ckpt["phase"]).item()) if "phase" in ckpt.files else "unknown"
+        done_it = int(ckpt["completed_iterations"]) if "completed_iterations" in ckpt.files else None
+
+    np.save(runtime_dir / "initial_positions.npy", last_pos)
+
+    cj_path = runtime_dir / "case.json"
+    cj = json.loads(cj_path.read_text(encoding="utf-8"))
+    cj.setdefault("sha256", {})
+    cj["sha256"]["initial_positions.npy"] = _sha256(runtime_dir / "initial_positions.npy")
+    cj["runtime_seed_ckpt"] = str(seed_ckpt_path)
+    cj["runtime_seed_phase"] = phase
+    cj["runtime_seed_completed_iterations"] = done_it
+    cj_path.write_text(json.dumps(cj, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    print(
+        f"SEEDED_FROM_CHECKPOINT {seed_ckpt_path} phase={phase} completed_iterations={done_it} shape={last_pos.shape}",
+        flush=True,
+    )
+    return runtime_dir
 
 
 def _pump_filtered(stream, target) -> None:
@@ -60,15 +121,41 @@ def main(argv: list[str] | None = None) -> int:
     rel_case = (row.get("case_dir") or "").replace("\\", "/").strip()
     rel_out = (row.get("out_dir") or row.get("output_dir") or "").replace("\\", "/").strip()
     prio = (row.get("priority") or "").strip()
+    rel_seed_ckpt = (row.get("seed_ckpt") or "").replace("\\", "/").strip()
 
     case_dir = _REPO_ROOT / rel_case
     out_dir = _REPO_ROOT / rel_out
+
+    if args.dry_run:
+        extra = f" seed_ckpt={rel_seed_ckpt}" if rel_seed_ckpt else ""
+        print(f"[DRY-RUN] array={task_id} P={prio} {event}/{variant} -> {rel_out}{extra}")
+        cmd = [
+            sys.executable,
+            "-u",
+            str(_RUNNER),
+            str(case_dir),
+            str(out_dir),
+            "--workers",
+            str(args.workers),
+            "--start-method",
+            args.start_method,
+        ]
+        if not args.no_resume:
+            cmd.append("--resume")
+        print(shlex.join(cmd))
+        return 0
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    effective_case_dir = case_dir
+    if rel_seed_ckpt:
+        seed_path = Path(rel_seed_ckpt) if Path(rel_seed_ckpt).is_absolute() else (_REPO_ROOT / rel_seed_ckpt)
+        effective_case_dir = _prepare_seeded_case_dir(case_dir, out_dir, seed_path)
 
     cmd = [
         sys.executable,
         "-u",
         str(_RUNNER),
-        str(case_dir),
+        str(effective_case_dir),
         str(out_dir),
         "--workers",
         str(args.workers),
@@ -78,12 +165,6 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_resume:
         cmd.append("--resume")
 
-    if args.dry_run:
-        print(f"[DRY-RUN] array={task_id} P={prio} {event}/{variant} -> {rel_out}")
-        print(shlex.join(cmd))
-        return 0
-
-    out_dir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update(
         OMP_NUM_THREADS="1",
