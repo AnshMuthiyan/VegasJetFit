@@ -19,9 +19,10 @@ def resolve(job, site, environ, **overrides):
     return job
 
 
-def request(project, job, *options, dependency=""):
+def request(project, job, *options, dependency="", extra_after=()):
     """The job as `cluster _run` on a node, with the options given to _run."""
     log = project.work_dir / "logs" / f"{project.slurm_name(job)}-{'%A_%a' if job.array else '%j'}.log"
+    after = tuple(dict.fromkeys(d for d in (dependency, *extra_after) if d))
     return slurm.Request(
         name=project.slurm_name(job),
         command=(str(CLUSTER), "-C", str(project.file), "_run", *options, job.name),
@@ -33,7 +34,7 @@ def request(project, job, *options, dependency=""):
         log=str(log),
         array=job.array,
         signal=job.signal,
-        after=(dependency,) if dependency else (),
+        after=after,
     )
 
 
@@ -58,7 +59,7 @@ def _dependency(project, job, submitted, in_queue):
     raise Error(f"{job.name} runs after {name}, which has not succeeded; submit both: submit {name} {job.name}")
 
 
-def submit(project, jobs, site, dry_run=False, say=print):
+def submit(project, jobs, site, dry_run=False, extra_after=(), say=print):
     """Submit the jobs in the order given, recording each one. Refused while one of them is queued or running."""
     in_queue = [] if dry_run else queue.queue()
     for job in jobs:
@@ -67,9 +68,10 @@ def submit(project, jobs, site, dry_run=False, say=print):
     code = {} if dry_run else checkout(project)
     if code.get("dirty"):
         say("note: the code has uncommitted changes; recorded with the job")
+    clean_extra = tuple(tok.strip() for raw in extra_after for tok in str(raw).split(",") if tok.strip())
     submitted = {}
     for job in jobs:
-        ask = request(project, job, dependency=_dependency(project, job, submitted, in_queue))
+        ask = request(project, job, dependency=_dependency(project, job, submitted, in_queue), extra_after=clean_extra)
         if dry_run:
             submitted[job.name] = f"<{job.name}>"
             say(shlex.join(slurm.sbatch_argv(ask, site)))

@@ -93,14 +93,20 @@ class TestJobsAndSubmit(unittest.TestCase):
     def test_load_real_campaign_jobs_toml(self):
         p_v2b = jobs.load(WAVE_V2B)
         self.assertEqual(p_v2b.name, "wv2b")
-        self.assertEqual(set(p_v2b.jobs), {"batch_50c", "small_25c"})
+        self.assertEqual(
+            set(p_v2b.jobs),
+            {"wall_140506A", "rs_batch_50c", "rs_small_25c", "freeq_batch_50c", "freeq_small_25c"},
+        )
         self.assertTrue(p_v2b.venv_dir.as_posix().endswith("/VegasJetFit/.venv_sycamore_vegas208"))
-        b_rows = p_v2b.task_rows(p_v2b.job("batch_50c"))
-        s_rows = p_v2b.task_rows(p_v2b.job("small_25c"))
-        self.assertEqual(len(b_rows), 4)
-        self.assertEqual(len(s_rows), 5)
-        self.assertEqual(p_v2b.resolve_task(p_v2b.job("batch_50c"), "0")["label"], "080319B/wall_rs")
-        self.assertEqual(p_v2b.resolve_task(p_v2b.job("small_25c"), "050525A/wall_free_q_log")["array_id"], "1")
+        w_rows = p_v2b.task_rows(p_v2b.job("wall_140506A"))
+        rb_rows = p_v2b.task_rows(p_v2b.job("rs_batch_50c"))
+        rs_rows = p_v2b.task_rows(p_v2b.job("rs_small_25c"))
+        fb_rows = p_v2b.task_rows(p_v2b.job("freeq_batch_50c"))
+        fs_rows = p_v2b.task_rows(p_v2b.job("freeq_small_25c"))
+        self.assertEqual((len(w_rows), len(rb_rows), len(rs_rows), len(fb_rows), len(fs_rows)), (1, 3, 1, 1, 4))
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_140506A"), "0")["out_dir"], "results/sycamore_wave_v2b_nospread_vegas208/140506A/wall")
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("rs_batch_50c"), "0")["label"], "080319B/wall_rs")
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("freeq_small_25c"), "050525A/wall_free_q_log")["array_id"], "0")
 
         p_ns = jobs.load(WAVE_V2NS)
         self.assertEqual(p_ns.name, "wv2ns")
@@ -116,7 +122,7 @@ class TestJobsAndSubmit(unittest.TestCase):
         facts = site.load({"SYCAMORE_ACCOUNT": "rc_test"})
         p = jobs.load(WAVE_V2B)
         j = submit.resolve(
-            p.job("small_25c"),
+            p.job("freeq_small_25c"),
             facts,
             {"SYCAMORE_PARTITION": "batch"},
             cpus=48,
@@ -124,14 +130,42 @@ class TestJobsAndSubmit(unittest.TestCase):
             array="0-2%1",
         )
         self.assertEqual((j.partition, j.cpus, j.mem, j.array), ("batch", 48, "120G", "0-2%1"))
-        ask = submit.request(p, j)
+        ask = submit.request(p, j, dependency="afterany:999", extra_after=("afterany:100", "afterany:200", "afterany:100"))
         argv = slurm.sbatch_argv(ask, facts)
         self.assertIn("--array=0-2%1", argv)
         self.assertIn("--mem=120G", argv)
         self.assertIn("--account=rc_test", argv)
+        self.assertIn("--dependency=afterany:999,afterany:100,afterany:200", argv)
         srun = slurm.srun_argv(ask, facts)
         self.assertEqual(srun[0], "srun")
         self.assertFalse(any(a.startswith("--array") for a in srun))
+
+    def test_submit_picks_up_queued_after_job_plus_extra_after(self):
+        facts = site.load({})
+        p = jobs.load(WAVE_V2B)
+        fake_q = [queue.QJob("7777", "7777_0", "small", "PENDING", "wv2b-wall_140506A", "0:00", "(Priority)")]
+        fake_entries = [{"id": "7777", "job": "wall_140506A", "name": "wv2b-wall_140506A"}]
+        out_lines = []
+        with (
+            mock.patch.object(queue, "queue", return_value=fake_q),
+            mock.patch.object(submit.registry, "entries", return_value=fake_entries),
+            mock.patch.object(submit, "checkout", return_value={"commit": "abc1234", "dirty": False}),
+            mock.patch.object(slurm, "submit", side_effect=["8888", "8889"]) as mock_sub,
+        ):
+            res = submit.submit(
+                p,
+                [p.job("freeq_batch_50c"), p.job("freeq_small_25c")],
+                facts,
+                extra_after=("afterany:5671310,afterany:5677475", "afterany:5677476"),
+                say=out_lines.append,
+            )
+        self.assertEqual(res, {"freeq_batch_50c": "8888", "freeq_small_25c": "8889"})
+        for call in mock_sub.call_args_list:
+            req = call.args[0]
+            self.assertEqual(
+                req.after,
+                ("afterany:7777", "afterany:5671310", "afterany:5677475", "afterany:5677476"),
+            )
 
     def test_env_activated_uses_project_venv(self):
         p = jobs.load(WAVE_V2B)
@@ -237,6 +271,11 @@ class TestRemoteAndRunner(unittest.TestCase):
 
     def test_runner_dry_run_all_tasks(self):
         for tsv, count in (
+            (WAVE_V2B / "tasks_wall_small_25c.tsv", 1),
+            (WAVE_V2B / "tasks_rs_batch_50c.tsv", 3),
+            (WAVE_V2B / "tasks_rs_small_25c.tsv", 1),
+            (WAVE_V2B / "tasks_freeq_batch_50c.tsv", 1),
+            (WAVE_V2B / "tasks_freeq_small_25c.tsv", 4),
             (WAVE_V2B / "tasks_batch_50c.tsv", 4),
             (WAVE_V2B / "tasks_small_25c.tsv", 5),
         ):

@@ -29,6 +29,9 @@ def parser():
         s.add_argument("--partition")
         s.add_argument("--array")
         s.add_argument("--dry-run", action="store_true", help="print the Slurm command only")
+        if s.prog.endswith("submit"):
+            s.add_argument("--after", action="append", default=[], metavar="DEP",
+                           help="extra Slurm dependency, e.g. afterany:12345 (repeatable)")
     s = add("status", "the campaign's jobs, checkpoint progress, and the end of the newest log")
     s.add_argument("-f", "--follow", nargs="?", type=int, const=60, metavar="S",
                    help=f"repeat every S seconds (60; at least {queue.MIN_REFRESH}) until no job is left")
@@ -70,7 +73,8 @@ def command(a):
         if not a.dry_run:
             env.verify(project, project.check)
         if a.command == "submit":
-            submit.submit(project, chosen, facts, a.dry_run)
+            extra_after = tuple(tok.strip() for raw in a.after for tok in raw.split(",") if tok.strip())
+            submit.submit(project, chosen, facts, a.dry_run, extra_after=extra_after)
         else:
             argv = submit.srun_argv(project, chosen[0], facts)
             if not a.dry_run:

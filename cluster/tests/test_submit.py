@@ -86,6 +86,20 @@ def test_dry_run_submits_nothing(cluster, calls, repo):
     assert code == 0 and "afterany:<library>" in out and not calls() and not (repo / "proj/work").exists()
 
 
+def test_extra_after_dependencies(cluster, calls):
+    code, out = cluster(
+        "submit", "plan", "library", "gather",
+        "--after", "afterany:5671310",
+        "--after", "afterany:5677475,afterany:5677476",
+        "--dry-run",
+    )
+    assert code == 0
+    assert "--dependency=afterany:5671310,afterany:5677475,afterany:5677476" in out
+    assert "--dependency=afterok:<plan>,afterany:5671310,afterany:5677475,afterany:5677476" in out
+    assert "--dependency=afterany:<library>,afterany:5671310,afterany:5677475,afterany:5677476" in out
+    assert not calls()
+
+
 @pytest.mark.parametrize("old, new, message", [
     ('mem = "8G"', "", "mem or mem_per_cpu"),
     ("cpus = 4", "cpu = 4", "unknown cpu"),
