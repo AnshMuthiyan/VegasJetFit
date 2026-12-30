@@ -95,16 +95,18 @@ class TestJobsAndSubmit(unittest.TestCase):
         self.assertEqual(p_v2b.name, "wv2b")
         self.assertEqual(
             set(p_v2b.jobs),
-            {"wall_140506A", "rs_batch_50c", "rs_small_25c", "freeq_batch_50c", "freeq_small_25c"},
+            {"wall_140506A", "wall_130612A", "rs_batch_50c", "rs_small_25c", "freeq_batch_50c", "freeq_small_25c"},
         )
         self.assertTrue(p_v2b.venv_dir.as_posix().endswith("/VegasJetFit/.venv_sycamore_vegas208"))
         w_rows = p_v2b.task_rows(p_v2b.job("wall_140506A"))
+        w13_rows = p_v2b.task_rows(p_v2b.job("wall_130612A"))
         rb_rows = p_v2b.task_rows(p_v2b.job("rs_batch_50c"))
         rs_rows = p_v2b.task_rows(p_v2b.job("rs_small_25c"))
         fb_rows = p_v2b.task_rows(p_v2b.job("freeq_batch_50c"))
         fs_rows = p_v2b.task_rows(p_v2b.job("freeq_small_25c"))
-        self.assertEqual((len(w_rows), len(rb_rows), len(rs_rows), len(fb_rows), len(fs_rows)), (1, 3, 1, 1, 4))
+        self.assertEqual((len(w_rows), len(w13_rows), len(rb_rows), len(rs_rows), len(fb_rows), len(fs_rows)), (1, 1, 3, 1, 1, 4))
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_140506A"), "0")["out_dir"], "results/sycamore_wave_v2b_nospread_vegas208/140506A/wall")
+        self.assertEqual(p_v2b.resolve_task(p_v2b.job("wall_130612A"), "0")["out_dir"], "results/sycamore_wave_v2b_nospread_vegas208/130612A/wall")
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("rs_batch_50c"), "0")["label"], "080319B/wall_rs")
         self.assertEqual(p_v2b.resolve_task(p_v2b.job("freeq_small_25c"), "050525A/wall_free_q_log")["array_id"], "0")
 
@@ -272,6 +274,7 @@ class TestRemoteAndRunner(unittest.TestCase):
     def test_runner_dry_run_all_tasks(self):
         for tsv, count in (
             (WAVE_V2B / "tasks_wall_small_25c.tsv", 1),
+            (WAVE_V2B / "tasks_wall_130612A_25c.tsv", 1),
             (WAVE_V2B / "tasks_rs_batch_50c.tsv", 3),
             (WAVE_V2B / "tasks_rs_small_25c.tsv", 1),
             (WAVE_V2B / "tasks_freeq_batch_50c.tsv", 1),

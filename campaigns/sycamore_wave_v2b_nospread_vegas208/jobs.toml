@@ -16,6 +16,16 @@ tasks_tsv = "tasks_wall_small_25c.tsv"
 run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_small_25c.tsv --workers {cpus}"
 about = "P1: 140506A/wall rerun with omega <= 1.0 (free n_in, no spread)"
 
+[job.wall_130612A]
+cpus = 25
+mem = "80G"
+time = "5-00:00:00"
+partition = "small"
+array = "0"
+tasks_tsv = "tasks_wall_130612A_25c.tsv"
+run = "python -u campaigns/sycamore_3model_vegas208/run_task_from_tsv.py campaigns/sycamore_wave_v2b_nospread_vegas208/tasks_wall_130612A_25c.tsv --workers {cpus}"
+about = "P1: 130612A/wall non-spreading rerun with omega <= 1.0 (free n_in)"
+
 [job.rs_batch_50c]
 cpus = 50
 mem = "160G"
