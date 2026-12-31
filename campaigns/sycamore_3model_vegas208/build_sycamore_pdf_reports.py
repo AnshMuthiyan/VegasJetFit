@@ -233,6 +233,127 @@ def compact_table(
     )
 
 
+def _tex_cell(text: object, max_len: int = 220) -> str:
+    flat = " ".join(str(text or "").split())
+    if len(flat) > max_len:
+        flat = flat[: max_len - 3].rstrip() + "..."
+    return tex(flat)
+
+
+def load_plot_issues(run_dir: Path, diag: dict | None = None) -> dict:
+    """Load plots/plot_issues.json for a completed run, falling back to fit_diagnostics summary."""
+    issue_path = run_dir / "plots" / "plot_issues.json"
+    if issue_path.is_file():
+        try:
+            data = json.loads(issue_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {
+                    "status": str(data.get("status", "ok")),
+                    "error_count": int(data.get("error_count", 0)),
+                    "warning_count": int(data.get("warning_count", 0)),
+                    "total_occurrences": int(data.get("total_occurrences", 0)),
+                    "radii_diagnostics": data.get("radii_diagnostics"),
+                    "issues": list(data.get("issues") or []),
+                }
+        except (OSError, ValueError):
+            pass
+    summ = (diag or {}).get("plot_issues_summary") or {}
+    return {
+        "status": str(summ.get("status", "ok")),
+        "error_count": int(summ.get("error_count", 0)),
+        "warning_count": int(summ.get("warning_count", 0)),
+        "total_occurrences": int(summ.get("total_occurrences", 0)),
+        "radii_diagnostics": (diag or {}).get("radii_diagnostics"),
+        "issues": [],
+    }
+
+
+def render_report_issues_section(records: list[dict], link_fn) -> list[str]:
+    """Render a report-wide Plotting and Solver Errors & Warnings table."""
+    total = len(records)
+    n_err_runs = sum(1 for r in records if int((r.get("plot_issues") or {}).get("error_count", 0)) > 0)
+    n_warn_runs = sum(
+        1
+        for r in records
+        if int((r.get("plot_issues") or {}).get("error_count", 0)) == 0
+        and int((r.get("plot_issues") or {}).get("warning_count", 0)) > 0
+    )
+    n_clean = total - n_err_runs - n_warn_runs
+    total_err = sum(int((r.get("plot_issues") or {}).get("error_count", 0)) for r in records)
+    total_warn = sum(int((r.get("plot_issues") or {}).get("warning_count", 0)) for r in records)
+
+    lines = [
+        r"\subsection{Plotting and Solver Errors \& Warnings}",
+        r"\label{sec:issues}",
+        (
+            rf"Captured from \texttt{{plots/plot\_issues.json}} across {total} run(s): "
+            rf"\textbf{{{n_clean} clean}}, \textbf{{{n_warn_runs} with warnings}}, "
+            rf"\textbf{{{n_err_runs} with errors}} ({total_err} error entry/entries, {total_warn} warning entry/entries)."
+        ),
+    ]
+    rows: list[tuple[str, str, str, str, str]] = []
+    for r in records:
+        pi = r.get("plot_issues") or {}
+        label = link_fn(r)
+        for item in pi.get("issues") or []:
+            sev = str(item.get("severity", "WARNING")).upper()
+            sev_tex = r"\textbf{ERROR}" if sev == "ERROR" else "WARNING"
+            stage = _tex_cell(item.get("stage", "---"), max_len=40)
+            cnt = str(int(item.get("count", 1)))
+            msg = _tex_cell(f"{item.get('code', '')}: {item.get('message', '')}".strip(": "), max_len=200)
+            rows.append((label, sev_tex, stage, cnt, msg))
+    if not rows:
+        lines.append(
+            r"\par\vspace{0.1cm}\noindent\emph{No plotting or solver errors or warnings were recorded for any run in this report.}"
+        )
+        return lines
+
+    lines.extend([
+        r"\begin{center}\scriptsize",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}",
+        r"\toprule",
+        r"GRB / Variant & Sev. & Stage & Count & Message \\ \midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"GRB / Variant & Sev. & Stage & Count & Message \\ \midrule",
+        r"\endhead",
+    ])
+    for label, sev_tex, stage, cnt, msg in rows:
+        lines.append(f"{label} & {sev_tex} & {stage} & {cnt} & {msg} \\\\")
+    lines.extend([r"\bottomrule", r"\end{longtable}", r"\end{center}"])
+    return lines
+
+
+def render_burst_issues_block(rec: dict) -> list[str]:
+    """Render a compact per-burst Errors & Warnings block underneath Quick Diagnostics."""
+    pi = rec.get("plot_issues") or {}
+    items = list(pi.get("issues") or [])
+    if not items:
+        return []
+    lines = [
+        r"\subsubsection{Recorded Plotting / Solver Errors \& Warnings}",
+        r"\begin{center}\scriptsize",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}",
+        r"\toprule",
+        r"Sev. & Stage & Count & Description \\ \midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"Sev. & Stage & Count & Description \\ \midrule",
+        r"\endhead",
+    ]
+    for item in items:
+        sev = str(item.get("severity", "WARNING")).upper()
+        sev_tex = r"\textbf{ERROR}" if sev == "ERROR" else "WARNING"
+        stage = _tex_cell(item.get("stage", "---"), max_len=45)
+        cnt = str(int(item.get("count", 1)))
+        desc = _tex_cell(f"{item.get('code', '')}: {item.get('message', '')}".strip(": "), max_len=240)
+        lines.append(f"{sev_tex} & {stage} & {cnt} & {desc} \\\\")
+    lines.extend([r"\bottomrule", r"\end{longtable}", r"\end{center}"])
+    return lines
+
+
 def build_variant_tex(
     repo_root: Path,
     results_root: Path,
@@ -243,6 +364,8 @@ def build_variant_tex(
     deltas: list[dict],
 ) -> str:
     """Build complete LaTeX document string for one model variant."""
+    for rec in records:
+        rec["plot_issues"] = load_plot_issues(results_root / rec["event"] / variant, rec["diag"])
     generated_date = datetime.now(UTC).strftime("%Y-%m-%d")
     events = [r["event"] for r in records]
     first_case = case_dir_for(repo_root, events[0], variant)
@@ -302,6 +425,7 @@ def build_variant_tex(
         r"\end{abstract}",
         r"\noindent\textbf{Sections:} "
         r"\hyperref[sec:setup]{1. Campaign Set-up} \quad "
+        r"\hyperref[sec:issues]{Errors \& Warnings} \quad "
         r"\hyperref[sec:trends]{2. Overall Trends \& Cross-Model Comparison} \quad "
         r"\hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad "
         r"\hyperref[sec:corr]{4. Cross-Event Correlation Plots}\\",
@@ -375,6 +499,12 @@ def build_variant_tex(
             math_cols={0, 5},
             footer=(r"\textbf{Total wall-clock time}", "", "", rf"\textbf{{{total_hrs:.1f} h}}", "", "", ""),
             footer_math_cols={0, 3},
+        )
+    )
+    lines.extend(
+        render_report_issues_section(
+            records,
+            lambda r: rf"\hyperref[grb:{r['event']}]{{GRB {tex(r['event'])}}}",
         )
     )
     lines.append(r"\clearpage")
@@ -506,7 +636,13 @@ def build_variant_tex(
             q_sel = rec["qty"]["q"]["selected"]
             req_cm = rec["qty"]["R_bubble"]["selected"] / q_sel
             quick_rows.append((r"Selected $q$ and $R_{\rm eq}$", f"q = {q_sel:.3f}, R_eq = {req_cm:.3e} cm ({req_cm/PC_CM:.4f} pc)"))
+        pi = rec.get("plot_issues") or {}
+        quick_rows.append((
+            "Errors / Warnings",
+            f"{int(pi.get('error_count', 0))} error(s), {int(pi.get('warning_count', 0))} warning(s)",
+        ))
         lines.append(compact_table(("Diagnostic item", "Value"), quick_rows, r"p{0.28\textwidth}p{0.66\textwidth}", math_cols={0}))
+        lines.extend(render_burst_issues_block(rec))
         lines.append(r"\clearpage")
 
         # All plots for this burst

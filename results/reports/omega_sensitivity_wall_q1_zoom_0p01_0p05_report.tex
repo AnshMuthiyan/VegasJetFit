@@ -2,6 +2,7 @@
 \usepackage[margin=0.58in]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{array}
 \usepackage{amsmath,amssymb}
 \usepackage{fancyhdr}
@@ -9,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{omega\_sensitivity\_wall\_q1\_zoom\_0p01\_0p05}\\[-1pt]\scriptsize 2026-12-23 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{omega\_sensitivity\_wall\_q1\_zoom\_0p01\_0p05}\\[-1pt]\scriptsize 2026-12-31 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Wall Width ($\omega$) Sensitivity Sweep: 3 Fixed $q = 1$ Wall Bursts}
-\date{Generated 2026-12-23 UTC}
+\date{Generated 2026-12-31 UTC}
 \maketitle
 \begin{abstract}
 Fixed-parameter sensitivity sweep across 3 completed spherical-wall ($q = 1$) GRBs in VegasAfterglow 2.0.8 (using \texttt{wall\_hires} best-fit parameters when available, otherwise baseline \texttt{wall}). Every parameter is held fixed at the highest saved cold-chain posterior sample (\texttt{selected\_sample}) while only $\omega$ is varied across $\{0.01,\ 0.02,\ 0.03,\ 0.04,\ 0.05\}$. Each burst section shows the density/break/$\Delta\mathrm{nmap}$ overlay followed by paired light-curve and spectral-break plots for every tested $\omega$.
@@ -26,8 +27,8 @@ Fixed-parameter sensitivity sweep across 3 completed spherical-wall ($q = 1$) GR
 \begin{tabular}{l l r r c c r r r r r r}
 \toprule
 GRB & Variant & $\omega^*$ & $R_b$ [pc] & $R_{\rm lc}$ [pc] & In? & nmap$^*$ & $\Delta$(0.01) & $\Delta$(0.02) & $\Delta$(0.03) & $\Delta$(0.04) & $\Delta$(0.05) \\ \midrule
-\hyperref[grb:221009A]{221009A} & wall\_hires & 0.0082 & 0.101 & 0.123--0.777 & No & -73046.0 & +2647.1 & +13723.6 & +14616.8 & +16028.1 & +16083.6 \\
-\hyperref[grb:111228A]{111228A} & wall\_hires & 0.0129 & 0.0849 & 0.0129--0.0747 & No & -11861.9 & +250936.5 & +47.9 & +150.9 & +295.9 & +475.5 \\
+\hyperref[grb:221009A]{221009A} & wall\_hires & 0.0082 & 0.101 & 0.123--0.777 & No & -53899.1 & +2000.7 & +10479.1 & +11185.4 & +12267.2 & +12319.3 \\
+\hyperref[grb:111228A]{111228A} & wall\_hires & 0.0129 & 0.0849 & 0.0442--0.295 & Yes & -11768.8 & +248664.0 & +55.3 & +159.6 & +302.0 & +475.4 \\
 \hyperref[grb:050525A]{050525A} & wall\_hires & 0.0189 & 0.0137 & 0.016--0.0596 & No & -2041.3 & +44.0 & +47.0 & +79.0 & +80.8 & +82.1 \\
 \bottomrule
 \end{tabular}
@@ -38,22 +39,73 @@ GRB & Variant & $\omega^*$ & $R_b$ [pc] & $R_{\rm lc}$ [pc] & In? & nmap$^*$ & $
 \includegraphics[width=0.98\textwidth,height=0.52\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/overview_omega_sensitivity.pdf}}
 \par\vspace{0.15cm}\small\textit{Overview of $\Delta\mathrm{nmap}$ and maximum relative flux shift across 3 fixed $q = 1$ wall bursts.}
 \end{center}
+\subsection{Plotting and Solver Errors \& Warnings}
+\label{sec:issues}
+Captured across 3 burst(s): \textbf{0 clean}, \textbf{3 with warnings}, \textbf{0 with errors} (0 error entry/entries, 36 warning entry/entries).
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{p{0.14\textwidth}l p{0.14\textwidth}r p{0.50\textwidth}}
+\toprule
+GRB & Sev. & Stage & Count & Message \\ \midrule
+\endfirsthead
+\toprule
+GRB & Sev. & Stage & Count & Message \\ \midrule
+\endhead
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & reference\_eval & 1 & radii\_track\_fallback: radii() used fallback theta cell=0 (theta=1e-06) because theta[0] had NaNs; nan\_theta\_cells=39, finite=160/160. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & reference\_eval & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p01 & 6 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p01 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p02 & 6 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p02 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p03 & 6 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p03 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p04 & 6 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p04 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p05 & 6 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & omega\_0p05 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & reference\_eval & 1 & radii\_track\_fallback: radii() used fallback theta cell=63 (theta=0.00933121229080995) because theta[0] had NaNs; nan\_theta\_cells=43, finite=160/160. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & reference\_eval & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p01 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p01 & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p02 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p02 & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p03 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p03 & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p04 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p04 & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p05 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & omega\_0p05 & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & reference\_eval & 1 & radii\_track\_fallback: radii() used fallback theta cell=0 (theta=1e-06) because theta[0] had NaNs; nan\_theta\_cells=11, finite=160/160. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & reference\_eval & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p01 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p01 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p02 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p02 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p03 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p03 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p04 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p04 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p05 & 4 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & omega\_0p05 & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \section{Per-Burst Omega Sweeps}
 \subsection{GRB 221009A (\texttt{wall\_hires})}
 \label{grb:221009A}
 \markright{GRB 221009A (wall\_hires)}
-\noindent Best-fit $\omega^* = 0.0082$, $R_{\rm bubble} = 3.109e+17\,\mathrm{cm}$ (0.1008 pc), $\log_{10} n_{\rm bubble} = 6.04$, grid $(0.2,3,20)$, wall in light-curve range: \textbf{No}. Baseline \texttt{nmap} check: recomputed $= -73046.01$ vs saved $= -73046.01$ ($\Delta = +0.000$).
+\noindent Best-fit $\omega^* = 0.0082$, $R_{\rm bubble} = 3.109e+17\,\mathrm{cm}$ (0.1008 pc), $\log_{10} n_{\rm bubble} = 6.04$, grid $(0.2,3,20)$, wall in light-curve range: \textbf{No}. Baseline \texttt{nmap} check: recomputed $= -53899.09$ vs saved $= -73046.01$ ($\Delta = +19146.924$). Errors / warnings: 0 error(s), 12 warning(s).
 \begin{center}
 \begin{tabular}{l r r r r r r}
 \toprule
 $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta F/F|$ & eval [s] \\ \midrule
-0.0082 (best) & -73046.01 & +0.00 & 0.842 & +0.000 & 0.000e+00 & 1.42 \\
-0.01 & -70398.89 & +2647.12 & 1.985 & +0.000 & 4.705e-01 & 1.12 \\
-0.02 & -59322.43 & +13723.58 & 5.456 & +0.000 & 1.231e+00 & 0.96 \\
-0.03 & -58429.20 & +14616.81 & 5.697 & +0.000 & 1.263e+00 & 1.18 \\
-0.04 & -57017.88 & +16028.13 & 6.089 & -0.000 & 1.340e+00 & 1.06 \\
-0.05 & -56962.44 & +16083.57 & 6.092 & -0.000 & 1.340e+00 & 1.13 \\
+0.0082 (best) & -53899.09 & +0.00 & 0.873 & -0.000 & 0.000e+00 & 0.52 \\
+0.01 & -51898.42 & +2000.66 & 2.225 & -0.000 & 4.705e-01 & 0.51 \\
+0.02 & -43420.02 & +10479.06 & 6.143 & -0.000 & 1.231e+00 & 0.53 \\
+0.03 & -42713.67 & +11185.42 & 6.389 & -0.000 & 1.263e+00 & 0.54 \\
+0.04 & -41631.85 & +12267.23 & 6.835 & -0.000 & 1.340e+00 & 0.54 \\
+0.05 & -41579.81 & +12319.28 & 6.836 & -0.000 & 1.340e+00 & 0.55 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -63,35 +115,35 @@ $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta
 \par\vspace{0.15cm}\small\textit{GRB 221009A: density profiles, overlaid EATS-weighted breaks, and $\Delta\mathrm{nmap}$ vs $\omega$.}
 \end{center}
 \clearpage
-\subsubsection*{GRB 221009A — $\omega = 0.01$ \hfill (\texttt{nmap} = -70398.89, $\Delta$\texttt{nmap} = +2647.12)}
+\subsubsection*{GRB 221009A — $\omega = 0.01$ \hfill (\texttt{nmap} = -51898.42, $\Delta$\texttt{nmap} = +2000.66)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/lc_omega_0p01.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/breaks_omega_0p01.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 221009A — $\omega = 0.02$ \hfill (\texttt{nmap} = -59322.43, $\Delta$\texttt{nmap} = +13723.58)}
+\subsubsection*{GRB 221009A — $\omega = 0.02$ \hfill (\texttt{nmap} = -43420.02, $\Delta$\texttt{nmap} = +10479.06)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/lc_omega_0p02.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/breaks_omega_0p02.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 221009A — $\omega = 0.03$ \hfill (\texttt{nmap} = -58429.20, $\Delta$\texttt{nmap} = +14616.81)}
+\subsubsection*{GRB 221009A — $\omega = 0.03$ \hfill (\texttt{nmap} = -42713.67, $\Delta$\texttt{nmap} = +11185.42)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/lc_omega_0p03.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/breaks_omega_0p03.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 221009A — $\omega = 0.04$ \hfill (\texttt{nmap} = -57017.88, $\Delta$\texttt{nmap} = +16028.13)}
+\subsubsection*{GRB 221009A — $\omega = 0.04$ \hfill (\texttt{nmap} = -41631.85, $\Delta$\texttt{nmap} = +12267.23)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/lc_omega_0p04.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/breaks_omega_0p04.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 221009A — $\omega = 0.05$ \hfill (\texttt{nmap} = -56962.44, $\Delta$\texttt{nmap} = +16083.57)}
+\subsubsection*{GRB 221009A — $\omega = 0.05$ \hfill (\texttt{nmap} = -41579.81, $\Delta$\texttt{nmap} = +12319.28)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/221009A/lc_omega_0p05.pdf}}
 \par\vspace{0.20cm}
@@ -101,17 +153,17 @@ $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta
 \subsection{GRB 111228A (\texttt{wall\_hires})}
 \label{grb:111228A}
 \markright{GRB 111228A (wall\_hires)}
-\noindent Best-fit $\omega^* = 0.01294$, $R_{\rm bubble} = 2.620e+17\,\mathrm{cm}$ (0.0849 pc), $\log_{10} n_{\rm bubble} = 1.69$, grid $(0.3,3,30)$, wall in light-curve range: \textbf{No}. Baseline \texttt{nmap} check: recomputed $= -11861.92$ vs saved $= -11861.92$ ($\Delta = -0.000$).
+\noindent Best-fit $\omega^* = 0.01294$, $R_{\rm bubble} = 2.620e+17\,\mathrm{cm}$ (0.0849 pc), $\log_{10} n_{\rm bubble} = 1.69$, grid $(0.3,3,30)$, wall in light-curve range: \textbf{Yes}. Baseline \texttt{nmap} check: recomputed $= -11768.80$ vs saved $= -11861.92$ ($\Delta = +93.126$). Errors / warnings: 0 error(s), 12 warning(s).
 \begin{center}
 \begin{tabular}{l r r r r r r}
 \toprule
 $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta F/F|$ & eval [s] \\ \midrule
-0.01294 (best) & -11861.92 & +0.00 & 1.051 & -0.000 & 0.000e+00 & 4.99 \\
-0.01 & 239074.54 & +250936.47 & 5.193 & -0.000 & 1.000e+00 & 2.73 \\
-0.02 & -11813.99 & +47.93 & 1.104 & -0.000 & 1.020e-01 & 4.80 \\
-0.03 & -11711.02 & +150.91 & 1.141 & -0.000 & 2.178e-01 & 4.08 \\
-0.04 & -11565.98 & +295.94 & 1.178 & -0.003 & 2.939e-01 & 4.45 \\
-0.05 & -11386.40 & +475.53 & 1.213 & -0.029 & 3.443e-01 & 5.46 \\
+0.01294 (best) & -11768.80 & +0.00 & 1.057 & -6.478 & 0.000e+00 & 1.54 \\
+0.01 & 236895.21 & +248664.01 & 4.828 & -6.495 & 1.000e+00 & 1.12 \\
+0.02 & -11713.47 & +55.32 & 1.099 & -6.437 & 1.020e-01 & 1.49 \\
+0.03 & -11609.17 & +159.62 & 1.102 & -6.372 & 2.178e-01 & 1.45 \\
+0.04 & -11466.82 & +301.98 & 1.161 & -6.300 & 2.939e-01 & 1.44 \\
+0.05 & -11293.44 & +475.35 & 1.182 & -6.219 & 3.443e-01 & 1.42 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -121,35 +173,35 @@ $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta
 \par\vspace{0.15cm}\small\textit{GRB 111228A: density profiles, overlaid EATS-weighted breaks, and $\Delta\mathrm{nmap}$ vs $\omega$.}
 \end{center}
 \clearpage
-\subsubsection*{GRB 111228A — $\omega = 0.01$ \hfill (\texttt{nmap} = 239074.54, $\Delta$\texttt{nmap} = +250936.47)}
+\subsubsection*{GRB 111228A — $\omega = 0.01$ \hfill (\texttt{nmap} = 236895.21, $\Delta$\texttt{nmap} = +248664.01)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/lc_omega_0p01.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/breaks_omega_0p01.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 111228A — $\omega = 0.02$ \hfill (\texttt{nmap} = -11813.99, $\Delta$\texttt{nmap} = +47.93)}
+\subsubsection*{GRB 111228A — $\omega = 0.02$ \hfill (\texttt{nmap} = -11713.47, $\Delta$\texttt{nmap} = +55.32)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/lc_omega_0p02.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/breaks_omega_0p02.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 111228A — $\omega = 0.03$ \hfill (\texttt{nmap} = -11711.02, $\Delta$\texttt{nmap} = +150.91)}
+\subsubsection*{GRB 111228A — $\omega = 0.03$ \hfill (\texttt{nmap} = -11609.17, $\Delta$\texttt{nmap} = +159.62)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/lc_omega_0p03.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/breaks_omega_0p03.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 111228A — $\omega = 0.04$ \hfill (\texttt{nmap} = -11565.98, $\Delta$\texttt{nmap} = +295.94)}
+\subsubsection*{GRB 111228A — $\omega = 0.04$ \hfill (\texttt{nmap} = -11466.82, $\Delta$\texttt{nmap} = +301.98)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/lc_omega_0p04.pdf}}
 \par\vspace{0.20cm}
 \includegraphics[width=0.96\textwidth,height=0.43\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/breaks_omega_0p04.pdf}}
 \end{center}
 \clearpage
-\subsubsection*{GRB 111228A — $\omega = 0.05$ \hfill (\texttt{nmap} = -11386.40, $\Delta$\texttt{nmap} = +475.53)}
+\subsubsection*{GRB 111228A — $\omega = 0.05$ \hfill (\texttt{nmap} = -11293.44, $\Delta$\texttt{nmap} = +475.35)}
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{\detokenize{../omega_sensitivity_wall_q1_zoom_0p01_0p05/111228A/lc_omega_0p05.pdf}}
 \par\vspace{0.20cm}
@@ -159,17 +211,17 @@ $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta
 \subsection{GRB 050525A (\texttt{wall\_hires})}
 \label{grb:050525A}
 \markright{GRB 050525A (wall\_hires)}
-\noindent Best-fit $\omega^* = 0.01886$, $R_{\rm bubble} = 4.220e+16\,\mathrm{cm}$ (0.0137 pc), $\log_{10} n_{\rm bubble} = 4.48$, grid $(0.3,2,30)$, wall in light-curve range: \textbf{No}. Baseline \texttt{nmap} check: recomputed $= -2041.35$ vs saved $= -2041.35$ ($\Delta = +0.000$).
+\noindent Best-fit $\omega^* = 0.01886$, $R_{\rm bubble} = 4.220e+16\,\mathrm{cm}$ (0.0137 pc), $\log_{10} n_{\rm bubble} = 4.48$, grid $(0.3,2,30)$, wall in light-curve range: \textbf{No}. Baseline \texttt{nmap} check: recomputed $= -2041.35$ vs saved $= -2041.35$ ($\Delta = -0.000$). Errors / warnings: 0 error(s), 12 warning(s).
 \begin{center}
 \begin{tabular}{l r r r r r r}
 \toprule
 $\omega$ & nmap & $\Delta$nmap & med $|r|/\sigma$ & $k_{\rm eff}$ & $\max|\Delta F/F|$ & eval [s] \\ \midrule
-0.01886 (best) & -2041.35 & +0.00 & 1.267 & +0.000 & 0.000e+00 & 1.15 \\
-0.01 & -1997.31 & +44.04 & 1.412 & +0.000 & 4.998e-01 & 0.85 \\
-0.02 & -1994.32 & +47.03 & 1.804 & +0.000 & 3.214e-01 & 0.87 \\
-0.03 & -1962.37 & +78.98 & 2.154 & -0.000 & 5.951e-01 & 0.91 \\
-0.04 & -1960.50 & +80.84 & 2.151 & -0.000 & 6.137e-01 & 0.98 \\
-0.05 & -1959.22 & +82.13 & 2.149 & -0.000 & 6.290e-01 & 0.93 \\
+0.01886 (best) & -2041.35 & +0.00 & 1.267 & +0.000 & 0.000e+00 & 0.26 \\
+0.01 & -1997.31 & +44.04 & 1.412 & +0.000 & 4.998e-01 & 0.25 \\
+0.02 & -1994.32 & +47.03 & 1.804 & +0.000 & 3.214e-01 & 0.26 \\
+0.03 & -1962.37 & +78.98 & 2.154 & -0.000 & 5.951e-01 & 0.26 \\
+0.04 & -1960.50 & +80.84 & 2.151 & -0.000 & 6.137e-01 & 0.27 \\
+0.05 & -1959.22 & +82.13 & 2.149 & -0.000 & 6.290e-01 & 0.26 \\
 \bottomrule
 \end{tabular}
 \end{center}

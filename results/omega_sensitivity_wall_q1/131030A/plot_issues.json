@@ -1,0 +1,112 @@
+{
+  "event": "131030A",
+  "variant": "wall_hires",
+  "generated_utc": "2026-12-31T03:22:46.097927+00:00",
+  "status": "warnings",
+  "error_count": 0,
+  "warning_count": 11,
+  "total_occurrences": 72,
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.0011544586638163976,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 287,
+    "selected_cell_valid_steps": 128,
+    "selected_cell_total_steps": 128,
+    "requested_points": 160,
+    "finite_interpolated_points": 160
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "stage": "reference_eval",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p001",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 4,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p001",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 10,
+      "details": "first seen at visualize.py:1037"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p01",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 4,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p01",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 10,
+      "details": "first seen at visualize.py:1037"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p05",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 4,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p05",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 10,
+      "details": "first seen at visualize.py:1037"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p1",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 4,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p1",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 10,
+      "details": "first seen at visualize.py:1037"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p2",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 4,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "omega_0p2",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 10,
+      "details": "first seen at visualize.py:1037"
+    }
+  ]
+}

@@ -10,18 +10,18 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{powerlaw}\\[-1pt]\scriptsize 2026-12-17 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{powerlaw}\\[-1pt]\scriptsize 2026-12-31 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Power-Law CSM (CCM89)}
-\date{Generated 2026-12-17 UTC}
+\date{Generated 2026-12-31 UTC}
 \maketitle
 \noindent\textbf{Model variant:} \texttt{powerlaw} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 10/10 bursts complete\\
 \begin{abstract}
 Reference VegasAfterglow 2.0.8 power-law circumstellar medium fits across 10 benchmark GRBs using PowerlawJetVegasDylanSpectrumModel and CCM89 host dust. This report places cross-model and overall population trends first, followed by complete per-burst diagnostics and parameter tables, and concludes with paginated 2x2 cross-event correlation plots.
 \end{abstract}
-\noindent\textbf{Sections:} \hyperref[sec:setup]{1. Campaign Set-up} \quad \hyperref[sec:trends]{2. Overall Trends \& Cross-Model Comparison} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlation Plots}\\
+\noindent\textbf{Sections:} \hyperref[sec:setup]{1. Campaign Set-up} \quad \hyperref[sec:issues]{Errors \& Warnings} \quad \hyperref[sec:trends]{2. Overall Trends \& Cross-Model Comparison} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlation Plots}\\
 \vspace{0.2cm}
 \noindent\textbf{GRBs in this report:} \hyperref[grb:050525A]{GRB 050525A}\quad\allowbreak{} \hyperref[grb:050922C]{GRB 050922C}\quad\allowbreak{} \hyperref[grb:080319B]{GRB 080319B}\quad\allowbreak{} \hyperref[grb:080413B]{GRB 080413B}\quad\allowbreak{} \hyperref[grb:090618]{GRB 090618}\quad\allowbreak{} \hyperref[grb:111228A]{GRB 111228A}\quad\allowbreak{} \hyperref[grb:130612A]{GRB 130612A}\quad\allowbreak{} \hyperref[grb:131030A]{GRB 131030A}\quad\allowbreak{} \hyperref[grb:140506A]{GRB 140506A}\quad\allowbreak{} \hyperref[grb:221009A]{GRB 221009A}
 \clearpage
@@ -91,6 +91,52 @@ GRB & Compute host & CPUs & Wall clock & nmap & $k_{\rm eff}$ & Key medium summa
 \end{tabular}
 \end{center}
 
+\subsection{Plotting and Solver Errors \& Warnings}
+\label{sec:issues}
+Captured from \texttt{plots/plot\_issues.json} across 10 run(s): \textbf{0 clean}, \textbf{10 with warnings}, \textbf{0 with errors} (0 error entry/entries, 31 warning entry/entries).
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endfirsthead
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endhead
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050922C]{GRB 050922C} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050922C]{GRB 050922C} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050922C]{GRB 050922C} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:080319B]{GRB 080319B} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080319B]{GRB 080319B} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080319B]{GRB 080319B} & WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:080413B]{GRB 080413B} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080413B]{GRB 080413B} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080413B]{GRB 080413B} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:090618]{GRB 090618} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090618]{GRB 090618} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090618]{GRB 090618} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:130612A]{GRB 130612A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A]{GRB 130612A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A]{GRB 130612A} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A]{GRB 131030A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A]{GRB 131030A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A]{GRB 131030A} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:140506A]{GRB 140506A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A]{GRB 140506A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A]{GRB 140506A} & WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A]{GRB 221009A} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \section{Overall Trends and Cross-Model Comparison}
 \label{sec:trends}
@@ -100,14 +146,14 @@ This section summarizes campaign-wide model comparisons (\texttt{nmap}, effectiv
 \begin{tabular}{lrrrrrrrrr}
 \toprule
 Event & nmap(PL) & nmap(Wall) & $\Delta$(W-PL) & nmap(FreeQ) & $\Delta$(FQ-W) & $k_{\rm pl}$ & $k_{\rm wall}$ & $k_{\rm FQ}$ & $q_{\rm FQ}$ \\ \midrule
-\hyperref[grb:050525A]{050525A} & -2036.5 & -2053.7 & -17.3 & -2056.7 & -3.0 & -0.97 & -0.00 & -0.01 & 1.16 \\
-\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.84 & -2.49 & 3.86 \\
+\hyperref[grb:050525A]{050525A} & -2036.5 & -2053.7 & -17.3 & -2056.7 & -3.0 & -0.97 & -0.00 & -0.00 & 1.16 \\
+\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.28 & -1.79 & 3.86 \\
 \hyperref[grb:080319B]{080319B} & -88671.6 & -87707.5 & +964.1 & --- & --- & -9.80 & -0.00 & --- & --- \\
-\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -1.20 & -1.20 & 1.40 \\
-\hyperref[grb:090618]{090618} & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.75 & --- & --- \\
-\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -0.00 & -0.00 & 1.54 \\
-\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -4.06 & -13.78 & 1.50 \\
-\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -1.29 & -0.27 & 5.34 \\
+\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -0.31 & -0.32 & 1.40 \\
+\hyperref[grb:090618]{090618} & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.08 & --- & --- \\
+\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -4.73 & -4.86 & 1.54 \\
+\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -1.50 & -8.56 & 1.50 \\
+\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -1.54 & -0.34 & 5.34 \\
 \hyperref[grb:140506A]{140506A} & -8472.9 & -8474.9 & -2.1 & --- & --- & -2.22 & -0.12 & --- & --- \\
 \hyperref[grb:221009A]{221009A} & -73098.8 & -73044.0 & +54.8 & --- & --- & -9.79 & -0.00 & --- & --- \\
 \bottomrule
@@ -131,7 +177,7 @@ $\log_{10} n_{0,17}$ & $s$ & 10 & +0.265 (0.46) & +0.418 (0.23) \\
 $\log_{10} n_{0,17}$ & $p$ & 10 & -0.484 (0.16) & -0.394 (0.26) \\
 $k$ & $\log_{10} \theta_v$ & 10 & +0.219 (0.54) & +0.370 (0.29) \\
 $k$ & $z$ & 10 & +0.535 (0.11) & +0.370 (0.29) \\
-$\log_{10} n_{0,17}$ & $\mathrm{nmap}/N_{\rm pts}$ & 10 & +0.282 (0.43) & +0.345 (0.33) \\
+$\log_{10} n_{0,17}$ & $\mathrm{nmap}/N_{\rm pts}$ & 10 & +0.459 (0.18) & +0.345 (0.33) \\
 $\log_{10} n_{0,17}$ & $\log_{10} \theta_c$ & 10 & +0.121 (0.74) & -0.333 (0.35) \\
 \bottomrule
 \end{tabular}
@@ -184,10 +230,27 @@ Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
 Shock radius range & 2.773e+16 to 3.569e+17 cm (0.0090 to 0.1157 pc) \\
 nmap / Runtime / Host & -2036.49 / 6.26 h / nep15090303 \\
 Selected $k_{\rm eff}$ & -0.344 (OLS), -0.344 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050525A/powerlaw/plots/light_curve.pdf}}
@@ -297,10 +360,27 @@ Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
 Shock radius range & 9.900e+15 to 5.362e+16 cm (0.0032 to 0.0174 pc) \\
 nmap / Runtime / Host & -7338.24 / 10.12 h / nep15090202 \\
 Selected $k_{\rm eff}$ & -0.996 (OLS), -0.996 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050922C/powerlaw/plots/light_curve.pdf}}
@@ -402,10 +482,27 @@ Observer time range & 0.001158 to 30.68 days (100 to 2.65e+06 s) \\
 Shock radius range & 4.900e+16 to 1.087e+17 cm (0.0159 to 0.0352 pc) \\
 nmap / Runtime / Host & -88671.57 / 41.30 h / nep15070402 \\
 Selected $k_{\rm eff}$ & -9.685 (OLS), -9.685 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../080319B/powerlaw/plots/light_curve.pdf}}
@@ -529,10 +626,27 @@ Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
 Shock radius range & 2.796e+13 to 7.931e+16 cm (0.0000 to 0.0257 pc) \\
 nmap / Runtime / Host & -13111.14 / 83.77 h / nep15070202 \\
 Selected $k_{\rm eff}$ & -9.832 (OLS), -9.832 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../080413B/powerlaw/plots/light_curve.pdf}}
@@ -647,10 +761,27 @@ Observer time range & 0.01865 to 31.3 days (1.61e+03 to 2.7e+06 s) \\
 Shock radius range & 8.010e+16 to 1.405e+17 cm (0.0260 to 0.0455 pc) \\
 nmap / Runtime / Host & -34410.17 / 28.83 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -9.385 (OLS), -9.385 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../090618/powerlaw/plots/light_curve.pdf}}
@@ -748,15 +879,33 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0850 \\
 Diagnostic item & Value \\ \midrule
 Event / Variant & 111228A / powerlaw \\
 Redshift z & 0.7140 \\
-Included data points & 592 (592 finite-error) \\
+Included data points & 572 (572 finite-error) \\
 Observer time range & 0.00161 to 17.86 days (139 to 1.54e+06 s) \\
 Shock radius range & 6.313e+16 to 4.690e+17 cm (0.0205 to 0.1520 pc) \\
 nmap / Runtime / Host & -11624.13 / 34.91 h / nep15080101 \\
 Selected $k_{\rm eff}$ & -9.972 (OLS), -9.972 (endpoint) \\
+Errors / Warnings & 0 error(s), 4 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../111228A/powerlaw/plots/light_curve.pdf}}
@@ -877,10 +1026,27 @@ Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
 Shock radius range & 5.023e+16 to 8.334e+16 cm (0.0163 to 0.0270 pc) \\
 nmap / Runtime / Host & -1207.48 / 15.50 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -8.254 (OLS), -8.254 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../130612A/powerlaw/plots/light_curve.pdf}}
@@ -982,10 +1148,27 @@ Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
 Shock radius range & 1.373e+17 to 1.770e+19 cm (0.0445 to 5.7369 pc) \\
 nmap / Runtime / Host & -14286.84 / 17.71 h / nep15080403 \\
 Selected $k_{\rm eff}$ & -1.128 (OLS), -1.128 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../131030A/powerlaw/plots/light_curve.pdf}}
@@ -1091,10 +1274,27 @@ Observer time range & 0.001132 to 22.01 days (97.8 to 1.9e+06 s) \\
 Shock radius range & 1.570e+13 to 3.048e+17 cm (0.0000 to 0.0988 pc) \\
 nmap / Runtime / Host & -8472.85 / 23.95 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -3.102 (OLS), -3.102 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../140506A/powerlaw/plots/light_curve.pdf}}
@@ -1202,15 +1402,32 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0816 \\
 Diagnostic item & Value \\ \midrule
 Event / Variant & 221009A / powerlaw \\
 Redshift z & 0.1510 \\
-Included data points & 1653 (1653 finite-error) \\
+Included data points & 1249 (1249 finite-error) \\
 Observer time range & 0.03919 to 171.2 days (3.39e+03 to 1.48e+07 s) \\
 Shock radius range & 1.051e+18 to 2.031e+18 cm (0.3406 to 0.6583 pc) \\
 nmap / Runtime / Host & -73098.77 / 30.89 h / nep15080403 \\
 Selected $k_{\rm eff}$ & -9.752 (OLS), -9.752 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../221009A/powerlaw/plots/light_curve.pdf}}
