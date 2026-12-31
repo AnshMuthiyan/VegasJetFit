@@ -157,19 +157,44 @@ class powerlawVegasDylanSpectrumModel(powerlawVegasModel):
         Interpolate VegasAfterglow detail fields to observer times ``t`` [days].
         """
         t_sec = np.atleast_1d(days_to_sec(t)).astype(float)
-        details = self.vegas_model.details(float(t_sec.min()), float(t_sec.max()))
+        finite_t = t_sec[np.isfinite(t_sec) & (t_sec > 0.0)]
+        if finite_t.size == 0:
+            raise ValueError("Observer times passed to _interpolated_details() must contain finite positive values.")
+        t_min_s = float(finite_t.min())
+        t_max_s = float(finite_t.max())
+        anchor_sec = getattr(self, "request_anchor_seconds", None)
+        if anchor_sec is not None and np.isfinite(anchor_sec) and 0.0 < float(anchor_sec) < t_min_s:
+            t_min_s = float(anchor_sec)
+        details = self.vegas_model.details(t_min_s, t_max_s)
 
-        t_obs = np.asarray(details.fwd.t_obs[0, 0, :], dtype=float)
-        doppler = np.asarray(details.fwd.Doppler[0, 0, :], dtype=float)
+        r_interp, radii_diag = powerlawVegasModel._select_finite_theta_track(
+            self, details, t_sec, t_min_s
+        )
+        j_sel = radii_diag["selected_theta_index"]
+        t_obs = np.asarray(details.fwd.t_obs[0, j_sel, :], dtype=float)
+        doppler = np.asarray(details.fwd.Doppler[0, j_sel, :], dtype=float)
 
         def observed_freq(name):
-            values = np.asarray(getattr(details.fwd, name)[0, 0, :], dtype=float)
-            values = values * doppler / (1.0 + self.z)
-            return np.interp(t_sec, t_obs, values)
-
-        def direct(name):
-            values = np.asarray(getattr(details.fwd, name)[0, 0, :], dtype=float)
-            return np.interp(t_sec, t_obs, values)
+            raw = np.asarray(getattr(details.fwd, name)[0, j_sel, :], dtype=float)
+            values = raw * doppler / (1.0 + self.z)
+            fg = np.isfinite(t_obs) & (t_obs > 0.0) & np.isfinite(values)
+            if np.count_nonzero(fg) < 2:
+                return np.full(t_sec.shape, np.nan, dtype=float)
+            order = np.argsort(t_obs[fg], kind="stable")
+            td = t_obs[fg][order]
+            vd = values[fg][order]
+            uniq_t, uniq_idx = np.unique(td, return_index=True)
+            if uniq_t.size < 2:
+                return np.full(t_sec.shape, np.nan, dtype=float)
+            out = np.full(t_sec.shape, np.nan, dtype=float)
+            vals = np.interp(t_sec, uniq_t, vd[uniq_idx])
+            in_span = (
+                np.isfinite(t_sec)
+                & (t_sec >= 0.98 * uniq_t[0])
+                & (t_sec <= 1.02 * uniq_t[-1])
+            )
+            out[in_span] = vals[in_span]
+            return out
 
         result = {
             "t_sec": t_sec,
@@ -177,7 +202,8 @@ class powerlawVegasDylanSpectrumModel(powerlawVegasModel):
             "nu_a_local_trace": observed_freq("nu_a"),
             "nu_m_local_trace": observed_freq("nu_m"),
             "nu_c_local_trace": observed_freq("nu_c"),
-            "r": direct("r"),
+            "r": r_interp,
+            "radii_diagnostics": radii_diag,
             "break_frequency_mode": self.break_frequency_mode,
         }
 

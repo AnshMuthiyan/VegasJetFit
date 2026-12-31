@@ -207,6 +207,8 @@ class Observation:
         self.hosts = filter_dict(hosts, include == 1)
 
         self.length = len(self._included_data)
+        self.duplicates_removed = 0
+        self.duplicate_row_indices = []
 
     def get_data(self, subset='all'):
         """ Returns the data. """
@@ -235,7 +237,7 @@ class Observation:
         return self._all_offsets
 
     @classmethod
-    def from_csv(cls, path: str | Path):
+    def from_csv(cls, path: str | Path, drop_duplicates: bool = True):
         """
         Instantiates an `Observation` from a CSV.
 
@@ -244,12 +246,16 @@ class Observation:
         path : str | Path
             The CSV file path.
 
+        drop_duplicates : bool, optional, default=True
+            If True, ignore duplicate observation rows before constructing the
+            `Observation` object and report how many were ignored.
+
         Returns
         -------
         Observation
             Instantiated from a CSV file path.
         """
-        csv = CSVReader(path)
+        csv = CSVReader(path, drop_duplicates=drop_duplicates)
 
         def init_dict(group: str) -> dict:
             """ Initialize group dictionary. """
@@ -307,7 +313,10 @@ class Observation:
             if slops and isinstance(row.SlopGroup, str):
                 slops[row.SlopGroup][row.Index] = True
 
-        return cls(np.asarray(data, dtype=object), offsets, hosts, slops, include)
+        obs = cls(np.asarray(data, dtype=object), offsets, hosts, slops, include)
+        obs.duplicates_removed = csv.duplicates_removed
+        obs.duplicate_row_indices = list(csv.duplicate_row_indices)
+        return obs
 
     @property
     def data(self) -> np.ndarray:

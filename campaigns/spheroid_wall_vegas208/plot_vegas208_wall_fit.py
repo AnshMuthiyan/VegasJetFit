@@ -165,18 +165,21 @@ def compute_effective_k(r_cm, n_cm3, k_local=None, n_uniform=UNIFORM_LOG_R_SAMPL
     return out
 
 
-def evaluate_walker_density_track(ag_model_cls, model_params, afg_kw, mapped_times, is_control):
+def evaluate_walker_density_track(ag_model_cls, model_params, afg_kw, mapped_times, is_control, return_diag=False):
     """Evaluate r(t) endpoints and sample n(r), k(r) uniformly in log10(r) across the light curve."""
     w_model = ag_model_cls(**model_params, **afg_kw)
     r_obs = np.asarray(powerlawVegasModel.radii(w_model, mapped_times), dtype=float)
     r_cm = _uniform_radius_grid(r_obs)
     n_cm3, k_local = _eval_density_and_k(w_model, model_params, r_cm, is_control)
+    if return_diag:
+        return r_cm, n_cm3, k_local, getattr(w_model, "_last_radii_diagnostics", None)
     return r_cm, n_cm3, k_local
 
 
 def plot_walker_density_and_k(
     out_dir, event, medium_label, chain, params, ampy, ag_model,
     mapped_times, mapped_radii_cm, best_model_params, is_control, max_walkers,
+    issues=None,
 ):
     """Plot terminal-walker density/slope tracks and compute effective k over the light curve."""
     r_sel_uniform = _uniform_radius_grid(mapped_radii_cm)
@@ -191,29 +194,85 @@ def plot_walker_density_and_k(
 
     walker_tracks = []
     walker_rows = []
+    failed_walkers = 0
+    failed_reasons = []
+    invalid_keff_walkers = 0
+    theta0_fallback_walkers = 0
+    nan_theta_walkers = 0
+    partial_radius_walkers = 0
     for w_idx in indices:
         try:
             w_params = params.samples_to_dict(terminal[w_idx], cat="model")["model"]
-            r_cm, n_cm3, k_loc = evaluate_walker_density_track(
+            r_cm, n_cm3, k_loc, w_diag = evaluate_walker_density_track(
                 ampy.mcmc.models.afg_model, w_params, ampy.mcmc.models.afg_kw,
-                mapped_times, is_control,
+                mapped_times, is_control, return_diag=True,
             )
+            if isinstance(w_diag, dict):
+                if w_diag.get("theta0_had_nan"):
+                    theta0_fallback_walkers += 1
+                if int(w_diag.get("nan_theta_cells", 0)) > 0:
+                    nan_theta_walkers += 1
+                if int(w_diag.get("finite_interpolated_points", 0)) < int(w_diag.get("requested_points", 0)):
+                    partial_radius_walkers += 1
             keff = compute_effective_k(r_cm, n_cm3, k_loc)
-        except Exception:
+        except Exception as exc:
+            failed_walkers += 1
+            reason = f"{type(exc).__name__}: {exc}"
+            if reason not in failed_reasons and len(failed_reasons) < 5:
+                failed_reasons.append(reason)
             continue
         if keff is None:
+            invalid_keff_walkers += 1
             continue
         valid = np.isfinite(r_cm) & np.isfinite(n_cm3) & (r_cm > 0.0) & (n_cm3 > 0.0) & np.isfinite(k_loc)
         order = np.argsort(r_cm[valid])
         walker_tracks.append((r_cm[valid][order], n_cm3[valid][order], k_loc[valid][order]))
         walker_rows.append({"walker_index": int(w_idx), **keff})
 
+    if issues is not None:
+        n_sel = len(indices)
+        if len(walker_rows) == 0:
+            issues.add(
+                "ERROR",
+                "walker_density_and_k",
+                "NoValidWalkers",
+                f"0/{n_sel} terminal walkers produced valid density/effective-k tracks.",
+                count=n_sel,
+                details="; ".join(failed_reasons) if failed_reasons else None,
+            )
+        elif failed_walkers > 0 or invalid_keff_walkers > 0:
+            issues.add(
+                "WARNING",
+                "walker_density_and_k",
+                "WalkerEvalDropped",
+                f"{failed_walkers}/{n_sel} terminal walkers raised errors and {invalid_keff_walkers}/{n_sel} yielded invalid k_eff.",
+                count=failed_walkers + invalid_keff_walkers,
+                details="; ".join(failed_reasons) if failed_reasons else None,
+            )
+        if nan_theta_walkers > 0 or theta0_fallback_walkers > 0:
+            issues.add(
+                "WARNING",
+                "walker_density_and_k",
+                "WalkerThetaNanOrFallback",
+                f"{nan_theta_walkers}/{n_sel} terminal walkers had non-finite ODE theta cells in details(); "
+                f"{theta0_fallback_walkers}/{n_sel} used core/LOS theta fallback.",
+                count=max(nan_theta_walkers, theta0_fallback_walkers),
+            )
+        if partial_radius_walkers > 0:
+            issues.add(
+                "WARNING",
+                "walker_density_and_k",
+                "WalkerPartialRadiusTrack",
+                f"{partial_radius_walkers}/{n_sel} terminal walkers had incomplete r(t_obs) coverage over the data span.",
+                count=partial_radius_walkers,
+            )
+
     csv_fields = [
         "walker_index", "r_min_cm", "r_max_cm", "r_min_pc", "r_max_pc",
         "n_at_r_min_cm3", "n_at_r_max_cm3", "k_eff_loglog_fit", "k_eff_endpoint",
         "k_local_at_geom_mid", "k_local_median", "k_local_min", "k_local_max",
     ]
-    with (out_dir / "walker_effective_k.csv").open("x", newline="") as stream:
+    with (out_dir / "walker_effective_k.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=csv_fields)
         writer.writeheader()
         writer.writerows(walker_rows)
@@ -323,6 +382,12 @@ def plot_walker_density_and_k(
         "selected": selected_keff,
         "walkers": {
             "count": len(walker_rows),
+            "requested_count": len(indices),
+            "failed_walkers": failed_walkers,
+            "invalid_keff_walkers": invalid_keff_walkers,
+            "theta0_fallback_walkers": theta0_fallback_walkers,
+            "nan_theta_walkers": nan_theta_walkers,
+            "partial_radius_walkers": partial_radius_walkers,
             "k_eff_loglog_fit_q16_50_84": fit_stats["q16_50_84"] if fit_stats else None,
             "k_eff_loglog_fit_mean": fit_stats["mean"] if fit_stats else None,
             "k_eff_loglog_fit_std": fit_stats["std"] if fit_stats else None,

@@ -1,0 +1,14 @@
+Plot Issues Report: GRB 111228A (wall_hires)
+Generated UTC: 2026-12-31T02:37:36.042671+00:00
+Status: WARNINGS (0 error(s), 6 warning(s), 170 total occurrence(s))
+Radii diagnostics: theta[63]=0.0093312 rad, theta0_had_nan=True, nan_theta_cells=43/450, finite_points=180/180, anchor_s=0.01
+
+1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+2. [WARNING] radii_track / Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad.
+3. [WARNING] radii_track / DetailsNanThetaCells (x43): VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample.
+4. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x100): 100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback.
+5. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+6. [WARNING] light_curve / UserWarning (x22): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+     first seen at visualize.py:1037

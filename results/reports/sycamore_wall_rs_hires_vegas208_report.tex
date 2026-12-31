@@ -1,0 +1,319 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\headheight}{27pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\shortstack[l]{\tiny\texttt{sycamore\_wall\_rs\_hires\_vegas208}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\rhead{\nouppercase{\rightmark}}
+\cfoot{\thepage}
+\begin{document}
+\title{Sycamore Campaign Report: Spherical Wall Hi-Res + Reverse Shock}
+\date{Generated 2026-12-31 UTC}
+\maketitle
+\noindent\textbf{Campaign:} \texttt{sycamore\_wall\_rs\_hires\_vegas208} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 1/4 tasks complete (3 still pending/in-progress)\\
+\begin{abstract}
+High-resolution angular grid spherical wall + reverse shock fits (q = 1, s = 4 fixed, early-time data enabled, 140506A at theta-only (0.15, 1.333, 15)) across 4 GRBs. This report presents campaign-wide trends and baseline comparisons first, followed by complete per-burst diagnostics (including spectral break frequency plots) and parameter tables, and concludes with paginated 2x2 cross-event correlation plots.
+\end{abstract}
+\noindent\textbf{Sections:} \hyperref[sec:setup]{1. Campaign Set-up} \quad \hyperref[sec:issues]{Errors \& Warnings} \quad \hyperref[sec:trends]{2. Overall Trends \& Comparison} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlation Plots}\\
+\vspace{0.2cm}
+\noindent\textbf{Completed runs in this report:} \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A}
+\clearpage
+\section{Campaign Set-up and Purpose}
+\label{sec:setup}
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.66\textwidth}}
+\toprule
+Item & Value \\ \midrule
+Campaign & sycamore\_wall\_rs\_hires\_vegas208 \\
+Variants included & wall\_rs\_hires \\
+Afterglow class(es) & StructuredSpheroidShellVegasDylanSpectrumModel \\
+Solver & VegasAfterglow 2.0.8 \\
+Source extinction law & ccm89 \\
+Completed tasks & 1/4 tasks complete (3 still pending/in-progress) \\
+Sampler & parallel\_tempered \\
+Walkers / Temps & 100 / 5 \\
+Burn-in / Production & 1000 / 5000 \\
+Workers per job & 50 \\
+Distance / Time axis rule & All radius axes show cm \& pc on opposite axes; all time axes show days \& s on opposite axes. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Common Fitted-Prior Bounds — \texttt{wall\_rs\_hires}}
+\begin{center}
+\begin{tabular}{p{0.25\textwidth}p{0.12\textwidth}p{0.40\textwidth}p{0.14\textwidth}}
+\toprule
+Parameter & Scale & Bounds / prior & Coverage \\ \midrule
+$\log_{10} E_{j,\mathrm{core},52}$ & log & -4 to 2 & common \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & log & 1.69897 to 5 & common \\
+$\log_{10} \epsilon_e$ & log & -6 to 0 & common \\
+$\log_{10} \epsilon_B$ & log & -10 to 0 & common \\
+$p$ & linear & 2 to 3.5 & common \\
+$\log_{10} \theta_c$ & log & -3 to 0 & common \\
+$\log_{10} \theta_v$ & log & -4 to 0 & common \\
+$\log_{10} R_{\rm bubble}$ & log & 16.5 to 19.5 & common \\
+$\log_{10} n_{\rm bubble}$ & log & -6 to 10 & common \\
+$\omega$ & linear & 0.001 to 0.5 & common \\
+$\log_{10} t_j$ & log & -1 to 3 & common \\
+$\log_{10} \epsilon_{e,\rm RS}$ & log & -6 to 0 & common \\
+$\log_{10} \epsilon_{B,\rm RS}$ & log & -10 to 0 & common \\
+$p_{\rm RS}$ & linear & 2 to 3.5 & common \\
+$E(B-V)_{\rm sf}$ & linear & 0 to 1 & common \\
+R\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.3$ & common \\
+J\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.04$ & common \\
+H\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.05$ & common \\
+B\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.04$ & common \\
+r\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.03$ & common \\
+i\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.03$ & common \\
+z\_offset & linear & Gaussian: $\mu=0,\ \sigma=0.04$ & common \\
+$\sigma_{\rm slop}$ & linear & 0 to 0.2 & common \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Run Index (Completed Runs)}
+\begin{center}
+\begin{tabular}{p{0.12\textwidth}p{0.13\textwidth}p{0.14\textwidth}r r r p{0.25\textwidth}}
+\toprule
+GRB & Variant & Grid $(\phi,\theta,t)$ & Wall & nmap & $k_{\rm eff}$ & Key summary \\ \midrule
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A} & wall\_rs\_hires & (0.15,1.5,15) & 95.31 h & -23290.3 & $1.47\!\times\!10^{-30}$ & R=0.060 pc, tj=0.2 s \\
+\midrule
+\textbf{Total wall-clock time} &  &  & \textbf{95.3 h} &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pending / In-Progress Tasks (Not Yet Completed Locally)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.22\textwidth}p{0.50\textwidth}}
+\toprule
+GRB & Variant & Local status \\ \midrule
+111228A & wall\_rs\_hires & production 300/5000 \\
+140506A & wall\_rs\_hires & production 2800/5000 \\
+221009A & wall\_rs\_hires & production 200/5000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Plotting and Solver Errors \& Warnings}
+\label{sec:issues}
+Captured from \texttt{plots/plot\_issues.json} across 1 run(s): \textbf{0 clean}, \textbf{1 with warnings}, \textbf{0 with errors} (0 error entry/entries, 12 warning entry/entries).
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endfirsthead
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endhead
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 12 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\section{Overall Trends and Cross-Model Comparison}
+\label{sec:trends}
+This section summarizes campaign-wide fit quality (\texttt{nmap}, \texttt{nmap}/$N_{\rm pts}$, median normalized residual), effective density slope $k_{\rm eff}$, traversed forward-shock radius (cm and pc on opposite axes), and observer time span (days and s on opposite axes), followed by global correlation heatmaps where $N \ge 3$.
+\subsection{Comparison Against Matched Baseline}
+\begin{center}
+\begin{tabular}{l l r r r r l r r r r}
+\toprule
+Event & Variant & $N_{\rm pts}$ & nmap & nmap/$N$ & med$|r|/\sigma$ & Baseline & nmap(B) & $\Delta N_{\rm pts}$ & $k_{\rm eff}$ & $k_B$ \\ \midrule
+\hyperref[grb:wall_rs_hires:131030A]{131030A} & wall\_rs\_hires & 634 & -23290.3 & -36.74 & 1.68 & wall\_rs & -23214.0 & +0 pts & 0.00 & -0.47 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/analysis/overview/nmap_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Campaign fit quality overview versus matched baseline runs.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/analysis/overview/effective_k_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Effective CSM density slope $k_{\rm eff}$ ($n \propto r^{-k_{\rm eff}}$) across campaign runs.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/analysis/overview/radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Traversed blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ (and $R_{\rm bubble}$/$R_{\rm eq}$ where applicable) shown in cm and pc on opposite axes.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/analysis/overview/time_vs_radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Observed light-curve time span (days and s on opposite axes) versus maximum shock radius (cm and pc on opposite axes).}
+\end{center}
+\clearpage
+\section{Gamma-ray Bursts}
+\label{sec:bursts}
+\subsection{GRB 131030A}
+\label{grb:wall_rs_hires:131030A}
+\markright{GRB 131030A}
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.64\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Event / Variant & 131030A / wall\_rs\_hires \\
+Redshift z & 1.2930 \\
+Grid resolution & phi=0.15, theta=1.5, t=15 \\
+Included data points & 634 (634 finite-error) \\
+Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
+Shock radius range & 1.357e+19 to 1.690e+20 cm (4.3969 to 54.7664 pc) \\
+nmap / Runtime / Host & -23290.32 / 95.31 h / nep15090406 \\
+Selected $k_{\rm eff}$ & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $R_{\rm bubble}$ & 1.860e+17 cm (0.0603 pc) \\
+Selected $t_j$ (RS duration) & 0.174 s (2.009e-06 days) \\
+Errors / Warnings & 0 error(s), 12 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
+WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 12 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/residuals.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Normalized fit residuals (observed minus model divided by quoted error).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/walker_effective_k.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Local density slope $k(r)$ and terminal-walker effective $k_{\rm eff}$ distribution.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters (GRB 131030A)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.304 & 1.394 & +0.229 & -0.196 & 0.204 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.527 & 4.430 & +0.130 & -0.116 & 0.155 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -5.967 & -5.939 & +0.125 & -0.045 & 0.249 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.509 & -2.699 & +0.502 & -0.551 & 0.515 \\
+$p$ & Electron power-law index & linear & 2.025 & 2.046 & +0.026 & -0.013 & 0.035 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.439 & -2.284 & +0.167 & -0.104 & 0.166 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.850 & -3.620 & +0.251 & -0.226 & 0.249 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.269 & 16.900 & +0.355 & -0.279 & 0.313 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & -2.825 & -2.561 & +0.751 & -0.730 & 0.750 \\
+$\omega$ & Logistic wall width parameter & linear & 0.143 & 0.258 & +0.145 & -0.140 & 0.127 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & -0.760 & -0.669 & +0.099 & -0.107 & 0.108 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.023 & -0.057 & +0.037 & -0.106 & 0.091 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -1.417 & -1.527 & +0.463 & -0.557 & 0.505 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 3.473 & 3.345 & +0.108 & -0.147 & 0.124 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.016 & 0.021 & +0.023 & -0.015 & 0.019 \\
+R\_offset & Calibration offset for R [mag] & linear & 1.120 & 1.055 & +0.101 & -0.119 & 0.119 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.022 & 0.006 & +0.036 & -0.041 & 0.039 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.054 & 0.002 & +0.054 & -0.056 & 0.055 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.075 & -0.016 & +0.043 & -0.040 & 0.043 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.048 & 0.029 & +0.036 & -0.038 & 0.040 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.042 & 0.010 & +0.047 & -0.037 & 0.042 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.065 & -0.041 & +0.044 & -0.045 & 0.044 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.133 & 0.146 & +0.013 & -0.009 & 0.011 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters (GRB 131030A)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 1.2930 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.8800 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0493 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Cross-Event Parameter Correlation Plots}
+\label{sec:corr}
+\subsection{\texttt{wall\_rs\_hires}}
+\emph{Only 1 completed run(s) available locally; cross-event correlation plots require at least $N = 3$ completed bursts.}
+
+\end{document}

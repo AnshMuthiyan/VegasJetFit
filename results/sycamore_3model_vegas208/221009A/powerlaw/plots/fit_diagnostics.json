@@ -7,27 +7,40 @@
   "chain_iterations": 5000,
   "last_half_start_iteration": 2500,
   "log_posterior_at_selected_sample": 36549.38503942861,
-  "included_points": 1653,
-  "finite_error_points": 1653,
+  "included_points": 1249,
+  "finite_error_points": 1249,
   "observer_time_min_days": 0.0391946875,
   "observer_time_max_days": 171.2400355324074,
-  "model_mapped_radius_min_pc": 0.3405889659444169,
-  "model_mapped_radius_max_pc": 0.6583396524501608,
-  "median_abs_residual_in_quoted_sigma": 0.8360310212717953,
-  "p90_abs_residual_in_quoted_sigma": 2.2219050095333923,
-  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "model_mapped_radius_min_pc": 0.34058896594441707,
+  "model_mapped_radius_max_pc": 0.6583396524501616,
+  "median_abs_residual_in_quoted_sigma": 0.852134912274464,
+  "p90_abs_residual_in_quoted_sigma": 2.3478116429585305,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
   "chain_sha256": "02298a04c8da456ffeb3f20dadf609e35cc981e34ffa1b5a10f7d125f33516eb",
+  "radii_diagnostics": {
+    "anchor_seconds_used": null,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.0010474344025977705,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 150,
+    "selected_cell_valid_steps": 94,
+    "selected_cell_total_steps": 94,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 1.0509477367180138e+18,
-      "r_max_cm": 2.031423906572279e+18,
-      "r_min_pc": 0.3405889659444169,
-      "r_max_pc": 0.6583396524501608,
-      "n_at_r_min_cm3": 627170.9251805913,
-      "n_at_r_max_cm3": 387766416.00476277,
+      "r_min_cm": 1.0509477367180145e+18,
+      "r_max_cm": 2.0314239065722816e+18,
+      "r_min_pc": 0.34058896594441707,
+      "r_max_pc": 0.6583396524501616,
+      "n_at_r_min_cm3": 627170.9251805955,
+      "n_at_r_max_cm3": 387766416.0047675,
       "k_eff_loglog_fit": -9.751903215691424,
-      "k_eff_endpoint": -9.751903215691424,
+      "k_eff_endpoint": -9.751903215691422,
       "k_local_at_geom_mid": -9.751903215691422,
       "k_local_median": -9.751903215691422,
       "k_local_min": -9.751903215691422,
@@ -35,20 +48,26 @@
     },
     "walkers": {
       "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
       "k_eff_loglog_fit_q16_50_84": [
-        -9.957214539997128,
-        -9.77949425041043,
-        -9.485472219584608
+        -9.957214539997107,
+        -9.779494250410426,
+        -9.4854722195846
       ],
       "k_eff_loglog_fit_mean": -9.700432248934124,
-      "k_eff_loglog_fit_std": 0.2952194285796774,
+      "k_eff_loglog_fit_std": 0.295219428579677,
       "k_eff_endpoint_q16_50_84": [
-        -9.957214539997109,
-        -9.77949425041042,
+        -9.957214539997105,
+        -9.779494250410423,
         -9.485472219584603
       ],
       "k_eff_endpoint_mean": -9.700432248934122,
-      "k_eff_endpoint_std": 0.29521942857967687,
+      "k_eff_endpoint_std": 0.2952194285796767,
       "k_local_at_geom_mid_q16_50_84": [
         -9.957214539997107,
         -9.779494250410423,
@@ -66,16 +85,22 @@
       256.8600532986111
     ],
     "nu_a_range_hz": [
-      141364124184.02563,
+      140653467147.50064,
       1422261225026.955
     ],
     "nu_m_range_hz": [
-      109979.76034149087,
+      109453.57540925848,
       184519879.0833794
     ],
     "nu_c_range_hz": [
-      328522611954943.9,
-      2.177424669432153e+19
+      1231625920736968.8,
+      2.5275034612590326e+23
     ]
+  },
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 3,
+    "total_occurrences": 16
   }
 }

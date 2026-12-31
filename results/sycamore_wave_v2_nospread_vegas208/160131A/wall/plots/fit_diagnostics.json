@@ -1,0 +1,110 @@
+{
+  "event": "160131A",
+  "variant": "wall",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spherical wall (CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 7657.788187465048,
+  "included_points": 530,
+  "finite_error_points": 530,
+  "observer_time_min_days": 0.004988726851851852,
+  "observer_time_max_days": 6.843462962962962,
+  "model_mapped_radius_min_pc": 0.0008085273484160079,
+  "model_mapped_radius_max_pc": 0.08418253179874934,
+  "median_abs_residual_in_quoted_sigma": 1.1218098542346222,
+  "p90_abs_residual_in_quoted_sigma": 3.068650440105886,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
+  "chain_sha256": "b1e22127229e65613997e2efc610ade94cdc082e6235578654213fae22d79796",
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.047502387522083,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 152,
+    "selected_cell_valid_steps": 135,
+    "selected_cell_total_steps": 135,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
+  "selected_wall_radius_pc": 0.08248699603492123,
+  "selected_q": 1.0,
+  "selected_equatorial_wall_radius_pc": 0.08248699603492123,
+  "wall_radius_over_last_model_mapped_radius": 0.9798588171726466,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
+    "selected": {
+      "r_min_cm": 2494854713029935.0,
+      "r_max_cm": 2.5976015112458493e+17,
+      "r_min_pc": 0.0008085273484160079,
+      "r_max_pc": 0.08418253179874934,
+      "n_at_r_min_cm3": 29.569549739253034,
+      "n_at_r_max_cm3": 2443490.1595759783,
+      "k_eff_loglog_fit": -0.20026390264195368,
+      "k_eff_endpoint": -2.4372240016165567,
+      "k_local_at_geom_mid": -1.746152136445318e-21,
+      "k_local_median": -1.7461521364452954e-21,
+      "k_local_min": -154.41698899086924,
+      "k_local_max": -1.5511833375702533e-24
+    },
+    "walkers": {
+      "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
+      "k_eff_loglog_fit_q16_50_84": [
+        -0.43495719773279895,
+        -0.3394953053012044,
+        -0.27495200165270545
+      ],
+      "k_eff_loglog_fit_mean": -0.3513734197877782,
+      "k_eff_loglog_fit_std": 0.07172357295281385,
+      "k_eff_endpoint_q16_50_84": [
+        -2.159389283696416,
+        -1.7242608917696116,
+        -1.3330575772409188
+      ],
+      "k_eff_endpoint_mean": -1.738236019155449,
+      "k_eff_endpoint_std": 0.3712383644784926,
+      "k_local_at_geom_mid_q16_50_84": [
+        -8.47884494254433e-09,
+        -4.661757952556153e-11,
+        -2.2269553163777165e-14
+      ]
+    }
+  },
+  "spectral_breaks": {
+    "source": "VegasAfterglow details via critical_frequencies()",
+    "break_frequency_mode": "eats_weighted",
+    "posterior_samples_plotted": 30,
+    "has_spectral_index_data": true,
+    "time_range_days": [
+      0.003325817901234568,
+      10.265194444444443
+    ],
+    "nu_a_range_hz": [
+      829124615129.4025,
+      15294895868985.1
+    ],
+    "nu_m_range_hz": [
+      465714074.24119437,
+      171760048614648.8
+    ],
+    "nu_c_range_hz": [
+      377426371.01367146,
+      661434031075.0642
+    ]
+  },
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 3,
+    "total_occurrences": 15
+  }
+}

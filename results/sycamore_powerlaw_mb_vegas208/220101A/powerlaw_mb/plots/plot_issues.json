@@ -1,0 +1,48 @@
+{
+  "event": "220101A",
+  "variant": "powerlaw_mb",
+  "generated_utc": "2026-12-31T02:33:30.856262+00:00",
+  "status": "warnings",
+  "error_count": 0,
+  "warning_count": 3,
+  "total_occurrences": 18,
+  "radii_diagnostics": {
+    "anchor_seconds_used": null,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.003032631293538809,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 109,
+    "selected_cell_valid_steps": 148,
+    "selected_cell_total_steps": 148,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "stage": "model_load_and_predict",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 14,
+      "details": "first seen at visualize.py:1037"
+    }
+  ]
+}

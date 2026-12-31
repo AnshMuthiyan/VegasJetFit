@@ -1,0 +1,72 @@
+{
+  "event": "221009A",
+  "variant": "wall_free_q_log",
+  "generated_utc": "2026-12-31T02:33:05.809083+00:00",
+  "status": "warnings",
+  "error_count": 0,
+  "warning_count": 6,
+  "total_occurrences": 146,
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selected_theta_index": 3,
+    "selected_theta_rad": 0.0030371117444349337,
+    "ref_theta_rad": 0.003180611870366611,
+    "theta0_had_nan": true,
+    "nan_theta_cells": 29,
+    "total_theta_cells": 143,
+    "selected_cell_valid_steps": 183,
+    "selected_cell_total_steps": 183,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "stage": "model_load_and_predict",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "radii_track",
+      "code": "Theta0Fallback",
+      "message": "On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[3]=0.003037 rad.",
+      "count": 1,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "radii_track",
+      "code": "DetailsNanThetaCells",
+      "message": "VegasAfterglow details() had 29/143 theta cells with non-finite ODE steps for the best-fit sample.",
+      "count": 29,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
+      "code": "WalkerThetaNanOrFallback",
+      "message": "100/100 terminal walkers had non-finite ODE theta cells in details(); 16/100 used core/LOS theta fallback.",
+      "count": 100,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 12,
+      "details": "first seen at visualize.py:1037"
+    }
+  ]
+}

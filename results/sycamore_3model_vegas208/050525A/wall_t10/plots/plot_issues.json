@@ -1,0 +1,56 @@
+{
+  "event": "050525A",
+  "variant": "wall_t10",
+  "generated_utc": "2026-12-30T23:11:30.520311+00:00",
+  "status": "warnings",
+  "error_count": 0,
+  "warning_count": 4,
+  "total_occurrences": 30,
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.004787745292306653,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 83,
+    "selected_cell_valid_steps": 118,
+    "selected_cell_total_steps": 118,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "stage": "model_load_and_predict",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
+      "code": "WalkerThetaNanOrFallback",
+      "message": "14/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback.",
+      "count": 14,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 2,
+      "details": "first seen at helpers.py:12"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "light_curve",
+      "code": "UserWarning",
+      "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+      "count": 12,
+      "details": "first seen at visualize.py:1037"
+    }
+  ]
+}

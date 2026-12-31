@@ -1,0 +1,11 @@
+Plot Issues Report: GRB 050922C (wall)
+Generated UTC: 2026-12-31T00:11:18.730313+00:00
+Status: WARNINGS (0 error(s), 3 warning(s), 8 total occurrence(s))
+Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=0/171, finite_points=180/180, anchor_s=0.01
+
+1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+2. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+3. [WARNING] light_curve / UserWarning (x4): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+     first seen at visualize.py:1037

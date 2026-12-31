@@ -1,0 +1,49 @@
+Plot Issues Report: GRB 131030A (wall_rs)
+Generated UTC: 2026-12-30T23:21:51.806923+00:00
+Status: WARNINGS (0 error(s), 11 warning(s), 460 total occurrence(s))
+Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=40/180, finite_points=180/180, anchor_s=0.01
+
+1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+2. [WARNING] model_load_and_predict / NativeWarning (x20): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=148), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=152), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=156), giving up
+3. [WARNING] radii_track / DetailsNanThetaCells (x40): VegasAfterglow details() had 40/180 theta cells with non-finite ODE steps for the best-fit sample.
+4. [WARNING] radii_track / NativeWarning (x10): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=148), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=152), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=156), giving up
+5. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x29): 29/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback.
+6. [WARNING] walker_density_and_k / NativeWarning (x160): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=168), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=172), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=176), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=188), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=192), giving up
+7. [WARNING] walker_density_and_k / NativeWarning (x5): Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=184), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=140), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=156), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=168), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=176), giving up
+8. [WARNING] spectral_breaks / NativeWarning (x153): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=148), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=152), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=156), giving up
+9. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+10. [WARNING] light_curve / UserWarning (x9): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+     first seen at visualize.py:1037
+11. [WARNING] light_curve / NativeWarning (x30): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=148), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=152), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=156), giving up

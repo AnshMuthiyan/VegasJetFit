@@ -1,0 +1,1838 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\headheight}{27pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\shortstack[l]{\tiny\texttt{best\_reverse\_shock}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\rhead{\nouppercase{\rightmark}}
+\cfoot{\thepage}
+\begin{document}
+\title{Best-of-Category Report: Reverse Shocks (Wall \& Power-Law)}
+\date{Generated 2026-12-31 UTC}
+\maketitle
+\noindent\textbf{Report:} \texttt{best\_reverse\_shock} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 7 GRBs, 10 runs\\
+\begin{abstract}
+Consolidated VegasAfterglow 2.0.8 reverse-shock report (all previously excluded early data points turned ON) keeping the most advanced completed wall\_rs and powerlaw\_rs runs per (burst, spreading) pair (preferring wave\_v2 > 160131A > wall\_rs\_hires > reverse\_shock). Residuals and effective-k radius-range pages are omitted.
+\end{abstract}
+\noindent\textbf{Sections:} \hyperref[sec:index]{1. Selection \& Run Index} \quad \hyperref[sec:issues]{Errors \& Warnings} \quad \hyperref[sec:trends]{2. Overall Trends} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlations}\\
+\vspace{0.2cm}
+\noindent\textbf{Included runs:} \hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (W+RS)}\quad\allowbreak{} \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (W+RS)}\quad\allowbreak{} \hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A (PL+RS)}\quad\allowbreak{} \hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (W+RS)}\quad\allowbreak{} \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (PL+RS)}\quad\allowbreak{} \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (W+RS)}\quad\allowbreak{} \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (PL+RS)}\quad\allowbreak{} \hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424 (PL+RS)}\quad\allowbreak{} \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (PL+RS)}\quad\allowbreak{} \hyperref[grb:220101A-reverse-shock-powerlaw-rs]{GRB 220101A (PL+RS)}
+\clearpage
+\section{Selection Summary and Run Index}
+\label{sec:index}
+Main 11 bursts (\texttt{050525A}--\texttt{221009A}, including \texttt{160131A}) appear first, followed by the additional 4 bursts where completed. Only the most advanced completed run is selected per burst; whenever both a non-spreading and a lateral-spreading run are complete, \textbf{both} are included. \texttt{residuals.pdf} and \texttt{walker\_effective\_k.pdf} are intentionally omitted.
+\begin{center}
+\begin{tabular}{p{0.11\textwidth}p{0.21\textwidth}p{0.10\textwidth}p{0.12\textwidth}r r r p{0.21\textwidth}}
+\toprule
+GRB & Source Campaign / Variant & Flags & Grid $(\phi,\theta,t)$ & $N_{\rm pts}$ & nmap & $k_{\rm eff}$ & Best-fit CSM \\ \midrule
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A} & reverse\_shock/wall\_rs & RS & (0.3,1,30) & 711 & -15438.3 & -0.51 & R=0.551 pc, tj=0.3 s \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A} & wall\_rs\_hires/wall\_rs\_hires & RS & (0.15,1.5,15) & 634 & -23290.3 & $1.47\!\times\!10^{-30}$ & R=0.060 pc, tj=0.2 s \\
+\hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 634 & -23818.6 & 2.34 & log n017=4.01, k=2.34, tj=0.3 s \\
+\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A} & reverse\_shock/wall\_rs & RS & (0.15,0.5,15) & 695 & -25105.9 & $-9.93\!\times\!10^{-6}$ & R=0.015 pc, tj=30.7 s \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 695 & -25242.1 & 0.43 & log n017=-1.86, k=1.02, tj=29.9 s \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A} & 160131A/wall\_rs & RS & (0.15,0.5,15) & 825 & -27152.0 & -0.22 & R=1.213 pc, tj=10.2 s \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A} & 160131A/powerlaw\_rs & RS & (0.15,0.5,15) & 825 & -27088.0 & 1.64 & log n017=-1.91, k=-2.59, tj=17.5 s \\
+\hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 751 & -29448.9 & 0.89 & log n017=2.36, k=1.13, tj=23.3 s \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A} & reverse\_shock/powerlaw\_rs & RS & (0.3,1,30) & 131 & -4864.2 & -1.63 & log n017=-0.67, k=-0.15, tj=4.0 s \\
+\hyperref[grb:220101A-reverse-shock-powerlaw-rs]{GRB 220101A} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 628 & -26318.6 & 1.17 & log n017=0.62, k=0.96, tj=17.7 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Plotting and Solver Errors \& Warnings}
+\label{sec:issues}
+Captured from \texttt{plots/plot\_issues.json} across 10 run(s): \textbf{0 clean}, \textbf{10 with warnings}, \textbf{0 with errors} (0 error entry/entries, 63 warning entry/entries).
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endfirsthead
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endhead
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & walker\_density\_and\_k & 1 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & light\_curve & 17 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 12 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A (powerlaw\_rs)} & WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A (powerlaw\_rs)} & WARNING & corner\_core & 1 & StderrOutput: WARNING:root:Too few points to create valid contours \\
+\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (wall\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (wall\_rs)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 32 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & model\_load\_and\_predict & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & radii\_track & 8 & DetailsNanThetaCells: VegasAfterglow details() had 8/156 theta cells with non-finite ODE steps for the best-fit sample. \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & radii\_track & 2 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & walker\_density\_and\_k & 15 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & spectral\_breaks & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 1276 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & spectral\_breaks & 1044 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424 (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424 (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424 (powerlaw\_rs)} & WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 35 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & radii\_track & 76 & DetailsNanThetaCells: VegasAfterglow details() had 76/318 theta cells with non-finite ODE steps for the best-fit sample. \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & radii\_track & 19 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 430 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & spectral\_breaks & 552 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & spectral\_breaks & 3 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & light\_curve & 7 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & light\_curve & 69 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\hyperref[grb:220101A-reverse-shock-powerlaw-rs]{GRB 220101A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:220101A-reverse-shock-powerlaw-rs]{GRB 220101A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:220101A-reverse-shock-powerlaw-rs]{GRB 220101A (powerlaw\_rs)} & WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\section{Overall Trends}
+\label{sec:trends}
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/overview/nmap_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Normalized peak log-posterior ($\mathrm{nmap}/N_{\rm pts}$) and median absolute normalized residual ($|r|/\sigma$). Orange/dark-teal markers indicate lateral spreading ON; purple indicates free $n_{\rm inside}$.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/overview/effective_k_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Effective CSM density slope $k_{\rm eff}$ ($n \propto r^{-k_{\rm eff}}$) sampled uniformly in $\log_{10} r$ across the light-curve radius range.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/overview/radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Traversed on-axis blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/overview/time_vs_radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Observed light-curve time span (days/s) versus maximum forward-shock radius (cm/pc).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/correlation_heatmap_spearman.pdf}}
+\par\vspace{0.25cm}\small\textit{Wall + Reverse Shock (q = 1): Spearman rank correlation matrix across $N = 4$ unique bursts (one most-advanced run per burst, non-spreading preferred; $*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/correlation_heatmap_pearson.pdf}}
+\par\vspace{0.25cm}\small\textit{Wall + Reverse Shock (q = 1): Pearson linear correlation matrix across $N = 4$ unique bursts ($*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/correlation_heatmap_spearman.pdf}}
+\par\vspace{0.25cm}\small\textit{Power-Law + Reverse Shock: Spearman rank correlation matrix across $N = 6$ unique bursts (one most-advanced run per burst, non-spreading preferred; $*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/correlation_heatmap_pearson.pdf}}
+\par\vspace{0.25cm}\small\textit{Power-Law + Reverse Shock: Pearson linear correlation matrix across $N = 6$ unique bursts ($*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\section{Gamma-ray Bursts}
+\label{sec:bursts}
+\subsection{GRB 111228A (reverse\_shock/wall\_rs)}
+\label{grb:111228A-reverse-shock-wall-rs}
+\markright{GRB 111228A (wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / wall\_rs \\
+Redshift z & 0.7140 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.3, theta=1, t=30 \\
+Included data points & 711 (711 finite-error) \\
+Observer time range & 0.00161 to 89.43 days (139 to 7.73e+06 s) \\
+Shock radius range & 3.419e+14 to 1.897e+19 cm (0.0001 to 6.1472 pc) \\
+nmap / Runtime / Host & -15438.27 / 105.31 h / nep15090404 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.507 (OLS), -0.455 (endpoint) \\
+Selected $R_{\rm bubble}$ & 1.700e+18 cm (0.5509 pc) \\
+Selected $t_j$ (RS duration) & 0.299 s (3.465e-06 days) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 17 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 111228A (reverse\_shock/wall\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.015 & 0.710 & +0.347 & -0.273 & 0.339 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.731 & 4.712 & +0.206 & -0.277 & 0.238 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.710 & -1.505 & +0.195 & -0.143 & 0.193 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -0.642 & -1.364 & +0.508 & -0.660 & 1.046 \\
+$p$ & Electron power-law index & linear & 2.459 & 2.484 & +0.044 & -0.037 & 0.038 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.264 & -0.400 & +0.250 & -0.231 & 0.236 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.923 & -3.339 & +1.715 & -0.480 & 0.975 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 18.230 & 18.126 & +0.265 & -0.246 & 0.271 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & -5.731 & -4.959 & +0.834 & -0.675 & 0.702 \\
+$\omega$ & Logistic wall width parameter & linear & 0.294 & 0.299 & +0.101 & -0.106 & 0.099 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & -0.524 & -0.678 & +0.247 & -0.190 & 0.220 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -5.318 & -5.626 & +0.395 & -0.254 & 0.568 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -8.103 & -4.564 & +3.013 & -3.406 & 2.792 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.795 & 2.741 & +0.424 & -0.473 & 0.396 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.121 & 0.116 & +0.009 & -0.010 & 0.010 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.186 & -0.213 & +0.141 & -0.146 & 0.150 \\
+V\_offset & Calibration offset for V [mag] & linear & -0.052 & 0.027 & +0.031 & -0.029 & 0.031 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.092 & 0.041 & +0.030 & -0.032 & 0.030 \\
+g1\_offset & Calibration offset for g1 [mag] & linear & 0.014 & 0.012 & +0.033 & -0.032 & 0.034 \\
+g2\_offset & Calibration offset for g2 [mag] & linear & 0.013 & -0.021 & +0.029 & -0.026 & 0.030 \\
+r1\_offset & Calibration offset for r1 [mag] & linear & 0.019 & 0.013 & +0.029 & -0.033 & 0.031 \\
+r2\_offset & Calibration offset for r2 [mag] & linear & -0.048 & -0.030 & +0.030 & -0.030 & 0.030 \\
+i1\_offset & Calibration offset for i1 [mag] & linear & 0.018 & 0.006 & +0.031 & -0.032 & 0.031 \\
+i2\_offset & Calibration offset for i2 [mag] & linear & -0.048 & -0.024 & +0.029 & -0.028 & 0.030 \\
+z1\_offset & Calibration offset for z1 [mag] & linear & 0.051 & 0.020 & +0.040 & -0.040 & 0.043 \\
+z2\_offset & Calibration offset for z2 [mag] & linear & -0.010 & -0.028 & +0.040 & -0.033 & 0.037 \\
+J1\_offset & Calibration offset for J1 [mag] & linear & 0.071 & 0.036 & +0.035 & -0.044 & 0.040 \\
+J2\_offset & Calibration offset for J2 [mag] & linear & -0.020 & 0.034 & +0.041 & -0.044 & 0.041 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.022 & 0.058 & +0.048 & -0.043 & 0.046 \\
+K1\_offset & Calibration offset for K1 [mag] & linear & 0.061 & 0.066 & +0.057 & -0.058 & 0.059 \\
+K2\_offset & Calibration offset for K2 [mag] & linear & -0.034 & 0.046 & +0.050 & -0.049 & 0.050 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & 0.042 & -0.004 & +0.043 & -0.042 & 0.045 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.007 & 0.006 & +0.031 & -0.031 & 0.031 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.013 & 0.004 & +0.044 & -0.038 & 0.044 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.031 & -0.026 & +0.030 & -0.032 & 0.031 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.020 & $-8.99\!\times\!10^{-4}$ & +0.023 & -0.021 & 0.022 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.038 & -0.002 & +0.022 & -0.022 & 0.023 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.148 & 0.145 & +0.005 & -0.005 & 0.005 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 111228A (reverse\_shock/wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.7140 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.3860 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.3000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.0000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 30.0000 \\
+$\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0279 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires)}
+\label{grb:131030A-wall-rs-hires-wall-rs-hires}
+\markright{GRB 131030A (wall\_rs\_hires)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_wall\_rs\_hires\_vegas208 / wall\_rs\_hires \\
+Redshift z & 1.2930 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=1.5, t=15 \\
+Included data points & 634 (634 finite-error) \\
+Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
+Shock radius range & 1.357e+19 to 1.690e+20 cm (4.3969 to 54.7664 pc) \\
+nmap / Runtime / Host & -23290.32 / 95.31 h / nep15090406 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $R_{\rm bubble}$ & 1.860e+17 cm (0.0603 pc) \\
+Selected $t_j$ (RS duration) & 0.174 s (2.009e-06 days) \\
+Errors / Warnings & 0 error(s), 12 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
+WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 12 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 131030A (wall\_rs\_hires/wall\_rs\_hires)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.304 & 1.394 & +0.229 & -0.196 & 0.204 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.527 & 4.430 & +0.130 & -0.116 & 0.155 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -5.967 & -5.939 & +0.125 & -0.045 & 0.249 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.509 & -2.699 & +0.502 & -0.551 & 0.515 \\
+$p$ & Electron power-law index & linear & 2.025 & 2.046 & +0.026 & -0.013 & 0.035 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.439 & -2.284 & +0.167 & -0.104 & 0.166 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.850 & -3.620 & +0.251 & -0.226 & 0.249 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.269 & 16.900 & +0.355 & -0.279 & 0.313 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & -2.825 & -2.561 & +0.751 & -0.730 & 0.750 \\
+$\omega$ & Logistic wall width parameter & linear & 0.143 & 0.258 & +0.145 & -0.140 & 0.127 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & -0.760 & -0.669 & +0.099 & -0.107 & 0.108 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.023 & -0.057 & +0.037 & -0.106 & 0.091 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -1.417 & -1.527 & +0.463 & -0.557 & 0.505 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 3.473 & 3.345 & +0.108 & -0.147 & 0.124 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.016 & 0.021 & +0.023 & -0.015 & 0.019 \\
+R\_offset & Calibration offset for R [mag] & linear & 1.120 & 1.055 & +0.101 & -0.119 & 0.119 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.022 & 0.006 & +0.036 & -0.041 & 0.039 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.054 & 0.002 & +0.054 & -0.056 & 0.055 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.075 & -0.016 & +0.043 & -0.040 & 0.043 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.048 & 0.029 & +0.036 & -0.038 & 0.040 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.042 & 0.010 & +0.047 & -0.037 & 0.042 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.065 & -0.041 & +0.044 & -0.045 & 0.044 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.133 & 0.146 & +0.013 & -0.009 & 0.011 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 131030A (wall\_rs\_hires/wall\_rs\_hires)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 1.2930 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.8800 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0493 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 131030A (reverse\_shock/powerlaw\_rs)}
+\label{grb:131030A-reverse-shock-powerlaw-rs}
+\markright{GRB 131030A (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / powerlaw\_rs \\
+Redshift z & 1.2930 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 634 (634 finite-error) \\
+Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
+Shock radius range & 1.011e+17 to 5.879e+19 cm (0.0328 to 19.0522 pc) \\
+nmap / Runtime / Host & -23818.65 / 37.52 h / nep15090204 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +2.344 (OLS), +2.344 (endpoint) \\
+Selected $t_j$ (RS duration) & 0.271 s (3.136e-06 days) \\
+Errors / Warnings & 0 error(s), 4 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & corner\_core & 1 & StderrOutput: WARNING:root:Too few points to create valid contours \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 131030A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.831 & 1.715 & +0.218 & -0.260 & 0.234 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.775 & 4.573 & +0.306 & -0.516 & 0.370 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 4.104 & 4.009 & +0.281 & -0.407 & 0.968 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -5.142 & -4.917 & +0.520 & -0.354 & 0.627 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -3.567 & -3.785 & +0.567 & -0.623 & 1.040 \\
+$p$ & Electron power-law index & linear & 2.008 & 2.026 & +0.009 & -0.012 & 0.078 \\
+$k$ & Power-law CSM radial slope & linear & 2.344 & 2.339 & +0.036 & -0.037 & 1.107 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.421 & -1.449 & +0.183 & -0.146 & 0.252 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.576 & -2.115 & +0.276 & -0.567 & 0.446 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & -0.567 & -0.275 & +0.260 & -0.190 & 0.220 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.387 & -0.506 & +0.269 & -0.241 & 0.463 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -7.135 & -6.109 & +0.416 & -0.589 & 0.745 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 3.201 & 3.372 & +0.074 & -0.100 & 0.196 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.176 & 0.155 & +0.028 & -0.029 & 0.048 \\
+R\_offset & Calibration offset for R [mag] & linear & 1.749 & 1.829 & +0.093 & -0.132 & 0.290 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.072 & 0.019 & +0.049 & -0.067 & 0.057 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.104 & 0.083 & +0.062 & -0.058 & 0.074 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.032 & 0.032 & +0.049 & -0.048 & 0.048 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.070 & -0.056 & +0.043 & -0.031 & 0.042 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.002 & -0.034 & +0.039 & -0.041 & 0.039 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.100 & 0.111 & +0.040 & -0.049 & 0.051 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.087 & 0.094 & +0.009 & -0.006 & 0.019 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 131030A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 1.2930 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.8800 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0493 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 140506A (reverse\_shock/wall\_rs)}
+\label{grb:140506A-reverse-shock-wall-rs}
+\markright{GRB 140506A (wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / wall\_rs \\
+Redshift z & 0.8890 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 695 (695 finite-error) \\
+Observer time range & 0.001132 to 68.28 days (97.8 to 5.9e+06 s) \\
+Shock radius range & 4.608e+16 to 1.236e+17 cm (0.0149 to 0.0401 pc) \\
+nmap / Runtime / Host & -25105.86 / 75.17 h / nep15090107 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
+Selected $R_{\rm bubble}$ & 4.596e+16 cm (0.0149 pc) \\
+Selected $t_j$ (RS duration) & 30.7 s (3.557e-04 days) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 140506A (reverse\_shock/wall\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.034 & 1.853 & +0.115 & -0.669 & 0.460 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.202 & 4.476 & +0.328 & -0.260 & 0.275 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.565 & -1.834 & +0.157 & -0.235 & 0.282 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -9.462 & -3.532 & +0.572 & -5.298 & 2.243 \\
+$p$ & Electron power-law index & linear & 2.071 & 2.915 & +0.045 & -0.833 & 0.330 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.973 & -0.720 & +0.125 & -1.127 & 0.489 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.908 & -3.174 & +1.613 & -0.648 & 0.941 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 16.662 & 19.219 & +0.206 & -2.526 & 1.022 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 9.597 & -1.072 & +10.162 & -0.707 & 4.087 \\
+$\omega$ & Logistic wall width parameter & linear & 0.002 & 0.314 & +0.043 & -0.300 & 0.128 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.488 & -0.520 & +1.709 & -0.255 & 0.793 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -2.896 & -3.118 & +0.984 & -0.807 & 0.985 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -8.461 & -6.694 & +3.156 & -1.801 & 2.317 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.981 & 3.296 & +0.161 & -0.380 & 0.265 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.315 & 0.580 & +0.025 & -0.252 & 0.120 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.681 & 0.689 & +0.218 & -0.325 & 0.274 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.059 & -0.040 & +0.059 & -0.053 & 0.058 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.042 & -0.069 & +0.068 & -0.064 & 0.076 \\
+K\_offset & Calibration offset for K [mag] & linear & -0.074 & 0.034 & +0.073 & -0.076 & 0.079 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.087 & 0.015 & +0.054 & -0.050 & 0.050 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.009 & 0.029 & +0.031 & -0.032 & 0.032 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.092 & -0.012 & +0.038 & -0.037 & 0.041 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.054 & -0.010 & +0.047 & -0.048 & 0.049 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & 0.152 & 0.040 & +0.058 & -0.050 & 0.052 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & -0.107 & -0.045 & +0.044 & -0.044 & 0.045 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.050 & -0.025 & +0.046 & -0.038 & 0.045 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.003 & 0.030 & +0.033 & -0.034 & 0.036 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.006 & -0.009 & +0.025 & -0.031 & 0.030 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.005 & -0.024 & +0.030 & -0.039 & 0.032 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.182 & 0.198 & +0.002 & -0.005 & 0.007 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 140506A (reverse\_shock/wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.8890 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.8130 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0816 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 140506A (reverse\_shock/powerlaw\_rs)}
+\label{grb:140506A-reverse-shock-powerlaw-rs}
+\markright{GRB 140506A (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / powerlaw\_rs \\
+Redshift z & 0.8890 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 695 (695 finite-error) \\
+Observer time range & 0.001132 to 68.28 days (97.8 to 5.9e+06 s) \\
+Shock radius range & 6.291e+14 to 2.191e+19 cm (0.0002 to 7.1001 pc) \\
+nmap / Runtime / Host & -25242.09 / 60.27 h / nep15080402 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.432 (OLS), +0.432 (endpoint) \\
+Selected $t_j$ (RS duration) & 29.9 s (3.456e-04 days) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 32 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 140506A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.622 & -0.390 & +1.428 & -1.059 & 1.071 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.886 & 4.834 & +0.139 & -1.069 & 0.558 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -2.070 & -1.863 & +11.395 & -1.291 & 5.126 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.051 & -1.450 & +0.739 & -0.211 & 0.589 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.490 & -3.869 & +2.368 & -3.404 & 2.569 \\
+$p$ & Electron power-law index & linear & 2.067 & 2.093 & +0.426 & -0.031 & 0.219 \\
+$k$ & Power-law CSM radial slope & linear & 0.432 & 1.020 & +0.285 & -0.198 & 0.932 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.419 & -1.629 & +0.794 & -0.655 & 0.545 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.153 & -1.406 & +0.253 & -0.719 & 0.596 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.475 & 1.283 & +0.396 & -1.623 & 0.938 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.291 & -0.501 & +0.420 & -1.387 & 0.928 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -1.247 & -2.960 & +2.085 & -4.294 & 2.881 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.179 & 2.243 & +0.269 & -0.057 & 0.157 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.153 & 0.224 & +0.119 & -0.040 & 0.077 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.992 & 0.753 & +0.195 & -0.475 & 0.320 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.120 & -0.037 & +0.144 & -0.055 & 0.088 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.169 & 0.013 & +0.054 & -0.133 & 0.099 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.029 & -0.006 & +0.032 & -0.162 & 0.105 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.170 & 0.070 & +0.088 & -0.083 & 0.078 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.088 & -0.002 & +0.081 & -0.095 & 0.077 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.159 & 0.065 & +0.095 & -0.102 & 0.089 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.019 & -0.002 & +0.043 & -0.061 & 0.055 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & -0.102 & -0.024 & +0.091 & -0.037 & 0.065 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.177 & 0.098 & +0.083 & -0.048 & 0.066 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.005 & -0.051 & +0.075 & -0.116 & 0.093 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.085 & 0.060 & +0.018 & -0.116 & 0.071 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.111 & 0.009 & +0.080 & -0.049 & 0.058 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.087 & 0.023 & +0.032 & -0.056 & 0.039 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.193 & 0.195 & +0.004 & -0.006 & 0.010 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 140506A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.8890 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.8130 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0816 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 160131A (160131A/wall\_rs)}
+\label{grb:160131A-160131A-wall-rs}
+\markright{GRB 160131A (wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_160131A\_vegas208 / wall\_rs \\
+Redshift z & 0.9700 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 825 (825 finite-error) \\
+Observer time range & 0.0008872 to 6.843 days (76.7 to 5.91e+05 s) \\
+Shock radius range & 3.434e+15 to 3.684e+18 cm (0.0011 to 1.1938 pc) \\
+nmap / Runtime / Host & -27152.00 / 78.46 h / nep15090204 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.222 (OLS), -1.164 (endpoint) \\
+Selected $R_{\rm bubble}$ & 3.743e+18 cm (1.2132 pc) \\
+Selected $t_j$ (RS duration) & 10.2 s (1.186e-04 days) \\
+Errors / Warnings & 0 error(s), 10 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & model\_load\_and\_predict & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & radii\_track & 8 & DetailsNanThetaCells: VegasAfterglow details() had 8/156 theta cells with non-finite ODE steps for the best-fit sample. \\
+WARNING & radii\_track & 2 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 15 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & light\_curve & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 160131A (160131A/wall\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.348 & 0.724 & +0.437 & -0.360 & 0.570 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.039 & 3.836 & +0.196 & -0.289 & 0.230 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.757 & -3.353 & +0.707 & -0.696 & 0.651 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -0.415 & -1.490 & +0.571 & -0.743 & 0.650 \\
+$p$ & Electron power-law index & linear & 2.004 & 2.051 & +0.029 & -0.048 & 0.037 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.811 & -1.461 & +0.180 & -0.159 & 0.174 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.584 & -2.035 & +0.416 & -0.337 & 0.365 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 18.573 & 18.069 & +0.409 & -0.243 & 0.300 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 3.236 & 3.017 & +0.643 & -0.650 & 0.756 \\
+$\omega$ & Logistic wall width parameter & linear & 0.126 & 0.140 & +0.053 & -0.017 & 0.042 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.010 & 0.265 & +0.584 & -0.453 & 0.484 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -2.520 & -1.840 & +0.700 & -0.837 & 0.776 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -1.892 & -1.840 & +0.684 & -0.631 & 0.708 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.081 & 2.107 & +0.064 & -0.034 & 0.045 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.004 & 0.009 & +0.005 & -0.005 & 0.005 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.097 & 0.075 & +0.020 & -0.028 & 0.023 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.025 & 0.108 & +0.022 & -0.085 & 0.048 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.064 & 0.109 & +0.035 & -0.046 & 0.036 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.127 & 0.082 & +0.027 & -0.034 & 0.033 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.587 & 0.387 & +0.098 & -0.102 & 0.105 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.358 & 0.306 & +0.097 & -0.071 & 0.087 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.056 & -0.037 & +0.026 & -0.024 & 0.027 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.031 & -0.044 & +0.023 & -0.023 & 0.025 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.042 & 0.015 & +0.020 & -0.031 & 0.028 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.042 & 0.046 & +0.004 & -0.003 & 0.004 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 160131A (160131A/wall\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.9700 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.0200 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0930 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 160131A (160131A/powerlaw\_rs)}
+\label{grb:160131A-160131A-powerlaw-rs}
+\markright{GRB 160131A (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_160131A\_vegas208 / powerlaw\_rs \\
+Redshift z & 0.9700 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 825 (825 finite-error) \\
+Observer time range & 0.0008872 to 6.843 days (76.7 to 5.91e+05 s) \\
+Shock radius range & 2.242e+15 to 4.493e+18 cm (0.0007 to 1.4562 pc) \\
+nmap / Runtime / Host & -27087.97 / 55.47 h / nep15080301 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.638 (OLS), +1.638 (endpoint) \\
+Selected $t_j$ (RS duration) & 17.5 s (2.027e-04 days) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1276 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 1044 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 160131A (160131A/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -1.827 & 0.325 & +0.379 & -2.139 & 1.122 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.436 & 3.991 & +0.150 & -0.516 & 0.293 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 0.814 & -1.906 & +2.628 & -1.390 & 1.687 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.754 & -2.617 & +0.837 & -0.315 & 0.717 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.046 & -0.863 & +0.249 & -0.192 & 0.365 \\
+$p$ & Electron power-law index & linear & 2.123 & 2.003 & +0.121 & -$3.61\!\times\!10^{-4}$ & 0.055 \\
+$k$ & Power-law CSM radial slope & linear & 1.638 & -2.589 & +4.147 & -1.097 & 2.172 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.771 & -1.675 & +0.058 & -0.114 & 0.101 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.492 & -1.638 & +0.135 & -0.044 & 0.210 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.243 & 0.685 & +0.512 & -0.284 & 0.394 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.545 & -2.460 & +1.938 & -0.311 & 0.969 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -2.206 & -1.540 & +0.395 & -0.797 & 0.618 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.158 & 2.107 & +0.058 & -0.033 & 0.055 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.002 & 0.007 & +0.003 & -0.005 & 0.004 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.070 & 0.085 & +0.019 & -0.024 & 0.025 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.106 & 0.029 & +0.074 & -0.022 & 0.045 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.109 & 0.079 & +0.037 & -0.027 & 0.033 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.032 & 0.084 & +0.037 & -0.051 & 0.041 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.505 & 0.370 & +0.125 & -0.109 & 0.116 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.372 & 0.301 & +0.092 & -0.082 & 0.088 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.006 & -0.041 & +0.027 & -0.033 & 0.032 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.053 & -0.043 & +0.017 & -0.020 & 0.019 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.005 & -0.003 & +0.032 & -0.022 & 0.026 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.039 & 0.042 & +0.003 & -0.003 & 0.003 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 160131A (160131A/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.9700 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.0200 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0930 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 090424 (reverse\_shock/powerlaw\_rs)}
+\label{grb:090424-reverse-shock-powerlaw-rs}
+\markright{GRB 090424 (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / powerlaw\_rs \\
+Redshift z & 0.5440 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 751 (751 finite-error) \\
+Observer time range & 0.001055 to 335.9 days (91.1 to 2.9e+07 s) \\
+Shock radius range & 1.016e+17 to 7.254e+18 cm (0.0329 to 2.3510 pc) \\
+nmap / Runtime / Host & -29448.90 / 24.54 h / nep15090304 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.891 (OLS), +0.891 (endpoint) \\
+Selected $t_j$ (RS duration) & 23.3 s (2.695e-04 days) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 090424 (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -1.485 & 0.870 & +0.886 & -1.512 & 1.110 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.698 & 2.608 & +0.294 & -0.416 & 0.351 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -0.321 & 2.365 & +1.837 & -2.026 & 1.829 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.670 & -2.707 & +1.325 & -1.297 & 1.167 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.706 & -5.204 & +2.184 & -1.659 & 1.813 \\
+$p$ & Electron power-law index & linear & 2.104 & 2.058 & +0.032 & -0.031 & 0.029 \\
+$k$ & Power-law CSM radial slope & linear & 0.891 & 1.125 & +0.261 & -0.193 & 0.235 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.847 & -0.927 & +0.423 & -0.452 & 0.407 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.240 & -2.638 & +0.693 & -0.751 & 0.672 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.367 & 1.391 & +0.089 & -0.989 & 0.649 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.317 & -2.219 & +1.326 & -1.423 & 1.263 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -0.469 & -3.405 & +1.911 & -1.823 & 1.809 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.365 & 2.130 & +0.121 & -0.068 & 0.104 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.240 & 0.242 & +0.019 & -0.016 & 0.019 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.041 & 0.004 & +0.035 & -0.034 & 0.033 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.024 & -0.004 & +0.035 & -0.035 & 0.035 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & $4.98\!\times\!10^{-4}$ & 0.002 & +0.031 & -0.040 & 0.036 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.022 & -0.005 & +0.030 & -0.032 & 0.031 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.009 & -0.008 & +0.041 & -0.043 & 0.042 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.080 & -0.013 & +0.031 & -0.031 & 0.031 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.024 & 0.011 & +0.021 & -0.022 & 0.022 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.013 & $8.88\!\times\!10^{-4}$ & +0.019 & -0.024 & 0.022 \\
+r\_host & Host-galaxy flux contribution in r [mJy] & log & -2.251 & -2.227 & +0.031 & -0.031 & 0.032 \\
+i\_host & Host-galaxy flux contribution in i [mJy] & log & -2.160 & -2.175 & +0.028 & -0.028 & 0.029 \\
+slop\_uvot & Additional fractional scatter parameter & linear & 0.196 & 0.202 & +0.028 & -0.019 & 0.023 \\
+slop\_other & Additional fractional scatter parameter & linear & 0.047 & 0.052 & +0.006 & -0.006 & 0.006 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 090424 (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.5440 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.0000 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0220 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 210905A (reverse\_shock/powerlaw\_rs)}
+\label{grb:210905A-reverse-shock-powerlaw-rs}
+\markright{GRB 210905A (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / powerlaw\_rs \\
+Redshift z & 6.3180 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.3, theta=1, t=30 \\
+Included data points & 131 (131 finite-error) \\
+Observer time range & 0.001141 to 52.06 days (98.6 to 4.5e+06 s) \\
+Shock radius range & 5.087e+14 to 6.494e+18 cm (0.0002 to 2.1047 pc) \\
+nmap / Runtime / Host & -4864.24 / 99.61 h / nep15070106 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -1.627 (OLS), -1.627 (endpoint) \\
+Selected $t_j$ (RS duration) & 3.97 s (4.590e-05 days) \\
+Errors / Warnings & 0 error(s), 12 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & model\_load\_and\_predict & 35 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & radii\_track & 76 & DetailsNanThetaCells: VegasAfterglow details() had 76/318 theta cells with non-finite ODE steps for the best-fit sample. \\
+WARNING & radii\_track & 19 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & walker\_density\_and\_k & 430 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 552 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+WARNING & spectral\_breaks & 3 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 7 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & light\_curve & 69 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 210905A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.954 & 1.306 & +0.539 & -0.855 & 0.644 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.502 & 4.656 & +0.262 & -0.609 & 0.419 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -1.998 & -0.670 & +2.665 & -2.767 & 2.606 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.546 & -2.942 & +1.031 & -1.066 & 0.988 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -4.975 & -3.985 & +1.412 & -1.514 & 1.471 \\
+$p$ & Electron power-law index & linear & 2.193 & 2.049 & +0.082 & -0.025 & 0.080 \\
+$k$ & Power-law CSM radial slope & linear & -1.627 & -0.149 & +0.342 & -0.569 & 0.540 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.623 & -1.833 & +0.529 & -0.504 & 0.497 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.399 & -1.528 & +0.669 & -0.312 & 0.438 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 0.598 & 0.570 & +0.168 & -0.319 & 0.302 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -2.292 & -2.461 & +1.260 & -1.148 & 1.105 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -2.206 & -2.767 & +1.664 & -1.596 & 1.545 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.232 & 2.126 & +0.102 & -0.072 & 0.102 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.019 & 0.042 & +0.041 & -0.032 & 0.034 \\
+Ic\_offset & Calibration offset for Ic [mag] & linear & 1.069 & 0.954 & +0.365 & -0.306 & 0.316 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.002 & -0.005 & +0.047 & -0.045 & 0.046 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.006 & 0.004 & +0.055 & -0.052 & 0.054 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.045 & -0.006 & +0.045 & -0.046 & 0.044 \\
+i\_offset & Calibration offset for i [mag] & linear & 2.952 & 3.002 & +0.388 & -0.495 & 0.436 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.411 & 0.689 & +0.217 & -0.247 & 0.243 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.108 & 0.125 & +0.016 & -0.012 & 0.014 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 210905A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 6.3180 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 18.7000 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.3000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.0000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 30.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0298 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 220101A (reverse\_shock/powerlaw\_rs)}
+\label{grb:220101A-reverse-shock-powerlaw-rs}
+\markright{GRB 220101A (powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_reverse\_shock\_vegas208 / powerlaw\_rs \\
+Redshift z & 4.6100 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 628 (628 finite-error) \\
+Observer time range & 0.001012 to 37.04 days (87.5 to 3.2e+06 s) \\
+Shock radius range & 1.194e+16 to 1.064e+20 cm (0.0039 to 34.4693 pc) \\
+nmap / Runtime / Host & -26318.65 / 28.70 h / nep15070205 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.173 (OLS), +1.173 (endpoint) \\
+Selected $t_j$ (RS duration) & 17.7 s (2.046e-04 days) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 220101A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.242 & 0.564 & +0.459 & -0.440 & 0.446 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.533 & 4.443 & +0.331 & -0.314 & 0.315 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 0.299 & 0.623 & +1.150 & -1.007 & 1.099 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.360 & -0.378 & +0.260 & -0.267 & 0.252 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -7.645 & -7.960 & +1.115 & -1.009 & 1.029 \\
+$p$ & Electron power-law index & linear & 2.564 & 2.601 & +0.039 & -0.045 & 0.043 \\
+$k$ & Power-law CSM radial slope & linear & 1.173 & 0.957 & +0.268 & -0.569 & 0.454 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.601 & -2.380 & +0.630 & -0.329 & 0.444 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.053 & -1.921 & +0.493 & -0.148 & 0.333 \\
+$\log_{10} t_j$ & Jet engine duration [s] & log & 1.247 & 1.018 & +0.228 & -1.153 & 0.654 \\
+$\log_{10} \epsilon_{e,\rm RS}$ & Reverse-shock electron energy fraction & log & -0.389 & -0.607 & +0.385 & -0.423 & 0.416 \\
+$\log_{10} \epsilon_{B,\rm RS}$ & Reverse-shock magnetic energy fraction & log & -6.991 & -7.951 & +1.358 & -0.955 & 1.171 \\
+$p_{\rm RS}$ & Reverse-shock electron power-law index & linear & 2.611 & 2.625 & +0.140 & -0.149 & 0.170 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.013 & 0.037 & +0.031 & -0.021 & 0.026 \\
+I\_offset & Calibration offset for I [mag] & linear & -0.034 & -0.036 & +0.037 & -0.039 & 0.036 \\
+R\_offset & Calibration offset for R [mag] & linear & 1.128 & 1.033 & +0.170 & -0.170 & 0.178 \\
+J\_offset & Calibration offset for J [mag] & linear & $6.40\!\times\!10^{-4}$ & 0.011 & +0.040 & -0.042 & 0.043 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.011 & 0.011 & +0.046 & -0.054 & 0.049 \\
+K\_offset & Calibration offset for K [mag] & linear & -0.051 & 0.002 & +0.040 & -0.045 & 0.041 \\
+r\_offset & Calibration offset for r [mag] & linear & 1.339 & 1.165 & +0.127 & -0.148 & 0.140 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.022 & 0.012 & +0.034 & -0.030 & 0.033 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.051 & -0.024 & +0.040 & -0.038 & 0.040 \\
+F775W\_offset & Calibration offset for F775W [mag] & linear & -0.007 & 0.005 & +0.032 & -0.030 & 0.032 \\
+F125W\_offset & Calibration offset for F125W [mag] & linear & -0.021 & -0.007 & +0.048 & -0.038 & 0.042 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.072 & 0.075 & +0.005 & -0.004 & 0.005 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 220101A (reverse\_shock/powerlaw\_rs)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 4.6100 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 13.3900 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+Reverse shock & Reverse shock enabled & linear & True \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0500 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Cross-Event Parameter Correlation Plots}
+\label{sec:corr}
+Cross-event correlations for \textbf{Wall + Reverse Shock (q = 1)} across 4 unique completed bursts (one most-advanced run per burst, non-spreading preferred, to avoid double-counting in $p$-values). Radius axes show \textbf{cm} and \textbf{pc}; time axes show \textbf{days} and \textbf{s}.
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\log_{10} R_{\rm bubble}$ (Polar 50\%-contrast wall radius [cm])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_R_bubble_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} R_{\rm bubble}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_R_bubble_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} R_{\rm bubble}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_R_bubble_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} R_{\rm bubble}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_R_bubble_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} R_{\rm bubble}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_R_bubble_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} R_{\rm bubble}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\log_{10} n_{\rm bubble}$ (Outer wall plateau density [$\mathrm{cm}^{-3}$])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_n_bubble_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} n_{\rm bubble}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_n_bubble_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} n_{\rm bubble}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_n_bubble_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} n_{\rm bubble}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_n_bubble_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} n_{\rm bubble}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_n_bubble_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} n_{\rm bubble}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\omega$ (Logistic wall width parameter)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_omega_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\omega$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_omega_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\omega$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_omega_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\omega$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_omega_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\omega$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_omega_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\omega$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\log_{10} t_j$ (Jet engine duration [s])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_jet_duration_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} t_j$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_jet_duration_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} t_j$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_jet_duration_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} t_j$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_jet_duration_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} t_j$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_jet_duration_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} t_j$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\log_{10} \epsilon_{e,\rm RS}$ (Reverse-shock electron energy fraction)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_e_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_e_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_e_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_e_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_e_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $\log_{10} \epsilon_{B,\rm RS}$ (Reverse-shock magnetic energy fraction)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_b_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_b_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_b_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_b_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_eps_b_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Wall + Reverse Shock (q = 1): Correlations for $p_{\rm RS}$ (Reverse-shock electron power-law index)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_p_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $p_{\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_p_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $p_{\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_p_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $p_{\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_p_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $p_{\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_wall/corr_pages/corr_reverse_p_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Wall + Reverse Shock (q = 1): cross-event correlations for $p_{\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+Cross-event correlations for \textbf{Power-Law + Reverse Shock} across 6 unique completed bursts (one most-advanced run per burst, non-spreading preferred, to avoid double-counting in $p$-values). Radius axes show \textbf{cm} and \textbf{pc}; time axes show \textbf{days} and \textbf{s}.
+\subsection{Power-Law + Reverse Shock: Correlations for $\log_{10} n_{0,17}$ (Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_n017_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} n_{0,17}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_n017_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} n_{0,17}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_n017_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} n_{0,17}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_n017_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} n_{0,17}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_n017_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} n_{0,17}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Power-Law + Reverse Shock: Correlations for $k$ (Power-law CSM radial slope)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_k_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $k$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_k_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $k$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_k_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $k$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_k_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $k$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_k_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $k$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Power-Law + Reverse Shock: Correlations for $\log_{10} t_j$ (Jet engine duration [s])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_jet_duration_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} t_j$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_jet_duration_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} t_j$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_jet_duration_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} t_j$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_jet_duration_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} t_j$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_jet_duration_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} t_j$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Power-Law + Reverse Shock: Correlations for $\log_{10} \epsilon_{e,\rm RS}$ (Reverse-shock electron energy fraction)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_e_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_e_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_e_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_e_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_e_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{e,\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Power-Law + Reverse Shock: Correlations for $\log_{10} \epsilon_{B,\rm RS}$ (Reverse-shock magnetic energy fraction)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_b_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_b_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_b_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_b_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_eps_b_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $\log_{10} \epsilon_{B,\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+\subsection{Power-Law + Reverse Shock: Correlations for $p_{\rm RS}$ (Reverse-shock electron power-law index)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_p_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $p_{\rm RS}$ (page 1/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_p_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $p_{\rm RS}$ (page 2/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_p_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $p_{\rm RS}$ (page 3/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_p_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $p_{\rm RS}$ (page 4/5).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/best_rs_pl/corr_pages/corr_reverse_p_p5.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law + Reverse Shock: cross-event correlations for $p_{\rm RS}$ (page 5/5).}
+\end{center}
+\clearpage
+\end{document}

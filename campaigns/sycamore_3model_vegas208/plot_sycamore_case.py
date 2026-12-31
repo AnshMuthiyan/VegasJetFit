@@ -4,12 +4,20 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager, redirect_stderr
 import csv
+from datetime import UTC, datetime
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
+import re
 import sys
+import tempfile
 import tomllib
+import traceback
+import warnings
 
 import matplotlib
 
@@ -95,6 +103,212 @@ def _medium_label_for(variant: str) -> str:
     }.get(variant, f"spherical wall ({variant})")
 
 
+_GRID_IDX_RE = re.compile(r"at \(i=\d+,\s*j=\d+\)")
+
+
+class PlotIssueCollector:
+    """Capture Python warnings, native C/C++ stderr warnings, and stage errors during plotting."""
+
+    def __init__(self, event: str, variant: str):
+        self.event = str(event)
+        self.variant = str(variant)
+        self.issues: list[dict] = []
+
+    def add(
+        self,
+        severity: str,
+        stage: str,
+        code: str,
+        message: str,
+        count: int = 1,
+        details: str | None = None,
+    ) -> None:
+        sev = str(severity).upper()
+        if sev not in ("ERROR", "WARNING"):
+            sev = "WARNING"
+        self.issues.append({
+            "severity": sev,
+            "stage": str(stage),
+            "code": str(code),
+            "message": str(message).strip(),
+            "count": int(max(1, count)),
+            "details": str(details).strip() if details else None,
+        })
+
+    def _record_py_warnings(self, stage: str, caught: list[warnings.WarningMessage]) -> None:
+        grouped: dict[tuple[str, str], dict] = {}
+        for w in caught:
+            if issubclass(w.category, DeprecationWarning):
+                continue
+            code = w.category.__name__
+            msg = str(w.message).strip()
+            key = (code, msg)
+            entry = grouped.get(key)
+            if entry is None:
+                loc = f"{Path(w.filename).name}:{w.lineno}" if w.filename else ""
+                grouped[key] = {"count": 1, "loc": loc}
+            else:
+                entry["count"] += 1
+        for (code, msg), info in grouped.items():
+            self.add(
+                "WARNING",
+                stage,
+                code,
+                msg,
+                count=info["count"],
+                details=f"first seen at {info['loc']}" if info["loc"] else None,
+            )
+
+    def _record_stderr_text(self, stage: str, text: str) -> None:
+        if not text:
+            return
+        grouped: dict[str, dict] = {}
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            norm = _GRID_IDX_RE.sub("at (i=*, j=*)", line)
+            entry = grouped.get(norm)
+            if entry is None:
+                grouped[norm] = {"count": 1, "samples": [line]}
+            else:
+                entry["count"] += 1
+                if len(entry["samples"]) < 5 and line not in entry["samples"]:
+                    entry["samples"].append(line)
+        for norm, info in grouped.items():
+            low = norm.lower()
+            sev = "ERROR" if ("traceback" in low or "error:" in low or "exception:" in low) else "WARNING"
+            code = "NativeWarning" if "reverse shock ode" in low or norm.startswith("Warning:") else "StderrOutput"
+            samples = "\n".join(info["samples"]) if info["count"] > 1 else None
+            self.add(sev, stage, code, norm, count=info["count"], details=samples)
+
+    @contextmanager
+    def stage(self, stage_name: str, fatal: bool = False, out_dir: Path | None = None, radii_diagnostics: dict | None = None):
+        """Run one plotting stage while capturing Python warnings, FD-2 native stderr, and exceptions."""
+        saved_fd: int | None = None
+        tmp_path: Path | None = None
+        fallback_buf: io.StringIO | None = None
+        stderr_text = ""
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                sys.stderr.flush()
+                orig_fd = sys.stderr.fileno()
+                fd_handle, tmp_name = tempfile.mkstemp(prefix="vegas_plot_stderr_", suffix=".log")
+                tmp_path = Path(tmp_name)
+                try:
+                    saved_fd = os.dup(orig_fd)
+                    os.dup2(fd_handle, orig_fd)
+                finally:
+                    os.close(fd_handle)
+            except (AttributeError, OSError, io.UnsupportedOperation, ValueError):
+                saved_fd = None
+                if tmp_path is not None:
+                    tmp_path.unlink(missing_ok=True)
+                    tmp_path = None
+                fallback_buf = io.StringIO()
+
+            raised: BaseException | None = None
+            try:
+                if fallback_buf is not None:
+                    with redirect_stderr(fallback_buf):
+                        yield
+                else:
+                    yield
+            except Exception as exc:
+                raised = exc
+                self.add(
+                    "ERROR",
+                    stage_name,
+                    type(exc).__name__,
+                    str(exc),
+                    count=1,
+                    details=traceback.format_exc(),
+                )
+            finally:
+                try:
+                    sys.stderr.flush()
+                except Exception:
+                    pass
+                if saved_fd is not None:
+                    try:
+                        os.dup2(saved_fd, sys.stderr.fileno())
+                    finally:
+                        os.close(saved_fd)
+                    if tmp_path is not None and tmp_path.exists():
+                        stderr_text = tmp_path.read_text(encoding="utf-8", errors="replace")
+                        tmp_path.unlink(missing_ok=True)
+                elif fallback_buf is not None:
+                    stderr_text = fallback_buf.getvalue()
+
+        self._record_py_warnings(stage_name, caught)
+        self._record_stderr_text(stage_name, stderr_text)
+        if raised is not None and fatal:
+            if out_dir is not None:
+                self.save(out_dir, radii_diagnostics=radii_diagnostics)
+            raise raised
+
+    def summary(self) -> dict:
+        err_n = sum(1 for item in self.issues if item["severity"] == "ERROR")
+        warn_n = sum(1 for item in self.issues if item["severity"] == "WARNING")
+        if err_n > 0:
+            status = "errors"
+        elif warn_n > 0:
+            status = "warnings"
+        else:
+            status = "ok"
+        return {
+            "status": status,
+            "error_count": err_n,
+            "warning_count": warn_n,
+            "total_occurrences": int(sum(item["count"] for item in self.issues)),
+        }
+
+    def save(self, out_dir: Path, radii_diagnostics: dict | None = None) -> dict:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        summ = self.summary()
+        payload = {
+            "event": self.event,
+            "variant": self.variant,
+            "generated_utc": datetime.now(UTC).isoformat(),
+            **summ,
+            "radii_diagnostics": radii_diagnostics,
+            "issues": self.issues,
+        }
+        with (out_dir / "plot_issues.json").open("w", encoding="utf-8", newline="\n") as handle:
+            json.dump(payload, handle, indent=2)
+            handle.write("\n")
+
+        lines = [
+            f"Plot Issues Report: GRB {self.event} ({self.variant})",
+            f"Generated UTC: {payload['generated_utc']}",
+            f"Status: {summ['status'].upper()} ({summ['error_count']} error(s), {summ['warning_count']} warning(s), {summ['total_occurrences']} total occurrence(s))",
+        ]
+        if radii_diagnostics:
+            lines.append(
+                f"Radii diagnostics: theta[{radii_diagnostics.get('selected_theta_index')}]="
+                f"{radii_diagnostics.get('selected_theta_rad', 0.0):.5g} rad, "
+                f"theta0_had_nan={radii_diagnostics.get('theta0_had_nan')}, "
+                f"nan_theta_cells={radii_diagnostics.get('nan_theta_cells')}/{radii_diagnostics.get('total_theta_cells')}, "
+                f"finite_points={radii_diagnostics.get('finite_interpolated_points')}/{radii_diagnostics.get('requested_points')}, "
+                f"anchor_s={radii_diagnostics.get('anchor_seconds_used')}"
+            )
+        lines.append("")
+        if not self.issues:
+            lines.append("No plotting or solver errors or warnings recorded.")
+        else:
+            for idx, item in enumerate(self.issues, 1):
+                cnt_txt = f" (x{item['count']})" if item["count"] > 1 else ""
+                lines.append(f"{idx}. [{item['severity']}] {item['stage']} / {item['code']}{cnt_txt}: {item['message']}")
+                if item.get("details"):
+                    for dline in str(item["details"]).splitlines():
+                        lines.append(f"     {dline}")
+        with (out_dir / "plot_issues.txt").open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(lines) + "\n")
+        return payload
+
+
 def plot_spectral_breaks(
     out_dir: Path,
     event: str,
@@ -106,6 +320,7 @@ def plot_spectral_breaks(
     params: Parameters | None = None,
     nsamps: int = 30,
     ntimes: int = 120,
+    issues: PlotIssueCollector | None = None,
 ) -> dict:
     """Plot VegasAfterglow EATS-weighted break frequencies (nu_a, nu_m, nu_c) and spectral index."""
     obs = ampy.obs
@@ -134,12 +349,28 @@ def plot_spectral_breaks(
     )
     if not (np.isfinite(best_nu_m).any() and np.isfinite(best_nu_c).any()):
         raise RuntimeError(f"{event}/{variant}: VegasAfterglow critical_frequencies returned no finite nu_m/nu_c")
+    if issues is not None:
+        partial_bits = []
+        for bname, barr in (("nu_a", best_nu_a), ("nu_m", best_nu_m), ("nu_c", best_nu_c)):
+            n_fin = int(np.count_nonzero(np.isfinite(barr) & (barr > 0.0)))
+            if 0 < n_fin < barr.size:
+                partial_bits.append(f"{bname}: {n_fin}/{barr.size}")
+        if partial_bits:
+            issues.add(
+                "WARNING",
+                "spectral_breaks",
+                "PartialBreakFrequencies",
+                f"Selected critical_frequencies had non-finite points ({', '.join(partial_bits)}).",
+            )
 
     # Optional posterior draws from late_chain
     sample_nu_m: list[np.ndarray] = []
     sample_nu_c: list[np.ndarray] = []
     sample_nu_a: list[np.ndarray] = []
     sample_sidx: list[np.ndarray] = []
+    failed_break_draws = 0
+    invalid_break_draws = 0
+    failed_sidx_draws = 0
 
     obs_sidx = obs.data[obs.sindex_loc] if hasattr(obs, "sindex_loc") else []
     has_sidx = len(obs_sidx) > 0
@@ -150,8 +381,10 @@ def plot_spectral_breaks(
     if has_sidx:
         try:
             best_sidx = np.asarray(ag_model.spectral_index(times, sidx_lower, sidx_upper), dtype=float)
-        except Exception:
+        except Exception as exc:
             best_sidx = None
+            if issues is not None:
+                issues.add("WARNING", "spectral_breaks", "BestSpectralIndexFailed", f"{type(exc).__name__}: {exc}")
 
     if late_chain is not None and params is not None and nsamps > 0:
         flat = late_chain.reshape(-1, late_chain.shape[-1])
@@ -173,15 +406,36 @@ def plot_spectral_breaks(
                     sample_nu_m.append(wm)
                     sample_nu_c.append(wc)
                     sample_nu_a.append(wa)
+                else:
+                    invalid_break_draws += 1
                 if has_sidx:
                     try:
                         ws = np.asarray(w_ag.spectral_index(times, sidx_lower, sidx_upper), dtype=float)
                         if np.isfinite(ws).any():
                             sample_sidx.append(ws)
                     except Exception:
-                        pass
+                        failed_sidx_draws += 1
             except Exception:
+                failed_break_draws += 1
                 continue
+        if issues is not None:
+            if failed_break_draws > 0 or invalid_break_draws > 0:
+                issues.add(
+                    "WARNING",
+                    "spectral_breaks",
+                    "PosteriorBreakDrawDropped",
+                    f"{failed_break_draws}/{n_draw} posterior break draws raised errors and "
+                    f"{invalid_break_draws}/{n_draw} returned non-finite nu_m/nu_c.",
+                    count=failed_break_draws + invalid_break_draws,
+                )
+            if failed_sidx_draws > 0:
+                issues.add(
+                    "WARNING",
+                    "spectral_breaks",
+                    "PosteriorSpectralIndexFailed",
+                    f"{failed_sidx_draws}/{n_draw} posterior spectral-index draws failed.",
+                    count=failed_sidx_draws,
+                )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "frequencies_best_curve.csv").open("w", encoding="utf-8", newline="\n") as handle:
@@ -369,6 +623,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     case_dir = case_dir.resolve()
     result_dir = result_dir.resolve()
     out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     if VegasAfterglow.__version__ != "2.0.8":
         raise RuntimeError(f"Expected VegasAfterglow==2.0.8, found {VegasAfterglow.__version__}")
@@ -378,56 +633,96 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     variant = case_meta["variant"]
     is_powerlaw = variant in ("powerlaw", "powerlaw_mb", "powerlaw_rs")
     medium_label = _medium_label_for(variant)
+    issues = PlotIssueCollector(event, variant)
+    radii_diag: dict | None = None
 
-    params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
-    names = [item.name for item in params.fitting]
-    scale_map = {item.name: str(item.scale.value) for item in params.fitting}
-    if names != [item["name"] for item in case_meta["fitting_parameters"]]:
-        raise ValueError("Chain parameter order differs from case.json")
+    with issues.stage("model_load_and_predict", fatal=True, out_dir=out_dir):
+        params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
+        names = [item.name for item in params.fitting]
+        scale_map = {item.name: str(item.scale.value) for item in params.fitting}
+        if names != [item["name"] for item in case_meta["fitting_parameters"]]:
+            raise ValueError("Chain parameter order differs from case.json")
 
-    with np.load(result_dir / "chain.npz", allow_pickle=False) as data:
-        chain = np.asarray(data["chain"], dtype=float)
-        lnprob = np.asarray(data["lnprob"], dtype=float)
-    if chain.ndim == 4:
-        chain = chain[:, 0, :, :]
-    if lnprob.ndim == 3:
-        lnprob = lnprob[:, 0, :]
+        with np.load(result_dir / "chain.npz", allow_pickle=False) as data:
+            chain = np.asarray(data["chain"], dtype=float)
+            lnprob = np.asarray(data["lnprob"], dtype=float)
+        if chain.ndim == 4:
+            chain = chain[:, 0, :, :]
+        if lnprob.ndim == 3:
+            lnprob = lnprob[:, 0, :]
 
-    late_start = max(0, len(chain) // 2)
-    late_chain = chain[late_start:]
-    late_prob = lnprob[late_start:]
-    best_i = np.unravel_index(np.nanargmax(late_prob), late_prob.shape)
-    best_theta = late_chain[best_i]
-    best = params.samples_to_dict(best_theta)
+        late_start = max(0, len(chain) // 2)
+        late_chain = chain[late_start:]
+        late_prob = lnprob[late_start:]
+        best_i = np.unravel_index(np.nanargmax(late_prob), late_prob.shape)
+        best_theta = late_chain[best_i]
+        best = params.samples_to_dict(best_theta)
 
-    model_kw = (
-        {"request_anchor_seconds": case_meta["anchor_seconds"]}
-        if case_meta["model_name"] == "StructuredSpheroidShellVegasDylanSpectrumModel"
-        and case_meta.get("anchor_seconds") is not None
-        else {}
-    )
-    ampy = Ampy(
-        case_dir / "obs.csv",
-        params,
-        model_kw=model_kw,
-        bandpass_integration=case_meta.get("bandpass_integration", "none"),
-    )
-    obs = ampy.obs.as_arrays
-    predicted = np.asarray(ampy.mcmc.models.model(best), dtype=float)
-    if predicted.shape != obs.values.shape or not np.isfinite(predicted).all():
-        raise ValueError("Highest saved posterior sample did not produce finite fluxes")
+        model_kw = (
+            {"request_anchor_seconds": case_meta["anchor_seconds"]}
+            if case_meta["model_name"] == "StructuredSpheroidShellVegasDylanSpectrumModel"
+            and case_meta.get("anchor_seconds") is not None
+            else {}
+        )
+        ampy = Ampy(
+            case_dir / "obs.csv",
+            params,
+            model_kw=model_kw,
+            bandpass_integration=case_meta.get("bandpass_integration", "none"),
+        )
+        obs = ampy.obs.as_arrays
+        predicted = np.asarray(ampy.mcmc.models.model(best), dtype=float)
+        if predicted.shape != obs.values.shape or not np.isfinite(predicted).all():
+            n_bad = int(np.count_nonzero(~np.isfinite(predicted))) if predicted.shape == obs.values.shape else obs.values.size
+            raise ValueError(f"Highest saved posterior sample did not produce finite fluxes ({n_bad} non-finite)")
 
-    ag_model = ampy.mcmc.models.afg_model(**best["model"], **ampy.mcmc.models.afg_kw)
-    observed_times = obs.times[np.isfinite(obs.times) & (obs.times > 0)]
-    mapped_times = np.geomspace(float(observed_times.min()), float(observed_times.max()), 180)
-    mapped_radii_cm = np.asarray(powerlawVegasModel.radii(ag_model, mapped_times), dtype=float)
-    valid_radii = np.isfinite(mapped_radii_cm) & (mapped_radii_cm > 0)
+        ag_model = ampy.mcmc.models.afg_model(**best["model"], **ampy.mcmc.models.afg_kw)
+        observed_times = obs.times[np.isfinite(obs.times) & (obs.times > 0)]
+        mapped_times = np.geomspace(float(observed_times.min()), float(observed_times.max()), 180)
+
+    with issues.stage("radii_track", fatal=True, out_dir=out_dir):
+        mapped_radii_cm, radii_diag = powerlawVegasModel.radii(
+            ag_model, mapped_times, return_diagnostics=True
+        )
+        mapped_radii_cm = np.asarray(mapped_radii_cm, dtype=float)
+        valid_radii = np.isfinite(mapped_radii_cm) & (mapped_radii_cm > 0)
+        if radii_diag.get("theta0_had_nan"):
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "Theta0Fallback",
+                f"On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell "
+                f"theta[{radii_diag['selected_theta_index']}]={radii_diag['selected_theta_rad']:.4g} rad.",
+            )
+        if int(radii_diag.get("nan_theta_cells", 0)) > 0:
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "DetailsNanThetaCells",
+                f"VegasAfterglow details() had {radii_diag['nan_theta_cells']}/{radii_diag['total_theta_cells']} "
+                "theta cells with non-finite ODE steps for the best-fit sample.",
+                count=int(radii_diag["nan_theta_cells"]),
+            )
+        if int(radii_diag.get("finite_interpolated_points", 0)) == 0:
+            issues.add(
+                "ERROR",
+                "radii_track",
+                "EmptyRadiusTrack",
+                f"0/{radii_diag['requested_points']} finite positive model-mapped radii returned.",
+            )
+        elif int(radii_diag.get("finite_interpolated_points", 0)) < int(radii_diag.get("requested_points", 0)):
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "PartialRadiusTrack",
+                f"Only {radii_diag['finite_interpolated_points']}/{radii_diag['requested_points']} "
+                "model-mapped radii were finite over the observer time span.",
+            )
 
     good = np.isfinite(obs.values) & np.isfinite(obs.errors) & (obs.errors > 0)
     resid = np.full(len(obs.values), np.nan)
     resid[good] = (obs.values[good] - predicted[good]) / obs.errors[good]
 
-    out_dir.mkdir(parents=True, exist_ok=True)
     for stale_name in ("walker_effective_k.csv", "posterior_parameters.csv"):
         stale = out_dir / stale_name
         if stale.exists():
@@ -452,140 +747,384 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
         "p90_abs_residual_in_quoted_sigma": float(np.quantile(np.abs(resid[good]), 0.9)),
         "native_sha256": sha256(Path(native.__file__)),
         "chain_sha256": sha256(result_dir / "chain.npz"),
+        "radii_diagnostics": radii_diag,
     }
 
-    fig, ax = plt.subplots(figsize=(8.5, 5))
-    if valid_radii.any():
-        plotted_radii = np.where(valid_radii, mapped_radii_cm / 3.085677581491367e18, np.nan)
-        ax.loglog(mapped_times, plotted_radii, color="#137d83", lw=2)
-    else:
-        ax.text(0.5, 0.5, "No finite positive model-mapped radii", ha="center", va="center", transform=ax.transAxes)
-    if not is_powerlaw and "R_bubble" in best["model"]:
-        wall_pc = float(best["model"]["R_bubble"] / 3.085677581491367e18)
-        summary["selected_wall_radius_pc"] = wall_pc
-        if "q" in best["model"]:
-            q_val = float(best["model"]["q"])
-            summary["selected_q"] = q_val
-            summary["selected_equatorial_wall_radius_pc"] = wall_pc / q_val
-        summary["wall_radius_over_last_model_mapped_radius"] = (
-            wall_pc / summary["model_mapped_radius_max_pc"] if valid_radii.any() else None
+    with issues.stage("radius_vs_observer_time"):
+        fig, ax = plt.subplots(figsize=(8.5, 5))
+        if valid_radii.any():
+            plotted_radii = np.where(valid_radii, mapped_radii_cm / 3.085677581491367e18, np.nan)
+            ax.loglog(mapped_times, plotted_radii, color="#137d83", lw=2)
+        else:
+            ax.text(0.5, 0.5, "No finite positive model-mapped radii", ha="center", va="center", transform=ax.transAxes)
+        if not is_powerlaw and "R_bubble" in best["model"]:
+            wall_pc = float(best["model"]["R_bubble"] / 3.085677581491367e18)
+            summary["selected_wall_radius_pc"] = wall_pc
+            if "q" in best["model"]:
+                q_val = float(best["model"]["q"])
+                summary["selected_q"] = q_val
+                summary["selected_equatorial_wall_radius_pc"] = wall_pc / q_val
+            summary["wall_radius_over_last_model_mapped_radius"] = (
+                wall_pc / summary["model_mapped_radius_max_pc"] if valid_radii.any() else None
+            )
+            ax.axhline(wall_pc, color="#c4512d", ls="--", label=r"Selected $R_{\rm bubble}$")
+            ax.legend()
+        track_note = (
+            rf"$\theta[{radii_diag['selected_theta_index']}]={radii_diag['selected_theta_rad']:.3g}$ rad (fallback)"
+            if radii_diag.get("theta0_had_nan")
+            else r"on-axis ($\theta_0$)"
         )
-        ax.axhline(wall_pc, color="#c4512d", ls="--", label=r"Selected $R_{\rm bubble}$")
-        ax.legend()
-    ax.set(xlabel="Observer time (days)", ylabel="Model-mapped on-axis radius (pc)")
-    ax.grid(alpha=0.2)
-    ax.set_title(f"GRB {event}: selected {medium_label} track")
-    fig.tight_layout()
-    fig.savefig(out_dir / "radius_vs_observer_time.pdf")
-    plt.close(fig)
+        ax.set(xlabel="Observer time (days)", ylabel=f"Model-mapped radius [pc] ({track_note})")
+        ax.grid(alpha=0.2)
+        ax.set_title(f"GRB {event}: selected {medium_label} track")
+        fig.tight_layout()
+        fig.savefig(out_dir / "radius_vs_observer_time.pdf")
+        plt.close(fig)
 
-    summary["effective_k_over_light_curve"] = plot_walker_density_and_k(
-        out_dir, event, medium_label, chain, params, ampy, ag_model,
-        mapped_times, mapped_radii_cm, best["model"], is_powerlaw, walker_profiles,
-    )
+    with issues.stage("walker_density_and_k"):
+        summary["effective_k_over_light_curve"] = plot_walker_density_and_k(
+            out_dir, event, medium_label, chain, params, ampy, ag_model,
+            mapped_times, mapped_radii_cm, best["model"], is_powerlaw, walker_profiles,
+            issues=issues,
+        )
+
     if variant in ("wall_free_q", "wall_free_q_log"):
-        _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
-    summary["spectral_breaks"] = plot_spectral_breaks(
-        out_dir, event, variant, medium_label, ampy, ag_model,
-        late_chain=late_chain, params=params, nsamps=freq_samples,
-    )
-    with (out_dir / "fit_diagnostics.json").open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(summary, handle, indent=2)
-        handle.write("\n")
+        with issues.stage("anisotropy_profiles"):
+            _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
+
+    with issues.stage("spectral_breaks"):
+        summary["spectral_breaks"] = plot_spectral_breaks(
+            out_dir, event, variant, medium_label, ampy, ag_model,
+            late_chain=late_chain, params=params, nsamps=freq_samples,
+            issues=issues,
+        )
 
     flat = late_chain.reshape(-1, late_chain.shape[-1])
-    quantiles = np.quantile(flat, (0.16, 0.5, 0.84), axis=0)
-    means = np.mean(flat, axis=0)
-    stds = np.std(flat, axis=0)
-    with (out_dir / "posterior_parameters.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("category", "name", "scale", "q16", "median", "q84", "mean", "std", "selected_sample"))
-        for j, item in enumerate(params.fitting):
-            writer.writerow((item.category, item.name, item.scale, *quantiles[:, j], means[j], stds[j], best_theta[j]))
+    with issues.stage("posterior_csv"):
+        quantiles = np.quantile(flat, (0.16, 0.5, 0.84), axis=0)
+        means = np.mean(flat, axis=0)
+        stds = np.std(flat, axis=0)
+        with (out_dir / "posterior_parameters.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(("category", "name", "scale", "q16", "median", "q84", "mean", "std", "selected_sample"))
+            for j, item in enumerate(params.fitting):
+                writer.writerow((item.category, item.name, item.scale, *quantiles[:, j], means[j], stds[j], best_theta[j]))
 
-    lcg = LightCurvePlot(
-        ampy.mcmc.models.afg_model, best, ampy.obs,
-        meta=ampy.mcmc.models.afg_kw, title=None, dual=False,
-    )
-    times = lcg.default_times(160)
-    extinction = ampy.extinction_model(Rv=3.1) if ampy.extinction_model is not None else None
-    fluxes = fast_model_fluxes(lcg, best, times, extinction)
-    for band, flux in fluxes.items():
-        if band not in OPTION_MAP:
-            continue
-        lcg.ax.loglog(
-            times, np.asarray(flux, dtype=float),
-            color=OPTION_MAP[band]["color"], lw=1.4, ls="--", zorder=8,
+    with issues.stage("light_curve"):
+        lcg = LightCurvePlot(
+            ampy.mcmc.models.afg_model, best, ampy.obs,
+            meta=ampy.mcmc.models.afg_kw, title=None, dual=False,
         )
-    lcg.plot_observation(best, excluded=True)
-    lcg.ax.set_xlim(times.min(), times.max())
-    lcg.ax.set_title(f"GRB {event}: 2.0.8 {medium_label}, highest saved sample")
-    lcg.ax.figure.savefig(out_dir / "light_curve.pdf", bbox_inches="tight")
-    plt.close(lcg.ax.figure)
+        times = lcg.default_times(160)
+        extinction = ampy.extinction_model(Rv=3.1) if ampy.extinction_model is not None else None
+        fluxes = fast_model_fluxes(lcg, best, times, extinction)
+        for band, flux in fluxes.items():
+            if band not in OPTION_MAP:
+                continue
+            lcg.ax.loglog(
+                times, np.asarray(flux, dtype=float),
+                color=OPTION_MAP[band]["color"], lw=1.4, ls="--", zorder=8,
+            )
+        lcg.plot_observation(best, excluded=True)
+        lcg.ax.set_xlim(times.min(), times.max())
+        lcg.ax.set_title(f"GRB {event}: 2.0.8 {medium_label}, highest saved sample")
+        lcg.ax.figure.savefig(out_dir / "light_curve.pdf", bbox_inches="tight")
+        plt.close(lcg.ax.figure)
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 7.2), sharex=True, gridspec_kw={"height_ratios": [1.1, 1]})
-    for band in sorted(set(obs.bands[good])):
-        mask = good & (obs.bands == band)
-        label = "spectral index" if str(band) == "nan" else str(band)
-        color = "#666666" if label == "spectral index" else OPTION_MAP.get(label, {}).get("color", None)
+    with issues.stage("residuals"):
+        fig, axes = plt.subplots(2, 1, figsize=(10, 7.2), sharex=True, gridspec_kw={"height_ratios": [1.1, 1]})
+        for band in sorted(set(obs.bands[good])):
+            mask = good & (obs.bands == band)
+            label = "spectral index" if str(band) == "nan" else str(band)
+            color = "#666666" if label == "spectral index" else OPTION_MAP.get(label, {}).get("color", None)
+            for ax in axes:
+                ax.scatter(obs.times[mask], resid[mask], s=12, alpha=0.7, label=label, color=color)
         for ax in axes:
-            ax.scatter(obs.times[mask], resid[mask], s=12, alpha=0.7, label=label, color=color)
-    for ax in axes:
-        ax.axhline(0, color="0.3", lw=1)
-        ax.grid(alpha=0.2)
-        ax.set_ylabel("Residual / quoted error")
-    axes[0].set_title(f"GRB {event} ({variant}): included-point residuals")
-    axes[1].set_ylim(-3.5, 3.5)
-    axes[1].set_title("Central residuals (clipped to +/-3.5 sigma)")
-    axes[1].set(xscale="log", xlabel="Observer time (days)")
-    axes[0].legend(ncol=7, fontsize=6.5, loc="lower left")
-    fig.tight_layout()
-    fig.savefig(out_dir / "residuals.pdf")
-    plt.close(fig)
+            ax.axhline(0, color="0.3", lw=1)
+            ax.grid(alpha=0.2)
+            ax.set_ylabel("Residual / quoted error")
+        axes[0].set_title(f"GRB {event} ({variant}): included-point residuals")
+        axes[1].set_ylim(-3.5, 3.5)
+        axes[1].set_title("Central residuals (clipped to +/-3.5 sigma)")
+        axes[1].set(xscale="log", xlabel="Observer time (days)")
+        axes[0].legend(ncol=7, fontsize=6.5, loc="lower left")
+        fig.tight_layout()
+        fig.savefig(out_dir / "residuals.pdf")
+        plt.close(fig)
 
     stride = max(1, int(np.ceil(flat.shape[0] / 12000)))
     corner_samples = flat[::stride]
 
-    if is_powerlaw:
-        medium_names = ("n017", "k")
-    elif variant in ("wall_free_q", "wall_free_q_log"):
-        medium_names = ("R_bubble", "q", "n_bubble", "omega")
-    else:
-        medium_names = ("R_bubble", "n_bubble", "omega")
-    if not is_powerlaw and "n_inside" in names:
-        medium_names = (*medium_names, "n_inside")
-    med_idx = [names.index(name) for name in medium_names if name in names]
-    if len(med_idx) >= 2:
-        save_corner(
-            corner_samples[:, med_idx],
-            [_param_label(names[i], scale_map, BASE_PARAMETER_LABELS) for i in med_idx],
-            f"GRB {event}: {medium_label} parameters",
-            out_dir / "corner_medium.pdf",
-            best_values=best_theta[med_idx],
-        )
-
-    core_names = [name for name in SYCAMORE_CORE_NAMES if name in names]
-    core_idx = [names.index(name) for name in core_names]
-    save_corner(
-        corner_samples[:, core_idx],
-        [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in core_names],
-        f"GRB {event}: jet and {medium_label}",
-        out_dir / "corner_core.pdf",
-        best_values=best_theta[core_idx],
-    )
-
-    if variant == "wall_trotter_dust":
-        dust_names = [name for name in TROTTER_CORNER_NAMES if name in names]
-        if len(dust_names) >= 2:
-            dust_idx = [names.index(name) for name in dust_names]
+    with issues.stage("corner_medium"):
+        if is_powerlaw:
+            medium_names = ("n017", "k")
+        elif variant in ("wall_free_q", "wall_free_q_log"):
+            medium_names = ("R_bubble", "q", "n_bubble", "omega")
+        else:
+            medium_names = ("R_bubble", "n_bubble", "omega")
+        if not is_powerlaw and "n_inside" in names:
+            medium_names = (*medium_names, "n_inside")
+        med_idx = [names.index(name) for name in medium_names if name in names]
+        if len(med_idx) >= 2:
             save_corner(
-                corner_samples[:, dust_idx],
-                [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in dust_names],
-                f"GRB {event}: Trotter dust parameters",
-                out_dir / "corner_dust.pdf",
-                best_values=best_theta[dust_idx],
+                corner_samples[:, med_idx],
+                [_param_label(names[i], scale_map, BASE_PARAMETER_LABELS) for i in med_idx],
+                f"GRB {event}: {medium_label} parameters",
+                out_dir / "corner_medium.pdf",
+                best_values=best_theta[med_idx],
             )
 
+    with issues.stage("corner_core"):
+        core_names = [name for name in SYCAMORE_CORE_NAMES if name in names]
+        core_idx = [names.index(name) for name in core_names]
+        save_corner(
+            corner_samples[:, core_idx],
+            [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in core_names],
+            f"GRB {event}: jet and {medium_label}",
+            out_dir / "corner_core.pdf",
+            best_values=best_theta[core_idx],
+        )
+
+    if variant == "wall_trotter_dust":
+        with issues.stage("corner_dust"):
+            dust_names = [name for name in TROTTER_CORNER_NAMES if name in names]
+            if len(dust_names) >= 2:
+                dust_idx = [names.index(name) for name in dust_names]
+                save_corner(
+                    corner_samples[:, dust_idx],
+                    [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in dust_names],
+                    f"GRB {event}: Trotter dust parameters",
+                    out_dir / "corner_dust.pdf",
+                    best_values=best_theta[dust_idx],
+                )
+
+    issues.save(out_dir, radii_diagnostics=radii_diag)
+    summary["plot_issues_summary"] = issues.summary()
+    with (out_dir / "fit_diagnostics.json").open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(summary, handle, indent=2)
+        handle.write("\n")
+
+    return summary
+
+
+def plot_case_from_best_fit(case_dir: Path, result_dir: Path, out_dir: Path) -> dict:
+    """Regenerate best-fit plots and diagnostics when chain.npz is absent locally (uses best_fit.json)."""
+    from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import (
+        _eval_density_and_k,
+        _uniform_radius_grid,
+        compute_effective_k,
+    )
+    from scripts.plot.visualize import LightCurvePlot
+    from scripts.plot_spread_light_curves import fast_model_fluxes
+
+    case_dir = case_dir.resolve()
+    result_dir = result_dir.resolve()
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if VegasAfterglow.__version__ != "2.0.8":
+        raise RuntimeError(f"Expected VegasAfterglow==2.0.8, found {VegasAfterglow.__version__}")
+
+    case_meta = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    event = case_meta["event"]
+    variant = case_meta["variant"]
+    is_powerlaw = variant in ("powerlaw", "powerlaw_mb", "powerlaw_rs")
+    medium_label = _medium_label_for(variant)
+    issues = PlotIssueCollector(event, variant)
+    radii_diag: dict | None = None
+
+    with issues.stage("model_load_and_predict", fatal=True, out_dir=out_dir):
+        params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
+        best_payload = json.loads((result_dir / "best_fit.json").read_text(encoding="utf-8"))
+        best = {k: v for k, v in best_payload.items() if k != "nmap"}
+        model_kw = (
+            {"request_anchor_seconds": case_meta["anchor_seconds"]}
+            if case_meta["model_name"] == "StructuredSpheroidShellVegasDylanSpectrumModel"
+            and case_meta.get("anchor_seconds") is not None
+            else {}
+        )
+        ampy = Ampy(
+            case_dir / "obs.csv",
+            params,
+            model_kw=model_kw,
+            bandpass_integration=case_meta.get("bandpass_integration", "none"),
+        )
+        obs = ampy.obs.as_arrays
+        predicted = np.asarray(ampy.mcmc.models.model(best), dtype=float)
+        if predicted.shape != obs.values.shape or not np.isfinite(predicted).all():
+            n_bad = int(np.count_nonzero(~np.isfinite(predicted))) if predicted.shape == obs.values.shape else obs.values.size
+            raise ValueError(f"best_fit.json sample did not produce finite fluxes ({n_bad} non-finite)")
+        ag_model = ampy.mcmc.models.afg_model(**best["model"], **ampy.mcmc.models.afg_kw)
+        observed_times = obs.times[np.isfinite(obs.times) & (obs.times > 0)]
+        mapped_times = np.geomspace(float(observed_times.min()), float(observed_times.max()), 180)
+
+    with issues.stage("radii_track", fatal=True, out_dir=out_dir):
+        mapped_radii_cm, radii_diag = powerlawVegasModel.radii(
+            ag_model, mapped_times, return_diagnostics=True
+        )
+        mapped_radii_cm = np.asarray(mapped_radii_cm, dtype=float)
+        valid_radii = np.isfinite(mapped_radii_cm) & (mapped_radii_cm > 0)
+        if radii_diag.get("theta0_had_nan"):
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "Theta0Fallback",
+                f"On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell "
+                f"theta[{radii_diag['selected_theta_index']}]={radii_diag['selected_theta_rad']:.4g} rad.",
+            )
+        if int(radii_diag.get("nan_theta_cells", 0)) > 0:
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "DetailsNanThetaCells",
+                f"VegasAfterglow details() had {radii_diag['nan_theta_cells']}/{radii_diag['total_theta_cells']} "
+                "theta cells with non-finite ODE steps for the best-fit sample.",
+                count=int(radii_diag["nan_theta_cells"]),
+            )
+        if int(radii_diag.get("finite_interpolated_points", 0)) == 0:
+            issues.add(
+                "ERROR",
+                "radii_track",
+                "EmptyRadiusTrack",
+                f"0/{radii_diag['requested_points']} finite positive model-mapped radii returned.",
+            )
+        elif int(radii_diag.get("finite_interpolated_points", 0)) < int(radii_diag.get("requested_points", 0)):
+            issues.add(
+                "WARNING",
+                "radii_track",
+                "PartialRadiusTrack",
+                f"Only {radii_diag['finite_interpolated_points']}/{radii_diag['requested_points']} "
+                "model-mapped radii were finite over the observer time span.",
+            )
+
+    issues.add(
+        "WARNING",
+        "best_fit_replot",
+        "NoLocalChain",
+        "chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) "
+        "from best_fit.json against the current CSV while retaining existing walker_* / posterior_parameters.csv / corner_* files.",
+    )
+
+    good = np.isfinite(obs.values) & np.isfinite(obs.errors) & (obs.errors > 0)
+    resid = np.full(len(obs.values), np.nan)
+    resid[good] = (obs.values[good] - predicted[good]) / obs.errors[good]
+
+    diag_path = out_dir / "fit_diagnostics.json"
+    summary = json.loads(diag_path.read_text(encoding="utf-8")) if diag_path.is_file() else {}
+    summary.update({
+        "event": event,
+        "variant": variant,
+        "solver": "VegasAfterglow 2.0.8",
+        "medium": medium_label,
+        "source_extinction_model": case_meta["source_extinction_model"],
+        "included_points": int(len(obs.values)),
+        "finite_error_points": int(good.sum()),
+        "observer_time_min_days": float(observed_times.min()),
+        "observer_time_max_days": float(observed_times.max()),
+        "model_mapped_radius_min_pc": float(mapped_radii_cm[valid_radii].min() / 3.085677581491367e18) if valid_radii.any() else None,
+        "model_mapped_radius_max_pc": float(mapped_radii_cm[valid_radii].max() / 3.085677581491367e18) if valid_radii.any() else None,
+        "median_abs_residual_in_quoted_sigma": float(np.median(np.abs(resid[good]))),
+        "p90_abs_residual_in_quoted_sigma": float(np.quantile(np.abs(resid[good]), 0.9)),
+        "native_sha256": sha256(Path(native.__file__)),
+        "radii_diagnostics": radii_diag,
+    })
+
+    with issues.stage("radius_vs_observer_time"):
+        fig, ax = plt.subplots(figsize=(8.5, 5))
+        if valid_radii.any():
+            plotted_radii = np.where(valid_radii, mapped_radii_cm / 3.085677581491367e18, np.nan)
+            ax.loglog(mapped_times, plotted_radii, color="#137d83", lw=2)
+        else:
+            ax.text(0.5, 0.5, "No finite positive model-mapped radii", ha="center", va="center", transform=ax.transAxes)
+        if not is_powerlaw and "R_bubble" in best["model"]:
+            wall_pc = float(best["model"]["R_bubble"] / 3.085677581491367e18)
+            summary["selected_wall_radius_pc"] = wall_pc
+            if "q" in best["model"]:
+                q_val = float(best["model"]["q"])
+                summary["selected_q"] = q_val
+                summary["selected_equatorial_wall_radius_pc"] = wall_pc / q_val
+            summary["wall_radius_over_last_model_mapped_radius"] = (
+                wall_pc / summary["model_mapped_radius_max_pc"] if valid_radii.any() else None
+            )
+            ax.axhline(wall_pc, color="#c4512d", ls="--", label=r"Selected $R_{\rm bubble}$")
+            ax.legend()
+        track_note = (
+            rf"$\theta[{radii_diag['selected_theta_index']}]={radii_diag['selected_theta_rad']:.3g}$ rad (fallback)"
+            if radii_diag.get("theta0_had_nan")
+            else r"on-axis ($\theta_0$)"
+        )
+        ax.set(xlabel="Observer time (days)", ylabel=f"Model-mapped radius [pc] ({track_note})")
+        ax.grid(alpha=0.2)
+        ax.set_title(f"GRB {event}: selected {medium_label} track")
+        fig.tight_layout()
+        fig.savefig(out_dir / "radius_vs_observer_time.pdf")
+        plt.close(fig)
+
+    with issues.stage("effective_k_selected"):
+        r_sel_uniform = _uniform_radius_grid(mapped_radii_cm)
+        best_n, best_k_loc = _eval_density_and_k(ag_model, best["model"], r_sel_uniform, is_powerlaw)
+        selected_keff = compute_effective_k(r_sel_uniform, best_n, best_k_loc)
+        ek = dict(summary.get("effective_k_over_light_curve") or {})
+        ek["selected"] = selected_keff
+        summary["effective_k_over_light_curve"] = ek
+
+    if variant in ("wall_free_q", "wall_free_q_log"):
+        with issues.stage("anisotropy_profiles"):
+            _plot_anisotropy_profiles(out_dir, event, ag_model, best["model"], mapped_radii_cm)
+
+    with issues.stage("spectral_breaks"):
+        summary["spectral_breaks"] = plot_spectral_breaks(
+            out_dir, event, variant, medium_label, ampy, ag_model,
+            late_chain=None, params=None, nsamps=0, issues=issues,
+        )
+
+    with issues.stage("light_curve"):
+        lcg = LightCurvePlot(
+            ampy.mcmc.models.afg_model, best, ampy.obs,
+            meta=ampy.mcmc.models.afg_kw, title=None, dual=False,
+        )
+        times = lcg.default_times(160)
+        extinction = ampy.extinction_model(Rv=3.1) if ampy.extinction_model is not None else None
+        fluxes = fast_model_fluxes(lcg, best, times, extinction)
+        for band, flux in fluxes.items():
+            if band not in OPTION_MAP:
+                continue
+            lcg.ax.loglog(
+                times, np.asarray(flux, dtype=float),
+                color=OPTION_MAP[band]["color"], lw=1.4, ls="--", zorder=8,
+            )
+        lcg.plot_observation(best, excluded=True)
+        lcg.ax.set_xlim(times.min(), times.max())
+        lcg.ax.set_title(f"GRB {event}: 2.0.8 {medium_label}, highest saved sample")
+        lcg.ax.figure.savefig(out_dir / "light_curve.pdf", bbox_inches="tight")
+        plt.close(lcg.ax.figure)
+
+    with issues.stage("residuals"):
+        fig, axes = plt.subplots(2, 1, figsize=(10, 7.2), sharex=True, gridspec_kw={"height_ratios": [1.1, 1]})
+        for band in sorted(set(obs.bands[good])):
+            mask = good & (obs.bands == band)
+            label = "spectral index" if str(band) == "nan" else str(band)
+            color = "#666666" if label == "spectral index" else OPTION_MAP.get(label, {}).get("color", None)
+            for ax in axes:
+                ax.scatter(obs.times[mask], resid[mask], s=12, alpha=0.7, label=label, color=color)
+        for ax in axes:
+            ax.axhline(0, color="0.3", lw=1)
+            ax.grid(alpha=0.2)
+            ax.set_ylabel("Residual / quoted error")
+        axes[0].set_title(f"GRB {event} ({variant}): included-point residuals")
+        axes[1].set_ylim(-3.5, 3.5)
+        axes[1].set_title("Central residuals (clipped to +/-3.5 sigma)")
+        axes[1].set(xscale="log", xlabel="Observer time (days)")
+        axes[0].legend(ncol=7, fontsize=6.5, loc="lower left")
+        fig.tight_layout()
+        fig.savefig(out_dir / "residuals.pdf")
+        plt.close(fig)
+
+    issues.save(out_dir, radii_diagnostics=radii_diag)
+    summary["plot_issues_summary"] = issues.summary()
+    with diag_path.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(summary, handle, indent=2)
+        handle.write("\n")
     return summary
 
 

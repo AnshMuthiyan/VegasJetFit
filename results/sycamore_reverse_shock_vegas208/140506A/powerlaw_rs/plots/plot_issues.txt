@@ -1,0 +1,18 @@
+Plot Issues Report: GRB 140506A (powerlaw_rs)
+Generated UTC: 2026-12-30T23:23:00.251525+00:00
+Status: WARNINGS (0 error(s), 5 warning(s), 53 total occurrence(s))
+Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=0/192, finite_points=180/180, anchor_s=None
+
+1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+2. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x2): 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback.
+3. [WARNING] walker_density_and_k / NativeWarning (x32): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=104), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=108), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=112), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=116), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=120), giving up
+4. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+5. [WARNING] light_curve / UserWarning (x15): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+     first seen at visualize.py:1037

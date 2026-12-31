@@ -12,21 +12,34 @@
   "observer_time_min_days": 0.0011412037037037035,
   "observer_time_max_days": 52.0603,
   "model_mapped_radius_min_pc": 0.0001648521299223676,
-  "model_mapped_radius_max_pc": 2.1046585614495816,
-  "median_abs_residual_in_quoted_sigma": 1.4166875241612802,
-  "p90_abs_residual_in_quoted_sigma": 4.089261179359231,
-  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "model_mapped_radius_max_pc": 2.1046585614365116,
+  "median_abs_residual_in_quoted_sigma": 1.416688764708763,
+  "p90_abs_residual_in_quoted_sigma": 4.089259373876302,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
   "chain_sha256": "b5a9ca4ecf9bf4a03b15551ca9d6e339a16976f53987ed9d72274db223ec7035",
+  "radii_diagnostics": {
+    "anchor_seconds_used": null,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.023795962937317332,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 76,
+    "total_theta_cells": 318,
+    "selected_cell_valid_steps": 645,
+    "selected_cell_total_steps": 645,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
   "effective_k_over_light_curve": {
     "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
       "r_min_cm": 508680521562551.8,
-      "r_max_cm": 6.494297739758845e+18,
+      "r_max_cm": 6.494297739718515e+18,
       "r_min_pc": 0.0001648521299223676,
-      "r_max_pc": 2.1046585614495816,
+      "r_max_pc": 2.1046585614365116,
       "n_at_r_min_cm3": 1.8676329850204792e-06,
-      "n_at_r_max_cm3": 8.926369728726389,
-      "k_eff_loglog_fit": -1.6267027934688894,
+      "n_at_r_max_cm3": 8.926369728636216,
+      "k_eff_loglog_fit": -1.6267027934688878,
       "k_eff_endpoint": -1.6267027934688876,
       "k_local_at_geom_mid": -1.6267027934688878,
       "k_local_median": -1.6267027934688878,
@@ -35,13 +48,19 @@
     },
     "walkers": {
       "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 24,
+      "partial_radius_walkers": 0,
       "k_eff_loglog_fit_q16_50_84": [
-        -0.7188356864270543,
+        -0.7188356864270545,
         -0.20238465601703887,
-        0.15426406944614426
+        0.15426406944614424
       ],
-      "k_eff_loglog_fit_mean": -0.29907546129329726,
-      "k_eff_loglog_fit_std": 0.5663313962814982,
+      "k_eff_loglog_fit_mean": -0.29907546129329715,
+      "k_eff_loglog_fit_std": 0.5663313962814981,
       "k_eff_endpoint_q16_50_84": [
         -0.7188356864270548,
         -0.20238465601703887,
@@ -66,16 +85,22 @@
       78.09045
     ],
     "nu_a_range_hz": [
-      1351700347.8136811,
-      40178378292.833275
+      1351700319.3444529,
+      40178378917.72025
     ],
     "nu_m_range_hz": [
-      2999799.296241953,
-      94662046172965.9
+      2999799.3642411847,
+      94662044714513.22
     ],
     "nu_c_range_hz": [
-      4991052991401414.0,
-      7.613451458678066e+19
+      4991052821686966.0,
+      7.613451990740889e+19
     ]
+  },
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 12,
+    "total_occurrences": 1223
   }
 }

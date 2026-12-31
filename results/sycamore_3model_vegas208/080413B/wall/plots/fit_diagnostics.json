@@ -11,50 +11,71 @@
   "finite_error_points": 481,
   "observer_time_min_days": 0.0008854169999999999,
   "observer_time_max_days": 60.01238425925926,
-  "model_mapped_radius_min_pc": 0.0016441310882966895,
-  "model_mapped_radius_max_pc": 4.00445632189347,
-  "median_abs_residual_in_quoted_sigma": 1.159200685110599,
-  "p90_abs_residual_in_quoted_sigma": 3.2058489283799285,
-  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "model_mapped_radius_min_pc": 0.0016441310882955539,
+  "model_mapped_radius_max_pc": 4.004460355613276,
+  "median_abs_residual_in_quoted_sigma": 1.1592004401083305,
+  "p90_abs_residual_in_quoted_sigma": 3.2058489746416274,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
   "chain_sha256": "d5091ef8f9b66d49b19113843ed0711f5aebed60fb27a347b4718d3a967faa97",
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.007958093465663157,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 221,
+    "selected_cell_valid_steps": 244,
+    "selected_cell_total_steps": 244,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
   "selected_wall_radius_pc": 3.1871137321605327,
-  "wall_radius_over_last_model_mapped_radius": 0.7958917455874598,
+  "selected_q": 1.0,
+  "selected_equatorial_wall_radius_pc": 3.1871137321605327,
+  "wall_radius_over_last_model_mapped_radius": 0.7958909438803602,
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 5073258440190098.0,
-      "r_max_cm": 1.2356461098528057e+19,
-      "r_min_pc": 0.0016441310882966895,
-      "r_max_pc": 4.00445632189347,
+      "r_min_cm": 5073258440186594.0,
+      "r_max_cm": 1.2356473545286832e+19,
+      "r_min_pc": 0.0016441310882955539,
+      "r_max_pc": 4.004460355613276,
       "n_at_r_min_cm3": 1.4565528840352227e-05,
-      "n_at_r_max_cm3": 0.14557315151109027,
-      "k_eff_loglog_fit": -1.2011486666448281,
-      "k_eff_endpoint": -1.181050793709464,
-      "k_local_at_geom_mid": -4.670201662776726e-07,
-      "k_local_median": -4.01548910767977e-05,
-      "k_local_min": -38.969868154914195,
-      "k_local_max": -3.875787369929167e-12
+      "n_at_r_max_cm3": 0.14557315151217184,
+      "k_eff_loglog_fit": -0.3121443110485478,
+      "k_eff_endpoint": -1.1810506411470518,
+      "k_local_at_geom_mid": -4.664960138423e-07,
+      "k_local_median": -4.664960138423057e-07,
+      "k_local_min": -39.0861720464265,
+      "k_local_max": -3.8757873699211346e-12
     },
     "walkers": {
       "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
       "k_eff_loglog_fit_q16_50_84": [
-        -1.2102799134568833,
-        -1.2007506175440201,
-        -1.1936677645867098
+        -0.32257305140874154,
+        -0.31411326784676097,
+        -0.30386006137461513
       ],
-      "k_eff_loglog_fit_mean": -1.201353463950648,
-      "k_eff_loglog_fit_std": 0.008142141985210554,
+      "k_eff_loglog_fit_mean": -0.3133163769923014,
+      "k_eff_loglog_fit_std": 0.01082045320157411,
       "k_eff_endpoint_q16_50_84": [
-        -1.1825145160245567,
-        -1.179626152189202,
-        -1.1754538360459699
+        -1.1825145191865603,
+        -1.1796260709268411,
+        -1.1754536761723595
       ],
-      "k_eff_endpoint_mean": -1.17917042659146,
-      "k_eff_endpoint_std": 0.00338460575026528,
+      "k_eff_endpoint_mean": -1.1791703765697161,
+      "k_eff_endpoint_std": 0.003384630580251201,
       "k_local_at_geom_mid_q16_50_84": [
-        -5.979561646374509e-07,
-        -2.125301330258908e-07,
-        -5.910257398418603e-08
+        -5.975011965571105e-07,
+        -2.1246359768531017e-07,
+        -5.907126792548853e-08
       ]
     }
   },
@@ -68,16 +89,22 @@
       90.01857638888889
     ],
     "nu_a_range_hz": [
-      1300843944.4243536,
-      25071155775.553925
+      1300726184.6315062,
+      25070237916.646996
     ],
     "nu_m_range_hz": [
-      10945351.649192203,
-      1066374728808730.6
+      10945196.93717583,
+      1065977705890642.2
     ],
     "nu_c_range_hz": [
-      6399272845950.627,
-      1.6011861250810536e+19
+      6399098700648.015,
+      1.8043168839237159e+19
     ]
+  },
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 3,
+    "total_occurrences": 19
   }
 }

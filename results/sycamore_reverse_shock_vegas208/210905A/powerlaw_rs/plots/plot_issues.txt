@@ -1,0 +1,50 @@
+Plot Issues Report: GRB 210905A (powerlaw_rs)
+Generated UTC: 2026-12-30T23:43:40.700133+00:00
+Status: WARNINGS (0 error(s), 12 warning(s), 1223 total occurrence(s))
+Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=76/318, finite_points=180/180, anchor_s=None
+
+1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+2. [WARNING] model_load_and_predict / NativeWarning (x35): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=252), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=256), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=260), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=264), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=268), giving up
+3. [WARNING] radii_track / DetailsNanThetaCells (x76): VegasAfterglow details() had 76/318 theta cells with non-finite ODE steps for the best-fit sample.
+4. [WARNING] radii_track / NativeWarning (x19): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=232), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=236), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=240), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=248), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=252), giving up
+5. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x24): 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback.
+6. [WARNING] walker_density_and_k / NativeWarning (x4): Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=268), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=264), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=336), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=68), giving up
+7. [WARNING] walker_density_and_k / NativeWarning (x430): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=284), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=288), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=292), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=300), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=304), giving up
+8. [WARNING] spectral_breaks / NativeWarning (x552): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=220), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=224), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=228), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=232), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=236), giving up
+9. [WARNING] spectral_breaks / NativeWarning (x3): Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up
+     Warning: reverse shock ODE exceeded 100000 steps at (i=0, j=176), giving up
+10. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12
+11. [WARNING] light_curve / UserWarning (x7): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+     first seen at visualize.py:1037
+12. [WARNING] light_curve / NativeWarning (x69): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=220), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=228), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=232), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=236), giving up
+     Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=240), giving up

@@ -763,39 +763,141 @@ class powerlawVegasModel:
             raise ValueError(f"Unknown medium_type '{self.medium_type}' in smooth(). "
                            f"Supported types: 'powerlaw', 'ism', 'wind', 'smooth_broken'")
     
-    def radii(self, t, **kwargs):
+    def _select_finite_theta_track(self, details, t_sec, t_min_s):
+        """Select a finite core/line-of-sight theta cell and interpolate r(t_obs)."""
+        r_raw = np.asarray(details.fwd.r, dtype=float)
+        t_raw = np.asarray(details.fwd.t_obs, dtype=float)
+        if r_raw.ndim == 3:
+            r_grid = r_raw[0]
+            t_grid = t_raw[0]
+        elif r_raw.ndim == 2:
+            r_grid = r_raw
+            t_grid = t_raw
+        else:
+            r_grid = np.atleast_2d(r_raw)
+            t_grid = np.atleast_2d(t_raw)
+
+        n_theta, n_t = r_grid.shape
+        theta_raw = getattr(details, "theta", None)
+        if theta_raw is not None:
+            theta_grid = np.asarray(theta_raw, dtype=float)
+            if theta_grid.ndim == 2:
+                theta_grid = theta_grid[0]
+            elif theta_grid.ndim != 1 or theta_grid.size != n_theta:
+                theta_grid = np.arange(n_theta, dtype=float)
+        else:
+            theta_grid = np.arange(n_theta, dtype=float)
+
+        valid_mask = (
+            np.isfinite(r_grid)
+            & (r_grid > 0.0)
+            & np.isfinite(t_grid)
+            & (t_grid > 0.0)
+        )
+        row_all_valid = np.all(valid_mask, axis=1)
+
+        theta_v = float(getattr(self, "theta_v", 0.0) or 0.0)
+        theta_c = float(getattr(self, "theta_c", 0.0) or 0.0)
+        ref_theta = min(theta_v, theta_c) if (theta_c > 0.0 and theta_v > 0.0) else theta_v
+
+        if row_all_valid[0]:
+            j_sel = 0
+        elif np.any(row_all_valid):
+            good_idx = np.flatnonzero(row_all_valid)
+            max_core_los = max(theta_c, theta_v)
+            if max_core_los > 0.0:
+                bound = max(max_core_los, float(theta_grid[0]))
+                in_core = good_idx[theta_grid[good_idx] <= bound]
+                candidates = in_core if in_core.size > 0 else good_idx
+            else:
+                candidates = good_idx
+            j_sel = int(candidates[np.argmin(np.abs(theta_grid[candidates] - ref_theta))])
+        else:
+            counts = np.sum(valid_mask, axis=1)
+            j_sel = int(
+                max(
+                    range(n_theta),
+                    key=lambda j: (int(counts[j]), -abs(float(theta_grid[j]) - ref_theta)),
+                )
+            )
+
+        fg = valid_mask[j_sel]
+        t_sec_arr = np.atleast_1d(np.asarray(t_sec, dtype=float))
+        r_interp = np.full(t_sec_arr.shape, np.nan, dtype=float)
+        if np.count_nonzero(fg) >= 2:
+            td = t_grid[j_sel, fg]
+            rd = r_grid[j_sel, fg]
+            order = np.argsort(td, kind="stable")
+            td_s = td[order]
+            rd_s = rd[order]
+            uniq_t, uniq_idx = np.unique(td_s, return_index=True)
+            if uniq_t.size >= 2:
+                rd_u = rd_s[uniq_idx]
+                vals = np.interp(t_sec_arr, uniq_t, rd_u)
+                in_span = (
+                    np.isfinite(t_sec_arr)
+                    & (t_sec_arr >= 0.98 * uniq_t[0])
+                    & (t_sec_arr <= 1.02 * uniq_t[-1])
+                )
+                r_interp[in_span] = vals[in_span]
+
+        t_req_min = float(np.nanmin(t_sec_arr)) if np.any(np.isfinite(t_sec_arr)) else np.nan
+        diag = {
+            "anchor_seconds_used": float(t_min_s) if (np.isfinite(t_req_min) and t_min_s < t_req_min) else None,
+            "selected_theta_index": int(j_sel),
+            "selected_theta_rad": float(theta_grid[j_sel]),
+            "ref_theta_rad": float(ref_theta),
+            "theta0_had_nan": not bool(row_all_valid[0]),
+            "nan_theta_cells": int(np.sum(~row_all_valid)),
+            "total_theta_cells": int(n_theta),
+            "selected_cell_valid_steps": int(np.count_nonzero(fg)),
+            "selected_cell_total_steps": int(n_t),
+            "requested_points": int(t_sec_arr.size),
+            "finite_interpolated_points": int(np.count_nonzero(np.isfinite(r_interp) & (r_interp > 0.0))),
+        }
+        self._last_radii_diagnostics = diag
+        return r_interp, diag
+
+    def radii(self, t, return_diagnostics=False, **kwargs):
         """
         Return blast wave radius at given times.
-        
-        Extracts the actual computed radius from VegasAfterglow's details.
-        
+
+        Extracts the actual computed radius from VegasAfterglow's details,
+        honoring ``request_anchor_seconds`` when set and falling back from
+        ``theta[0]`` to the nearest finite core/line-of-sight theta cell if
+        the on-axis ODE cell encounters non-finite values.
+
         Parameters
         ----------
         t : np.ndarray of float
             Observer times [days].
-            
+        return_diagnostics : bool, optional
+            If True, return ``(radii_cm, diagnostics_dict)``.
+
         Returns
         -------
-        np.ndarray
-            Blast wave radius [cm].
+        np.ndarray or tuple[np.ndarray, dict]
+            Blast wave radius [cm] (and optional diagnostics dictionary).
         """
-        t_sec = days_to_sec(t)
-        t_sec = np.atleast_1d(t_sec)
-        
+        t_sec = np.atleast_1d(np.asarray(days_to_sec(t), dtype=float))
+        finite_t = t_sec[np.isfinite(t_sec) & (t_sec > 0.0)]
+        if finite_t.size == 0:
+            raise ValueError("Observer times passed to radii() must contain finite positive values.")
+
+        anchor_sec = kwargs.get("request_anchor_seconds", getattr(self, "request_anchor_seconds", None))
+        t_min_s = float(finite_t.min())
+        t_max_s = float(finite_t.max())
+        if anchor_sec is not None and np.isfinite(anchor_sec) and 0.0 < float(anchor_sec) < t_min_s:
+            t_min_s = float(anchor_sec)
+
         try:
-            # Get details over the time range
-            details = self.vegas_model.details(t_sec.min(), t_sec.max())
-            
-            # Extract radius from VegasAfterglow (lab frame, in cm)
-            # Shape is [phi, theta, time] - take on-axis value
-            r = np.asarray(details.fwd.r[0, 0, :])
-            
-            # Interpolate to match requested times if needed
-            if len(r) != len(t_sec):
-                t_details = np.asarray(details.fwd.t_obs[0, 0, :])
-                r = np.interp(t_sec, t_details, r)
-            
-            return r
+            details = self.vegas_model.details(t_min_s, t_max_s)
+            r_interp, diag = powerlawVegasModel._select_finite_theta_track(
+                self, details, t_sec, t_min_s
+            )
+            if return_diagnostics:
+                return r_interp, diag
+            return r_interp
         except Exception as e:
             raise RuntimeError(f"Failed to extract radius from VegasAfterglow: {e}")
 

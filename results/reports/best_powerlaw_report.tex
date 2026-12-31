@@ -1,0 +1,2020 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\headheight}{27pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\shortstack[l]{\tiny\texttt{best\_powerlaw}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\rhead{\nouppercase{\rightmark}}
+\cfoot{\thepage}
+\begin{document}
+\title{Best-of-Category Report: Power-Law CSM}
+\date{Generated 2026-12-31 UTC}
+\maketitle
+\noindent\textbf{Report:} \texttt{best\_powerlaw} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 15 GRBs, 15 runs\\
+\begin{abstract}
+Consolidated VegasAfterglow 2.0.8 power-law CSM report containing the most advanced completed run for each of the 15 GRBs (preferring powerlaw\_mb with expanded Meeting Book bounds/grids over baseline 3model/powerlaw; both non-spreading and spreading versions included whenever both are complete). Residuals and effective-k radius-range pages are omitted per report specification.
+\end{abstract}
+\noindent\textbf{Sections:} \hyperref[sec:index]{1. Selection \& Run Index} \quad \hyperref[sec:issues]{Errors \& Warnings} \quad \hyperref[sec:trends]{2. Overall Trends} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlations}\\
+\vspace{0.2cm}
+\noindent\textbf{Included runs:} \hyperref[grb:050525A-3model-powerlaw]{GRB 050525A}\quad\allowbreak{} \hyperref[grb:050922C-3model-powerlaw]{GRB 050922C}\quad\allowbreak{} \hyperref[grb:080319B-powerlaw-mb-powerlaw-mb]{GRB 080319B}\quad\allowbreak{} \hyperref[grb:080413B-powerlaw-mb-powerlaw-mb]{GRB 080413B}\quad\allowbreak{} \hyperref[grb:090618-3model-powerlaw]{GRB 090618}\quad\allowbreak{} \hyperref[grb:111228A-3model-powerlaw]{GRB 111228A}\quad\allowbreak{} \hyperref[grb:130612A-powerlaw-mb-powerlaw-mb]{GRB 130612A}\quad\allowbreak{} \hyperref[grb:131030A-3model-powerlaw]{GRB 131030A}\quad\allowbreak{} \hyperref[grb:140506A-3model-powerlaw]{GRB 140506A}\quad\allowbreak{} \hyperref[grb:160131A-powerlaw-mb-powerlaw-mb]{GRB 160131A}\quad\allowbreak{} \hyperref[grb:221009A-3model-powerlaw]{GRB 221009A}\quad\allowbreak{} \hyperref[grb:090424-powerlaw-mb-powerlaw-mb]{GRB 090424}\quad\allowbreak{} \hyperref[grb:171010A-powerlaw-mb-powerlaw-mb]{GRB 171010A}\quad\allowbreak{} \hyperref[grb:210905A-powerlaw-mb-powerlaw-mb]{GRB 210905A}\quad\allowbreak{} \hyperref[grb:220101A-powerlaw-mb-powerlaw-mb]{GRB 220101A}
+\clearpage
+\section{Selection Summary and Run Index}
+\label{sec:index}
+Main 11 bursts (\texttt{050525A}--\texttt{221009A}, including \texttt{160131A}) appear first, followed by the additional 4 bursts where completed. Only the most advanced completed run is selected per burst; whenever both a non-spreading and a lateral-spreading run are complete, \textbf{both} are included. \texttt{residuals.pdf} and \texttt{walker\_effective\_k.pdf} are intentionally omitted.
+\begin{center}
+\begin{tabular}{p{0.11\textwidth}p{0.21\textwidth}p{0.10\textwidth}p{0.12\textwidth}r r r p{0.21\textwidth}}
+\toprule
+GRB & Source Campaign / Variant & Flags & Grid $(\phi,\theta,t)$ & $N_{\rm pts}$ & nmap & $k_{\rm eff}$ & Best-fit CSM \\ \midrule
+\hyperref[grb:050525A-3model-powerlaw]{GRB 050525A} & 3model/powerlaw & base & (0.15,0.5,15) & 110 & -2036.5 & -0.34 & log n017=5.30, k=-0.97 \\
+\hyperref[grb:050922C-3model-powerlaw]{GRB 050922C} & 3model/powerlaw & base & (0.15,0.5,15) & 255 & -7338.2 & -1.00 & log n017=3.90, k=-1.08 \\
+\hyperref[grb:080319B-powerlaw-mb-powerlaw-mb]{GRB 080319B} & powerlaw\_mb/powerlaw\_mb & base & (0.15,0.5,15) & 2372 & -88959.2 & -8.13 & log n017=14.85, k=-8.23 \\
+\hyperref[grb:080413B-powerlaw-mb-powerlaw-mb]{GRB 080413B} & powerlaw\_mb/powerlaw\_mb & base & (0.2,0.666667,20) & 481 & -13107.7 & -7.52 & log n017=7.30, k=-6.98 \\
+\hyperref[grb:090618-3model-powerlaw]{GRB 090618} & 3model/powerlaw & base & (0.15,0.5,15) & 1026 & -34410.2 & -9.39 & log n017=4.48, k=-5.65 \\
+\hyperref[grb:111228A-3model-powerlaw]{GRB 111228A} & 3model/powerlaw & base & (0.3,1,30) & 572 & -11624.1 & -9.97 & log n017=-1.37, k=-9.90 \\
+\hyperref[grb:130612A-powerlaw-mb-powerlaw-mb]{GRB 130612A} & powerlaw\_mb/powerlaw\_mb & base & (0.2,0.666667,20) & 51 & -1208.2 & -8.76 & log n017=6.36, k=-5.81 \\
+\hyperref[grb:131030A-3model-powerlaw]{GRB 131030A} & 3model/powerlaw & base & (0.15,0.5,15) & 379 & -14286.8 & -1.13 & log n017=1.40, k=-0.94 \\
+\hyperref[grb:140506A-3model-powerlaw]{GRB 140506A} & 3model/powerlaw & base & (0.15,0.5,15) & 207 & -8472.9 & -3.10 & log n017=-0.03, k=-2.22 \\
+\hyperref[grb:160131A-powerlaw-mb-powerlaw-mb]{GRB 160131A} & powerlaw\_mb/powerlaw\_mb & base & (0.15,0.5,15) & 530 & -14833.5 & -5.08 & log n017=1.49, k=-6.42 \\
+\hyperref[grb:221009A-3model-powerlaw]{GRB 221009A} & 3model/powerlaw & base & (0.2,0.75,20) & 1249 & -73098.8 & -9.75 & log n017=-4.70, k=-9.79 \\
+\hyperref[grb:090424-powerlaw-mb-powerlaw-mb]{GRB 090424} & powerlaw\_mb/powerlaw\_mb & base & (0.15,0.5,15) & 607 & -23787.3 & 1.83 & log n017=-1.05, k=1.71 \\
+\hyperref[grb:171010A-powerlaw-mb-powerlaw-mb]{GRB 171010A} & powerlaw\_mb/powerlaw\_mb & base & (0.15,0.5,15) & 93 & -3889.1 & 1.97 & log n017=1.24, k=1.65 \\
+\hyperref[grb:210905A-powerlaw-mb-powerlaw-mb]{GRB 210905A} & powerlaw\_mb/powerlaw\_mb & base & (0.3,1,30) & 77 & -2545.1 & 0.81 & log n017=-1.43, k=0.61 \\
+\hyperref[grb:220101A-powerlaw-mb-powerlaw-mb]{GRB 220101A} & powerlaw\_mb/powerlaw\_mb & base & (0.15,0.5,15) & 509 & -21907.1 & 0.64 & log n017=-0.53, k=0.64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Plotting and Solver Errors \& Warnings}
+\label{sec:issues}
+Captured from \texttt{plots/plot\_issues.json} across 15 run(s): \textbf{0 clean}, \textbf{15 with warnings}, \textbf{0 with errors} (0 error entry/entries, 46 warning entry/entries).
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endfirsthead
+\toprule
+GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
+\endhead
+\hyperref[grb:050525A-3model-powerlaw]{GRB 050525A (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A-3model-powerlaw]{GRB 050525A (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050525A-3model-powerlaw]{GRB 050525A (powerlaw)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050922C-3model-powerlaw]{GRB 050922C (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050922C-3model-powerlaw]{GRB 050922C (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:050922C-3model-powerlaw]{GRB 050922C (powerlaw)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:080319B-powerlaw-mb-powerlaw-mb]{GRB 080319B (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080319B-powerlaw-mb-powerlaw-mb]{GRB 080319B (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080319B-powerlaw-mb-powerlaw-mb]{GRB 080319B (powerlaw\_mb)} & WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:080413B-powerlaw-mb-powerlaw-mb]{GRB 080413B (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080413B-powerlaw-mb-powerlaw-mb]{GRB 080413B (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:080413B-powerlaw-mb-powerlaw-mb]{GRB 080413B (powerlaw\_mb)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:090618-3model-powerlaw]{GRB 090618 (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090618-3model-powerlaw]{GRB 090618 (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090618-3model-powerlaw]{GRB 090618 (powerlaw)} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:111228A-3model-powerlaw]{GRB 111228A (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A-3model-powerlaw]{GRB 111228A (powerlaw)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A-3model-powerlaw]{GRB 111228A (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:111228A-3model-powerlaw]{GRB 111228A (powerlaw)} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:130612A-powerlaw-mb-powerlaw-mb]{GRB 130612A (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A-powerlaw-mb-powerlaw-mb]{GRB 130612A (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A-powerlaw-mb-powerlaw-mb]{GRB 130612A (powerlaw\_mb)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A-3model-powerlaw]{GRB 131030A (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-3model-powerlaw]{GRB 131030A (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-3model-powerlaw]{GRB 131030A (powerlaw)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:140506A-3model-powerlaw]{GRB 140506A (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-3model-powerlaw]{GRB 140506A (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-3model-powerlaw]{GRB 140506A (powerlaw)} & WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:160131A-powerlaw-mb-powerlaw-mb]{GRB 160131A (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-powerlaw-mb-powerlaw-mb]{GRB 160131A (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-powerlaw-mb-powerlaw-mb]{GRB 160131A (powerlaw\_mb)} & WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:221009A-3model-powerlaw]{GRB 221009A (powerlaw)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A-3model-powerlaw]{GRB 221009A (powerlaw)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A-3model-powerlaw]{GRB 221009A (powerlaw)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:090424-powerlaw-mb-powerlaw-mb]{GRB 090424 (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090424-powerlaw-mb-powerlaw-mb]{GRB 090424 (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:090424-powerlaw-mb-powerlaw-mb]{GRB 090424 (powerlaw\_mb)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:171010A-powerlaw-mb-powerlaw-mb]{GRB 171010A (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:171010A-powerlaw-mb-powerlaw-mb]{GRB 171010A (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:171010A-powerlaw-mb-powerlaw-mb]{GRB 171010A (powerlaw\_mb)} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:210905A-powerlaw-mb-powerlaw-mb]{GRB 210905A (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:210905A-powerlaw-mb-powerlaw-mb]{GRB 210905A (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:210905A-powerlaw-mb-powerlaw-mb]{GRB 210905A (powerlaw\_mb)} & WARNING & light\_curve & 8 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:220101A-powerlaw-mb-powerlaw-mb]{GRB 220101A (powerlaw\_mb)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:220101A-powerlaw-mb-powerlaw-mb]{GRB 220101A (powerlaw\_mb)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:220101A-powerlaw-mb-powerlaw-mb]{GRB 220101A (powerlaw\_mb)} & WARNING & light\_curve & 14 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\section{Overall Trends}
+\label{sec:trends}
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/overview/nmap_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Normalized peak log-posterior ($\mathrm{nmap}/N_{\rm pts}$) and median absolute normalized residual ($|r|/\sigma$). Orange/dark-teal markers indicate lateral spreading ON; purple indicates free $n_{\rm inside}$.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/overview/effective_k_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Effective CSM density slope $k_{\rm eff}$ ($n \propto r^{-k_{\rm eff}}$) sampled uniformly in $\log_{10} r$ across the light-curve radius range.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/overview/radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Traversed on-axis blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/overview/time_vs_radius_comparison.pdf}}
+\par\vspace{0.25cm}\small\textit{Observed light-curve time span (days/s) versus maximum forward-shock radius (cm/pc).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/correlation_heatmap_spearman.pdf}}
+\par\vspace{0.25cm}\small\textit{Power-Law CSM: Spearman rank correlation matrix across $N = 15$ unique bursts (one most-advanced run per burst, non-spreading preferred; $*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/correlation_heatmap_pearson.pdf}}
+\par\vspace{0.25cm}\small\textit{Power-Law CSM: Pearson linear correlation matrix across $N = 15$ unique bursts ($*p < 0.05$, $**p < 0.01$).}
+\end{center}
+\clearpage
+\section{Gamma-ray Bursts}
+\label{sec:bursts}
+\subsection{GRB 050525A (3model/powerlaw)}
+\label{grb:050525A-3model-powerlaw}
+\markright{GRB 050525A (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 0.6060 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 110 (110 finite-error) \\
+Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
+Shock radius range & 2.773e+16 to 3.569e+17 cm (0.0090 to 0.1157 pc) \\
+nmap / Runtime / Host & -2036.49 / 6.26 h / nep15090303 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.344 (OLS), -0.344 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050525A/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 050525A (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.782 & 0.717 & +0.976 & -1.228 & 1.011 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.649 & 3.314 & +1.192 & -1.242 & 1.022 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 6.400 & 5.298 & +2.069 & -2.411 & 2.386 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -3.603 & -2.808 & +1.220 & -1.037 & 1.051 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -8.627 & -7.458 & +1.632 & -1.182 & 1.415 \\
+$p$ & Electron power-law index & linear & 2.004 & 2.018 & +0.032 & -0.014 & 0.025 \\
+$k$ & Power-law CSM radial slope & linear & -0.344 & -0.974 & +0.905 & -1.051 & 1.110 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.489 & -1.401 & +0.256 & -0.302 & 0.278 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.469 & -2.090 & +0.712 & -1.363 & 0.894 \\
+$s$ & Structured-jet angular profile index & linear & 7.117 & 5.376 & +2.860 & -3.532 & 2.772 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.001 & 0.002 & +0.003 & -0.001 & 0.002 \\
+V\_offset & Calibration offset for V [mag] & linear & 0.041 & 0.017 & +0.035 & -0.033 & 0.033 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.030 & 0.021 & +0.029 & -0.031 & 0.030 \\
+I\_offset & Calibration offset for I [mag] & linear & 0.013 & 0.018 & +0.028 & -0.027 & 0.029 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.028 & 0.010 & +0.038 & -0.039 & 0.038 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.014 & 0.020 & +0.060 & -0.049 & 0.054 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & 0.034 & 0.009 & +0.038 & -0.041 & 0.040 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & -0.081 & -0.040 & +0.030 & -0.035 & 0.032 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.016 & -0.019 & +0.040 & -0.034 & 0.038 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.031 & -0.009 & +0.028 & -0.029 & 0.031 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.031 & -0.005 & +0.023 & -0.019 & 0.020 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.014 & -0.003 & +0.020 & -0.021 & 0.020 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.091 & 0.105 & +0.013 & -0.010 & 0.011 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 050525A (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.6060 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.1350 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0815 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 050922C (3model/powerlaw)}
+\label{grb:050922C-3model-powerlaw}
+\markright{GRB 050922C (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 2.1980 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 255 (255 finite-error) \\
+Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
+Shock radius range & 9.900e+15 to 5.362e+16 cm (0.0032 to 0.0174 pc) \\
+nmap / Runtime / Host & -7338.24 / 10.12 h / nep15090202 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.996 (OLS), -0.996 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/050922C/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 050922C (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -1.157 & -1.182 & +0.169 & -0.176 & 0.184 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 1.903 & 2.208 & +0.381 & -0.234 & 0.514 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 4.876 & 3.900 & +1.729 & -1.105 & 1.463 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.514 & -0.662 & +0.101 & -0.165 & 0.146 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -4.209 & -3.470 & +0.739 & -0.624 & 0.717 \\
+$p$ & Electron power-law index & linear & 2.195 & 2.155 & +0.057 & -0.038 & 0.048 \\
+$k$ & Power-law CSM radial slope & linear & -0.996 & -1.077 & +0.831 & -1.070 & 1.057 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.812 & -0.837 & +0.080 & -0.099 & 0.112 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.126 & -2.792 & +0.763 & -0.801 & 0.684 \\
+$s$ & Structured-jet angular profile index & linear & 1.750 & 5.520 & +3.309 & -3.413 & 2.872 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.017 & 0.031 & +0.017 & -0.016 & 0.016 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.003 & -0.035 & +0.034 & -0.030 & 0.031 \\
+Rc\_offset & Calibration offset for Rc [mag] & linear & 0.012 & 0.006 & +0.028 & -0.023 & 0.025 \\
+Ic\_offset & Calibration offset for Ic [mag] & linear & 0.008 & 0.019 & +0.029 & -0.031 & 0.030 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.013 & 0.014 & +0.004 & -0.003 & 0.003 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 050922C (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 2.1980 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 5.5200 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.1205 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 080319B (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:080319B-powerlaw-mb-powerlaw-mb}
+\markright{GRB 080319B (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 0.9400 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 2372 (2372 finite-error) \\
+Observer time range & 0.001158 to 30.68 days (100 to 2.65e+06 s) \\
+Shock radius range & 1.455e+16 to 3.640e+16 cm (0.0047 to 0.0118 pc) \\
+nmap / Runtime / Host & -88959.24 / 61.42 h / nep15080306 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -8.126 (OLS), -8.126 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 080319B (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.527 & 0.528 & +0.087 & -0.089 & 0.088 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.220 & 3.487 & +0.924 & -0.342 & 0.587 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 14.833 & 14.849 & +0.113 & -0.221 & 0.170 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.407 & -1.445 & +0.115 & -0.120 & 0.109 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -9.899 & -9.874 & +0.102 & -0.085 & 0.087 \\
+$p$ & Electron power-law index & linear & 2.017 & 2.017 & +0.003 & -0.002 & 0.003 \\
+$k$ & Power-law CSM radial slope & linear & -8.126 & -8.227 & +0.735 & -0.745 & 0.754 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.763 & -1.777 & +0.045 & -0.035 & 0.038 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.225 & -3.024 & +0.403 & -0.579 & 0.440 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & $9.01\!\times\!10^{-4}$ & 0.004 & +0.003 & -0.002 & 0.002 \\
+B1\_offset & Calibration offset for B1 [mag] & linear & -0.004 & 0.002 & +0.034 & -0.036 & 0.035 \\
+V1\_offset & Calibration offset for V1 [mag] & linear & -0.017 & -0.005 & +0.033 & -0.030 & 0.032 \\
+R1\_offset & Calibration offset for R1 [mag] & linear & 0.030 & $-9.71\!\times\!10^{-4}$ & +0.026 & -0.023 & 0.024 \\
+I1\_offset & Calibration offset for I1 [mag] & linear & -0.009 & $-2.43\!\times\!10^{-4}$ & +0.031 & -0.030 & 0.031 \\
+r1\_offset & Calibration offset for r1 [mag] & linear & -0.403 & -0.411 & +0.020 & -0.022 & 0.020 \\
+R2\_offset & Calibration offset for R2 [mag] & linear & -0.003 & $-7.49\!\times\!10^{-4}$ & +0.030 & -0.026 & 0.028 \\
+I2\_offset & Calibration offset for I2 [mag] & linear & 0.010 & -0.001 & +0.030 & -0.030 & 0.030 \\
+r2\_offset & Calibration offset for r2 [mag] & linear & -0.031 & 0.010 & +0.026 & -0.027 & 0.026 \\
+i2\_offset & Calibration offset for i2 [mag] & linear & -0.017 & -0.011 & +0.022 & -0.025 & 0.024 \\
+B3\_offset & Calibration offset for B3 [mag] & linear & -0.006 & -0.015 & +0.025 & -0.026 & 0.026 \\
+V3\_offset & Calibration offset for V3 [mag] & linear & 0.029 & 0.029 & +0.024 & -0.023 & 0.023 \\
+R3\_offset & Calibration offset for R3 [mag] & linear & -0.014 & -0.002 & +0.023 & -0.022 & 0.022 \\
+I3\_offset & Calibration offset for I3 [mag] & linear & 0.111 & 0.115 & +0.022 & -0.024 & 0.023 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.198 & 0.218 & +0.027 & -0.028 & 0.027 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.322 & 0.315 & +0.033 & -0.034 & 0.034 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.439 & 0.444 & +0.034 & -0.036 & 0.034 \\
+g\_offset & Calibration offset for g [mag] & linear & -0.053 & 0.005 & +0.032 & -0.030 & 0.031 \\
+r3\_offset & Calibration offset for r3 [mag] & linear & 0.041 & 0.025 & +0.025 & -0.028 & 0.026 \\
+i3\_offset & Calibration offset for i3 [mag] & linear & 0.016 & 0.024 & +0.027 & -0.030 & 0.029 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.050 & 0.007 & +0.035 & -0.036 & 0.037 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.074 & -0.047 & +0.026 & -0.028 & 0.027 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.016 & $2.12\!\times\!10^{-4}$ & +0.018 & -0.017 & 0.018 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.002 & 0.009 & +0.021 & -0.020 & 0.020 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.057 & 0.052 & +0.026 & -0.028 & 0.029 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.038 & 0.014 & +0.031 & -0.033 & 0.032 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.050 & 0.049 & +0.002 & -0.002 & 0.002 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 080319B (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.9400 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.9418 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0095 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 080413B (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:080413B-powerlaw-mb-powerlaw-mb}
+\markright{GRB 080413B (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 1.1000 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.2, theta=0.666667, t=20 \\
+Included data points & 481 (481 finite-error) \\
+Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
+Shock radius range & 3.137e+13 to 1.012e+17 cm (0.0000 to 0.0328 pc) \\
+nmap / Runtime / Host & -13107.71 / 86.67 h / nep15080106 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -7.521 (OLS), -7.521 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 080413B (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.094 & -0.183 & +0.114 & -0.112 & 0.111 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.992 & 4.961 & +0.028 & -0.059 & 0.047 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 7.450 & 7.302 & +0.909 & -1.021 & 0.979 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.833 & -0.820 & +0.038 & -0.042 & 0.041 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -5.514 & -5.516 & +0.244 & -0.227 & 0.242 \\
+$p$ & Electron power-law index & linear & 2.020 & 2.024 & +0.007 & -0.005 & 0.006 \\
+$k$ & Power-law CSM radial slope & linear & -7.521 & -6.977 & +1.113 & -1.073 & 1.069 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.449 & -1.471 & +0.053 & -0.056 & 0.055 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.577 & -0.579 & +0.033 & -0.038 & 0.040 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.041 & 0.038 & +0.006 & -0.006 & 0.006 \\
+R\_offset & Calibration offset for R [mag] & linear & -0.550 & -0.510 & +0.187 & -0.184 & 0.189 \\
+I\_offset & Calibration offset for I [mag] & linear & -0.368 & -0.332 & +0.105 & -0.106 & 0.108 \\
+g\_offset & Calibration offset for g [mag] & linear & -0.099 & -0.074 & +0.026 & -0.027 & 0.027 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.029 & 0.001 & +0.022 & -0.023 & 0.023 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.054 & 0.070 & +0.022 & -0.023 & 0.023 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.078 & 0.084 & +0.025 & -0.027 & 0.027 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.019 & 0.035 & +0.037 & -0.035 & 0.037 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.072 & 0.076 & +0.043 & -0.047 & 0.044 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.090 & 0.069 & +0.048 & -0.051 & 0.049 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & -0.004 & 0.002 & +0.029 & -0.031 & 0.030 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.020 & -0.003 & +0.043 & -0.042 & 0.043 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.004 & 0.002 & +0.029 & -0.031 & 0.030 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.004 & $9.52\!\times\!10^{-4}$ & +0.019 & -0.020 & 0.020 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.012 & $4.15\!\times\!10^{-4}$ & +0.020 & -0.021 & 0.020 \\
+g\_host & Host-galaxy flux contribution in g [mJy] & log & -4.419 & -4.261 & +0.215 & -0.167 & 0.180 \\
+r\_host & Host-galaxy flux contribution in r [mJy] & log & -4.203 & -4.168 & +0.278 & -0.231 & 0.230 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.078 & 0.080 & +0.005 & -0.005 & 0.005 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 080413B (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 1.1000 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.3600 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.2000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.6667 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 20.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0315 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 090618 (3model/powerlaw)}
+\label{grb:090618-3model-powerlaw}
+\markright{GRB 090618 (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 0.5400 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 1026 (1026 finite-error) \\
+Observer time range & 0.01865 to 31.3 days (1.61e+03 to 2.7e+06 s) \\
+Shock radius range & 8.010e+16 to 1.405e+17 cm (0.0260 to 0.0455 pc) \\
+nmap / Runtime / Host & -34410.17 / 28.83 h / nep15090304 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -9.385 (OLS), -9.385 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/090618/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 090618 (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.531 & -0.470 & +1.480 & -0.183 & 0.750 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.242 & 3.622 & +0.899 & -0.525 & 0.622 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 4.326 & 4.478 & +2.705 & -0.913 & 1.552 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.735 & -0.968 & +0.179 & -1.510 & 0.759 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -4.961 & -5.245 & +0.371 & -2.001 & 1.040 \\
+$p$ & Electron power-law index & linear & 2.029 & 2.032 & +0.008 & -0.017 & 0.011 \\
+$k$ & Power-law CSM radial slope & linear & -9.385 & -5.649 & +0.958 & -1.119 & 1.008 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.948 & -0.941 & +0.026 & -0.023 & 0.025 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.431 & -2.786 & +0.651 & -0.738 & 0.618 \\
+$s$ & Structured-jet angular profile index & linear & 6.745 & 4.210 & +3.766 & -2.916 & 2.857 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.017 & 0.027 & +0.015 & -0.013 & 0.013 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.074 & -0.081 & +0.029 & -0.028 & 0.028 \\
+V\_offset & Calibration offset for V [mag] & linear & -0.051 & -0.054 & +0.020 & -0.019 & 0.020 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.116 & 0.131 & +0.019 & -0.019 & 0.019 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.008 & 0.007 & +0.022 & -0.023 & 0.023 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.019 & 0.022 & +0.002 & -0.002 & 0.002 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 090618 (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.5400 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 0.9968 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0850 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 111228A (3model/powerlaw)}
+\label{grb:111228A-3model-powerlaw}
+\markright{GRB 111228A (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 0.7140 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.3, theta=1, t=30 \\
+Included data points & 572 (572 finite-error) \\
+Observer time range & 0.00161 to 17.86 days (139 to 1.54e+06 s) \\
+Shock radius range & 6.313e+16 to 4.690e+17 cm (0.0205 to 0.1520 pc) \\
+nmap / Runtime / Host & -11624.13 / 34.91 h / nep15080101 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -9.972 (OLS), -9.972 (endpoint) \\
+Errors / Warnings & 0 error(s), 4 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/111228A/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 111228A (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.586 & 0.668 & +0.198 & -0.228 & 0.210 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.034 & 2.038 & +0.104 & -0.066 & 0.079 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -1.929 & -1.374 & +1.528 & -2.560 & 1.876 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.216 & -0.161 & +0.102 & -0.139 & 0.118 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -8.862 & -9.078 & +0.694 & -0.553 & 0.607 \\
+$p$ & Electron power-law index & linear & 2.509 & 2.519 & +0.008 & -0.008 & 0.008 \\
+$k$ & Power-law CSM radial slope & linear & -9.972 & -9.903 & +0.143 & -0.072 & 0.124 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.830 & -0.795 & +0.063 & -0.108 & 0.078 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.223 & -3.023 & +0.805 & -0.692 & 0.634 \\
+$s$ & Structured-jet angular profile index & linear & 5.555 & 4.912 & +3.239 & -3.186 & 2.769 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.043 & 0.048 & +0.004 & -0.003 & 0.003 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.082 & -0.118 & +0.040 & -0.037 & 0.039 \\
+V\_offset & Calibration offset for V [mag] & linear & 0.012 & 0.009 & +0.015 & -0.017 & 0.016 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.072 & 0.066 & +0.013 & -0.013 & 0.013 \\
+g1\_offset & Calibration offset for g1 [mag] & linear & 0.004 & -0.008 & +0.012 & -0.012 & 0.013 \\
+g2\_offset & Calibration offset for g2 [mag] & linear & -0.015 & -0.029 & +0.014 & -0.014 & 0.014 \\
+r1\_offset & Calibration offset for r1 [mag] & linear & -0.093 & -0.097 & +0.012 & -0.012 & 0.012 \\
+r2\_offset & Calibration offset for r2 [mag] & linear & -0.033 & -0.038 & +0.012 & -0.012 & 0.012 \\
+i1\_offset & Calibration offset for i1 [mag] & linear & -0.084 & -0.078 & +0.013 & -0.013 & 0.013 \\
+i2\_offset & Calibration offset for i2 [mag] & linear & -0.013 & -0.018 & +0.012 & -0.012 & 0.012 \\
+z1\_offset & Calibration offset for z1 [mag] & linear & -0.089 & -0.087 & +0.016 & -0.017 & 0.016 \\
+z2\_offset & Calibration offset for z2 [mag] & linear & -0.021 & -0.017 & +0.014 & -0.014 & 0.014 \\
+J1\_offset & Calibration offset for J1 [mag] & linear & $-6.73\!\times\!10^{-4}$ & -0.001 & +0.018 & -0.017 & 0.017 \\
+J2\_offset & Calibration offset for J2 [mag] & linear & 0.023 & 0.038 & +0.018 & -0.018 & 0.018 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.058 & 0.072 & +0.022 & -0.023 & 0.022 \\
+K1\_offset & Calibration offset for K1 [mag] & linear & -0.015 & 0.007 & +0.022 & -0.022 & 0.022 \\
+K2\_offset & Calibration offset for K2 [mag] & linear & -0.048 & -0.024 & +0.033 & -0.032 & 0.033 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & 0.120 & 0.106 & +0.032 & -0.031 & 0.032 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.070 & 0.053 & +0.025 & -0.026 & 0.026 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.095 & 0.087 & +0.029 & -0.030 & 0.030 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.049 & -0.044 & +0.023 & -0.025 & 0.024 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.020 & -0.018 & +0.020 & -0.019 & 0.019 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & $4.75\!\times\!10^{-4}$ & -0.003 & +0.022 & -0.020 & 0.021 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.010 & 0.013 & +0.002 & -0.002 & 0.002 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 111228A (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.7140 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.3860 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.3000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.0000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 30.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0279 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 130612A (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:130612A-powerlaw-mb-powerlaw-mb}
+\markright{GRB 130612A (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 2.0060 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.2, theta=0.666667, t=20 \\
+Included data points & 51 (51 finite-error) \\
+Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
+Shock radius range & 1.323e+14 to 2.297e+16 cm (0.0000 to 0.0074 pc) \\
+nmap / Runtime / Host & -1208.20 / 15.41 h / nep15070206 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -8.760 (OLS), -8.760 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 130612A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.133 & 1.128 & +0.562 & -0.767 & 0.642 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.129 & 3.767 & +0.902 & -0.928 & 0.792 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 13.147 & 6.358 & +5.236 & -5.135 & 4.775 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -3.496 & -4.068 & +1.172 & -1.020 & 1.023 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.953 & -1.447 & +0.968 & -1.452 & 1.148 \\
+$p$ & Electron power-law index & linear & 2.204 & 2.131 & +0.168 & -0.094 & 0.125 \\
+$k$ & Power-law CSM radial slope & linear & -8.760 & -5.805 & +2.798 & -2.767 & 2.515 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.904 & -0.635 & +0.375 & -0.427 & 0.378 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.914 & -2.329 & +1.182 & -1.094 & 1.008 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.240 & 0.236 & +0.078 & -0.053 & 0.064 \\
+V\_offset & Calibration offset for V [mag] & linear & 0.350 & 0.207 & +0.171 & -0.176 & 0.169 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.101 & -0.077 & +0.250 & -0.234 & 0.232 \\
+I\_offset & Calibration offset for I [mag] & linear & 0.079 & -0.106 & +0.192 & -0.192 & 0.192 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.030 & 0.035 & +0.014 & -0.015 & 0.015 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 130612A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 2.0060 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 4.9400 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.2000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.6667 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 20.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0647 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 131030A (3model/powerlaw)}
+\label{grb:131030A-3model-powerlaw}
+\markright{GRB 131030A (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 1.2930 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 379 (379 finite-error) \\
+Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
+Shock radius range & 1.373e+17 to 1.770e+19 cm (0.0445 to 5.7369 pc) \\
+nmap / Runtime / Host & -14286.84 / 17.71 h / nep15080403 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -1.128 (OLS), -1.128 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/131030A/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 131030A (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.494 & 1.460 & +0.406 & -0.602 & 0.479 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.615 & 3.830 & +0.786 & -0.791 & 0.708 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -3.642 & 1.395 & +2.252 & -3.439 & 2.674 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -3.201 & -2.964 & +0.758 & -1.029 & 0.899 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -3.604 & -5.978 & +1.619 & -1.135 & 1.299 \\
+$p$ & Electron power-law index & linear & 2.297 & 2.288 & +0.053 & -0.069 & 0.063 \\
+$k$ & Power-law CSM radial slope & linear & -1.128 & -0.940 & +0.552 & -0.397 & 0.458 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.642 & -1.113 & +0.364 & -0.482 & 0.405 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.099 & -2.768 & +0.792 & -0.801 & 0.708 \\
+$s$ & Structured-jet angular profile index & linear & 1.842 & 5.329 & +3.312 & -3.552 & 2.885 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.005 & 0.007 & +0.010 & -0.005 & 0.008 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.899 & 0.848 & +0.063 & -0.055 & 0.062 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.018 & $-5.26\!\times\!10^{-4}$ & +0.036 & -0.036 & 0.036 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.004 & 0.001 & +0.048 & -0.051 & 0.048 \\
+B\_offset & Calibration offset for B [mag] & linear & 0.014 & -0.014 & +0.041 & -0.038 & 0.040 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.002 & $-5.81\!\times\!10^{-4}$ & +0.027 & -0.028 & 0.028 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.021 & -0.008 & +0.027 & -0.026 & 0.027 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.035 & -0.019 & +0.037 & -0.042 & 0.040 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.033 & 0.029 & +0.005 & -0.005 & 0.005 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 131030A (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 1.2930 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.8800 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0493 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 140506A (3model/powerlaw)}
+\label{grb:140506A-3model-powerlaw}
+\markright{GRB 140506A (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 0.8890 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 207 (207 finite-error) \\
+Observer time range & 0.001132 to 22.01 days (97.8 to 1.9e+06 s) \\
+Shock radius range & 1.570e+13 to 3.048e+17 cm (0.0000 to 0.0988 pc) \\
+nmap / Runtime / Host & -8472.85 / 23.95 h / nep15090304 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -3.102 (OLS), -3.102 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/140506A/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 140506A (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.485 & 1.607 & +0.287 & -0.392 & 0.318 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.987 & 4.279 & +0.488 & -0.645 & 0.547 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 0.847 & -0.027 & +1.685 & -2.161 & 2.005 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.374 & -1.810 & +0.367 & -0.508 & 0.459 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -6.586 & -6.091 & +1.008 & -0.790 & 0.895 \\
+$p$ & Electron power-law index & linear & 2.332 & 2.270 & +0.048 & -0.061 & 0.053 \\
+$k$ & Power-law CSM radial slope & linear & -3.102 & -2.223 & +0.528 & -0.539 & 0.529 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.550 & -0.669 & +0.314 & -0.333 & 0.314 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.348 & -0.579 & +0.264 & -1.434 & 0.971 \\
+$s$ & Structured-jet angular profile index & linear & 4.148 & 4.048 & +3.465 & -2.685 & 2.683 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.278 & 0.235 & +0.022 & -0.020 & 0.020 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.745 & 0.689 & +0.102 & -0.115 & 0.106 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.028 & -0.014 & +0.041 & -0.038 & 0.039 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.053 & 0.009 & +0.051 & -0.055 & 0.051 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.071 & 0.016 & +0.055 & -0.063 & 0.059 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.034 & 0.015 & +0.034 & -0.030 & 0.032 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.013 & $-2.48\!\times\!10^{-4}$ & +0.028 & -0.029 & 0.029 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.024 & -0.005 & +0.026 & -0.032 & 0.029 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.002 & 0.002 & +0.037 & -0.037 & 0.039 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & -0.005 & -0.009 & +0.043 & -0.042 & 0.042 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.015 & 0.002 & +0.031 & -0.031 & 0.030 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.054 & -0.003 & +0.046 & -0.040 & 0.042 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.025 & -0.015 & +0.029 & -0.025 & 0.028 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.006 & -0.005 & +0.021 & -0.021 & 0.020 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.001 & $-4.80\!\times\!10^{-4}$ & +0.023 & -0.020 & 0.021 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.053 & 0.055 & +0.009 & -0.007 & 0.008 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 140506A (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.8890 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.8130 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0816 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 160131A (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:160131A-powerlaw-mb-powerlaw-mb}
+\markright{GRB 160131A (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 0.9700 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 530 (530 finite-error) \\
+Observer time range & 0.004989 to 6.843 days (431 to 5.91e+05 s) \\
+Shock radius range & 2.143e+15 to 3.110e+17 cm (0.0007 to 0.1008 pc) \\
+nmap / Runtime / Host & -14833.47 / 28.42 h / nep15090304 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -5.081 (OLS), -5.081 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 160131A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.120 & 0.040 & +0.283 & -0.217 & 0.276 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.880 & 4.540 & +0.317 & -0.374 & 0.344 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 1.937 & 1.486 & +1.871 & -2.570 & 2.261 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.232 & -2.412 & +0.259 & -0.313 & 0.296 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.614 & -1.606 & +0.470 & -0.507 & 0.561 \\
+$p$ & Electron power-law index & linear & 2.058 & 2.058 & +0.011 & -0.009 & 0.011 \\
+$k$ & Power-law CSM radial slope & linear & -5.081 & -6.424 & +2.340 & -2.252 & 2.173 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.156 & -1.132 & +0.085 & -0.109 & 0.102 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.106 & -1.129 & +0.099 & -0.121 & 0.120 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.016 & 0.015 & +0.005 & -0.004 & 0.005 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.060 & 0.066 & +0.021 & -0.020 & 0.021 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.136 & 0.140 & +0.016 & -0.017 & 0.016 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.167 & 0.173 & +0.017 & -0.018 & 0.018 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.117 & 0.114 & +0.025 & -0.024 & 0.025 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.277 & 0.287 & +0.076 & -0.079 & 0.079 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.359 & 0.343 & +0.059 & -0.056 & 0.058 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.034 & -0.027 & +0.024 & -0.026 & 0.025 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.058 & -0.053 & +0.019 & -0.020 & 0.019 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.007 & 0.004 & +0.019 & -0.017 & 0.018 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.039 & 0.040 & +0.003 & -0.002 & 0.002 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 160131A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.9700 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 2.0200 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0930 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 221009A (3model/powerlaw)}
+\label{grb:221009A-3model-powerlaw}
+\markright{GRB 221009A (powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_3model\_vegas208 / powerlaw \\
+Redshift z & 0.1510 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.2, theta=0.75, t=20 \\
+Included data points & 1249 (1249 finite-error) \\
+Observer time range & 0.03919 to 171.2 days (3.39e+03 to 1.48e+07 s) \\
+Shock radius range & 1.051e+18 to 2.031e+18 cm (0.3406 to 0.6583 pc) \\
+nmap / Runtime / Host & -73098.77 / 30.89 h / nep15080403 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -9.752 (OLS), -9.752 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_3model_vegas208/221009A/powerlaw/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (3model/powerlaw): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 221009A (3model/powerlaw)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.413 & 1.640 & +0.155 & -0.171 & 0.158 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.735 & 3.039 & +0.189 & -0.283 & 0.216 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -4.165 & -4.703 & +0.774 & -0.696 & 0.740 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.453 & -2.785 & +0.205 & -0.186 & 0.193 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -9.949 & -9.968 & +0.057 & -0.024 & 0.049 \\
+$p$ & Electron power-law index & linear & 2.012 & 2.014 & +0.003 & -0.002 & 0.003 \\
+$k$ & Power-law CSM radial slope & linear & -9.752 & -9.789 & +0.385 & -0.153 & 0.325 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.980 & -2.936 & +0.067 & -0.048 & 0.055 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.383 & -2.682 & +0.275 & -0.172 & 0.202 \\
+$s$ & Structured-jet angular profile index & linear & 2.142 & 5.140 & +3.324 & -3.416 & 2.864 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.185 & 0.207 & +0.016 & -0.016 & 0.016 \\
+$\log_{10} R_{V,\rm MW}$ & Milky-Way $R_V$ parameter & log & 0.402 & 0.390 & +0.007 & -0.008 & 0.007 \\
+r2\_offset & Calibration offset for r2 [mag] & linear & -0.199 & -0.265 & +0.059 & -0.058 & 0.060 \\
+i2\_offset & Calibration offset for i2 [mag] & linear & -0.289 & -0.290 & +0.042 & -0.047 & 0.048 \\
+g\_offset & Calibration offset for g [mag] & linear & -0.012 & -0.003 & +0.028 & -0.030 & 0.028 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.062 & -0.054 & +0.025 & -0.025 & 0.026 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.076 & -0.078 & +0.023 & -0.025 & 0.025 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.041 & -0.045 & +0.028 & -0.028 & 0.029 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.050 & 0.045 & +0.028 & -0.029 & 0.029 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.013 & 0.010 & +0.019 & -0.019 & 0.019 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.030 & 0.011 & +0.019 & -0.021 & 0.020 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.055 & 0.055 & +0.002 & -0.002 & 0.002 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 221009A (3model/powerlaw)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.1510 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 0.2290 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.2000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.7500 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 20.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 1.3021 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 090424 (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:090424-powerlaw-mb-powerlaw-mb}
+\markright{GRB 090424 (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 0.5440 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 607 (607 finite-error) \\
+Observer time range & 0.002882 to 335.9 days (249 to 2.9e+07 s) \\
+Shock radius range & 1.694e+16 to 1.973e+20 cm (0.0055 to 63.9416 pc) \\
+nmap / Runtime / Host & -23787.32 / 16.52 h / nep15090203 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.833 (OLS), +1.833 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 090424 (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.335 & 0.694 & +0.685 & -0.849 & 0.728 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.208 & 2.256 & +0.337 & -0.290 & 0.303 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -1.287 & -1.052 & +1.286 & -0.893 & 1.039 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.237 & -1.591 & +0.446 & -0.820 & 0.806 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.318 & -1.706 & +1.055 & -1.603 & 1.245 \\
+$p$ & Electron power-law index & linear & 2.179 & 2.209 & +0.041 & -0.035 & 0.037 \\
+$k$ & Power-law CSM radial slope & linear & 1.833 & 1.708 & +0.106 & -0.131 & 0.119 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.393 & -0.492 & +0.357 & -0.569 & 0.440 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.629 & -2.645 & +1.058 & -0.984 & 0.902 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.199 & 0.241 & +0.025 & -0.029 & 0.027 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.020 & 0.017 & +0.028 & -0.026 & 0.029 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.023 & -0.004 & +0.030 & -0.029 & 0.030 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & -0.037 & -0.003 & +0.039 & -0.042 & 0.041 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.013 & -0.004 & +0.028 & -0.027 & 0.028 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.013 & -0.006 & +0.036 & -0.033 & 0.035 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & -0.023 & -0.022 & +0.033 & -0.031 & 0.032 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & 0.024 & 0.010 & +0.019 & -0.022 & 0.020 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.001 & 0.008 & +0.021 & -0.019 & 0.020 \\
+r\_host & Host-galaxy flux contribution in r [mJy] & log & -2.219 & -2.237 & +0.024 & -0.024 & 0.025 \\
+i\_host & Host-galaxy flux contribution in i [mJy] & log & -2.170 & -2.163 & +0.022 & -0.022 & 0.022 \\
+slop\_uvot & Additional fractional scatter parameter & linear & 0.210 & 0.214 & +0.024 & -0.020 & 0.022 \\
+slop\_other & Additional fractional scatter parameter & linear & 0.029 & 0.032 & +0.005 & -0.006 & 0.006 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 090424 (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.5440 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 1.0000 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0220 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 171010A (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:171010A-powerlaw-mb-powerlaw-mb}
+\markright{GRB 171010A (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 0.3300 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 93 (93 finite-error) \\
+Observer time range & 0.2811 to 18.71 days (2.43e+04 to 1.62e+06 s) \\
+Shock radius range & 1.455e+18 to 1.173e+19 cm (0.4714 to 3.8019 pc) \\
+nmap / Runtime / Host & -3889.12 / 5.83 h / nep15080305 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.968 (OLS), +1.968 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 171010A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 171010A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.168 & 0.467 & +1.025 & -1.419 & 1.089 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.263 & 3.636 & +0.911 & -1.091 & 0.886 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 0.829 & 1.238 & +2.622 & -1.933 & 2.192 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.532 & -1.847 & +0.964 & -1.680 & 1.294 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -3.063 & -3.843 & +2.513 & -2.537 & 2.214 \\
+$p$ & Electron power-law index & linear & 2.511 & 2.483 & +0.193 & -0.307 & 0.213 \\
+$k$ & Power-law CSM radial slope & linear & 1.968 & 1.652 & +0.427 & -0.455 & 0.465 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.733 & -1.170 & +0.724 & -0.733 & 0.661 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.239 & -2.614 & +1.078 & -0.905 & 0.892 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.016 & 0.030 & +0.043 & -0.020 & 0.034 \\
+g\_offset & Calibration offset for g [mag] & linear & -0.008 & -0.015 & +0.034 & -0.029 & 0.031 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.009 & 0.004 & +0.030 & -0.028 & 0.030 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.020 & 0.004 & +0.030 & -0.027 & 0.029 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.006 & $5.73\!\times\!10^{-4}$ & +0.035 & -0.046 & 0.042 \\
+g\_host & Host-galaxy flux contribution in g [mJy] & log & -1.652 & -1.658 & +0.022 & -0.025 & 0.025 \\
+r\_host & Host-galaxy flux contribution in r [mJy] & log & -1.420 & -1.428 & +0.019 & -0.017 & 0.019 \\
+i\_host & Host-galaxy flux contribution in i [mJy] & log & -1.325 & -1.334 & +0.017 & -0.020 & 0.019 \\
+z\_host & Host-galaxy flux contribution in z [mJy] & log & -1.242 & -1.238 & +0.024 & -0.030 & 0.026 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.005 & 0.011 & +0.006 & -0.006 & 0.006 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 171010A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 0.3300 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 0.5520 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.1300 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 210905A (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:210905A-powerlaw-mb-powerlaw-mb}
+\markright{GRB 210905A (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 6.3180 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.3, theta=1, t=30 \\
+Included data points & 77 (77 finite-error) \\
+Observer time range & 0.01259 to 52.06 days (1.09e+03 to 4.5e+06 s) \\
+Shock radius range & 2.027e+15 to 5.795e+18 cm (0.0007 to 1.8780 pc) \\
+nmap / Runtime / Host & -2545.08 / 51.85 h / nep15080303 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.813 (OLS), +0.813 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 8 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 210905A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.597 & 1.430 & +0.410 & -0.692 & 0.544 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.614 & 3.283 & +1.000 & -0.548 & 0.718 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & 1.691 & -1.428 & +2.485 & -2.243 & 2.279 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -2.195 & -2.584 & +0.744 & -0.904 & 0.833 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -4.616 & -2.393 & +1.457 & -2.099 & 1.679 \\
+$p$ & Electron power-law index & linear & 2.007 & 2.037 & +0.065 & -0.022 & 0.077 \\
+$k$ & Power-law CSM radial slope & linear & 0.813 & 0.614 & +0.273 & -0.405 & 0.562 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.286 & -1.601 & +0.503 & -0.546 & 0.498 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.178 & -1.400 & +0.512 & -0.544 & 0.574 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.018 & 0.031 & +0.030 & -0.021 & 0.026 \\
+Ic\_offset & Calibration offset for Ic [mag] & linear & 1.330 & 1.208 & +0.214 & -0.216 & 0.226 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.004 & 0.012 & +0.039 & -0.040 & 0.040 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.005 & -0.017 & +0.044 & -0.045 & 0.046 \\
+K\_offset & Calibration offset for K [mag] & linear & -0.025 & -0.010 & +0.045 & -0.041 & 0.044 \\
+i\_offset & Calibration offset for i [mag] & linear & 3.247 & 3.174 & +0.255 & -0.249 & 0.267 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.938 & 0.836 & +0.137 & -0.145 & 0.144 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.060 & 0.076 & +0.010 & -0.012 & 0.011 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 210905A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 6.3180 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 18.7000 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.3000 \\
+$N_\theta$ & Polar angular grid resolution & linear & 1.0000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 30.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0298 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{GRB 220101A (powerlaw\_mb/powerlaw\_mb)}
+\label{grb:220101A-powerlaw-mb-powerlaw-mb}
+\markright{GRB 220101A (powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Diagnostic item & Value \\ \midrule
+Source campaign / variant & sycamore\_powerlaw\_mb\_vegas208 / powerlaw\_mb \\
+Redshift z & 4.6100 \\
+Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Grid resolution & phi=0.15, theta=0.5, t=15 \\
+Included data points & 509 (509 finite-error) \\
+Observer time range & 0.001818 to 37.04 days (157 to 3.2e+06 s) \\
+Shock radius range & 2.302e+16 to 7.791e+19 cm (0.0075 to 25.2482 pc) \\
+nmap / Runtime / Host & -21907.14 / 18.07 h / nep15090406 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.639 (OLS), +0.639 (endpoint) \\
+Errors / Warnings & 0 error(s), 3 warning(s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Recorded Plotting / Solver Errors \& Warnings}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{l p{0.18\textwidth}r p{0.61\textwidth}}
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endfirsthead
+\toprule
+Sev. & Stage & Count & Description \\ \midrule
+\endhead
+WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & light\_curve & 14 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): Selected on-axis blast-wave radius versus observer time over the data span.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (powerlaw\_mb/powerlaw\_mb): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\end{center}
+\clearpage
+\subsubsection{Fitted Parameters — GRB 220101A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endfirsthead
+\toprule
+Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
+\endhead
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.337 & 0.520 & +0.445 & -0.834 & 0.565 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.696 & 4.726 & +0.184 & -0.285 & 0.241 \\
+$\log_{10} n_{0,17}$ & Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$] & log & -1.124 & -0.531 & +1.541 & -1.258 & 1.259 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.318 & -0.359 & +0.268 & -0.477 & 0.319 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -7.286 & -7.612 & +2.872 & -1.321 & 1.828 \\
+$p$ & Electron power-law index & linear & 2.629 & 2.601 & +0.045 & -0.043 & 0.043 \\
+$k$ & Power-law CSM radial slope & linear & 0.639 & 0.644 & +0.162 & -0.166 & 0.177 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.518 & -2.393 & +0.146 & -0.142 & 0.171 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.068 & -1.982 & +0.334 & -0.084 & 0.192 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.042 & 0.044 & +0.018 & -0.018 & 0.017 \\
+I\_offset & Calibration offset for I [mag] & linear & -0.054 & -0.051 & +0.036 & -0.043 & 0.038 \\
+R\_offset & Calibration offset for R [mag] & linear & 1.045 & 1.070 & +0.124 & -0.141 & 0.135 \\
+J\_offset & Calibration offset for J [mag] & linear & 0.009 & -0.007 & +0.042 & -0.043 & 0.041 \\
+H\_offset & Calibration offset for H [mag] & linear & 0.041 & 0.016 & +0.049 & -0.050 & 0.049 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.042 & 0.004 & +0.041 & -0.042 & 0.041 \\
+r\_offset & Calibration offset for r [mag] & linear & 1.070 & 1.130 & +0.105 & -0.101 & 0.099 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.001 & 0.014 & +0.029 & -0.031 & 0.029 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.041 & -0.006 & +0.036 & -0.039 & 0.039 \\
+F775W\_offset & Calibration offset for F775W [mag] & linear & -0.002 & 0.001 & +0.034 & -0.029 & 0.033 \\
+F125W\_offset & Calibration offset for F125W [mag] & linear & -0.007 & 0.018 & +0.038 & -0.039 & 0.039 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.069 & 0.066 & +0.005 & -0.005 & 0.005 \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsubsection{Fixed Parameters — GRB 220101A (powerlaw\_mb/powerlaw\_mb)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
+\toprule
+Symbol & Physical quantity & Scale & Fixed value \\ \midrule
+$h$ & Mean molecular/hydrogen mass factor & linear & 0.7000 \\
+$z$ & Cosmological redshift & linear & 4.6100 \\
+$d_L/10^{28}\,\mathrm{cm}$ & Luminosity distance & linear & 13.3900 \\
+$k_e$ & Jet angular energy index & linear & 2.0000 \\
+$k_g$ & Jet angular Lorentz-factor index & linear & 2.0000 \\
+$s$ & Structured-jet angular profile index & linear & 4.0000 \\
+$N_\phi$ & Azimuthal angular grid resolution & linear & 0.1500 \\
+$N_\theta$ & Polar angular grid resolution & linear & 0.5000 \\
+$N_t$ & Time samples per $\log_{10}$ decade & linear & 15.0000 \\
+$E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0500 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Cross-Event Parameter Correlation Plots}
+\label{sec:corr}
+Cross-event correlations for \textbf{Power-Law CSM} across 15 unique completed bursts (one most-advanced run per burst, non-spreading preferred, to avoid double-counting in $p$-values). Radius axes show \textbf{cm} and \textbf{pc}; time axes show \textbf{days} and \textbf{s}.
+\subsection{Power-Law CSM: Correlations for $\log_{10} n_{0,17}$ (Power-law density at $10^{17}$ cm [$\mathrm{cm}^{-3}$])}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_n017_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $\log_{10} n_{0,17}$ (page 1/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_n017_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $\log_{10} n_{0,17}$ (page 2/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_n017_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $\log_{10} n_{0,17}$ (page 3/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_n017_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $\log_{10} n_{0,17}$ (page 4/4).}
+\end{center}
+\clearpage
+\subsection{Power-Law CSM: Correlations for $k$ (Power-law CSM radial slope)}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_k_p1.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $k$ (page 1/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_k_p2.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $k$ (page 2/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_k_p3.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $k$ (page 3/4).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_powerlaw/best_pl/corr_pages/corr_k_p4.pdf}}
+\par\vspace{0.2cm}\small\textit{Power-Law CSM: cross-event correlations for $k$ (page 4/4).}
+\end{center}
+\clearpage
+\end{document}

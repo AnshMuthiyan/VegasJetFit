@@ -1,4 +1,5 @@
 import math
+import multiprocessing as mp
 import os
 import tomllib
 from pathlib import Path
@@ -389,8 +390,27 @@ class CSVReader:
         'ValueLower', 'ValueUpper', 'ValueUnits'
     )
 
-    def __init__(self, path: str | Path, sort=True):
+    def __init__(self, path: str | Path, sort=True, drop_duplicates=True):
+        self.path = Path(path)
         df = pd.read_csv(path)
+        real_cols = [c for c in df.columns if not str(c).startswith("Unnamed:")]
+        if drop_duplicates and real_cols and len(df) > 0:
+            dup_mask = df.duplicated(subset=real_cols, keep="first")
+            n_dup = int(dup_mask.sum())
+            self.duplicate_row_indices = [int(i) + 2 for i in np.flatnonzero(dup_mask)]
+            if n_dup > 0:
+                before_n = len(df)
+                df = df.loc[~dup_mask].reset_index(drop=True)
+                if mp.current_process().name == "MainProcess":
+                    print(
+                        f"[CSVReader] Ignored {n_dup} duplicate observation row(s) "
+                        f"in {self.path} ({before_n} -> {len(df)} rows).",
+                        flush=True,
+                    )
+        else:
+            n_dup = 0
+            self.duplicate_row_indices = []
+        self.duplicates_removed = n_dup
         if sort:
             self.df = self._sort(df)
         else:

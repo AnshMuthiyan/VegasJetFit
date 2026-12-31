@@ -11,23 +11,36 @@
   "finite_error_points": 2372,
   "observer_time_min_days": 0.001157693287037037,
   "observer_time_max_days": 30.67796528935185,
-  "model_mapped_radius_min_pc": 0.0047161881639861776,
-  "model_mapped_radius_max_pc": 0.011796853678034472,
-  "median_abs_residual_in_quoted_sigma": 0.8242708961001008,
-  "p90_abs_residual_in_quoted_sigma": 2.6043716780988806,
-  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "model_mapped_radius_min_pc": 0.004716188163986176,
+  "model_mapped_radius_max_pc": 0.011796853678034493,
+  "median_abs_residual_in_quoted_sigma": 0.8242708960996326,
+  "p90_abs_residual_in_quoted_sigma": 2.604371678098905,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
   "chain_sha256": "52d2b6312cae14e62ba6c23a79d8c897e8109ec178e1b27bac6562300c4bddc3",
+  "radii_diagnostics": {
+    "anchor_seconds_used": null,
+    "selected_theta_index": 0,
+    "selected_theta_rad": 1e-06,
+    "ref_theta_rad": 0.0005951737260012779,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 108,
+    "selected_cell_valid_steps": 106,
+    "selected_cell_total_steps": 106,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
   "effective_k_over_light_curve": {
     "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 1.4552636087707078e+16,
-      "r_max_cm": 3.640128692644494e+16,
-      "r_min_pc": 0.0047161881639861776,
-      "r_max_pc": 0.011796853678034472,
-      "n_at_r_min_cm3": 107431733.68061541,
-      "n_at_r_max_cm3": 184843130620.65198,
-      "k_eff_loglog_fit": -8.126251455147974,
-      "k_eff_endpoint": -8.126251455147967,
+      "r_min_cm": 1.4552636087707074e+16,
+      "r_max_cm": 3.640128692644501e+16,
+      "r_min_pc": 0.004716188163986176,
+      "r_max_pc": 0.011796853678034493,
+      "n_at_r_min_cm3": 107431733.68061525,
+      "n_at_r_max_cm3": 184843130620.6547,
+      "k_eff_loglog_fit": -8.126251455147969,
+      "k_eff_endpoint": -8.126251455147965,
       "k_local_at_geom_mid": -8.126251455147965,
       "k_local_median": -8.126251455147965,
       "k_local_min": -8.126251455147965,
@@ -35,20 +48,26 @@
     },
     "walkers": {
       "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
       "k_eff_loglog_fit_q16_50_84": [
-        -9.045534821562892,
-        -8.20684074388204,
-        -7.555464195967769
+        -9.04553482156289,
+        -8.206840743882038,
+        -7.555464195967767
       ],
-      "k_eff_loglog_fit_mean": -8.234531754034203,
-      "k_eff_loglog_fit_std": 0.7558877714334578,
+      "k_eff_loglog_fit_mean": -8.234531754034201,
+      "k_eff_loglog_fit_std": 0.7558877714334573,
       "k_eff_endpoint_q16_50_84": [
         -9.04553482156289,
         -8.206840743882037,
-        -7.5554641959677635
+        -7.555464195967764
       ],
-      "k_eff_endpoint_mean": -8.234531754034201,
-      "k_eff_endpoint_std": 0.755887771433458,
+      "k_eff_endpoint_mean": -8.234531754034203,
+      "k_eff_endpoint_std": 0.7558877714334578,
       "k_local_at_geom_mid_q16_50_84": [
         -9.04553482156289,
         -8.206840743882037,
@@ -66,16 +85,22 @@
       46.016947934027776
     ],
     "nu_a_range_hz": [
-      537885721197.4945,
-      14163500919582.77
+      537885721197.4894,
+      14163500919585.479
     ],
     "nu_m_range_hz": [
-      462201.2880689961,
-      205903545315.73532
+      462201.2880689948,
+      205903545315.9838
     ],
     "nu_c_range_hz": [
-      100017328694748.16,
-      6.581418021062143e+19
+      100017328694749.06,
+      6.581418021058847e+19
     ]
+  },
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 3,
+    "total_occurrences": 22
   }
 }
