@@ -1,7 +1,7 @@
 Plot Issues Report: GRB 080413B (wall_hires)
-Generated UTC: 2026-12-31T03:18:27.392553+00:00
-Status: WARNINGS (0 error(s), 11 warning(s), 97 total occurrence(s))
-Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=0/348, finite_points=160/160, anchor_s=0.01
+Generated UTC: 2027-01-01T03:54:35.664856+00:00
+Status: WARNINGS (0 error(s), 12 warning(s), 98 total occurrence(s))
+Radii diagnostics: theta[32]=0.012444 rad, theta0_had_nan=False, nan_theta_cells=0/348, finite_points=160/160, anchor_s=0.01
 
 1. [WARNING] reference_eval / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
@@ -25,3 +25,5 @@ Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=0/3
      first seen at helpers.py:12
 11. [WARNING] omega_0p2 / UserWarning (x15): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
+12. [WARNING] los_radius_refresh / SpectralUnitsWarning: x has no units, assuming x units are inverse microns
+     first seen at helpers.py:12

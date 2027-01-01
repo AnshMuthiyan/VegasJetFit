@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{powerlaw}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{powerlaw}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Power-Law CSM (CCM89)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Model variant:} \texttt{powerlaw} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 10/10 bursts complete\\
 \begin{abstract}
@@ -119,7 +119,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:090618]{GRB 090618} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:090618]{GRB 090618} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:111228A]{GRB 111228A} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:130612A]{GRB 130612A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -147,15 +147,15 @@ This section summarizes campaign-wide model comparisons (\texttt{nmap}, effectiv
 \toprule
 Event & nmap(PL) & nmap(Wall) & $\Delta$(W-PL) & nmap(FreeQ) & $\Delta$(FQ-W) & $k_{\rm pl}$ & $k_{\rm wall}$ & $k_{\rm FQ}$ & $q_{\rm FQ}$ \\ \midrule
 \hyperref[grb:050525A]{050525A} & -2036.5 & -2053.7 & -17.3 & -2056.7 & -3.0 & -0.97 & -0.00 & -0.00 & 1.16 \\
-\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.28 & -1.79 & 3.86 \\
+\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.28 & -1.70 & 3.86 \\
 \hyperref[grb:080319B]{080319B} & -88671.6 & -87707.5 & +964.1 & --- & --- & -9.80 & -0.00 & --- & --- \\
-\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -0.31 & -0.32 & 1.40 \\
-\hyperref[grb:090618]{090618} & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.08 & --- & --- \\
-\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -4.73 & -4.86 & 1.54 \\
-\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -1.50 & -8.56 & 1.50 \\
-\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -1.54 & -0.34 & 5.34 \\
-\hyperref[grb:140506A]{140506A} & -8472.9 & -8474.9 & -2.1 & --- & --- & -2.22 & -0.12 & --- & --- \\
-\hyperref[grb:221009A]{221009A} & -73098.8 & -73044.0 & +54.8 & --- & --- & -9.79 & -0.00 & --- & --- \\
+\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -6.58 & -7.07 & 1.40 \\
+\hyperref[grb:090618]{090618} & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.00 & --- & --- \\
+\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -6.47 & -6.49 & 1.54 \\
+\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -4.14 & -0.41 & 1.50 \\
+\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -0.00 & -0.00 & 5.34 \\
+\hyperref[grb:140506A]{140506A} & -8472.9 & -8474.9 & -2.1 & --- & --- & -2.22 & -1.84 & --- & --- \\
+\hyperref[grb:221009A]{221009A} & -73098.8 & -73044.0 & +54.8 & --- & --- & -9.79 & nan & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -165,14 +165,14 @@ Event & nmap(PL) & nmap(Wall) & $\Delta$(W-PL) & nmap(FreeQ) & $\Delta$(FQ-W) & 
 \begin{tabular}{llrrr}
 \toprule
 Medium/Wall param & Correlated param & N & Pearson r (p) & Spearman $\rho$ (p) \\ \midrule
+$\log_{10} n_{0,17}$ & $R_{\rm lc,min}$ & 10 & -0.564 (0.09) & -0.721 (0.019)* \\
 $\log_{10} n_{0,17}$ & $E(B-V)_{\rm sf}$ & 10 & -0.567 (0.087) & -0.673 (0.033)* \\
-$\log_{10} n_{0,17}$ & $R_{\rm lc,max}$ & 10 & -0.574 (0.082) & -0.600 (0.067) \\
+$\log_{10} n_{0,17}$ & $R_{\rm lc,max}$ & 10 & -0.603 (0.065) & -0.648 (0.043)* \\
 $\log_{10} n_{0,17}$ & $\log_{10} E_{j,\mathrm{core},52}$ & 10 & -0.475 (0.16) & -0.552 (0.098) \\
 $\log_{10} n_{0,17}$ & $\log_{10} \Gamma_{0,\mathrm{core}}$ & 10 & +0.566 (0.088) & +0.552 (0.098) \\
 $k$ & $\log_{10} \epsilon_B$ & 10 & +0.662 (0.037) & +0.467 (0.17) \\
 $k$ & $t_{\rm obs,max}$ & 10 & -0.565 (0.089) & -0.455 (0.19) \\
 $k$ & $\log_{10} \epsilon_e$ & 10 & -0.341 (0.34) & -0.442 (0.2) \\
-$\log_{10} n_{0,17}$ & $R_{\rm lc,min}$ & 10 & -0.275 (0.44) & -0.430 (0.21) \\
 $\log_{10} n_{0,17}$ & $s$ & 10 & +0.265 (0.46) & +0.418 (0.23) \\
 $\log_{10} n_{0,17}$ & $p$ & 10 & -0.484 (0.16) & -0.394 (0.26) \\
 $k$ & $\log_{10} \theta_v$ & 10 & +0.219 (0.54) & +0.370 (0.29) \\
@@ -227,7 +227,7 @@ Event / Variant & 050525A / powerlaw \\
 Redshift z & 0.6060 \\
 Included data points & 110 (110 finite-error) \\
 Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
-Shock radius range & 2.773e+16 to 3.569e+17 cm (0.0090 to 0.1157 pc) \\
+LOS shock radius range & 5.620e+16 to 3.033e+17 cm (0.0182 to 0.0983 pc) \\
 nmap / Runtime / Host & -2036.49 / 6.26 h / nep15090303 \\
 Selected $k_{\rm eff}$ & -0.344 (OLS), -0.344 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -269,7 +269,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050525A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -357,7 +357,7 @@ Event / Variant & 050922C / powerlaw \\
 Redshift z & 2.1980 \\
 Included data points & 255 (255 finite-error) \\
 Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
-Shock radius range & 9.900e+15 to 5.362e+16 cm (0.0032 to 0.0174 pc) \\
+LOS shock radius range & 9.907e+15 to 5.362e+16 cm (0.0032 to 0.0174 pc) \\
 nmap / Runtime / Host & -7338.24 / 10.12 h / nep15090202 \\
 Selected $k_{\rm eff}$ & -0.996 (OLS), -0.996 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -399,7 +399,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050922C/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -479,7 +479,7 @@ Event / Variant & 080319B / powerlaw \\
 Redshift z & 0.9400 \\
 Included data points & 2372 (2372 finite-error) \\
 Observer time range & 0.001158 to 30.68 days (100 to 2.65e+06 s) \\
-Shock radius range & 4.900e+16 to 1.087e+17 cm (0.0159 to 0.0352 pc) \\
+LOS shock radius range & 4.900e+16 to 1.086e+17 cm (0.0159 to 0.0352 pc) \\
 nmap / Runtime / Host & -88671.57 / 41.30 h / nep15070402 \\
 Selected $k_{\rm eff}$ & -9.685 (OLS), -9.685 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -521,7 +521,7 @@ WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../080319B/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080319B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080319B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -623,7 +623,7 @@ Event / Variant & 080413B / powerlaw \\
 Redshift z & 1.1000 \\
 Included data points & 481 (481 finite-error) \\
 Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
-Shock radius range & 2.796e+13 to 7.931e+16 cm (0.0000 to 0.0257 pc) \\
+LOS shock radius range & 2.843e+16 to 6.455e+16 cm (0.0092 to 0.0209 pc) \\
 nmap / Runtime / Host & -13111.14 / 83.77 h / nep15070202 \\
 Selected $k_{\rm eff}$ & -9.832 (OLS), -9.832 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -665,7 +665,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../080413B/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -758,7 +758,7 @@ Event / Variant & 090618 / powerlaw \\
 Redshift z & 0.5400 \\
 Included data points & 1026 (1026 finite-error) \\
 Observer time range & 0.01865 to 31.3 days (1.61e+03 to 2.7e+06 s) \\
-Shock radius range & 8.010e+16 to 1.405e+17 cm (0.0260 to 0.0455 pc) \\
+LOS shock radius range & 8.010e+16 to 1.405e+17 cm (0.0260 to 0.0455 pc) \\
 nmap / Runtime / Host & -34410.17 / 28.83 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -9.385 (OLS), -9.385 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -800,7 +800,7 @@ WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../090618/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 090618: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 090618: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -881,7 +881,7 @@ Event / Variant & 111228A / powerlaw \\
 Redshift z & 0.7140 \\
 Included data points & 572 (572 finite-error) \\
 Observer time range & 0.00161 to 17.86 days (139 to 1.54e+06 s) \\
-Shock radius range & 6.313e+16 to 4.690e+17 cm (0.0205 to 0.1520 pc) \\
+LOS shock radius range & 1.172e+17 to 4.690e+17 cm (0.0380 to 0.1520 pc) \\
 nmap / Runtime / Host & -11624.13 / 34.91 h / nep15080101 \\
 Selected $k_{\rm eff}$ & -9.972 (OLS), -9.972 (endpoint) \\
 Errors / Warnings & 0 error(s), 4 warning(s) \\
@@ -900,7 +900,7 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -924,7 +924,7 @@ WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../111228A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1023,7 +1023,7 @@ Event / Variant & 130612A / powerlaw \\
 Redshift z & 2.0060 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 5.023e+16 to 8.334e+16 cm (0.0163 to 0.0270 pc) \\
+LOS shock radius range & 5.026e+16 to 8.334e+16 cm (0.0163 to 0.0270 pc) \\
 nmap / Runtime / Host & -1207.48 / 15.50 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -8.254 (OLS), -8.254 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1065,7 +1065,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../130612A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1145,7 +1145,7 @@ Event / Variant & 131030A / powerlaw \\
 Redshift z & 1.2930 \\
 Included data points & 379 (379 finite-error) \\
 Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
-Shock radius range & 1.373e+17 to 1.770e+19 cm (0.0445 to 5.7369 pc) \\
+LOS shock radius range & 3.323e+18 to 1.741e+19 cm (1.0771 to 5.6426 pc) \\
 nmap / Runtime / Host & -14286.84 / 17.71 h / nep15080403 \\
 Selected $k_{\rm eff}$ & -1.128 (OLS), -1.128 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1187,7 +1187,7 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../131030A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1271,7 +1271,7 @@ Event / Variant & 140506A / powerlaw \\
 Redshift z & 0.8890 \\
 Included data points & 207 (207 finite-error) \\
 Observer time range & 0.001132 to 22.01 days (97.8 to 1.9e+06 s) \\
-Shock radius range & 1.570e+13 to 3.048e+17 cm (0.0000 to 0.0988 pc) \\
+LOS shock radius range & 1.535e+17 to 6.606e+17 cm (0.0497 to 0.2141 pc) \\
 nmap / Runtime / Host & -8472.85 / 23.95 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -3.102 (OLS), -3.102 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1313,7 +1313,7 @@ WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../140506A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 140506A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1404,7 +1404,7 @@ Event / Variant & 221009A / powerlaw \\
 Redshift z & 0.1510 \\
 Included data points & 1249 (1249 finite-error) \\
 Observer time range & 0.03919 to 171.2 days (3.39e+03 to 1.48e+07 s) \\
-Shock radius range & 1.051e+18 to 2.031e+18 cm (0.3406 to 0.6583 pc) \\
+LOS shock radius range & 5.303e+17 to 1.675e+18 cm (0.1719 to 0.5430 pc) \\
 nmap / Runtime / Host & -73098.77 / 30.89 h / nep15080403 \\
 Selected $k_{\rm eff}$ & -9.752 (OLS), -9.752 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1446,7 +1446,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../221009A/powerlaw/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 221009A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 221009A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

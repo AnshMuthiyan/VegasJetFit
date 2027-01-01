@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{sycamore\_wall\_rs\_hires\_vegas208}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{sycamore\_wall\_rs\_hires\_vegas208}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Spherical Wall Hi-Res + Reverse Shock}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Campaign:} \texttt{sycamore\_wall\_rs\_hires\_vegas208} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 1/4 tasks complete (3 still pending/in-progress)\\
 \begin{abstract}
@@ -83,7 +83,7 @@ $\sigma_{\rm slop}$ & linear & 0 to 0.2 & common \\
 \begin{tabular}{p{0.12\textwidth}p{0.13\textwidth}p{0.14\textwidth}r r r p{0.25\textwidth}}
 \toprule
 GRB & Variant & Grid $(\phi,\theta,t)$ & Wall & nmap & $k_{\rm eff}$ & Key summary \\ \midrule
-\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A} & wall\_rs\_hires & (0.15,1.5,15) & 95.31 h & -23290.3 & $1.47\!\times\!10^{-30}$ & R=0.060 pc, tj=0.2 s \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A} & wall\_rs\_hires & (0.15,1.5,15) & 95.31 h & -23290.3 & $-1.61\!\times\!10^{-29}$ & R=0.060 pc, tj=0.2 s \\
 \midrule
 \textbf{Total wall-clock time} &  &  & \textbf{95.3 h} &  &  &  \\
 \bottomrule
@@ -118,7 +118,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:wall_rs_hires:131030A]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -138,7 +138,7 @@ This section summarizes campaign-wide fit quality (\texttt{nmap}, \texttt{nmap}/
 \begin{tabular}{l l r r r r l r r r r}
 \toprule
 Event & Variant & $N_{\rm pts}$ & nmap & nmap/$N$ & med$|r|/\sigma$ & Baseline & nmap(B) & $\Delta N_{\rm pts}$ & $k_{\rm eff}$ & $k_B$ \\ \midrule
-\hyperref[grb:wall_rs_hires:131030A]{131030A} & wall\_rs\_hires & 634 & -23290.3 & -36.74 & 1.68 & wall\_rs & -23214.0 & +0 pts & 0.00 & -0.47 \\
+\hyperref[grb:wall_rs_hires:131030A]{131030A} & wall\_rs\_hires & 634 & -23290.3 & -36.74 & 1.68 & wall\_rs & -23214.0 & +0 pts & -0.00 & 0.00 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -178,9 +178,9 @@ Redshift z & 1.2930 \\
 Grid resolution & phi=0.15, theta=1.5, t=15 \\
 Included data points & 634 (634 finite-error) \\
 Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
-Shock radius range & 1.357e+19 to 1.690e+20 cm (4.3969 to 54.7664 pc) \\
+Shock radius range & 1.403e+19 to 1.689e+20 cm (4.5476 to 54.7507 pc) \\
 nmap / Runtime / Host & -23290.32 / 95.31 h / nep15090406 \\
-Selected $k_{\rm eff}$ & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.860e+17 cm (0.0603 pc) \\
 Selected $t_j$ (RS duration) & 0.174 s (2.009e-06 days) \\
 Errors / Warnings & 0 error(s), 12 warning(s) \\
@@ -202,7 +202,7 @@ WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, 
 WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
 WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -231,7 +231,7 @@ WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

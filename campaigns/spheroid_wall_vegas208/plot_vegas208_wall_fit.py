@@ -94,7 +94,7 @@ def _uniform_radius_grid(radii_cm, n_samples=UNIFORM_LOG_R_SAMPLES):
 
 
 def _eval_density_and_k(ag_model_obj, model_params, r_cm, is_control):
-    """Evaluate on-axis (theta=0) number density and local slope k(r) at radii r_cm."""
+    """Evaluate density and local slope along this sample's theta_v."""
     if r_cm.size == 0:
         empty = np.array([], dtype=float)
         return empty, empty
@@ -102,8 +102,9 @@ def _eval_density_and_k(ag_model_obj, model_params, r_cm, is_control):
         n_cm3 = model_params["n017"] * (r_cm / 1.0e17) ** (-model_params["k"])
         k_local = np.full_like(r_cm, float(model_params["k"]))
     else:
-        n_cm3 = np.asarray(ag_model_obj.number_density_cm3(r_cm, theta=0.0), dtype=float)
-        k_local = np.asarray(ag_model_obj.local_k(r_cm, theta=0.0), dtype=float)
+        theta_v = float(model_params.get("theta_v", 0.0))
+        n_cm3 = np.asarray(ag_model_obj.number_density_cm3(r_cm, theta=theta_v), dtype=float)
+        k_local = np.asarray(ag_model_obj.local_k(r_cm, theta=theta_v), dtype=float)
     return n_cm3, k_local
 
 
@@ -185,7 +186,7 @@ def plot_walker_density_and_k(
     r_sel_uniform = _uniform_radius_grid(mapped_radii_cm)
     best_n, best_k_loc = _eval_density_and_k(ag_model, best_model_params, r_sel_uniform, is_control)
     selected_keff = compute_effective_k(r_sel_uniform, best_n, best_k_loc)
-    terminal = chain[-1]
+    terminal = chain[-1] if chain is not None else np.empty((0, 0))
     n_term = len(terminal)
     if max_walkers <= 0 or max_walkers >= n_term:
         indices = list(range(n_term))
@@ -208,7 +209,7 @@ def plot_walker_density_and_k(
                 mapped_times, is_control, return_diag=True,
             )
             if isinstance(w_diag, dict):
-                if w_diag.get("theta0_had_nan"):
+                if w_diag.get("angular_fallback_used"):
                     theta0_fallback_walkers += 1
                 if int(w_diag.get("nan_theta_cells", 0)) > 0:
                     nan_theta_walkers += 1
@@ -231,7 +232,12 @@ def plot_walker_density_and_k(
 
     if issues is not None:
         n_sel = len(indices)
-        if len(walker_rows) == 0:
+        if chain is None:
+            issues.add(
+                'WARNING', 'walker_density_and_k', 'NoLocalWalkerSamples',
+                'Original walker samples are unavailable locally; only the best-fit LOS profile is shown.',
+            )
+        elif len(walker_rows) == 0:
             issues.add(
                 "ERROR",
                 "walker_density_and_k",
@@ -255,7 +261,7 @@ def plot_walker_density_and_k(
                 "walker_density_and_k",
                 "WalkerThetaNanOrFallback",
                 f"{nan_theta_walkers}/{n_sel} terminal walkers had non-finite ODE theta cells in details(); "
-                f"{theta0_fallback_walkers}/{n_sel} used core/LOS theta fallback.",
+                f"{theta0_fallback_walkers}/{n_sel} used angular fallback; tracks target each sample's theta_v.",
                 count=max(nan_theta_walkers, theta0_fallback_walkers),
             )
         if partial_radius_walkers > 0:
@@ -313,7 +319,9 @@ def plot_walker_density_and_k(
         k_sel_plotted = np.array([], dtype=float)
 
     if not is_control and "R_bubble" in best_model_params:
-        ax.axvline(best_model_params["R_bubble"], color="#c4512d", ls="--", lw=1.1, alpha=0.75, label=r"Selected $R_{\rm bubble}$")
+        from jetfit.models.spheroidShellVegas import spheroid_bubble_radius
+        wall_los = spheroid_bubble_radius(float(best_model_params.get("theta_v", 0.0)), best_model_params["R_bubble"], best_model_params.get("q", 1.0))
+        ax.axvline(wall_los, color="#c4512d", ls="--", lw=1.1, alpha=0.75, label=r"Selected $R_{\rm wall}(\theta_v)$")
 
     info_lines = []
     if selected_keff is not None:
@@ -334,7 +342,8 @@ def plot_walker_density_and_k(
     ax.grid(alpha=0.22, which="both")
     ax.legend(loc="lower right", fontsize=8.5)
     _add_radius_pc_axis(ax)
-    fig.suptitle(f"GRB {event}: {medium_label} density profiles along light-curve track", y=0.99, fontsize=11)
+    profile_note = '\nBest-fit only; original walker samples unavailable' if chain is None else ''
+    fig.suptitle(f"GRB {event}: {medium_label} density profiles along LOS theta_v{profile_note}", y=0.99, fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(out_dir / "walker_density_profiles.pdf", bbox_inches="tight")
     fig.savefig(out_dir / "walker_density_profiles.png", dpi=200, bbox_inches="tight")
@@ -365,10 +374,11 @@ def plot_walker_density_and_k(
             axes[1].axvline(selected_keff["k_eff_loglog_fit"], color="#c4512d", ls="--", lw=1.8, label=f"Best ({selected_keff['k_eff_loglog_fit']:.3f})")
         axes[1].legend(loc="best", fontsize=8)
     else:
-        axes[1].text(0.5, 0.5, "No finite walker effective-k samples", ha="center", va="center", transform=axes[1].transAxes)
+        label = 'Original walker samples unavailable' if chain is None else 'No finite walker effective-k samples'
+        axes[1].text(0.5, 0.5, label, ha="center", va="center", transform=axes[1].transAxes)
     axes[1].set(xlabel=r"Effective $k$ (uniform-$\log r$ OLS over light curve)", ylabel="Terminal-walker count")
     axes[1].grid(alpha=0.22)
-    fig.suptitle(f"GRB {event}: effective $k$ over light-curve radius range", y=0.99, fontsize=11)
+    fig.suptitle(f"GRB {event}: effective $k$ over LOS light-curve radius range{profile_note}", y=0.99, fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(out_dir / "walker_effective_k.pdf", bbox_inches="tight")
     fig.savefig(out_dir / "walker_effective_k.png", dpi=200, bbox_inches="tight")
@@ -377,10 +387,11 @@ def plot_walker_density_and_k(
     return {
         "definition": (
             f"Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) "
-            f"({UNIFORM_LOG_R_SAMPLES} points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max]."
+            f"({UNIFORM_LOG_R_SAMPLES} points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max]."
         ),
         "selected": selected_keff,
         "walkers": {
+            "missing_samples": chain is None,
             "count": len(walker_rows),
             "requested_count": len(indices),
             "failed_walkers": failed_walkers,
@@ -548,7 +559,7 @@ def main():
         summary["wall_radius_over_last_model_mapped_radius"] = wall_pc / summary["model_mapped_radius_max_pc"] if valid_radii.any() else None
         ax.axhline(wall_pc, color="#c4512d", ls="--", label=r"Selected $R_{\rm bubble}$")
         ax.legend()
-    ax.set(xlabel="Observer time (days)", ylabel="Model-mapped on-axis radius (pc)")
+    ax.set(xlabel="Observer time (days)", ylabel="Model-mapped LOS radius (pc)")
     ax.grid(alpha=0.2)
     ax.set_title(f"GRB {event}: selected {medium_label} track over included data times")
     fig.tight_layout()

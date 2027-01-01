@@ -1,0 +1,85 @@
+{
+  "event": "221009A",
+  "variant": "wall",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spherical wall (CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 36549.98328278572,
+  "included_points": 1653,
+  "finite_error_points": 1653,
+  "observer_time_min_days": 0.0391946875,
+  "observer_time_max_days": 171.2400355324074,
+  "model_mapped_radius_min_pc": 0.1548597816272421,
+  "model_mapped_radius_max_pc": 1.0635299942291785,
+  "median_abs_residual_in_quoted_sigma": 0.8666270868466189,
+  "p90_abs_residual_in_quoted_sigma": 2.2523618974313515,
+  "native_sha256": "0358e6bebe8d7d64fde47fdfde9ea0768574be32d58ca5ce783e003e85efa458",
+  "chain_sha256": "279abc693a0d6af4bf2ae44eb18bf82855aac8cf857d6c195563a63e40246514",
+  "selected_wall_radius_pc": 0.1171306209990101,
+  "selected_q": 1.0,
+  "selected_equatorial_wall_radius_pc": 0.1171306209990101,
+  "wall_radius_over_last_model_mapped_radius": 0.1101338200469876,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
+    "selected": {
+      "r_min_cm": 4.7784735644182957e+17,
+      "r_max_cm": 3.281710660436619e+18,
+      "r_min_pc": 0.1548597816272421,
+      "r_max_pc": 1.0635299942291785,
+      "n_at_r_min_cm3": 16060434.458728984,
+      "n_at_r_max_cm3": 16060434.458728984,
+      "k_eff_loglog_fit": 2.6407326989368675e-29,
+      "k_eff_endpoint": -0.0,
+      "k_local_at_geom_mid": 0.0,
+      "k_local_median": 0.0,
+      "k_local_min": -0.0,
+      "k_local_max": -0.0
+    },
+    "walkers": {
+      "count": 100,
+      "k_eff_loglog_fit_q16_50_84": [
+        -3.098900546821783e-10,
+        -9.33306956468949e-16,
+        2.378539895509845e-31
+      ],
+      "k_eff_loglog_fit_mean": -0.10233483142528746,
+      "k_eff_loglog_fit_std": 0.5819200742828012,
+      "k_eff_endpoint_q16_50_84": [
+        -7.007287126146969e-09,
+        -2.8268888984377427e-14,
+        0.0
+      ],
+      "k_eff_endpoint_mean": -0.09202518446592906,
+      "k_eff_endpoint_std": 0.5232790995887808,
+      "k_local_at_geom_mid_q16_50_84": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "spectral_breaks": {
+    "source": "VegasAfterglow details via critical_frequencies()",
+    "break_frequency_mode": "eats_weighted",
+    "posterior_samples_plotted": 30,
+    "has_spectral_index_data": false,
+    "time_range_days": [
+      0.026129791666666666,
+      256.8600532986111
+    ],
+    "nu_a_range_hz": [
+      76105952142.80547,
+      7497309881916.537
+    ],
+    "nu_m_range_hz": [
+      68047.05475362313,
+      70429519.95101275
+    ],
+    "nu_c_range_hz": [
+      6035107028314997.0,
+      4.780262312483288e+17
+    ]
+  }
+}

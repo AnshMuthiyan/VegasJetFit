@@ -11,8 +11,8 @@
   "finite_error_points": 481,
   "observer_time_min_days": 0.0008854169999999999,
   "observer_time_max_days": 60.01238425925926,
-  "model_mapped_radius_min_pc": 0.0016275848188416183,
-  "model_mapped_radius_max_pc": 4.0017561506995625,
+  "model_mapped_radius_min_pc": 1.1024533818346585,
+  "model_mapped_radius_max_pc": 3.465239702712572,
   "median_abs_residual_in_quoted_sigma": 1.1999595271071084,
   "p90_abs_residual_in_quoted_sigma": 3.112936705130048,
   "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
@@ -20,44 +20,39 @@
   "selected_wall_radius_pc": 3.140042842650677,
   "selected_q": 1.401135312087197,
   "selected_equatorial_wall_radius_pc": 2.2410703774021097,
-  "wall_radius_over_last_model_mapped_radius": 0.7846662126331095,
+  "wall_radius_over_last_model_mapped_radius": 0.9059647228511141,
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 5022201987475269.0,
-      "r_max_cm": 1.2348129240808829e+19,
-      "r_min_pc": 0.0016275848188416183,
-      "r_max_pc": 4.0017561506995625,
-      "n_at_r_min_cm3": 1.4201467015917854e-05,
-      "n_at_r_max_cm3": 0.14195893838886842,
-      "k_eff_loglog_fit": -0.3202019132719814,
-      "k_eff_endpoint": -1.1796447007483886,
-      "k_local_at_geom_mid": -3.413087299631113e-07,
-      "k_local_median": -3.413087299631113e-07,
-      "k_local_min": -40.10960783555092,
-      "k_local_max": -2.795779925554578e-12
+      "r_min_cm": 3.4018156849665475e+18,
+      "r_max_cm": 1.0692612465153993e+19,
+      "r_min_pc": 1.1024533818346585,
+      "r_max_pc": 3.465239702712572,
+      "n_at_r_min_cm3": 1.4207557117687505e-05,
+      "n_at_r_max_cm3": 0.14156346866111963,
+      "k_eff_loglog_fit": -7.069823315122255,
+      "k_eff_endpoint": -8.039100236296177,
+      "k_local_at_geom_mid": -0.29019644977473946,
+      "k_local_median": -0.25950027160271183,
+      "k_local_min": -40.30199966685422,
+      "k_local_max": -0.0018187135140854559
     },
     "walkers": {
-      "count": 100,
-      "k_eff_loglog_fit_q16_50_84": [
-        -1.2085488710697168,
-        -1.199755244769888,
-        -1.1930016689408813
-      ],
-      "k_eff_loglog_fit_mean": -1.2002510807903142,
-      "k_eff_loglog_fit_std": 0.007475300286969622,
-      "k_eff_endpoint_q16_50_84": [
-        -1.1834895541567678,
-        -1.179142952171449,
-        -1.1753640636603113
-      ],
-      "k_eff_endpoint_mean": -1.1793964443488358,
-      "k_eff_endpoint_std": 0.004131292257565447,
-      "k_local_at_geom_mid_q16_50_84": [
-        -6.48614278376959e-07,
-        -2.4388767100289375e-07,
-        -6.943084283421718e-08
-      ]
+      "missing_samples": true,
+      "count": 0,
+      "requested_count": 0,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
+      "k_eff_loglog_fit_q16_50_84": null,
+      "k_eff_loglog_fit_mean": null,
+      "k_eff_loglog_fit_std": null,
+      "k_eff_endpoint_q16_50_84": null,
+      "k_eff_endpoint_mean": null,
+      "k_eff_endpoint_std": null,
+      "k_local_at_geom_mid_q16_50_84": null
     }
   },
   "spectral_breaks": {
@@ -84,9 +79,15 @@
   },
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
-    "ref_theta_rad": 0.008032923994465665,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.020863076740479294,
+    "selected_phi_index": 0,
+    "theta_offset_rad": 0.0001127144527080931,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 69,
+    "selected_theta_rad": 0.020975791193187387,
+    "ref_theta_rad": 0.020863076740479294,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
     "total_theta_cells": 221,
@@ -98,7 +99,8 @@
   "plot_issues_summary": {
     "status": "warnings",
     "error_count": 0,
-    "warning_count": 4,
-    "total_occurrences": 20
-  }
+    "warning_count": 5,
+    "total_occurrences": 21
+  },
+  "selected_los_wall_radius_pc": 3.1393849268806724
 }

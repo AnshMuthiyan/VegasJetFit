@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{sycamore\_wall\_hires\_vegas208}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{sycamore\_wall\_hires\_vegas208}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Spherical Wall Hi-Res (q = 1, s = 4)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Campaign:} \texttt{sycamore\_wall\_hires\_vegas208} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 8/8 tasks complete\\
 \begin{abstract}
@@ -72,14 +72,14 @@ $\sigma_{\rm slop}$ & linear & 0 to 0.2 & common \\
 \begin{tabular}{p{0.12\textwidth}p{0.13\textwidth}p{0.14\textwidth}r r r p{0.25\textwidth}}
 \toprule
 GRB & Variant & Grid $(\phi,\theta,t)$ & Wall & nmap & $k_{\rm eff}$ & Key summary \\ \midrule
-\hyperref[grb:wall_hires:050525A]{GRB 050525A} & wall\_hires & (0.3,2,30) & 40.35 h & -2041.3 & $5.74\!\times\!10^{-29}$ & R=0.014 pc \\
-\hyperref[grb:wall_hires:050922C]{GRB 050922C} & wall\_hires & (0.15,1,15) & 12.25 h & -7336.1 & -1.95 & R=0.030 pc \\
-\hyperref[grb:wall_hires:080413B]{GRB 080413B} & wall\_hires & (0.2,2,20) & 56.86 h & -13467.2 & -0.30 & R=8.835 pc \\
+\hyperref[grb:wall_hires:050525A]{GRB 050525A} & wall\_hires & (0.3,2,30) & 40.35 h & -2041.3 & $-4.52\!\times\!10^{-31}$ & R=0.014 pc \\
+\hyperref[grb:wall_hires:050922C]{GRB 050922C} & wall\_hires & (0.15,1,15) & 12.25 h & -7336.1 & -2.11 & R=0.030 pc \\
+\hyperref[grb:wall_hires:080413B]{GRB 080413B} & wall\_hires & (0.2,2,20) & 56.86 h & -13467.2 & -6.35 & R=8.835 pc \\
 \hyperref[grb:wall_hires:090618]{GRB 090618} & wall\_hires & (0.15,1,15) & 50.96 h & -34461.0 & -0.15 & R=0.048 pc \\
 \hyperref[grb:wall_hires:111228A]{GRB 111228A} & wall\_hires & (0.3,3,30) & 43.89 h & -11861.9 & -6.48 & R=0.085 pc \\
-\hyperref[grb:wall_hires:130612A]{GRB 130612A} & wall\_hires & (0.2,2,20) & 18.49 h & -1214.9 & -0.56 & R=0.096 pc \\
-\hyperref[grb:wall_hires:131030A]{GRB 131030A} & wall\_hires & (0.15,1.5,15) & 34.91 h & -14286.1 & -0.10 & R=2.452 pc \\
-\hyperref[grb:wall_hires:221009A]{GRB 221009A} & wall\_hires & (0.2,3,20) & 79.20 h & -73046.0 & -0.00 & R=0.101 pc \\
+\hyperref[grb:wall_hires:130612A]{GRB 130612A} & wall\_hires & (0.2,2,20) & 18.49 h & -1214.9 & -1.69 & R=0.096 pc \\
+\hyperref[grb:wall_hires:131030A]{GRB 131030A} & wall\_hires & (0.15,1.5,15) & 34.91 h & -14286.1 & $6.87\!\times\!10^{-31}$ & R=2.452 pc \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A} & wall\_hires & (0.2,3,20) & 79.20 h & -73046.0 & $7.84\!\times\!10^{-29}$ & R=0.101 pc \\
 \midrule
 \textbf{Total wall-clock time} &  &  & \textbf{336.9 h} &  &  &  \\
 \bottomrule
@@ -88,7 +88,7 @@ GRB & Variant & Grid $(\phi,\theta,t)$ & Wall & nmap & $k_{\rm eff}$ & Key summa
 
 \subsection{Plotting and Solver Errors \& Warnings}
 \label{sec:issues}
-Captured from \texttt{plots/plot\_issues.json} across 8 run(s): \textbf{0 clean}, \textbf{8 with warnings}, \textbf{0 with errors} (0 error entry/entries, 32 warning entry/entries).
+Captured from \texttt{plots/plot\_issues.json} across 8 run(s): \textbf{0 clean}, \textbf{8 with warnings}, \textbf{0 with errors} (0 error entry/entries, 37 warning entry/entries).
 \begin{center}\scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
@@ -100,7 +100,9 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \endhead
 \hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & radii\_track & 11 & DetailsNanThetaCells: VegasAfterglow details() had 11/216 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+\hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:050525A]{GRB 050525A (wall\_hires)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:wall_hires:050922C]{GRB 050922C (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -110,13 +112,12 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:wall_hires:080413B]{GRB 080413B (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:080413B]{GRB 080413B (wall\_hires)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:wall_hires:090618]{GRB 090618 (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:wall_hires:090618]{GRB 090618 (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_hires:090618]{GRB 090618 (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:wall_hires:090618]{GRB 090618 (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:090618]{GRB 090618 (wall\_hires)} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & radii\_track & 1 & Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad. \\
 \hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & radii\_track & 43 & DetailsNanThetaCells: VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:111228A]{GRB 111228A (wall\_hires)} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:wall_hires:130612A]{GRB 130612A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -126,8 +127,12 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:wall_hires:131030A]{GRB 131030A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:131030A]{GRB 131030A (wall\_hires)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 1 & LOSCellInvalidSteps: LOS cell theta[22]=0.01217 rad had invalid ODE steps; no angular fallback used. \\
 \hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 39 & DetailsNanThetaCells: VegasAfterglow details() had 39/465 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 1 & PartialRadiusTrack: Only 18/180 model-mapped radii were finite over the observer time span. \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 41 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 41/100 yielded invalid k\_eff. \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerPartialRadiusTrack: 100/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:wall_hires:221009A]{GRB 221009A (wall\_hires)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -142,14 +147,14 @@ This section summarizes campaign-wide fit quality (\texttt{nmap}, \texttt{nmap}/
 \begin{tabular}{l l r r r r l r r r r}
 \toprule
 Event & Variant & $N_{\rm pts}$ & nmap & nmap/$N$ & med$|r|/\sigma$ & Baseline & nmap(B) & $\Delta$nmap & $k_{\rm eff}$ & $k_B$ \\ \midrule
-\hyperref[grb:wall_hires:050525A]{050525A} & wall\_hires & 110 & -2041.3 & -18.56 & 1.27 & wall & -2053.7 & +12.4 & 0.00 & -0.00 \\
-\hyperref[grb:wall_hires:050922C]{050922C} & wall\_hires & 255 & -7336.1 & -28.77 & 0.72 & wall & -7335.3 & -0.8 & -1.95 & -1.28 \\
-\hyperref[grb:wall_hires:080413B]{080413B} & wall\_hires & 481 & -13467.2 & -28.00 & 1.17 & wall & -13459.6 & -7.6 & -0.30 & -0.31 \\
-\hyperref[grb:wall_hires:090618]{090618} & wall\_hires & 1026 & -34461.0 & -33.59 & 0.95 & wall & -34460.6 & -0.4 & -0.15 & -2.08 \\
-\hyperref[grb:wall_hires:111228A]{111228A} & wall\_hires & 572 & -11861.9 & -20.74 & 1.06 & wall & -11850.2 & -11.7 & -6.48 & -4.73 \\
-\hyperref[grb:wall_hires:130612A]{130612A} & wall\_hires & 51 & -1214.9 & -23.82 & 0.82 & wall & -1218.4 & +3.5 & -0.56 & -1.50 \\
-\hyperref[grb:wall_hires:131030A]{131030A} & wall\_hires & 379 & -14286.1 & -37.69 & 0.73 & wall & -14296.7 & +10.6 & -0.10 & -1.54 \\
-\hyperref[grb:wall_hires:221009A]{221009A} & wall\_hires & 1249 & -73046.0 & -58.48 & 0.87 & wall & -73044.0 & -2.0 & -0.00 & -0.00 \\
+\hyperref[grb:wall_hires:050525A]{050525A} & wall\_hires & 110 & -2041.3 & -18.56 & 1.27 & wall & -2053.7 & +12.4 & -0.00 & -0.00 \\
+\hyperref[grb:wall_hires:050922C]{050922C} & wall\_hires & 255 & -7336.1 & -28.77 & 0.72 & wall & -7335.3 & -0.8 & -2.11 & -1.28 \\
+\hyperref[grb:wall_hires:080413B]{080413B} & wall\_hires & 481 & -13467.2 & -28.00 & 1.17 & wall & -13459.6 & -7.6 & -6.35 & -6.58 \\
+\hyperref[grb:wall_hires:090618]{090618} & wall\_hires & 1026 & -34461.0 & -33.59 & 0.95 & wall & -34460.6 & -0.4 & -0.15 & -2.00 \\
+\hyperref[grb:wall_hires:111228A]{111228A} & wall\_hires & 572 & -11861.9 & -20.74 & 1.06 & wall & -11850.2 & -11.7 & -6.48 & -6.47 \\
+\hyperref[grb:wall_hires:130612A]{130612A} & wall\_hires & 51 & -1214.9 & -23.82 & 0.82 & wall & -1218.4 & +3.5 & -1.69 & -4.14 \\
+\hyperref[grb:wall_hires:131030A]{131030A} & wall\_hires & 379 & -14286.1 & -37.69 & 0.73 & wall & -14296.7 & +10.6 & 0.00 & -0.00 \\
+\hyperref[grb:wall_hires:221009A]{221009A} & wall\_hires & 1249 & -73046.0 & -58.48 & 0.87 & wall & -73044.0 & -2.0 & 0.00 & -0.00 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -159,20 +164,20 @@ Event & Variant & $N_{\rm pts}$ & nmap & nmap/$N$ & med$|r|/\sigma$ & Baseline &
 \begin{tabular}{llrrr}
 \toprule
 Param X & Param Y & N & Pearson r (p) & Spearman $\rho$ (p) \\ \midrule
-$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,max}$ & 8 & +0.688 (0.059) & +0.952 (0.00026)** \\
 $\omega$ & $\log_{10} \theta_v$ & 8 & -0.834 (0.01) & -0.857 (0.0065)** \\
-$k_{\rm eff}$ & $\log_{10} \theta_c$ & 8 & -0.541 (0.17) & -0.738 (0.037)* \\
+$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,max}$ & 8 & +0.665 (0.072) & +0.786 (0.021)* \\
+$\log_{10} n_{\rm bubble}$ & $R_{\rm lc,max}$ & 8 & -0.908 (0.0018) & -0.762 (0.028)* \\
+$k_{\rm eff}$ & $t_{\rm obs,min}$ & 8 & +0.701 (0.053) & +0.738 (0.037)* \\
+$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,min}$ & 8 & +0.709 (0.049) & +0.690 (0.058) \\
+$\log_{10} n_{\rm bubble}$ & $R_{\rm lc,min}$ & 8 & -0.870 (0.005) & -0.667 (0.071) \\
 $\log_{10} R_{\rm bubble}$ & $\log_{10} \Gamma_{0,\mathrm{core}}$ & 8 & +0.794 (0.019) & +0.643 (0.086) \\
 $\omega$ & $z$ & 8 & +0.614 (0.11) & +0.643 (0.086) \\
-$k_{\rm eff}$ & $t_{\rm obs,min}$ & 8 & +0.399 (0.33) & +0.643 (0.086) \\
-$k_{\rm eff}$ & $p$ & 8 & -0.860 (0.0062) & -0.619 (0.1) \\
+$k_{\rm eff}$ & $\log_{10} \theta_c$ & 8 & -0.156 (0.71) & -0.619 (0.1) \\
 $\log_{10} n_{\rm bubble}$ & $\log_{10} \epsilon_B$ & 8 & -0.605 (0.11) & -0.595 (0.12) \\
+$k_{\rm eff}$ & $\log_{10} E_{j,\mathrm{core},52}$ & 8 & +0.476 (0.23) & +0.595 (0.12) \\
 $\log_{10} R_{\rm bubble}$ & $t_{\rm obs,max}$ & 8 & +0.413 (0.31) & +0.571 (0.14) \\
 $\omega$ & $t_{\rm obs,max}$ & 8 & -0.464 (0.25) & -0.571 (0.14) \\
-$k_{\rm eff}$ & $z$ & 8 & -0.028 (0.95) & -0.571 (0.14) \\
-$\log_{10} R_{\rm bubble}$ & $\log_{10} \epsilon_e$ & 8 & -0.181 (0.67) & -0.548 (0.16) \\
-$\log_{10} R_{\rm bubble}$ & $\log_{10} \theta_c$ & 8 & -0.587 (0.13) & -0.548 (0.16) \\
-$\log_{10} n_{\rm bubble}$ & $p$ & 8 & -0.231 (0.58) & -0.548 (0.16) \\
+$k_{\rm eff}$ & $\mathrm{nmap}/N_{\rm pts}$ & 8 & -0.425 (0.29) & -0.571 (0.14) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -222,11 +227,11 @@ Redshift z & 0.6060 \\
 Grid resolution & phi=0.3, theta=2, t=30 \\
 Included data points & 110 (110 finite-error) \\
 Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
-Shock radius range & 4.928e+16 to 1.839e+17 cm (0.0160 to 0.0596 pc) \\
+Shock radius range & 4.937e+16 to 1.835e+17 cm (0.0160 to 0.0595 pc) \\
 nmap / Runtime / Host & -2041.35 / 40.35 h / nep15090206 \\
-Selected $k_{\rm eff}$ & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 4.220e+16 cm (0.0137 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 7 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -243,7 +248,9 @@ Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & radii\_track & 11 & DetailsNanThetaCells: VegasAfterglow details() had 11/216 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -267,7 +274,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/050525A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -358,9 +365,9 @@ Redshift z & 2.1980 \\
 Grid resolution & phi=0.15, theta=1, t=15 \\
 Included data points & 255 (255 finite-error) \\
 Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
-Shock radius range & 1.854e+16 to 9.045e+16 cm (0.0060 to 0.0293 pc) \\
+Shock radius range & 2.024e+16 to 9.044e+16 cm (0.0066 to 0.0293 pc) \\
 nmap / Runtime / Host & -7336.15 / 12.25 h / nep15090406 \\
-Selected $k_{\rm eff}$ & -1.954 (OLS), -2.400 (endpoint) \\
+Selected $k_{\rm eff}$ & -2.109 (OLS), -2.533 (endpoint) \\
 Selected $R_{\rm bubble}$ & 9.205e+16 cm (0.0298 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -401,7 +408,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/050922C/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -484,9 +491,9 @@ Redshift z & 1.1000 \\
 Grid resolution & phi=0.2, theta=2, t=20 \\
 Included data points & 481 (481 finite-error) \\
 Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
-Shock radius range & 1.412e+16 to 3.424e+19 cm (0.0046 to 11.0978 pc) \\
+Shock radius range & 9.231e+18 to 2.993e+19 cm (2.9915 to 9.6982 pc) \\
 nmap / Runtime / Host & -13467.17 / 56.86 h / nep15090405 \\
-Selected $k_{\rm eff}$ & -0.299 (OLS), -1.182 (endpoint) \\
+Selected $k_{\rm eff}$ & -6.352 (OLS), -7.829 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.726e+19 cm (8.8350 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -527,7 +534,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/080413B/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -623,9 +630,9 @@ Redshift z & 0.5400 \\
 Grid resolution & phi=0.15, theta=1, t=15 \\
 Included data points & 1026 (1026 finite-error) \\
 Observer time range & 0.01865 to 31.3 days (1.61e+03 to 2.7e+06 s) \\
-Shock radius range & 1.493e+17 to 3.149e+17 cm (0.0484 to 0.1021 pc) \\
+Shock radius range & 1.494e+17 to 3.149e+17 cm (0.0484 to 0.1020 pc) \\
 nmap / Runtime / Host & -34461.00 / 50.96 h / nep15080402 \\
-Selected $k_{\rm eff}$ & -0.147 (OLS), -0.639 (endpoint) \\
+Selected $k_{\rm eff}$ & -0.146 (OLS), -0.635 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.472e+17 cm (0.0477 pc) \\
 Errors / Warnings & 0 error(s), 4 warning(s) \\
 \bottomrule
@@ -643,7 +650,7 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -667,7 +674,7 @@ WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/090618/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 090618: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 090618: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -755,7 +762,7 @@ Shock radius range & 1.364e+17 to 9.106e+17 cm (0.0442 to 0.2951 pc) \\
 nmap / Runtime / Host & -11861.92 / 43.89 h / nep15090302 \\
 Selected $k_{\rm eff}$ & -6.478 (OLS), -4.852 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.620e+17 cm (0.0849 pc) \\
-Errors / Warnings & 0 error(s), 6 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -771,9 +778,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & radii\_track & 1 & Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad. \\
 WARNING & radii\_track & 43 & DetailsNanThetaCells: VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -797,7 +803,7 @@ WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/111228A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -899,9 +905,9 @@ Redshift z & 2.0060 \\
 Grid resolution & phi=0.2, theta=2, t=20 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 4.007e+15 to 3.504e+17 cm (0.0013 to 0.1136 pc) \\
+Shock radius range & 2.947e+17 to 3.498e+17 cm (0.0955 to 0.1134 pc) \\
 nmap / Runtime / Host & -1214.87 / 18.49 h / nep15090107 \\
-Selected $k_{\rm eff}$ & -0.564 (OLS), -2.060 (endpoint) \\
+Selected $k_{\rm eff}$ & -1.691 (OLS), -5.547 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.957e+17 cm (0.0958 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -942,7 +948,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1025,9 +1031,9 @@ Redshift z & 1.2930 \\
 Grid resolution & phi=0.15, theta=1.5, t=15 \\
 Included data points & 379 (379 finite-error) \\
 Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
-Shock radius range & 6.536e+18 to 3.107e+20 cm (2.1182 to 100.6939 pc) \\
+Shock radius range & 3.656e+19 to 3.071e+20 cm (11.8486 to 99.5227 pc) \\
 nmap / Runtime / Host & -14286.11 / 34.91 h / nep15090408 \\
-Selected $k_{\rm eff}$ & -0.101 (OLS), -0.563 (endpoint) \\
+Selected $k_{\rm eff}$ & +0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 7.567e+18 cm (2.4524 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -1068,7 +1074,7 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1155,11 +1161,11 @@ Redshift z & 0.1510 \\
 Grid resolution & phi=0.2, theta=3, t=20 \\
 Included data points & 1249 (1249 finite-error) \\
 Observer time range & 0.03919 to 171.2 days (3.39e+03 to 1.48e+07 s) \\
-Shock radius range & 3.784e+17 to 2.397e+18 cm (0.1226 to 0.7767 pc) \\
+Shock radius range & 1.230e+17 to 2.721e+17 cm (0.0399 to 0.0882 pc) \\
 nmap / Runtime / Host & -73046.01 / 79.20 h / nep15080103 \\
-Selected $k_{\rm eff}$ & -0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ & +0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.109e+17 cm (0.1008 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 9 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1175,8 +1181,12 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & radii\_track & 1 & LOSCellInvalidSteps: LOS cell theta[22]=0.01217 rad had invalid ODE steps; no angular fallback used. \\
 WARNING & radii\_track & 39 & DetailsNanThetaCells: VegasAfterglow details() had 39/465 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & radii\_track & 1 & PartialRadiusTrack: Only 18/180 model-mapped radii were finite over the observer time span. \\
+WARNING & walker\_density\_and\_k & 41 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 41/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerPartialRadiusTrack: 100/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -1200,7 +1210,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/221009A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 221009A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 221009A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

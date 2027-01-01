@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{best\_reverse\_shock}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{best\_reverse\_shock}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Best-of-Category Report: Reverse Shocks (Wall \& Power-Law)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Report:} \texttt{best\_reverse\_shock} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 7 GRBs, 10 runs\\
 \begin{abstract}
@@ -32,12 +32,12 @@ Main 11 bursts (\texttt{050525A}--\texttt{221009A}, including \texttt{160131A}) 
 \begin{tabular}{p{0.11\textwidth}p{0.21\textwidth}p{0.10\textwidth}p{0.12\textwidth}r r r p{0.21\textwidth}}
 \toprule
 GRB & Source Campaign / Variant & Flags & Grid $(\phi,\theta,t)$ & $N_{\rm pts}$ & nmap & $k_{\rm eff}$ & Best-fit CSM \\ \midrule
-\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A} & reverse\_shock/wall\_rs & RS & (0.3,1,30) & 711 & -15438.3 & -0.51 & R=0.551 pc, tj=0.3 s \\
-\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A} & wall\_rs\_hires/wall\_rs\_hires & RS & (0.15,1.5,15) & 634 & -23290.3 & $1.47\!\times\!10^{-30}$ & R=0.060 pc, tj=0.2 s \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A} & reverse\_shock/wall\_rs & RS & (0.3,1,30) & 711 & -15438.3 & $2.13\!\times\!10^{-29}$ & R=0.551 pc, tj=0.3 s \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A} & wall\_rs\_hires/wall\_rs\_hires & RS & (0.15,1.5,15) & 634 & -23290.3 & $-1.61\!\times\!10^{-29}$ & R=0.060 pc, tj=0.2 s \\
 \hyperref[grb:131030A-reverse-shock-powerlaw-rs]{GRB 131030A} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 634 & -23818.6 & 2.34 & log n017=4.01, k=2.34, tj=0.3 s \\
-\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A} & reverse\_shock/wall\_rs & RS & (0.15,0.5,15) & 695 & -25105.9 & $-9.93\!\times\!10^{-6}$ & R=0.015 pc, tj=30.7 s \\
+\hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A} & reverse\_shock/wall\_rs & RS & (0.15,0.5,15) & 695 & -25105.9 & $-8.23\!\times\!10^{-6}$ & R=0.015 pc, tj=30.7 s \\
 \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 695 & -25242.1 & 0.43 & log n017=-1.86, k=1.02, tj=29.9 s \\
-\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A} & 160131A/wall\_rs & RS & (0.15,0.5,15) & 825 & -27152.0 & -0.22 & R=1.213 pc, tj=10.2 s \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A} & 160131A/wall\_rs & RS & (0.15,0.5,15) & 825 & -27152.0 & -2.95 & R=1.213 pc, tj=10.2 s \\
 \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A} & 160131A/powerlaw\_rs & RS & (0.15,0.5,15) & 825 & -27088.0 & 1.64 & log n017=-1.91, k=-2.59, tj=17.5 s \\
 \hyperref[grb:090424-reverse-shock-powerlaw-rs]{GRB 090424} & reverse\_shock/powerlaw\_rs & RS & (0.15,0.5,15) & 751 & -29448.9 & 0.89 & log n017=2.36, k=1.13, tj=23.3 s \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A} & reverse\_shock/powerlaw\_rs & RS & (0.3,1,30) & 131 & -4864.2 & -1.63 & log n017=-0.67, k=-0.15, tj=4.0 s \\
@@ -59,7 +59,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \endhead
 \hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & walker\_density\_and\_k & 1 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:111228A-reverse-shock-wall-rs]{GRB 111228A (wall\_rs)} & WARNING & light\_curve & 17 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
@@ -67,7 +67,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:131030A-wall-rs-hires-wall-rs-hires]{GRB 131030A (wall\_rs\_hires)} & WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -83,7 +83,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:140506A-reverse-shock-wall-rs]{GRB 140506A (wall\_rs)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 32 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:140506A-reverse-shock-powerlaw-rs]{GRB 140506A (powerlaw\_rs)} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
@@ -91,14 +91,14 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & model\_load\_and\_predict & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & radii\_track & 8 & DetailsNanThetaCells: VegasAfterglow details() had 8/156 theta cells with non-finite ODE steps for the best-fit sample. \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & radii\_track & 2 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
-\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & walker\_density\_and\_k & 15 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & spectral\_breaks & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:160131A-160131A-wall-rs]{GRB 160131A (wall\_rs)} & WARNING & light\_curve & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 1276 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & spectral\_breaks & 1044 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:160131A-160131A-powerlaw-rs]{GRB 160131A (powerlaw\_rs)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -110,7 +110,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & model\_load\_and\_predict & 35 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & radii\_track & 76 & DetailsNanThetaCells: VegasAfterglow details() had 76/318 theta cells with non-finite ODE steps for the best-fit sample. \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & radii\_track & 19 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & walker\_density\_and\_k & 430 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 \hyperref[grb:210905A-reverse-shock-powerlaw-rs]{GRB 210905A (powerlaw\_rs)} & WARNING & spectral\_breaks & 552 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -139,7 +139,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_reverse_shock/overview/radius_comparison.pdf}}
-\par\vspace{0.25cm}\small\textit{Traversed on-axis blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
+\par\vspace{0.25cm}\small\textit{Traversed line-of-sight blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
 \end{center}
 \clearpage
 \begin{center}
@@ -182,9 +182,9 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.3, theta=1, t=30 \\
 Included data points & 711 (711 finite-error) \\
 Observer time range & 0.00161 to 89.43 days (139 to 7.73e+06 s) \\
-Shock radius range & 3.419e+14 to 1.897e+19 cm (0.0001 to 6.1472 pc) \\
+Shock radius range & 5.039e+18 to 9.971e+19 cm (1.6332 to 32.3128 pc) \\
 nmap / Runtime / Host & -15438.27 / 105.31 h / nep15090404 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.507 (OLS), -0.455 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.700e+18 cm (0.5509 pc) \\
 Selected $t_j$ (RS duration) & 0.299 s (3.465e-06 days) \\
 Errors / Warnings & 0 error(s), 5 warning(s) \\
@@ -203,7 +203,7 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 1 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 17 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
@@ -223,7 +223,7 @@ WARNING & light\_curve & 17 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/111228A/wall_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (reverse\_shock/wall\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -326,9 +326,9 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=1.5, t=15 \\
 Included data points & 634 (634 finite-error) \\
 Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
-Shock radius range & 1.357e+19 to 1.690e+20 cm (4.3969 to 54.7664 pc) \\
+Shock radius range & 1.403e+19 to 1.689e+20 cm (4.5476 to 54.7507 pc) \\
 nmap / Runtime / Host & -23290.32 / 95.31 h / nep15090406 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.860e+17 cm (0.0603 pc) \\
 Selected $t_j$ (RS duration) & 0.174 s (2.009e-06 days) \\
 Errors / Warnings & 0 error(s), 12 warning(s) \\
@@ -350,7 +350,7 @@ WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, 
 WARNING & model\_load\_and\_predict & 96 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & radii\_track & 189 & DetailsNanThetaCells: VegasAfterglow details() had 189/321 theta cells with non-finite ODE steps for the best-fit sample. \\
 WARNING & radii\_track & 48 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 4009 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & walker\_density\_and\_k & 10 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 WARNING & spectral\_breaks & 3750 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -374,7 +374,7 @@ WARNING & light\_curve & 144 & NativeWarning: Warning: reverse shock ODE stalled
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_rs_hires_vegas208/131030A/wall_rs_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_rs\_hires/wall\_rs\_hires): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -462,7 +462,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 634 (634 finite-error) \\
 Observer time range & 0.0009573 to 18.19 days (82.7 to 1.57e+06 s) \\
-Shock radius range & 1.011e+17 to 5.879e+19 cm (0.0328 to 19.0522 pc) \\
+Shock radius range & 1.280e+17 to 5.864e+19 cm (0.0415 to 19.0053 pc) \\
 nmap / Runtime / Host & -23818.65 / 37.52 h / nep15090204 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +2.344 (OLS), +2.344 (endpoint) \\
 Selected $t_j$ (RS duration) & 0.271 s (3.136e-06 days) \\
@@ -501,7 +501,7 @@ WARNING & corner\_core & 1 & StderrOutput: WARNING:root:Too few points to create
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/131030A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (reverse\_shock/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -587,7 +587,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 695 (695 finite-error) \\
 Observer time range & 0.001132 to 68.28 days (97.8 to 5.9e+06 s) \\
-Shock radius range & 4.608e+16 to 1.236e+17 cm (0.0149 to 0.0401 pc) \\
+Shock radius range & 4.609e+16 to 1.233e+17 cm (0.0149 to 0.0400 pc) \\
 nmap / Runtime / Host & -25105.86 / 75.17 h / nep15090107 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 4.596e+16 cm (0.0149 pc) \\
@@ -626,7 +626,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/wall_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/wall\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -721,7 +721,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 695 (695 finite-error) \\
 Observer time range & 0.001132 to 68.28 days (97.8 to 5.9e+06 s) \\
-Shock radius range & 6.291e+14 to 2.191e+19 cm (0.0002 to 7.1001 pc) \\
+Shock radius range & 7.202e+17 to 1.890e+19 cm (0.2334 to 6.1260 pc) \\
 nmap / Runtime / Host & -25242.09 / 60.27 h / nep15080402 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.432 (OLS), +0.432 (endpoint) \\
 Selected $t_j$ (RS duration) & 29.9 s (3.456e-04 days) \\
@@ -741,7 +741,7 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 2 & WalkerThetaNanOrFallback: 2/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 32 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
@@ -761,7 +761,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/140506A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (reverse\_shock/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -854,9 +854,9 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 825 (825 finite-error) \\
 Observer time range & 0.0008872 to 6.843 days (76.7 to 5.91e+05 s) \\
-Shock radius range & 3.434e+15 to 3.684e+18 cm (0.0011 to 1.1938 pc) \\
+Shock radius range & 7.917e+17 to 3.521e+18 cm (0.2566 to 1.1412 pc) \\
 nmap / Runtime / Host & -27152.00 / 78.46 h / nep15090204 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.222 (OLS), -1.164 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -2.955 (OLS), -4.713 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.743e+18 cm (1.2132 pc) \\
 Selected $t_j$ (RS duration) & 10.2 s (1.186e-04 days) \\
 Errors / Warnings & 0 error(s), 10 warning(s) \\
@@ -878,7 +878,7 @@ WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, 
 WARNING & model\_load\_and\_predict & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 WARNING & radii\_track & 8 & DetailsNanThetaCells: VegasAfterglow details() had 8/156 theta cells with non-finite ODE steps for the best-fit sample. \\
 WARNING & radii\_track & 2 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
-WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 15 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & spectral\_breaks & 6 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -900,7 +900,7 @@ WARNING & light\_curve & 6 & NativeWarning: Warning: reverse shock ODE exceeded 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/wall_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/wall\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -990,7 +990,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 825 (825 finite-error) \\
 Observer time range & 0.0008872 to 6.843 days (76.7 to 5.91e+05 s) \\
-Shock radius range & 2.242e+15 to 4.493e+18 cm (0.0007 to 1.4562 pc) \\
+Shock radius range & 4.761e+16 to 2.657e+18 cm (0.0154 to 0.8610 pc) \\
 nmap / Runtime / Host & -27087.97 / 55.47 h / nep15080301 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.638 (OLS), +1.638 (endpoint) \\
 Selected $t_j$ (RS duration) & 17.5 s (2.027e-04 days) \\
@@ -1010,7 +1010,7 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 70 & WalkerThetaNanOrFallback: 70/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 1276 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & spectral\_breaks & 1044 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -1031,7 +1031,7 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_160131A_vegas208/160131A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (160131A/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1119,7 +1119,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 751 (751 finite-error) \\
 Observer time range & 0.001055 to 335.9 days (91.1 to 2.9e+07 s) \\
-Shock radius range & 1.016e+17 to 7.254e+18 cm (0.0329 to 2.3510 pc) \\
+Shock radius range & 1.020e+17 to 7.254e+18 cm (0.0331 to 2.3510 pc) \\
 nmap / Runtime / Host & -29448.90 / 24.54 h / nep15090304 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.891 (OLS), +0.891 (endpoint) \\
 Selected $t_j$ (RS duration) & 23.3 s (2.695e-04 days) \\
@@ -1157,7 +1157,7 @@ WARNING & light\_curve & 9 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/090424/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 090424 (reverse\_shock/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1247,7 +1247,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.3, theta=1, t=30 \\
 Included data points & 131 (131 finite-error) \\
 Observer time range & 0.001141 to 52.06 days (98.6 to 4.5e+06 s) \\
-Shock radius range & 5.087e+14 to 6.494e+18 cm (0.0002 to 2.1047 pc) \\
+Shock radius range & 7.510e+17 to 5.455e+18 cm (0.2434 to 1.7678 pc) \\
 nmap / Runtime / Host & -4864.24 / 99.61 h / nep15070106 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -1.627 (OLS), -1.627 (endpoint) \\
 Selected $t_j$ (RS duration) & 3.97 s (4.590e-05 days) \\
@@ -1270,7 +1270,7 @@ WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, 
 WARNING & model\_load\_and\_predict & 35 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & radii\_track & 76 & DetailsNanThetaCells: VegasAfterglow details() had 76/318 theta cells with non-finite ODE steps for the best-fit sample. \\
 WARNING & radii\_track & 19 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
-WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 24 & WalkerThetaNanOrFallback: 24/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & walker\_density\_and\_k & 4 & NativeWarning: Warning: reverse shock ODE exceeded 100000 steps at (i=*, j=*), giving up \\
 WARNING & walker\_density\_and\_k & 430 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
 WARNING & spectral\_breaks & 552 & NativeWarning: Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up \\
@@ -1294,7 +1294,7 @@ WARNING & light\_curve & 69 & NativeWarning: Warning: reverse shock ODE stalled 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/210905A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 210905A (reverse\_shock/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1379,7 +1379,7 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=ON \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 628 (628 finite-error) \\
 Observer time range & 0.001012 to 37.04 days (87.5 to 3.2e+06 s) \\
-Shock radius range & 1.194e+16 to 1.064e+20 cm (0.0039 to 34.4693 pc) \\
+Shock radius range & 7.718e+17 to 4.723e+19 cm (0.2501 to 15.3073 pc) \\
 nmap / Runtime / Host & -26318.65 / 28.70 h / nep15070205 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +1.173 (OLS), +1.173 (endpoint) \\
 Selected $t_j$ (RS duration) & 17.7 s (2.046e-04 days) \\
@@ -1417,7 +1417,7 @@ WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_reverse_shock_vegas208/220101A/powerlaw_rs/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 220101A (reverse\_shock/powerlaw\_rs): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

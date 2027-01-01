@@ -171,11 +171,12 @@ class powerlawVegasDylanSpectrumModel(powerlawVegasModel):
             self, details, t_sec, t_min_s
         )
         j_sel = radii_diag["selected_theta_index"]
-        t_obs = np.asarray(details.fwd.t_obs[0, j_sel, :], dtype=float)
-        doppler = np.asarray(details.fwd.Doppler[0, j_sel, :], dtype=float)
+        i_sel = radii_diag["selected_phi_index"]
+        t_obs = np.asarray(details.fwd.t_obs[i_sel, j_sel, :], dtype=float)
+        doppler = np.asarray(details.fwd.Doppler[i_sel, j_sel, :], dtype=float)
 
         def observed_freq(name):
-            raw = np.asarray(getattr(details.fwd, name)[0, j_sel, :], dtype=float)
+            raw = np.asarray(getattr(details.fwd, name)[i_sel, j_sel, :], dtype=float)
             values = raw * doppler / (1.0 + self.z)
             fg = np.isfinite(t_obs) & (t_obs > 0.0) & np.isfinite(values)
             if np.count_nonzero(fg) < 2:

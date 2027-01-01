@@ -1,4 +1,4 @@
-"""Unit tests for radii() anchor/theta fallback and PlotIssueCollector capture."""
+"""Tests for LOS radius selection, missing ODE steps, and warning capture."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 import warnings
+from contextlib import redirect_stderr
 
 import numpy as np
 
@@ -43,7 +44,21 @@ class _DummyModel:
 
 
 class TestRadiiSelection(unittest.TestCase):
-    def test_uses_theta0_when_finite_and_passes_anchor(self):
+    def test_density_track_samples_the_los_wall_midpoint(self):
+        from campaigns.spheroid_wall_vegas208.plot_vegas208_wall_fit import _eval_density_and_k
+        from jetfit.models.spheroidShellVegas import spheroid_bubble_radius, spheroid_shell_number_density_cm3, spheroid_shell_local_k
+        theta_v, radius_pole, q = 0.6, 1e18, 4.0
+        radius_los = spheroid_bubble_radius(theta_v, radius_pole, q)
+        model = SimpleNamespace(
+            number_density_cm3=lambda r, theta: spheroid_shell_number_density_cm3(r, theta, radius_pole, 10., 0.05, q),
+            local_k=lambda r, theta: spheroid_shell_local_k(r, theta, radius_pole, 10., 0.05, q),
+        )
+        density, slope = _eval_density_and_k(model, {'theta_v': theta_v}, np.array([radius_los]), False)
+        self.assertAlmostEqual(density[0], 5.0005)
+        self.assertLess(slope[0], 0.)
+        self.assertLess(model.number_density_cm3(radius_los, theta=0.), density[0]/100.)
+
+    def test_uses_viewing_angle_even_when_axis_is_finite_and_passes_anchor(self):
         t_obs = np.geomspace(0.01, 1e6, 20)
         r_ok = 1e16 * (t_obs / 0.01) ** 0.25
         r_grid = np.stack([r_ok, r_ok * 2.0])[None, :, :]
@@ -57,14 +72,16 @@ class TestRadiiSelection(unittest.TestCase):
         r_out, diag = powerlawVegasModel.radii(model, req_days, return_diagnostics=True)
         self.assertEqual(fake.calls[0][0], 0.01)
         self.assertAlmostEqual(fake.calls[0][1], 10000.0)
-        self.assertEqual(diag["selected_theta_index"], 0)
+        self.assertEqual(diag["selected_theta_index"], 1)
+        self.assertEqual(diag["target_theta_rad"], 0.01)
+        self.assertEqual(diag["theta_offset_rad"], 0.0)
         self.assertFalse(diag["theta0_had_nan"])
         self.assertEqual(diag["nan_theta_cells"], 0)
         self.assertEqual(diag["finite_interpolated_points"], 3)
         self.assertAlmostEqual(diag["anchor_seconds_used"], 0.01)
-        self.assertTrue(np.allclose(r_out, np.interp(req_days * 86400.0, t_obs, r_ok), rtol=1e-12))
+        self.assertTrue(np.allclose(r_out, np.interp(req_days * 86400.0, t_obs, r_ok * 2.0), rtol=1e-12))
 
-    def test_falls_back_to_nearest_finite_core_los_theta_when_theta0_has_nan(self):
+    def test_los_selection_does_not_depend_on_axis_failure(self):
         t_obs = np.geomspace(1.0, 1e6, 20)
         r_base = 1e16 * (t_obs) ** 0.25
         r0 = r_base.copy()
@@ -83,11 +100,30 @@ class TestRadiiSelection(unittest.TestCase):
         r_out, diag = powerlawVegasModel.radii(model, req_days, return_diagnostics=True)
         self.assertTrue(diag["theta0_had_nan"])
         self.assertEqual(diag["nan_theta_cells"], 1)
-        # theta[2] = 0.011 is closest to ref_theta = min(theta_v=0.01, theta_c=0.05) = 0.01
+        self.assertFalse(diag["angular_fallback_used"])
         self.assertEqual(diag["selected_theta_index"], 2)
         self.assertAlmostEqual(diag["selected_theta_rad"], 0.011)
         self.assertEqual(diag["finite_interpolated_points"], 3)
         self.assertTrue(np.allclose(r_out, np.interp(req_days * 86400.0, t_obs, r2), rtol=1e-12))
+
+    def test_failed_los_does_not_switch_to_healthy_axis_or_bridge_gap(self):
+        t_obs = np.array([1., 10., 100., 1000., 10000.])
+        r_axis = 1e16 * t_obs ** 0.25
+        r_los = r_axis * 2.0
+        r_los[2] = np.nan
+        fake = _FakeVegasModel(
+            np.stack([r_axis, r_los])[None, :, :],
+            np.stack([t_obs, t_obs])[None, :, :],
+            np.array([1e-6, 0.1]),
+        )
+        model = _DummyModel(fake, theta_c=0.01, theta_v=0.1)
+        req_days = np.array([5., 100., 5000.]) / 86400.
+        radii, diag = powerlawVegasModel.radii(model, req_days, return_diagnostics=True)
+        self.assertEqual(diag['selected_theta_index'], 1)
+        self.assertTrue(diag['selected_cell_had_invalid_steps'])
+        self.assertFalse(diag['angular_fallback_used'])
+        self.assertTrue(np.isfinite(radii[[0, 2]]).all())
+        self.assertTrue(np.isnan(radii[1]))
 
     def test_does_not_extrapolate_stalled_track_flat(self):
         t_obs = np.geomspace(1.0, 100.0, 10)
@@ -109,6 +145,15 @@ class TestRadiiSelection(unittest.TestCase):
 
 
 class TestPlotIssueCollector(unittest.TestCase):
+    def test_native_stderr_is_captured_when_python_stderr_is_redirected(self):
+        import io
+        collector = PlotIssueCollector('test', 'los')
+        with redirect_stderr(io.StringIO()):
+            with collector.stage('native'):
+                os.write(2, b'Warning: ODE stalled at (i=0, j=2)\n')
+        self.assertEqual(collector.issues[0]['code'], 'NativeWarning')
+        self.assertEqual(collector.issues[0]['count'], 1)
+
     def test_captures_python_warning_native_stderr_and_fatal_error(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "plots"
@@ -122,7 +167,7 @@ class TestPlotIssueCollector(unittest.TestCase):
                     b"Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up\n"
                     b"Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up\n"
                 )
-                os.write(sys.stderr.fileno(), raw)
+                os.write(2, raw)
 
             with self.assertRaises(ValueError):
                 with collector.stage("fatal_stage", fatal=True, out_dir=out_dir):

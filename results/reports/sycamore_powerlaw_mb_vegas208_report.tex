@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{sycamore\_powerlaw\_mb\_vegas208}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{sycamore\_powerlaw\_mb\_vegas208}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Power-Law CSM (Expanded Meeting Book Bounds)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Campaign:} \texttt{sycamore\_powerlaw\_mb\_vegas208} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 8/8 tasks complete\\
 \begin{abstract}
@@ -149,11 +149,12 @@ Event & Variant & $N_{\rm pts}$ & nmap & nmap/$N$ & med$|r|/\sigma$ & Baseline &
 \toprule
 Param X & Param Y & N & Pearson r (p) & Spearman $\rho$ (p) \\ \midrule
 $k$ & $p$ & 8 & +0.664 (0.072) & +0.833 (0.01)* \\
-$k$ & $R_{\rm lc,max}$ & 8 & +0.925 (0.001) & +0.833 (0.01)* \\
+$k$ & $R_{\rm lc,max}$ & 8 & +0.932 (0.00076) & +0.833 (0.01)* \\
 $\log_{10} n_{0,17}$ & $k$ & 8 & -0.816 (0.013) & -0.810 (0.015)* \\
-$\log_{10} n_{0,17}$ & $R_{\rm lc,max}$ & 8 & -0.799 (0.017) & -0.786 (0.021)* \\
+$\log_{10} n_{0,17}$ & $R_{\rm lc,max}$ & 8 & -0.800 (0.017) & -0.786 (0.021)* \\
+$k$ & $R_{\rm lc,min}$ & 8 & +0.875 (0.0044) & +0.762 (0.028)* \\
+$\log_{10} n_{0,17}$ & $R_{\rm lc,min}$ & 8 & -0.798 (0.018) & -0.714 (0.047)* \\
 $\log_{10} n_{0,17}$ & $t_{\rm obs,min}$ & 8 & -0.458 (0.25) & -0.667 (0.071) \\
-$k$ & $R_{\rm lc,min}$ & 8 & +0.614 (0.11) & +0.619 (0.1) \\
 $k$ & $\mathrm{nmap}/N_{\rm pts}$ & 8 & -0.668 (0.07) & -0.595 (0.12) \\
 $k$ & $E(B-V)_{\rm sf}$ & 8 & +0.191 (0.65) & +0.571 (0.14) \\
 $k$ & $t_{\rm obs,min}$ & 8 & +0.596 (0.12) & +0.571 (0.14) \\
@@ -161,7 +162,6 @@ $\log_{10} n_{0,17}$ & $p$ & 8 & -0.466 (0.24) & -0.548 (0.16) \\
 $\log_{10} n_{0,17}$ & $\log_{10} E_{j,\mathrm{core},52}$ & 8 & -0.244 (0.56) & -0.452 (0.26) \\
 $\log_{10} n_{0,17}$ & $\log_{10} \Gamma_{0,\mathrm{core}}$ & 8 & +0.157 (0.71) & +0.452 (0.26) \\
 $\log_{10} n_{0,17}$ & $\mathrm{nmap}/N_{\rm pts}$ & 8 & +0.266 (0.52) & +0.452 (0.26) \\
-$\log_{10} n_{0,17}$ & $E(B-V)_{\rm sf}$ & 8 & -0.176 (0.68) & -0.405 (0.32) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -253,7 +253,7 @@ WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080319B/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080319B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080319B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -356,7 +356,7 @@ Redshift z & 2.0060 \\
 Grid resolution & phi=0.2, theta=0.666667, t=20 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 1.323e+14 to 2.297e+16 cm (0.0000 to 0.0074 pc) \\
+Shock radius range & 1.390e+16 to 2.272e+16 cm (0.0045 to 0.0074 pc) \\
 nmap / Runtime / Host & -1208.20 / 15.41 h / nep15070206 \\
 Selected $k_{\rm eff}$ & -8.760 (OLS), -8.760 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -398,7 +398,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/130612A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -479,7 +479,7 @@ Redshift z & 1.1000 \\
 Grid resolution & phi=0.2, theta=0.666667, t=20 \\
 Included data points & 481 (481 finite-error) \\
 Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
-Shock radius range & 3.137e+13 to 1.012e+17 cm (0.0000 to 0.0328 pc) \\
+Shock radius range & 2.921e+16 to 7.845e+16 cm (0.0095 to 0.0254 pc) \\
 nmap / Runtime / Host & -13107.71 / 86.67 h / nep15080106 \\
 Selected $k_{\rm eff}$ & -7.521 (OLS), -7.521 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -521,7 +521,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/080413B/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -615,7 +615,7 @@ Redshift z & 0.5440 \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 607 (607 finite-error) \\
 Observer time range & 0.002882 to 335.9 days (249 to 2.9e+07 s) \\
-Shock radius range & 1.694e+16 to 1.973e+20 cm (0.0055 to 63.9416 pc) \\
+Shock radius range & 4.017e+17 to 2.068e+20 cm (0.1302 to 67.0121 pc) \\
 nmap / Runtime / Host & -23787.32 / 16.52 h / nep15090203 \\
 Selected $k_{\rm eff}$ & +1.833 (OLS), +1.833 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -657,7 +657,7 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/090424/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 090424: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 090424: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -746,7 +746,7 @@ Redshift z & 0.9700 \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 530 (530 finite-error) \\
 Observer time range & 0.004989 to 6.843 days (431 to 5.91e+05 s) \\
-Shock radius range & 2.143e+15 to 3.110e+17 cm (0.0007 to 0.1008 pc) \\
+Shock radius range & 1.280e+17 to 2.888e+17 cm (0.0415 to 0.0936 pc) \\
 nmap / Runtime / Host & -14833.47 / 28.42 h / nep15090304 \\
 Selected $k_{\rm eff}$ & -5.081 (OLS), -5.081 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -788,7 +788,7 @@ WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/160131A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 160131A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -875,7 +875,7 @@ Redshift z & 0.3300 \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 93 (93 finite-error) \\
 Observer time range & 0.2811 to 18.71 days (2.43e+04 to 1.62e+06 s) \\
-Shock radius range & 1.455e+18 to 1.173e+19 cm (0.4714 to 3.8019 pc) \\
+Shock radius range & 1.487e+18 to 1.176e+19 cm (0.4819 to 3.8106 pc) \\
 nmap / Runtime / Host & -3889.12 / 5.83 h / nep15080305 \\
 Selected $k_{\rm eff}$ & +1.968 (OLS), +1.968 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -917,7 +917,7 @@ WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/171010A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 171010A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 171010A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1003,7 +1003,7 @@ Redshift z & 6.3180 \\
 Grid resolution & phi=0.3, theta=1, t=30 \\
 Included data points & 77 (77 finite-error) \\
 Observer time range & 0.01259 to 52.06 days (1.09e+03 to 4.5e+06 s) \\
-Shock radius range & 2.027e+15 to 5.795e+18 cm (0.0007 to 1.8780 pc) \\
+Shock radius range & 2.943e+17 to 6.181e+18 cm (0.0954 to 2.0032 pc) \\
 nmap / Runtime / Host & -2545.08 / 51.85 h / nep15080303 \\
 Selected $k_{\rm eff}$ & +0.813 (OLS), +0.813 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1045,7 +1045,7 @@ WARNING & light\_curve & 8 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/210905A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 210905A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 210905A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1129,7 +1129,7 @@ Redshift z & 4.6100 \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 509 (509 finite-error) \\
 Observer time range & 0.001818 to 37.04 days (157 to 3.2e+06 s) \\
-Shock radius range & 2.302e+16 to 7.791e+19 cm (0.0075 to 25.2482 pc) \\
+Shock radius range & 2.738e+18 to 5.432e+19 cm (0.8874 to 17.6041 pc) \\
 nmap / Runtime / Host & -21907.14 / 18.07 h / nep15090406 \\
 Selected $k_{\rm eff}$ & +0.639 (OLS), +0.639 (endpoint) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
@@ -1171,7 +1171,7 @@ WARNING & light\_curve & 14 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_powerlaw_mb_vegas208/220101A/powerlaw_mb/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 220101A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 220101A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

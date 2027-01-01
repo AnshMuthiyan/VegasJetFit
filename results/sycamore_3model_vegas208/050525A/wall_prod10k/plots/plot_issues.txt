@@ -1,11 +1,11 @@
 Plot Issues Report: GRB 050525A (wall_prod10k)
-Generated UTC: 2026-12-30T23:12:22.384360+00:00
+Generated UTC: 2027-01-01T02:35:24.143742+00:00
 Status: WARNINGS (0 error(s), 4 warning(s), 24 total occurrence(s))
-Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=0/82, finite_points=180/180, anchor_s=0.01
+Radii diagnostics: theta[1]=0.00047972 rad, theta0_had_nan=False, nan_theta_cells=0/82, finite_points=180/180, anchor_s=0.01
 
 1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-2. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x8): 8/100 terminal walkers had non-finite ODE theta cells in details(); 1/100 used core/LOS theta fallback.
+2. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x8): 8/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.
 3. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
 4. [WARNING] light_curve / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.

@@ -55,16 +55,18 @@ def _param_to_linear(row: dict[str, str], col: str) -> float:
     return val
 
 
-def load_free_q_events(results_root: Path) -> list[dict]:
+def load_free_q_events(results_root: Path, variant: str = 'wall_free_q') -> list[dict]:
     """Discover and load all completed wall_free_q burst results."""
     events: list[dict] = []
     required_params = ("q", "R_bubble", "n_bubble", "omega", "theta_c", "theta_v")
-    for diag_path in sorted(results_root.glob("*/wall_free_q/plots/fit_diagnostics.json")):
+    for diag_path in sorted(results_root.glob(f"*/{variant}/plots/fit_diagnostics.json")):
         event = diag_path.parent.parent.parent.name
         post_path = diag_path.parent / "posterior_parameters.csv"
         if not post_path.exists():
             continue
         diag = json.loads(diag_path.read_text(encoding="utf-8"))
+        if (diag.get('radii_diagnostics') or {}).get('selection_mode') != 'line_of_sight_nearest_cell':
+            raise ValueError(f'{diag_path}: regenerate LOS diagnostics before drawing free-q geometry')
         with post_path.open("r", encoding="utf-8", newline="") as f:
             rows = {r["name"]: r for r in csv.DictReader(f)}
 
@@ -82,6 +84,7 @@ def load_free_q_events(results_root: Path) -> list[dict]:
             om_val = _param_to_linear(rows["omega"], col)
             th_c = _param_to_linear(rows["theta_c"], col)
             th_v = _param_to_linear(rows["theta_v"], col)
+            r_los = float(spheroid_bubble_radius(th_v, r_bub, q_val))
             return {
                 "q": q_val,
                 "R_bubble_cm": r_bub,
@@ -95,11 +98,41 @@ def load_free_q_events(results_root: Path) -> list[dict]:
                 "theta_c_deg": math.degrees(th_c),
                 "theta_v_rad": th_v,
                 "theta_v_deg": math.degrees(th_v),
+                "R_los_cm": r_los,
+                "R_los_pc": r_los / PC_CM,
             }
+
+        selected = extract_mode('selected_sample')
+        median = extract_mode('median')
+        selected['r_lc_min_pc'] = float(diag['model_mapped_radius_min_pc']) if diag['model_mapped_radius_min_pc'] is not None else float('nan')
+        selected['r_lc_max_pc'] = float(diag['model_mapped_radius_max_pc']) if diag['model_mapped_radius_max_pc'] is not None else float('nan')
+        # The median geometry has its own theta_v and dynamical parameters.
+        # Do not overlay the selected sample's radius interval on that model.
+        from jetfit.ampy import model_factory
+        from jetfit.models.powerlawVegas import powerlawVegasModel
+        payload = json.loads((diag_path.parent.parent / 'best_fit.json').read_text(encoding='utf-8'))
+        selected['n_inside'] = _param_to_linear(rows['n_inside'], 'selected_sample') if 'n_inside' in rows else payload['model'].get('n_inside')
+        median['n_inside'] = _param_to_linear(rows['n_inside'], 'median') if 'n_inside' in rows else payload['model'].get('n_inside')
+        median_params = dict(payload['model'])
+        for name, row in rows.items():
+            if row['category'] == 'model':
+                median_params[name] = _param_to_linear(row, 'median')
+        model_name = 'StructuredSpheroidShellVegasDylanSpectrumModel'
+        anchor = (diag.get('radii_diagnostics') or {}).get('anchor_seconds_used')
+        median_model = model_factory(model_name)(**median_params, request_anchor_seconds=anchor)
+        median_radii, median_diag = powerlawVegasModel.radii(
+            median_model,
+            np.geomspace(float(diag['observer_time_min_days']), float(diag['observer_time_max_days']), 180),
+            return_diagnostics=True,
+        )
+        finite_median = median_radii[np.isfinite(median_radii) & (median_radii > 0)]
+        median['r_lc_min_pc'] = float(np.min(finite_median)) / PC_CM if finite_median.size else float('nan')
+        median['r_lc_max_pc'] = float(np.max(finite_median)) / PC_CM if finite_median.size else float('nan')
+        median['radii_diagnostics'] = median_diag
 
         keff_block = diag.get("effective_k_over_light_curve")
         if isinstance(keff_block, dict):
-            k_eff_val = float(keff_block.get("selected", {}).get("k_eff_loglog_fit", float("nan")))
+            k_eff_val = float((keff_block.get("selected") or {}).get("k_eff_loglog_fit", float("nan")))
         elif keff_block is not None:
             k_eff_val = float(keff_block)
         else:
@@ -108,14 +141,15 @@ def load_free_q_events(results_root: Path) -> list[dict]:
         events.append(
             {
                 "event": event,
-                "selected": extract_mode("selected_sample"),
-                "median": extract_mode("median"),
+                "selected": selected,
+                "median": median,
+                "variant": diag_path.parent.parent.name,
                 "q16": {k: float(rows[k]["q16"]) for k in required_params},
                 "q84": {k: float(rows[k]["q84"]) for k in required_params},
-                "r_lc_min_pc": float(diag["model_mapped_radius_min_pc"]),
-                "r_lc_max_pc": float(diag["model_mapped_radius_max_pc"]),
-                "r_lc_min_cm": float(diag["model_mapped_radius_min_pc"]) * PC_CM,
-                "r_lc_max_cm": float(diag["model_mapped_radius_max_pc"]) * PC_CM,
+                "r_lc_min_pc": selected['r_lc_min_pc'],
+                "r_lc_max_pc": selected['r_lc_max_pc'],
+                "r_lc_min_cm": selected['r_lc_min_pc'] * PC_CM,
+                "r_lc_max_cm": selected['r_lc_max_pc'] * PC_CM,
                 "t_obs_min_days": float(diag.get("observer_time_min_days", float("nan"))),
                 "t_obs_max_days": float(diag.get("observer_time_max_days", float("nan"))),
                 "k_eff": k_eff_val,
@@ -128,7 +162,7 @@ def load_free_q_events(results_root: Path) -> list[dict]:
 
 
 def wall_10_90_radii(r_theta: float, omega: float) -> tuple[float, float]:
-    """Compute exact polar radii where n reaches 10% and 90% of (n_bubble - n_inside)."""
+    """Compute transition radii along the supplied angular direction."""
     # s = 0.1 -> z = +ln(9), u^3 = 1 - 1.5*omega
     # s = 0.9 -> z = -ln(9), u^3 = 1 + 1.5*omega
     u10 = max(1.0 - 1.5 * omega, 1.0e-6) ** (1.0 / 3.0)
@@ -235,7 +269,7 @@ def draw_meridional_panel(
     theta_grid = np.arctan2(np.abs(xx_cm), zz_cm)
 
     n_grid = spheroid_shell_number_density_cm3(
-        rr_cm, theta_grid, r_pole_cm, n_bub, omega, q
+        rr_cm, theta_grid, r_pole_cm, n_bub, omega, q, n_inside=p.get('n_inside')
     )
     log_n = np.log10(np.maximum(n_grid, 1.0e-30))
     vmin = p["log10_n_bubble"] - 4.15
@@ -313,20 +347,26 @@ def draw_meridional_panel(
         zorder=6,
     )
 
-    # Light-curve mapped radius arcs [R_lc,min, R_lc,max] along +z hemisphere
-    arc_span = max(min(math.pi * 0.42, max(th_c * 1.4, math.radians(24.0))), math.radians(16.0))
-    th_arc = np.linspace(-arc_span, arc_span, 120)
-    r_min_pc = ev["r_lc_min_pc"]
-    r_max_pc = ev["r_lc_max_pc"]
+    # The sampled radial interval lies on the observer ray, not a polar arc.
+    r_min_pc = p["r_lc_min_pc"]
+    r_max_pc = p["r_lc_max_pc"]
+    visible_radii = np.clip([r_min_pc, r_max_pc], 0.0, half_pc)
+    ax.plot(visible_radii * math.sin(th_v), visible_radii * math.cos(th_v),
+            color='#70ff70', lw=3.0, zorder=7, label=r'LOS shock span at $\theta_v$')
     outside_notes = []
     for r_val, tag in ((r_min_pc, "min"), (r_max_pc, "max")):
+        if not math.isfinite(r_val):
+            if not outside_notes:
+                outside_notes.append('LOS shock trajectory unavailable')
+            continue
         if r_val <= half_pc * 1.15:
             ax.plot(
-                r_val * np.sin(th_arc),
-                r_val * np.cos(th_arc),
+                [r_val * math.sin(th_v)],
+                [r_val * math.cos(th_v)],
                 color="#70ff70",
                 ls="--" if tag == "min" else "-",
                 lw=1.45,
+                marker='o',
                 alpha=0.95,
                 zorder=6,
             )
@@ -414,7 +454,7 @@ def plot_gallery(events: list[dict], out_dir: Path, mode: str) -> None:
     fig.suptitle(
         f"Free-q Spheroidal Wall CSM Geometry Across Events — {mode_label}\n"
         "White: spheroid wall $R_\\theta(q)$  |  Dotted: $q=1$ sphere  |  Cyan: jet core $\\pm\\theta_c$  |  "
-        "Gold: LOS $\\theta_v$  |  Lime arcs: $[R_{\\rm lc,min}, R_{\\rm lc,max}]$",
+        "Gold: LOS $\\theta_v$  |  Lime segment: LOS $[R_{\\rm lc,min}, R_{\\rm lc,max}]$",
         fontsize=12.5,
         fontweight="bold",
         y=0.985,
@@ -601,24 +641,28 @@ def plot_scale_comparison(events: list[dict], out_dir: Path) -> None:
     all_r_cm = []
     for y, ev in zip(y_pos, events):
         ps = ev["selected"]
-        r10_cm, r90_cm = wall_10_90_radii(ps["R_bubble_cm"], ps["omega"])
+        r10_cm, r90_cm = wall_10_90_radii(ps["R_los_cm"], ps["omega"])
         rmin_cm = ev["r_lc_min_cm"]
         rmax_cm = ev["r_lc_max_cm"]
-        all_r_cm.extend([ps["R_eq_cm"], ps["R_bubble_cm"], r10_cm, r90_cm, rmin_cm, rmax_cm])
+        all_r_cm.extend(r for r in [ps["R_eq_cm"], ps["R_bubble_cm"], r10_cm, r90_cm, rmin_cm, rmax_cm] if math.isfinite(r))
 
         c = cmap(norm(ps["log10_n_bubble"]))
         # Observed light-curve radius range
-        ax_scale.plot([rmin_cm, rmax_cm], [y + 0.14, y + 0.14], color="#2a9d8f", lw=4.5, alpha=0.85, solid_capstyle="round")
-        ax_scale.scatter([rmin_cm, rmax_cm], [y + 0.14, y + 0.14], color="#1d6f65", s=26, zorder=5)
-        # 10% - 90% polar wall transition band
+        if math.isfinite(rmin_cm) and math.isfinite(rmax_cm):
+            ax_scale.plot([rmin_cm, rmax_cm], [y + 0.14, y + 0.14], color="#2a9d8f", lw=4.5, alpha=0.85, solid_capstyle="round")
+            ax_scale.scatter([rmin_cm, rmax_cm], [y + 0.14, y + 0.14], color="#1d6f65", s=26, zorder=5)
+        else:
+            ax_scale.text(ps['R_los_cm'], y + 0.14, 'LOS trajectory unavailable', fontsize=7, color='#b2182b')
+        # 10% - 90% wall transition along the line of sight.
         ax_scale.plot([r10_cm, r90_cm], [y - 0.12, y - 0.12], color=c, lw=6.0, alpha=0.45, solid_capstyle="butt")
         # Line connecting R_eq to R_pole
         ax_scale.plot([ps["R_eq_cm"], ps["R_bubble_cm"]], [y - 0.12, y - 0.12], color="#495057", lw=1.4, zorder=4)
         ax_scale.scatter([ps["R_eq_cm"]], [y - 0.12], marker="D", s=62, facecolor=c, edgecolor="#111111", lw=0.8, zorder=6)
         ax_scale.scatter([ps["R_bubble_cm"]], [y - 0.12], marker="o", s=72, facecolor=c, edgecolor="#111111", lw=0.8, zorder=6)
+        ax_scale.scatter([ps['R_los_cm']], [y - 0.12], marker='*', s=90, facecolor='#70ff70', edgecolor='#111111', lw=0.8, zorder=7)
 
         ax_scale.text(
-            max(rmax_cm, ps["R_bubble_cm"], r90_cm) * 1.25,
+            max(r for r in [rmax_cm, ps["R_bubble_cm"], r90_cm] if math.isfinite(r)) * 1.25,
             y,
             f"q={ps['q']:.2f}, ω={ps['omega']:.3f}\nlog n={ps['log10_n_bubble']:.1f}",
             va="center",
@@ -641,11 +685,12 @@ def plot_scale_comparison(events: list[dict], out_dir: Path) -> None:
     sec_top.set_xlabel(r"Radius $r$ [pc]", fontsize=10, labelpad=6)
 
     # Legend proxies for scale ladder
-    h_lc = ax_scale.plot([], [], color="#2a9d8f", lw=4.5, label=r"LC shock span $[R_{\rm lc,min}, R_{\rm lc,max}]$")[0]
+    h_lc = ax_scale.plot([], [], color="#2a9d8f", lw=4.5, label=r"LOS shock span $[R_{\rm lc,min}, R_{\rm lc,max}]$")[0]
     h_req = ax_scale.scatter([], [], marker="D", s=55, facecolor="#cccccc", edgecolor="#111111", label=r"Equatorial wall $R_{\rm eq} = R_{\rm pole}/q$")
     h_rp = ax_scale.scatter([], [], marker="o", s=60, facecolor="#cccccc", edgecolor="#111111", label=r"Polar wall $R_{\rm pole} = R_{\rm bubble}$")
-    h_tw = ax_scale.plot([], [], color="#888888", lw=6.0, alpha=0.45, label=r"10%–90% polar transition $[R_{10}, R_{90}]$")[0]
-    ax_scale.legend(handles=[h_req, h_rp, h_tw, h_lc], loc="lower left", fontsize=8.0, framealpha=0.92)
+    h_tw = ax_scale.plot([], [], color="#888888", lw=6.0, alpha=0.45, label=r"10%–90% LOS transition $[R_{10}, R_{90}]$")[0]
+    h_los = ax_scale.scatter([], [], marker='*', s=70, facecolor='#70ff70', edgecolor='#111111', label=r'LOS wall $R_\theta(\theta_v)$')
+    ax_scale.legend(handles=[h_req, h_rp, h_los, h_tw, h_lc], loc="lower left", fontsize=8.0, framealpha=0.92)
 
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
     sm.set_array([])
@@ -696,28 +741,30 @@ def plot_individual_burst(ev: dict, out_dir: Path) -> None:
         pad=22,
     )
 
-    # Right panel: 1D radial density profile along pole (0), jet edge (theta_c), equator (pi/2)
+    # Compare selected and median density profiles along their own sightlines.
     ps = ev["selected"]
     pm = ev["median"]
     r_pole_cm = ps["R_bubble_cm"]
     r_eq_cm = ps["R_eq_cm"]
-    r_lo = min(0.08 * r_eq_cm, 0.25 * ev["r_lc_min_cm"], 0.1 * r_pole_cm)
-    r_hi = max(6.0 * r_pole_cm, 2.5 * ev["r_lc_max_cm"])
+    r_lo = min(r for r in (0.08*r_eq_cm, 0.25*ev['r_lc_min_cm'], 0.1*r_pole_cm,
+                           0.08*pm['R_eq_cm'], 0.25*pm['r_lc_min_pc']*PC_CM) if math.isfinite(r) and r > 0)
+    r_hi = max(r for r in (6.0*r_pole_cm, 2.5*ev['r_lc_max_cm'], 6.0*pm['R_bubble_cm'],
+                           2.5*pm['r_lc_max_pc']*PC_CM) if math.isfinite(r))
     r_grid_cm = np.logspace(math.log10(r_lo), math.log10(r_hi), 600)
 
-    n_pole = spheroid_shell_number_density_cm3(r_grid_cm, 0.0, ps["R_bubble_cm"], ps["n_bubble"], ps["omega"], ps["q"])
-    n_tc = spheroid_shell_number_density_cm3(r_grid_cm, ps["theta_c_rad"], ps["R_bubble_cm"], ps["n_bubble"], ps["omega"], ps["q"])
-    n_eq = spheroid_shell_number_density_cm3(r_grid_cm, 0.5 * math.pi, ps["R_bubble_cm"], ps["n_bubble"], ps["omega"], ps["q"])
-    n_pole_med = spheroid_shell_number_density_cm3(r_grid_cm, 0.0, pm["R_bubble_cm"], pm["n_bubble"], pm["omega"], pm["q"])
+    n_los = spheroid_shell_number_density_cm3(r_grid_cm, ps['theta_v_rad'], ps["R_bubble_cm"], ps["n_bubble"], ps["omega"], ps["q"], n_inside=ps.get('n_inside'))
+    n_los_med = spheroid_shell_number_density_cm3(r_grid_cm, pm['theta_v_rad'], pm["R_bubble_cm"], pm["n_bubble"], pm["omega"], pm["q"], n_inside=pm.get('n_inside'))
+    ax1d.loglog(r_grid_cm, n_los, color="#d62728", lw=2.2, label=rf"Selected LOS: $\theta_v={ps['theta_v_deg']:.2f}^\circ$")
+    ax1d.loglog(r_grid_cm, n_los_med, color="#f4a261", lw=1.6, ls=":", label=rf"Median LOS: $\theta_v={pm['theta_v_deg']:.2f}^\circ$")
 
-    ax1d.loglog(r_grid_cm, n_pole, color="#d62728", lw=2.2, label=r"Selected: Pole ($\theta = 0^\circ$)")
-    ax1d.loglog(r_grid_cm, n_tc, color="#00a8c6", lw=1.8, ls="--", label=rf"Selected: Jet core ($\theta_c = {ps['theta_c_deg']:.2f}^\circ$)")
-    ax1d.loglog(r_grid_cm, n_eq, color="#1d3557", lw=2.2, ls="-.", label=r"Selected: Equator ($\theta = 90^\circ$)")
-    ax1d.loglog(r_grid_cm, n_pole_med, color="#f4a261", lw=1.4, ls=":", label=r"Median: Pole ($\theta = 0^\circ$)")
-
-    ax1d.axvspan(ev["r_lc_min_cm"], ev["r_lc_max_cm"], color="#70ff70", alpha=0.22, label=f"LC shock span [{_sci_fmt_pc(ev['r_lc_min_pc'])}, {_sci_fmt_pc(ev['r_lc_max_pc'])}]")
-    ax1d.axvline(r_eq_cm, color="#1d3557", ls=":", lw=1.3, label=rf"$R_{{\rm eq}}$ = {r_eq_cm:.2e} cm ({_sci_fmt_pc(ps['R_eq_pc'])})")
-    ax1d.axvline(r_pole_cm, color="#d62728", ls=":", lw=1.3, label=rf"$R_{{\rm pole}}$ = {r_pole_cm:.2e} cm ({_sci_fmt_pc(ps['R_bubble_pc'])})")
+    if math.isfinite(ev['r_lc_min_cm']) and math.isfinite(ev['r_lc_max_cm']):
+        ax1d.axvspan(ev["r_lc_min_cm"], ev["r_lc_max_cm"], color="#70ff70", alpha=0.22, label=f"Selected LOS shock span [{_sci_fmt_pc(ev['r_lc_min_pc'])}, {_sci_fmt_pc(ev['r_lc_max_pc'])}]")
+    else:
+        ax1d.text(0.02, 0.97, 'Selected LOS trajectory unavailable', transform=ax1d.transAxes, va='top', fontsize=8, color='#b2182b')
+    if math.isfinite(pm['r_lc_min_pc']) and math.isfinite(pm['r_lc_max_pc']):
+        ax1d.axvspan(pm['r_lc_min_pc']*PC_CM, pm['r_lc_max_pc']*PC_CM, color='#f4a261', alpha=0.12, label='Median LOS shock span')
+    ax1d.axvline(ps['R_los_cm'], color='#d62728', ls=':', lw=1.3, label=r'Selected $R_{\rm wall}(\theta_v)$')
+    ax1d.axvline(pm['R_los_cm'], color='#f4a261', ls=':', lw=1.3, label=r'Median $R_{\rm wall}(\theta_v)$')
 
     ax1d.set_xlim(r_lo, r_hi)
     n_min = min(ps["n_bubble"], pm["n_bubble"]) * 1.0e-4 * 0.4
@@ -731,8 +778,9 @@ def plot_individual_burst(ev: dict, out_dir: Path) -> None:
     sec_top = ax1d.secondary_xaxis("top", functions=(lambda cm: cm / PC_CM, lambda pc: pc * PC_CM))
     sec_top.set_xlabel(r"Radius $r$ [pc]", fontsize=9.8, labelpad=5)
 
+    keff_label = f"{ev['k_eff']:.2f}" if math.isfinite(ev['k_eff']) else r'\mathrm{unavailable}'
     ax1d.set_title(
-        f"Radial CSM Profile Along Pole, Jet Core & Equator ($k_{{\\rm eff}}={ev['k_eff']:.2f}$)",
+        f"Radial CSM Profile Along LOS ($k_{{\\rm eff}}={keff_label}$)",
         fontsize=10.0,
         fontweight="bold",
         pad=22,
@@ -756,9 +804,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument('--variant', choices=('wall_free_q', 'wall_free_q_log'), default='wall_free_q')
     args = parser.parse_args()
 
-    events = load_free_q_events(args.results_root)
+    events = load_free_q_events(args.results_root, args.variant)
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     plot_gallery(events, args.out_dir, mode="selected")
@@ -772,6 +821,8 @@ def main() -> None:
         "events": [e["event"] for e in events],
         "count": len(events),
         "output_dir": str(args.out_dir),
+        "selection": "line_of_sight_nearest_cell",
+        "profiles": events,
     }
     (args.out_dir / "csm_visuals_manifest.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"

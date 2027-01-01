@@ -1,0 +1,1435 @@
+{
+  "selection": "line_of_sight_nearest_cell",
+  "burst_meta": [
+    {
+      "event": "050525A",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.018857249311964752,
+      "r_bubble_cm": 4.2201678771948616e+16,
+      "r_bubble_pc": 0.013676632654391499,
+      "n_bubble": 30522.132582056052,
+      "r_min_pc": 0.016000713421212443,
+      "r_max_pc": 0.059458600838097404,
+      "wall_in_range": false,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -2041.3466960972742,
+      "nmap_saved": -2041.3464545673216,
+      "included_points": 110,
+      "grid_str": "0.3,2,30",
+      "plot_issues": {
+        "event": "050525A",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:53:54.718779+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 83,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.004915576138070877,
+          "selected_phi_index": 0,
+          "theta_offset_rad": -0.00011104543689983114,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 20,
+          "selected_theta_rad": 0.004804530701171046,
+          "ref_theta_rad": 0.004915576138070877,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 11,
+          "total_theta_cells": 216,
+          "selected_cell_valid_steps": 235,
+          "selected_cell_total_steps": 235,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "050922C",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.31414301443304804,
+      "r_bubble_cm": 9.205268713744038e+16,
+      "r_bubble_pc": 0.02983224420127185,
+      "n_bubble": 33739.96517642499,
+      "r_min_pc": 0.006558397274068479,
+      "r_max_pc": 0.029310302103252896,
+      "wall_in_range": false,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -7336.145314279286,
+      "nmap_saved": -7336.145358812377,
+      "included_points": 255,
+      "grid_str": "0.15,1,15",
+      "plot_issues": {
+        "event": "050922C",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:53:59.554146+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 43,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.005512130242178277,
+          "selected_phi_index": 0,
+          "theta_offset_rad": 0.00010248332767354238,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 18,
+          "selected_theta_rad": 0.0056146135698518194,
+          "ref_theta_rad": 0.005512130242178277,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 174,
+          "selected_cell_valid_steps": 110,
+          "selected_cell_total_steps": 110,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "080319B",
+      "variant": "wall",
+      "campaign": "sycamore_3model_vegas208",
+      "omega_best": 0.2676655514620514,
+      "r_bubble_cm": 3.167182415919598e+16,
+      "r_bubble_pc": 0.010264139179404603,
+      "n_bubble": 0.032866793214965905,
+      "r_min_pc": 0.9137355775955857,
+      "r_max_pc": 11.931237546829584,
+      "wall_in_range": false,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -87707.47277502285,
+      "nmap_saved": -87707.47280042399,
+      "included_points": 2372,
+      "grid_str": "0.15,0.5,15",
+      "plot_issues": {
+        "event": "080319B",
+        "variant": "wall",
+        "generated_utc": "2027-01-01T03:54:17.661257+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 113,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.0004469244122414652,
+          "selected_phi_index": 0,
+          "theta_offset_rad": -1.0978801475130108e-06,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 3,
+          "selected_theta_rad": 0.0004458265320939522,
+          "ref_theta_rad": 0.0004469244122414652,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 124,
+          "selected_cell_valid_steps": 136,
+          "selected_cell_total_steps": 136,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 18,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 18,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 18,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 18,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 18,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "080413B",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.07864097367094339,
+      "r_bubble_cm": 2.7261960178825843e+19,
+      "r_bubble_pc": 8.83499959371958,
+      "n_bubble": 0.005370493491898238,
+      "r_min_pc": 2.9915402358394134,
+      "r_max_pc": 9.698206925550432,
+      "wall_in_range": true,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -13464.716036391155,
+      "nmap_saved": -13467.168074538431,
+      "included_points": 481,
+      "grid_str": "0.2,2,20",
+      "plot_issues": {
+        "event": "080413B",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:54:35.664856+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 98,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.012441260154651948,
+          "selected_phi_index": 0,
+          "theta_offset_rad": 2.462298387996553e-06,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 32,
+          "selected_theta_rad": 0.012443722453039945,
+          "ref_theta_rad": 0.012441260154651948,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 348,
+          "selected_cell_valid_steps": 232,
+          "selected_cell_total_steps": 232,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 15,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 15,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 15,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 15,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 15,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "090618",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.13035155854852398,
+      "r_bubble_cm": 1.472196762094138e+17,
+      "r_bubble_pc": 0.047710647765817356,
+      "n_bubble": 271.4017789243301,
+      "r_min_pc": 0.048408687944581426,
+      "r_max_pc": 0.10204805408115657,
+      "wall_in_range": false,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -34461.00436560415,
+      "nmap_saved": -34461.00441830026,
+      "included_points": 1026,
+      "grid_str": "0.15,1,15",
+      "plot_issues": {
+        "event": "090618",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:54:45.531806+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 48,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.0017721747902346419,
+          "selected_phi_index": 0,
+          "theta_offset_rad": 2.6553194772448727e-05,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 13,
+          "selected_theta_rad": 0.0017987279850070906,
+          "ref_theta_rad": 0.0017721747902346419,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 191,
+          "selected_cell_valid_steps": 124,
+          "selected_cell_total_steps": 124,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 5,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 5,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 5,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 5,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 5,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "111228A",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.012942476168929642,
+      "r_bubble_cm": 2.6198105791420278e+17,
+      "r_bubble_pc": 0.08490227867150732,
+      "n_bubble": 48.581744877992996,
+      "r_min_pc": 0.044205034118285434,
+      "r_max_pc": 0.2950913502861173,
+      "wall_in_range": true,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -11768.79771845643,
+      "nmap_saved": -11861.923835957085,
+      "included_points": 572,
+      "grid_str": "0.3,3,30",
+      "plot_issues": {
+        "event": "111228A",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:54:59.318479+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 133,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.009326110532626221,
+          "selected_phi_index": 0,
+          "theta_offset_rad": 5.101758183728017e-06,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 63,
+          "selected_theta_rad": 0.00933121229080995,
+          "ref_theta_rad": 0.009326110532626221,
+          "theta0_had_nan": true,
+          "nan_theta_cells": 43,
+          "total_theta_cells": 450,
+          "selected_cell_valid_steps": 239,
+          "selected_cell_total_steps": 239,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 22,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 22,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 22,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 22,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 22,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "130612A",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.03309813406100204,
+      "r_bubble_cm": 2.957455518209598e+17,
+      "r_bubble_pc": 0.09584460592866619,
+      "n_bubble": 4769.802041284102,
+      "r_min_pc": 0.09551015594399392,
+      "r_max_pc": 0.11335574086956705,
+      "wall_in_range": true,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -1214.8838796981065,
+      "nmap_saved": -1214.8744378140937,
+      "included_points": 51,
+      "grid_str": "0.2,2,20",
+      "plot_issues": {
+        "event": "130612A",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:55:23.190569+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 43,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.02215046656742576,
+          "selected_phi_index": 0,
+          "theta_offset_rad": -3.285938333121713e-06,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 235,
+          "selected_theta_rad": 0.022147180629092638,
+          "ref_theta_rad": 0.02215046656742576,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 630,
+          "selected_cell_valid_steps": 202,
+          "selected_cell_total_steps": 202,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 4,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "131030A",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.25376660141413326,
+      "r_bubble_cm": 7.567433127202547e+18,
+      "r_bubble_pc": 2.4524380552893223,
+      "n_bubble": 0.00019683923743082444,
+      "r_min_pc": 11.848632689157663,
+      "r_max_pc": 99.52271309727759,
+      "wall_in_range": false,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -14286.108258993025,
+      "nmap_saved": -14286.108317316586,
+      "included_points": 379,
+      "grid_str": "0.15,1.5,15",
+      "plot_issues": {
+        "event": "131030A",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:55:30.788082+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 73,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.0011544586638163976,
+          "selected_phi_index": 0,
+          "theta_offset_rad": -3.834906193646466e-06,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 13,
+          "selected_theta_rad": 0.0011506237576227511,
+          "ref_theta_rad": 0.0011544586638163976,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 287,
+          "selected_cell_valid_steps": 128,
+          "selected_cell_total_steps": 128,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 10,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 10,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 10,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 10,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 10,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "140506A",
+      "variant": "wall",
+      "campaign": "sycamore_3model_vegas208",
+      "omega_best": 0.4340425766312157,
+      "r_bubble_cm": 1.1397948766162038e+18,
+      "r_bubble_pc": 0.3693823630352589,
+      "n_bubble": 3.1267882752679963,
+      "r_min_pc": 0.19414276102297295,
+      "r_max_pc": 1.1154263377697118,
+      "wall_in_range": true,
+      "radius_coverage": "160/160 LOS times",
+      "nmap_best": -8474.506705942793,
+      "nmap_saved": -8474.919554971197,
+      "included_points": 207,
+      "grid_str": "0.15,0.5,15",
+      "plot_issues": {
+        "event": "140506A",
+        "variant": "wall",
+        "generated_utc": "2027-01-01T03:55:41.218968+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 123,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.19494082808665048,
+          "selected_phi_index": 0,
+          "theta_offset_rad": -0.00014850330540452927,
+          "selected_cell_had_invalid_steps": false,
+          "angular_fallback_used": false,
+          "selected_theta_index": 113,
+          "selected_theta_rad": 0.19479232478124595,
+          "ref_theta_rad": 0.19494082808665048,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 0,
+          "total_theta_cells": 202,
+          "selected_cell_valid_steps": 183,
+          "selected_cell_total_steps": 183,
+          "requested_points": 160,
+          "finite_interpolated_points": 160
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 2,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 20,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 20,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 20,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 20,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 20,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 1,
+            "details": "first seen at helpers.py:12"
+          }
+        ]
+      }
+    },
+    {
+      "event": "221009A",
+      "variant": "wall_hires",
+      "campaign": "sycamore_wall_hires_vegas208",
+      "omega_best": 0.008200070071803726,
+      "r_bubble_cm": 3.10925812139031e+17,
+      "r_bubble_pc": 0.10076419325338411,
+      "n_bubble": 1100982.3888560983,
+      "r_min_pc": 0.039863716397141064,
+      "r_max_pc": 0.08771038253076469,
+      "wall_in_range": null,
+      "radius_coverage": "16/160 LOS times",
+      "nmap_best": -53899.08541781236,
+      "nmap_saved": -73046.00972560767,
+      "included_points": 1249,
+      "grid_str": "0.2,3,20",
+      "plot_issues": {
+        "event": "221009A",
+        "variant": "wall_hires",
+        "generated_utc": "2027-01-01T03:55:57.727654+00:00",
+        "status": "warnings",
+        "error_count": 0,
+        "warning_count": 12,
+        "total_occurrences": 95,
+        "radii_diagnostics": {
+          "anchor_seconds_used": 0.01,
+          "selection_mode": "line_of_sight_nearest_cell",
+          "target_theta_rad": 0.011251487882311917,
+          "selected_phi_index": 0,
+          "theta_offset_rad": 0.0009187544904571843,
+          "selected_cell_had_invalid_steps": true,
+          "angular_fallback_used": false,
+          "selected_theta_index": 22,
+          "selected_theta_rad": 0.012170242372769102,
+          "ref_theta_rad": 0.011251487882311917,
+          "theta0_had_nan": false,
+          "nan_theta_cells": 39,
+          "total_theta_cells": 465,
+          "selected_cell_valid_steps": 116,
+          "selected_cell_total_steps": 183,
+          "requested_points": 160,
+          "finite_interpolated_points": 16
+        },
+        "issues": [
+          {
+            "severity": "WARNING",
+            "stage": "reference_eval",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 4,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 6,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p001",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 6,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p01",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 6,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p05",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 6,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p1",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "SpectralUnitsWarning",
+            "message": "x has no units, assuming x units are inverse microns",
+            "count": 6,
+            "details": "first seen at helpers.py:12"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "omega_0p2",
+            "code": "UserWarning",
+            "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
+            "count": 12,
+            "details": "first seen at visualize.py:1037"
+          },
+          {
+            "severity": "WARNING",
+            "stage": "los_radius_refresh",
+            "code": "LOSPartialRadiusTrack",
+            "message": "LOS radius coverage is 16/160 times; no angular fallback.",
+            "count": 1,
+            "details": null
+          }
+        ]
+      }
+    }
+  ]
+}

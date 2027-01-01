@@ -11,8 +11,8 @@
   "finite_error_points": 51,
   "observer_time_min_days": 0.0011398032407407407,
   "observer_time_max_days": 0.5121009375,
-  "model_mapped_radius_min_pc": 0.011371739320477007,
-  "model_mapped_radius_max_pc": 0.031580201937848676,
+  "model_mapped_radius_min_pc": 0.02653029272012167,
+  "model_mapped_radius_max_pc": 0.03158345552704486,
   "median_abs_residual_in_quoted_sigma": 0.8544821550306487,
   "p90_abs_residual_in_quoted_sigma": 4.283421269459047,
   "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
@@ -20,44 +20,39 @@
   "selected_wall_radius_pc": 0.02643716881658046,
   "selected_q": 1.496657705854512,
   "selected_equatorial_wall_radius_pc": 0.017664138375238073,
-  "wall_radius_over_last_model_mapped_radius": 0.8371437544512873,
+  "wall_radius_over_last_model_mapped_radius": 0.8370285759595613,
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 3.508952108375977e+16,
-      "r_max_cm": 9.744632113858989e+16,
-      "r_min_pc": 0.011371739320477007,
-      "r_max_pc": 0.031580201937848676,
-      "n_at_r_min_cm3": 1063.4862265241673,
+      "r_min_cm": 8.186392947688306e+16,
+      "r_max_cm": 9.745636066583194e+16,
+      "r_min_pc": 0.02653029272012167,
+      "r_max_pc": 0.03158345552704486,
+      "n_at_r_min_cm3": 7181237.270363761,
       "n_at_r_max_cm3": 10634862.265241671,
-      "k_eff_loglog_fit": -8.556533862734712,
-      "k_eff_endpoint": -9.017376339150417,
-      "k_local_at_geom_mid": -1.3643504755315622e-13,
-      "k_local_median": -9.255227990954161e-15,
-      "k_local_min": -188.45610392736768,
+      "k_eff_loglog_fit": -0.40552935978251636,
+      "k_eff_endpoint": -2.2522186124282544,
+      "k_local_at_geom_mid": -1.4040637993891902e-07,
+      "k_local_median": -1.4040637993876658e-07,
+      "k_local_min": -67.29038520405678,
       "k_local_max": -0.0
     },
     "walkers": {
-      "count": 100,
-      "k_eff_loglog_fit_q16_50_84": [
-        -6.72825797006285,
-        -1.5129341838115,
-        -0.020058764074952495
-      ],
-      "k_eff_loglog_fit_mean": -3.1928387850717166,
-      "k_eff_loglog_fit_std": 4.516736874865247,
-      "k_eff_endpoint_q16_50_84": [
-        -5.57152184992334,
-        -1.6547636054707855,
-        -0.03318573424463864
-      ],
-      "k_eff_endpoint_mean": -3.141202770732478,
-      "k_eff_endpoint_std": 4.43440351973583,
-      "k_local_at_geom_mid_q16_50_84": [
-        -4.746180103131353,
-        -0.01427610649210767,
-        -8.494768193186991e-07
-      ]
+      "missing_samples": true,
+      "count": 0,
+      "requested_count": 0,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
+      "k_eff_loglog_fit_q16_50_84": null,
+      "k_eff_loglog_fit_mean": null,
+      "k_eff_loglog_fit_std": null,
+      "k_eff_endpoint_q16_50_84": null,
+      "k_eff_endpoint_mean": null,
+      "k_eff_endpoint_std": null,
+      "k_local_at_geom_mid_q16_50_84": null
     }
   },
   "spectral_breaks": {
@@ -84,8 +79,14 @@
   },
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.007467769321057628,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -4.342953043784577e-06,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 78,
+    "selected_theta_rad": 0.007463426368013844,
     "ref_theta_rad": 0.007467769321057628,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
@@ -98,7 +99,8 @@
   "plot_issues_summary": {
     "status": "warnings",
     "error_count": 0,
-    "warning_count": 4,
-    "total_occurrences": 9
-  }
+    "warning_count": 5,
+    "total_occurrences": 10
+  },
+  "selected_los_wall_radius_pc": 0.026436254803684497
 }

@@ -1,23 +1,29 @@
 {
   "event": "221009A",
   "variant": "wall_hires",
-  "generated_utc": "2026-12-31T02:36:46.384597+00:00",
+  "generated_utc": "2027-01-01T03:48:26.227347+00:00",
   "status": "warnings",
   "error_count": 0,
-  "warning_count": 5,
-  "total_occurrences": 155,
+  "warning_count": 9,
+  "total_occurrences": 298,
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
-    "ref_theta_rad": 0.0019294176294567841,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.011251487882311917,
+    "selected_phi_index": 0,
+    "theta_offset_rad": 0.0009187544904571843,
+    "selected_cell_had_invalid_steps": true,
+    "angular_fallback_used": false,
+    "selected_theta_index": 22,
+    "selected_theta_rad": 0.012170242372769102,
+    "ref_theta_rad": 0.011251487882311917,
     "theta0_had_nan": false,
     "nan_theta_cells": 39,
     "total_theta_cells": 465,
-    "selected_cell_valid_steps": 183,
+    "selected_cell_valid_steps": 116,
     "selected_cell_total_steps": 183,
     "requested_points": 180,
-    "finite_interpolated_points": 180
+    "finite_interpolated_points": 18
   },
   "issues": [
     {
@@ -31,6 +37,14 @@
     {
       "severity": "WARNING",
       "stage": "radii_track",
+      "code": "LOSCellInvalidSteps",
+      "message": "LOS cell theta[22]=0.01217 rad had invalid ODE steps; no angular fallback used.",
+      "count": 1,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "radii_track",
       "code": "DetailsNanThetaCells",
       "message": "VegasAfterglow details() had 39/465 theta cells with non-finite ODE steps for the best-fit sample.",
       "count": 39,
@@ -38,9 +52,33 @@
     },
     {
       "severity": "WARNING",
+      "stage": "radii_track",
+      "code": "PartialRadiusTrack",
+      "message": "Only 18/180 model-mapped radii were finite over the observer time span.",
+      "count": 1,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
+      "code": "WalkerEvalDropped",
+      "message": "0/100 terminal walkers raised errors and 41/100 yielded invalid k_eff.",
+      "count": 41,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
       "stage": "walker_density_and_k",
       "code": "WalkerThetaNanOrFallback",
-      "message": "100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback.",
+      "message": "100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.",
+      "count": 100,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
+      "code": "WalkerPartialRadiusTrack",
+      "message": "100/100 terminal walkers had incomplete r(t_obs) coverage over the data span.",
       "count": 100,
       "details": null
     },

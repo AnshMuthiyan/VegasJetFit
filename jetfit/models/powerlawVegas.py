@@ -764,12 +764,20 @@ class powerlawVegasModel:
                            f"Supported types: 'powerlaw', 'ism', 'wind', 'smooth_broken'")
     
     def _select_finite_theta_track(self, details, t_sec, t_min_s):
-        """Select a finite core/line-of-sight theta cell and interpolate r(t_obs)."""
+        """Interpolate the grid cell nearest the observer's line of sight.
+
+        Cell selection is geometric, independent of ODE success. Failed LOS
+        steps must not silently substitute a different physical direction.
+        """
         r_raw = np.asarray(details.fwd.r, dtype=float)
         t_raw = np.asarray(details.fwd.t_obs, dtype=float)
+        phi_raw = np.asarray(getattr(details, "phi", [0.0]), dtype=float)
+        phi_values = phi_raw[:, 0] if phi_raw.ndim == 2 else phi_raw.ravel()
+        i_sel = int(np.argmin(np.abs(np.angle(np.exp(1j * phi_values))))) if phi_values.size else 0
         if r_raw.ndim == 3:
-            r_grid = r_raw[0]
-            t_grid = t_raw[0]
+            i_sel = min(i_sel, r_raw.shape[0] - 1)
+            r_grid = r_raw[i_sel]
+            t_grid = t_raw[i_sel]
         elif r_raw.ndim == 2:
             r_grid = r_raw
             t_grid = t_raw
@@ -782,11 +790,11 @@ class powerlawVegasModel:
         if theta_raw is not None:
             theta_grid = np.asarray(theta_raw, dtype=float)
             if theta_grid.ndim == 2:
-                theta_grid = theta_grid[0]
+                theta_grid = theta_grid[i_sel]
             elif theta_grid.ndim != 1 or theta_grid.size != n_theta:
-                theta_grid = np.arange(n_theta, dtype=float)
+                raise ValueError('details.theta does not match the dynamical theta grid')
         else:
-            theta_grid = np.arange(n_theta, dtype=float)
+            raise ValueError('details.theta is required to select a physical line of sight')
 
         valid_mask = (
             np.isfinite(r_grid)
@@ -797,36 +805,20 @@ class powerlawVegasModel:
         row_all_valid = np.all(valid_mask, axis=1)
 
         theta_v = float(getattr(self, "theta_v", 0.0) or 0.0)
-        theta_c = float(getattr(self, "theta_c", 0.0) or 0.0)
-        ref_theta = min(theta_v, theta_c) if (theta_c > 0.0 and theta_v > 0.0) else theta_v
-
-        if row_all_valid[0]:
-            j_sel = 0
-        elif np.any(row_all_valid):
-            good_idx = np.flatnonzero(row_all_valid)
-            max_core_los = max(theta_c, theta_v)
-            if max_core_los > 0.0:
-                bound = max(max_core_los, float(theta_grid[0]))
-                in_core = good_idx[theta_grid[good_idx] <= bound]
-                candidates = in_core if in_core.size > 0 else good_idx
-            else:
-                candidates = good_idx
-            j_sel = int(candidates[np.argmin(np.abs(theta_grid[candidates] - ref_theta))])
-        else:
-            counts = np.sum(valid_mask, axis=1)
-            j_sel = int(
-                max(
-                    range(n_theta),
-                    key=lambda j: (int(counts[j]), -abs(float(theta_grid[j]) - ref_theta)),
-                )
-            )
+        ref_theta = theta_v
+        j_sel = int(np.argmin(np.abs(theta_grid - theta_v)))
 
         fg = valid_mask[j_sel]
         t_sec_arr = np.atleast_1d(np.asarray(t_sec, dtype=float))
         r_interp = np.full(t_sec_arr.shape, np.nan, dtype=float)
-        if np.count_nonzero(fg) >= 2:
-            td = t_grid[j_sel, fg]
-            rd = r_grid[j_sel, fg]
+        # Interpolate each contiguous valid segment separately; never bridge
+        # failed ODE steps or replace them with a healthy off-LOS trajectory.
+        segments = np.split(np.flatnonzero(fg), np.flatnonzero(np.diff(np.flatnonzero(fg)) > 1) + 1)
+        for segment in segments:
+            if segment.size < 2:
+                continue
+            td = t_grid[j_sel, segment]
+            rd = r_grid[j_sel, segment]
             order = np.argsort(td, kind="stable")
             td_s = td[order]
             rd_s = rd[order]
@@ -844,6 +836,12 @@ class powerlawVegasModel:
         t_req_min = float(np.nanmin(t_sec_arr)) if np.any(np.isfinite(t_sec_arr)) else np.nan
         diag = {
             "anchor_seconds_used": float(t_min_s) if (np.isfinite(t_req_min) and t_min_s < t_req_min) else None,
+            "selection_mode": "line_of_sight_nearest_cell",
+            "target_theta_rad": theta_v,
+            "selected_phi_index": i_sel,
+            "theta_offset_rad": float(theta_grid[j_sel] - theta_v),
+            "selected_cell_had_invalid_steps": not bool(row_all_valid[j_sel]),
+            "angular_fallback_used": False,
             "selected_theta_index": int(j_sel),
             "selected_theta_rad": float(theta_grid[j_sel]),
             "ref_theta_rad": float(ref_theta),
@@ -862,10 +860,9 @@ class powerlawVegasModel:
         """
         Return blast wave radius at given times.
 
-        Extracts the actual computed radius from VegasAfterglow's details,
-        honoring ``request_anchor_seconds`` when set and falling back from
-        ``theta[0]`` to the nearest finite core/line-of-sight theta cell if
-        the on-axis ODE cell encounters non-finite values.
+        Extracts the cell nearest ``theta_v`` and observer azimuth zero from
+        VegasAfterglow details, honoring ``request_anchor_seconds``. Invalid
+        LOS steps remain missing rather than falling back to the jet axis.
 
         Parameters
         ----------

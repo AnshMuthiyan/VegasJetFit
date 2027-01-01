@@ -66,28 +66,28 @@ GROUP_META = [
     ("extra", "Extra / Convergence", "#64748b"),
 ]
 
-SYCAMORE_SNAPSHOT_TIME = "2026-12-30 15:03"
+SYCAMORE_SNAPSHOT_TIME = "2026-12-31 16:27"
 
 # Overlay from live Sycamore queue + checkpoint status dump (applied unless local completed.json exists).
 # Maps (campaign, event, variant) -> (status, progress, mtime, note)
 SYCAMORE_SNAPSHOT: dict[tuple[str, str, str], tuple[str, str, str, str]] = {
     # --- Active Wave v2b non-spread (500-CPU omega <= 1.0 wall batch + RS P1 + free-q deferred P2) ---
-    ("sycamore_wave_v2b_nospread_vegas208", "140506A", "wall"): ("RUNNING", "B:900/1000", "2026-12-30 14:53", "5683194_0 · 25c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "160131A", "wall"): ("RUNNING", "P:600/5000", "2026-12-30 15:00", "5683275_0 · 25c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "050525A", "wall"): ("RUNNING", "P:300/5000", "2026-12-30 14:58", "5683275_1 · 25c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "090618", "wall"): ("RUNNING", "P:300/5000", "2026-12-30 14:41", "5683275_2 · 25c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "080413B", "wall"): ("RUNNING", "P:100/5000", "2026-12-30 14:54", "5683275_3 · 25c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "130612A", "wall"): ("RUNNING", "B:800/1000", "2026-12-30 15:00", "5683276_0 · 50c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "050922C", "wall"): ("RUNNING", "P:1300/5000", "2026-12-30 15:03", "5683276_1 · 50c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "131030A", "wall"): ("RUNNING", "P:500/5000", "2026-12-30 14:49", "5683276_2 · 50c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "111228A", "wall"): ("RUNNING", "P:300/5000", "2026-12-30 15:03", "5683276_3 · 50c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "221009A", "wall"): ("RUNNING", "P:200/5000", "2026-12-30 14:42", "5683276_4 · 50c · P1 ω≤1"),
-    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "wall"): ("RUNNING", "PREFLIGHT", "2026-12-30 14:52", "5683277_0 · 50c · P1 ω≤1 · seeded 5000/5000"),
-    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "wall_rs"): ("RUNNING", "B:1000/1000", "2026-12-30 14:24", "5677475_0 · 50c · P1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "140506A", "wall"): ("DONE_REMOTE", "DONE (Sycamore)", "2026-12-31 07:49", "5683194_0 · 25c · P1 ω≤1 · nmap=-8469.3 · pull from Sycamore"),
+    ("sycamore_wave_v2b_nospread_vegas208", "160131A", "wall"): ("DONE_REMOTE", "DONE (Sycamore)", "2026-12-31 05:23", "5683275_0 · 25c · P1 ω≤1 · nmap=-15318.3 · pull from Sycamore"),
+    ("sycamore_wave_v2b_nospread_vegas208", "050525A", "wall"): ("RUNNING", "P:4000/5000", "2026-12-31 16:05", "5683275_1 · 25c · P1 ω≤1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "090618", "wall"): ("RUNNING", "P:4400/5000", "2026-12-31 16:23", "5683275_2 · 25c · P1 ω≤1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "080413B", "wall"): ("RUNNING", "P:1500/5000", "2026-12-31 16:27", "5683275_3 · 25c · P1 ω≤1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "130612A", "wall"): ("DONE_REMOTE", "DONE (Sycamore)", "2026-12-31 04:16", "5683276_0 · 50c · P1 ω≤1 · nmap=-1207.9 · pull from Sycamore"),
+    ("sycamore_wave_v2b_nospread_vegas208", "050922C", "wall"): ("DONE_REMOTE", "DONE (Sycamore)", "2026-12-30 19:48", "5683276_1 · 50c · P1 ω≤1 · nmap=-7340.0 · pull from Sycamore"),
+    ("sycamore_wave_v2b_nospread_vegas208", "131030A", "wall"): ("DONE_REMOTE", "DONE (Sycamore)", "2026-12-31 07:28", "5683276_2 · 50c · P1 ω≤1 · nmap=-14290.0 · pull from Sycamore"),
+    ("sycamore_wave_v2b_nospread_vegas208", "111228A", "wall"): ("RUNNING", "P:4200/5000", "2026-12-31 16:19", "5683276_3 · 50c · P1 ω≤1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "221009A", "wall"): ("RUNNING", "P:3100/5000", "2026-12-31 16:08", "5683276_4 · 50c · P1 ω≤1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "wall"): ("RUNNING", "P:3200/5000", "2026-12-31 16:21", "5683277_0 · 50c · P1 ω≤1 · seeded 5000/5000"),
+    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "wall_rs"): ("RUNNING", "P:1500/5000", "2026-12-31 15:44", "5677475_0 · 50c · P1"),
     ("sycamore_wave_v2b_nospread_vegas208", "221009A", "wall_rs"): ("QUEUED", "QUEUED", "", "5677475_1 · 50c · P1 · ω≤1, 3 sidx excl."),
     ("sycamore_wave_v2b_nospread_vegas208", "221009A", "powerlaw_rs"): ("QUEUED", "QUEUED", "", "5677475_2 · 50c · P1 · ω≤1, 3 sidx excl."),
     ("sycamore_wave_v2b_nospread_vegas208", "080413B", "wall_free_q_log"): ("QUEUED", "QUEUED", "", "5683195_0 · 50c · P2 (Dependency)"),
-    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "powerlaw_rs"): ("RUNNING", "P:800/5000", "2026-12-30 14:29", "5677476_0 · 25c · P1"),
+    ("sycamore_wave_v2b_nospread_vegas208", "080319B", "powerlaw_rs"): ("RUNNING", "P:4000/5000", "2026-12-31 16:09", "5677476_0 · 25c · P1"),
     ("sycamore_wave_v2b_nospread_vegas208", "050525A", "wall_free_q_log"): ("QUEUED", "P:300/5000", "2026-12-30 11:03", "5683196_0 · 25c · paused P2 (Dependency)"),
     ("sycamore_wave_v2b_nospread_vegas208", "080319B", "wall_free_q_log"): ("QUEUED", "QUEUED", "", "5683196_1 · 25c · P2 (Dependency)"),
     ("sycamore_wave_v2b_nospread_vegas208", "090618", "wall_free_q_log"): ("QUEUED", "QUEUED", "", "5683196_2 · 25c · P2 (Dependency)"),
@@ -1008,11 +1008,11 @@ def _render_html(records: list[dict], reports: list[tuple[str, str, float]]) -> 
       <div class="guide-box" style="--grp:#059669">
         <h3>Latest Wave v2 / v2b</h3>
         <ul>
-          <li><b>Wall v2b:</b> All <b>11 main fixed-<i>q</i>=1 walls</b> non-spreading with &omega;&le;1.0 are now <b>running simultaneously</b> in <code>wave_v2b_nospread</code>: 5 on <code>small</code> (25c: <code>140506A</code>, <code>160131A</code>, <code>050525A</code>, <code>090618</code>, <code>080413B</code>) and 6 on <code>batch</code> (50c: <code>130612A</code>, <code>050922C</code>, <code>131030A</code>, <code>111228A</code>, <code>221009A</code>, <code>080319B</code>).</li>
+          <li><b>Wall v2b:</b> All <b>11 main fixed-<i>q</i>=1 walls</b> non-spreading with &omega;&le;1.0 in <code>wave_v2b_nospread</code>: <b>5/11 DONE (pulled locally)</b> (<code>140506A</code>, <code>160131A</code>, <code>130612A</code>, <code>050922C</code>, <code>131030A</code>) and <b>6/11 running</b> (3 on <code>small</code> 25c: <code>050525A</code>, <code>090618</code>, <code>080413B</code>; 3 on <code>batch</code> 50c: <code>111228A</code>, <code>221009A</code>, <code>080319B</code>).</li>
           <li><b>fq-log v2:</b> Log-uniform free-<i>q</i> non-spreading walls — 5 bursts in <code>wave_v2b_nospread</code> (&omega; &le; 1.0), plus completed non-spread <code>050922C</code> (<code>wave_v2</code>) and <code>160131A</code> (<code>sycamore_160131A</code>).</li>
           <li><b>W+RS v2b / PL+RS v2b:</b> Non-spreading reverse-shock runs for <b>080319B</b> (combined 2,549-row CSV) and <b>221009A</b> (3 <code>Spectral Index</code> rows excluded, 1,653/1,656). Other RS runs were flares and were cancelled.</li>
           <li><b>Updated bounds &amp; speedups:</b> <code>s = 4</code> fixed, log<sub>10</sub><i>R</i><sub>bubble</sub> &isin; [16, 20], log<sub>10</sub><i>n</i><sub>bubble</sub>/<i>n</i><sub>0,17</sub> &isin; [&minus;6, 15], &omega; &le; 1.0 in v2b, free <code>n_inside</code> (<code>F</code>) on 5 bursts, commit <code>2130687a</code> (RS guards + 2-call grid batching).</li>
-          <li><b>Live status ({SYCAMORE_SNAPSHOT_TIME}):</b> <b>13 P1 running (500 CPUs: all 11 walls + 2 RS)</b>; 2 P1 RS queued (<code>5677475_[1-2%1]</code>); all 5 free-<i>q</i> deferred in <code>(Dependency)</code> (<code>5683195</code>, <code>5683196</code>).</li>
+          <li><b>Live status ({SYCAMORE_SNAPSHOT_TIME}):</b> <b>5 P1 walls DONE (pulled locally)</b> (<code>140506A</code>, <code>160131A</code>, <code>130612A</code>, <code>050922C</code>, <code>131030A</code>); <b>8 P1 running (300 CPUs: 6 walls + 2 RS)</b>; 2 P1 RS queued (<code>5677475_[1-2%1]</code>); all 5 free-<i>q</i> deferred in <code>(Dependency)</code> (<code>5683195</code>, <code>5683196</code>).</li>
         </ul>
       </div>
       <div class="guide-box" style="--grp:#64748b">
@@ -1025,7 +1025,7 @@ def _render_html(records: list[dict], reports: list[tuple[str, str, float]]) -> 
       </div>
     </div>
     <div class="guide-note">
-      <b>Note on &ldquo;DONE (Sycamore)&rdquo; (teal cells):</b> These {n_done_remote} runs are confirmed <b>complete on Sycamore</b> as of the {SYCAMORE_SNAPSHOT_TIME} snapshot, awaiting pull to this local folder (the 4 legacy <code>fq-lin</code> runs: 080319B, 090618, 140506A, 221009A). <code>080319B/wall</code>, <code>160131A/wall</code>, and <code>140506A/wall</code> (&omega;&le;0.5) are all pulled locally. Rose cells (<b>STOP</b>) mark paused/cancelled runs.
+      <b>Note on &ldquo;DONE (Sycamore)&rdquo; (teal cells):</b> These {n_done_remote} runs are confirmed <b>complete on Sycamore</b> as of the {SYCAMORE_SNAPSHOT_TIME} snapshot, awaiting pull to this local folder (the 4 legacy <code>fq-lin</code> runs: 080319B, 090618, 140506A, 221009A). The 5 completed Wave v2b &omega;&le;1.0 walls (<code>140506A</code>, <code>160131A</code>, <code>130612A</code>, <code>050922C</code>, <code>131030A</code>) and earlier &omega;&le;0.5 walls (<code>080319B</code>, <code>160131A</code>, <code>140506A</code>) are all pulled locally. Rose cells (<b>STOP</b>) mark paused/cancelled runs.
     </div>
   </div>
 

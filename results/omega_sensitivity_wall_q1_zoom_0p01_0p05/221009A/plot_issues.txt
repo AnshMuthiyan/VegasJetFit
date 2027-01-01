@@ -1,28 +1,28 @@
 Plot Issues Report: GRB 221009A (wall_hires)
-Generated UTC: 2026-12-31T03:27:11.024339+00:00
+Generated UTC: 2027-01-01T03:56:44.650423+00:00
 Status: WARNINGS (0 error(s), 12 warning(s), 95 total occurrence(s))
-Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=39/465, finite_points=160/160, anchor_s=0.01
+Radii diagnostics: theta[22]=0.01217 rad, theta0_had_nan=False, nan_theta_cells=39/465, finite_points=16/160, anchor_s=0.01
 
-1. [WARNING] reference_eval / radii_track_fallback: radii() used fallback theta cell=0 (theta=1e-06) because theta[0] had NaNs; nan_theta_cells=39, finite=160/160.
-2. [WARNING] reference_eval / SpectralUnitsWarning (x4): x has no units, assuming x units are inverse microns
+1. [WARNING] reference_eval / SpectralUnitsWarning (x4): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-3. [WARNING] omega_0p01 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
+2. [WARNING] omega_0p01 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-4. [WARNING] omega_0p01 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+3. [WARNING] omega_0p01 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
-5. [WARNING] omega_0p02 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
+4. [WARNING] omega_0p02 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-6. [WARNING] omega_0p02 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+5. [WARNING] omega_0p02 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
-7. [WARNING] omega_0p03 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
+6. [WARNING] omega_0p03 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-8. [WARNING] omega_0p03 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+7. [WARNING] omega_0p03 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
-9. [WARNING] omega_0p04 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
+8. [WARNING] omega_0p04 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-10. [WARNING] omega_0p04 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+9. [WARNING] omega_0p04 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
-11. [WARNING] omega_0p05 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
+10. [WARNING] omega_0p05 / SpectralUnitsWarning (x6): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-12. [WARNING] omega_0p05 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+11. [WARNING] omega_0p05 / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037
+12. [WARNING] los_radius_refresh / LOSPartialRadiusTrack: LOS radius coverage is 16/160 times; no angular fallback.

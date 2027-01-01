@@ -299,10 +299,11 @@ def load_run_record(repo_root: Path, results_root: Path, event: str, variant: st
         }
 
     # Light-curve traversed radius (cm) and observer time (days)
-    r_min_cm = float(ek_sel["r_min_cm"]) if ek_sel and ek_sel.get("r_min_cm") else float(diag["model_mapped_radius_min_pc"]) * PC_CM
-    r_max_cm = float(ek_sel["r_max_cm"]) if ek_sel and ek_sel.get("r_max_cm") else float(diag["model_mapped_radius_max_pc"]) * PC_CM
+    r_min_cm = float(ek_sel["r_min_cm"]) if ek_sel and ek_sel.get("r_min_cm") else float(diag.get("model_mapped_radius_min_pc") or np.nan) * PC_CM
+    r_max_cm = float(ek_sel["r_max_cm"]) if ek_sel and ek_sel.get("r_max_cm") else float(diag.get("model_mapped_radius_max_pc") or np.nan) * PC_CM
     qty["R_lc_min"] = {"val": r_min_cm, "selected": r_min_cm}
     qty["R_lc_max"] = {"val": r_max_cm, "selected": r_max_cm}
+    qty.setdefault('k_eff', {name: float('nan') for name in ('val', 'selected', 'lo', 'hi', 'std')})
 
     t_min_d = float(diag["observer_time_min_days"])
     t_max_d = float(diag["observer_time_max_days"])

@@ -1,0 +1,117 @@
+{
+  "event": "160131A",
+  "variant": "wall",
+  "solver": "VegasAfterglow 2.0.8",
+  "medium": "spherical wall (CCM89)",
+  "source_extinction_model": "ccm89",
+  "chain_iterations": 5000,
+  "last_half_start_iteration": 2500,
+  "log_posterior_at_selected_sample": 7658.621852067685,
+  "included_points": 530,
+  "finite_error_points": 530,
+  "observer_time_min_days": 0.004988726851851852,
+  "observer_time_max_days": 6.843462962962962,
+  "model_mapped_radius_min_pc": 0.02186234136521029,
+  "model_mapped_radius_max_pc": 0.04685138911138027,
+  "median_abs_residual_in_quoted_sigma": 1.1110802497004717,
+  "p90_abs_residual_in_quoted_sigma": 3.291567212167585,
+  "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
+  "chain_sha256": "5f8303cf3e358eea6752833dc2f276f27e544a1723c7832278f1072f751b2fc1",
+  "selected_wall_radius_pc": 0.043813287048279075,
+  "selected_q": 1.0,
+  "selected_equatorial_wall_radius_pc": 0.043813287048279075,
+  "wall_radius_over_last_model_mapped_radius": 0.935154493373106,
+  "effective_k_over_light_curve": {
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
+    "selected": {
+      "r_min_cm": 6.746013662954076e+16,
+      "r_max_cm": 1.4456828104271485e+17,
+      "r_min_pc": 0.02186234136521029,
+      "r_max_pc": 0.04685138911138027,
+      "n_at_r_min_cm3": 295.2155414684862,
+      "n_at_r_max_cm3": 888689.6225836328,
+      "k_eff_loglog_fit": -7.095992565514898,
+      "k_eff_endpoint": -10.508579344282934,
+      "k_local_at_geom_mid": -1.7455097385042007e-07,
+      "k_local_median": -1.7455097385042007e-07,
+      "k_local_min": -119.91781364608529,
+      "k_local_max": -3.4624462594449106e-13
+    },
+    "walkers": {
+      "count": 100,
+      "requested_count": 100,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
+      "k_eff_loglog_fit_q16_50_84": [
+        -7.208975338063359,
+        -6.711973879412982,
+        -6.312482430783204
+      ],
+      "k_eff_loglog_fit_mean": -6.735220515717868,
+      "k_eff_loglog_fit_std": 0.4134171550566014,
+      "k_eff_endpoint_q16_50_84": [
+        -12.723081743563236,
+        -6.99491256564668,
+        -5.428792806808541
+      ],
+      "k_eff_endpoint_mean": -8.474961005148296,
+      "k_eff_endpoint_std": 3.223050325205987,
+      "k_local_at_geom_mid_q16_50_84": [
+        -0.06443883700528337,
+        -0.00177493679372631,
+        -2.1494138545157383e-05
+      ]
+    }
+  },
+  "spectral_breaks": {
+    "source": "VegasAfterglow details via critical_frequencies()",
+    "break_frequency_mode": "eats_weighted",
+    "posterior_samples_plotted": 30,
+    "has_spectral_index_data": true,
+    "time_range_days": [
+      0.003325817901234568,
+      10.265194444444443
+    ],
+    "nu_a_range_hz": [
+      511311921550.5127,
+      23529434113867.73
+    ],
+    "nu_m_range_hz": [
+      358628174.77654785,
+      118333254885208.45
+    ],
+    "nu_c_range_hz": [
+      256353524.297458,
+      546767749218.4078
+    ]
+  },
+  "radii_diagnostics": {
+    "anchor_seconds_used": 0.01,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.1003474376928481,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -0.00017035884110844224,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 49,
+    "selected_theta_rad": 0.10017707885173965,
+    "ref_theta_rad": 0.1003474376928481,
+    "theta0_had_nan": false,
+    "nan_theta_cells": 0,
+    "total_theta_cells": 147,
+    "selected_cell_valid_steps": 129,
+    "selected_cell_total_steps": 129,
+    "requested_points": 180,
+    "finite_interpolated_points": 180
+  },
+  "selected_los_wall_radius_pc": 0.043813287048279075,
+  "plot_issues_summary": {
+    "status": "warnings",
+    "error_count": 0,
+    "warning_count": 3,
+    "total_occurrences": 15
+  }
+}

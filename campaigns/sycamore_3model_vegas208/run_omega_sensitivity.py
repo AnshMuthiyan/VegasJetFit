@@ -292,11 +292,15 @@ def _save_burst_overlay(
     rows: list[dict],
     omega_grid: list[float],
     color_map: dict[float, str],
+    coverage_note: str | None = None,
 ) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.9))
 
     # Panel A: n(r) profiles across omegas (cm bottom / pc top)
     ax_n = axes[0]
+    if coverage_note:
+        ax_n.text(0.02, 0.03, coverage_note, transform=ax_n.transAxes, fontsize=7,
+                  bbox=dict(facecolor='white', alpha=0.85, edgecolor='none'))
     if r_grid_cm.size >= 2:
         for om in omega_grid:
             if om in density_curves and np.isfinite(density_curves[om]).any():
@@ -375,9 +379,10 @@ def _save_overview_plot(out_path: Path, all_rows: list[dict], burst_meta: list[d
     for i, bm in enumerate(burst_meta):
         ev = bm["event"]
         col = cmap(i % 10)
-        ls = "-" if bm["wall_in_range"] else "--"
-        marker = "o" if bm["wall_in_range"] else "s"
-        lbl = f"{ev} ({'in' if bm['wall_in_range'] else 'out'}, ω*={bm['omega_best']:.3g})"
+        ls = ':' if bm['wall_in_range'] is None else '-' if bm['wall_in_range'] else '--'
+        marker = 'x' if bm['wall_in_range'] is None else 'o' if bm['wall_in_range'] else 's'
+        wall_status = 'unknown: partial LOS' if bm['wall_in_range'] is None else 'in' if bm['wall_in_range'] else 'out'
+        lbl = f"{ev} ({wall_status}, ω*={bm['omega_best']:.3g})"
         brows = [r for r in all_rows if r["event"] == ev and not r["is_best"]]
         xs = [r["omega"] for r in brows if math.isfinite(r["dnmap"])]
         ys = [r["dnmap"] for r in brows if math.isfinite(r["dnmap"])]
@@ -479,7 +484,7 @@ def _write_latex_report(
             f"{bm['omega_best']:.3g}",
             f"{bm['r_bubble_pc']:.3g}",
             r_span,
-            "Yes" if bm["wall_in_range"] else "No",
+            'Unknown' if bm['wall_in_range'] is None else "Yes" if bm["wall_in_range"] else "No",
             f"{bm['nmap_best']:.1f}",
         ]
         for om in omega_grid:
@@ -581,7 +586,7 @@ def _write_latex_report(
             rf"\label{{grb:{ev}}}",
             rf"\markright{{GRB {tex(ev)} ({tex(var)})}}",
             rf"\noindent Best-fit $\omega^* = {bm['omega_best']:.4g}$, $R_{{\rm bubble}} = {bm['r_bubble_cm']:.3e}\,\mathrm{{cm}}$ ({bm['r_bubble_pc']:.4f} pc), "
-            rf"$\log_{{10}} n_{{\rm bubble}} = {math.log10(bm['n_bubble']):.2f}$, grid $({bm['grid_str']})$, wall in light-curve range: \textbf{{{'Yes' if bm['wall_in_range'] else 'No'}}}. "
+            rf"$\log_{{10}} n_{{\rm bubble}} = {math.log10(bm['n_bubble']):.2f}$, grid $({bm['grid_str']})$, wall in LOS light-curve range: \textbf{{{'Unknown' if bm['wall_in_range'] is None else 'Yes' if bm['wall_in_range'] else 'No'}}}. "
             rf"Baseline \texttt{{nmap}} check: recomputed $= {bm['nmap_best']:.2f}$ vs saved $= {bm['nmap_saved']:.2f}$ ($\Delta = {bm['nmap_best'] - bm['nmap_saved']:+.3f}$). "
             rf"Errors / warnings: {int(pi.get('error_count', 0))} error(s), {int(pi.get('warning_count', 0))} warning(s).",
         ])
@@ -730,14 +735,14 @@ def main() -> None:
                         "radii_track_empty",
                         f"Selected radius track produced 0/{n_req} finite points.",
                     )
-                elif radii_diag.get("theta0_had_nan") or int(radii_diag.get("nan_theta_cells", 0)) > 0:
+                elif radii_diag.get("selected_cell_had_invalid_steps") or int(radii_diag.get("nan_theta_cells", 0)) > 0:
                     issues.add(
                         "WARNING",
                         "reference_eval",
-                        "radii_track_fallback",
+                        "radii_track_invalid_cells",
                         (
-                            f"radii() used fallback theta cell={radii_diag.get('selected_theta_index')} "
-                            f"(theta={radii_diag.get('selected_theta_rad')}) because theta[0] had NaNs; "
+                            f"radii() used LOS theta cell={radii_diag.get('selected_theta_index')} "
+                            f"(theta={radii_diag.get('selected_theta_rad')}); no angular fallback; "
                             f"nan_theta_cells={radii_diag.get('nan_theta_cells')}, "
                             f"finite={n_fin}/{n_req}."
                         ),
@@ -752,7 +757,7 @@ def main() -> None:
             k_eff_best = float("nan")
             density_curves: dict = {}
             if r_grid_cm.size >= 2:
-                n_best_curve = np.asarray(ag_best.number_density_cm3(r_grid_cm, theta=0.0), dtype=float)
+                n_best_curve = np.asarray(ag_best.number_density_cm3(r_grid_cm, theta=best_dict['model'].get('theta_v', 0.0)), dtype=float)
                 density_curves["best"] = n_best_curve
                 ek_b = compute_effective_k(r_grid_cm, n_best_curve)
                 if ek_b:
@@ -852,7 +857,7 @@ def main() -> None:
 
                     ag_om = ampy.mcmc.models.afg_model(**pdict["model"], **ampy.mcmc.models.afg_kw)
                     if r_grid_cm.size >= 2:
-                        n_om_curve = np.asarray(ag_om.number_density_cm3(r_grid_cm, theta=0.0), dtype=float)
+                        n_om_curve = np.asarray(ag_om.number_density_cm3(r_grid_cm, theta=pdict['model'].get('theta_v', 0.0)), dtype=float)
                         density_curves[om] = n_om_curve
                         ek_o = compute_effective_k(r_grid_cm, n_om_curve)
                         if ek_o:

@@ -1,0 +1,212 @@
+{
+  "array_id": 3,
+  "event": "111228A",
+  "variant": "wall",
+  "priority": 1,
+  "order_rank": 12,
+  "model_name": "StructuredSpheroidShellVegasDylanSpectrumModel",
+  "source_extinction_model": "ccm89",
+  "igm_absorption_model": "none",
+  "host_hi_absorption_model": "none",
+  "anchor_seconds": 0.01,
+  "bandpass_integration": "none",
+  "lateral_spreading": false,
+  "free_n_inside": true,
+  "grid": [
+    0.3,
+    3.0,
+    30.0
+  ],
+  "dimension": 35,
+  "total_rows": 731,
+  "seed_source": "results/sycamore_wave_v2_nospread_vegas208/111228A/wall/pt_resume_state.npz",
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "R_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_bubble",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n_inside",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "omega",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "ebv_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "obs.csv": "59214c5eb2d887bdcdb49af15081dd01023e2556e21c2330b0a95d9a37aef18d",
+    "model.toml": "62ee7024ba92e77ec55effee4f13a8b3a0a7e06f63025ef0ddf46ed0aa01f3b3",
+    "mcmc_settings.toml": "32a165971c4f7b49565171e63cdf12cbca9de1cfd61953eeb00d8339c8ce0e8f",
+    "initial_positions.npy": "a4f39775bce81029d347a67be5fd54ee7cada4daf8fb8283aa06e505db30d26d"
+  },
+  "omega_upper": 1.0,
+  "burn_length": 0,
+  "note": "Wave v2b omega<=1.0 non-spreading rerun (burn=0, workers=50)",
+  "runtime_seed_ckpt": "/nas/sycamore/home/muthiyan/VegasJetFit/VegasJetFit/results/sycamore_wave_v2_nospread_vegas208/111228A/wall/pt_resume_state.npz",
+  "runtime_seed_phase": "production",
+  "runtime_seed_completed_iterations": 2100
+}

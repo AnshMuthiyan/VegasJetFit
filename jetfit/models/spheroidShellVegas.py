@@ -397,11 +397,11 @@ class SpheroidShellVegasModel(powerlawVegasModel):
         )
 
     def smooth(self, t, **kwargs):
-        """Return n(r) and local k(r) sampled along the on-axis blast-wave radius history."""
+        """Return n(r, theta_v) and k(r, theta_v) along the LOS radius history."""
         t_arr = np.atleast_1d(t)
         radii = np.asarray(self.radii(t_arr), dtype=float)
-        n_eff = self.number_density_cm3(radii, theta=0.0)
-        k_eff = self.local_k(radii, theta=0.0)
+        n_eff = self.number_density_cm3(radii, theta=self.theta_v)
+        k_eff = self.local_k(radii, theta=self.theta_v)
         return n_eff, k_eff
 
 

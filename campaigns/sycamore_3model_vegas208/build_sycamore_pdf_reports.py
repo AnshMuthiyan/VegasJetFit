@@ -601,7 +601,7 @@ def build_variant_tex(
         ("light_curve.pdf", "Observed photometry overlaid with the highest saved cold-chain posterior light curve."),
         ("residuals.pdf", "Normalized fit residuals (observed minus model divided by quoted error)."),
         ("frequencies.pdf", r"VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top)."),
-        ("radius_vs_observer_time.pdf", "Selected on-axis blast-wave radius versus observer time over the data span."),
+        ("radius_vs_observer_time.pdf", "Selected line-of-sight blast-wave radius versus observer time over the data span."),
         ("walker_density_profiles.pdf", "Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top)."),
         ("walker_effective_k.pdf", r"Local density slope $k(r)$ and terminal-walker effective $k_{\rm eff}$ distribution."),
         ("anisotropy_density_profiles.pdf", "Anisotropic spheroidal wall density profiles along the pole, jet core edge, and equator (cm bottom / pc top)."),
@@ -624,7 +624,7 @@ def build_variant_tex(
             ("Redshift z", f"{rec['qty']['z']['val']:.4f}"),
             ("Included data points", f"{rec['included_points']} ({diag.get('finite_error_points', rec['included_points'])} finite-error)"),
             ("Observer time range", f"{diag['observer_time_min_days']:.4g} to {diag['observer_time_max_days']:.4g} days ({diag['observer_time_min_days']*86400:.3g} to {diag['observer_time_max_days']*86400:.3g} s)"),
-            ("Shock radius range", f"{rec['qty']['R_lc_min']['val']:.3e} to {rec['qty']['R_lc_max']['val']:.3e} cm ({rec['qty']['R_lc_min']['val']/PC_CM:.4f} to {rec['qty']['R_lc_max']['val']/PC_CM:.4f} pc)"),
+            ("LOS shock radius range", f"{rec['qty']['R_lc_min']['val']:.3e} to {rec['qty']['R_lc_max']['val']:.3e} cm ({rec['qty']['R_lc_min']['val']/PC_CM:.4f} to {rec['qty']['R_lc_max']['val']/PC_CM:.4f} pc)" if math.isfinite(rec['qty']['R_lc_min']['val']) and math.isfinite(rec['qty']['R_lc_max']['val']) else 'unavailable'),
             ("nmap / Runtime / Host", f"{rec['nmap']:.2f} / {rec['wall_hours']:.2f} h / {comp.get('host', '---')}"),
         ]
         if ek_sel:

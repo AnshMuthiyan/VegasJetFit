@@ -1,15 +1,21 @@
 {
   "event": "130612A",
   "variant": "wall_hires",
-  "generated_utc": "2026-12-31T03:22:00.939924+00:00",
+  "generated_utc": "2027-01-01T03:55:23.190569+00:00",
   "status": "warnings",
   "error_count": 0,
-  "warning_count": 11,
-  "total_occurrences": 42,
+  "warning_count": 12,
+  "total_occurrences": 43,
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.02215046656742576,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -3.285938333121713e-06,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 235,
+    "selected_theta_rad": 0.022147180629092638,
     "ref_theta_rad": 0.02215046656742576,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
@@ -107,6 +113,14 @@
       "message": "marker is redundantly defined by the 'marker' keyword argument and the fmt string \".\" (-> marker='.'). The keyword argument will take precedence.",
       "count": 4,
       "details": "first seen at visualize.py:1037"
+    },
+    {
+      "severity": "WARNING",
+      "stage": "los_radius_refresh",
+      "code": "SpectralUnitsWarning",
+      "message": "x has no units, assuming x units are inverse microns",
+      "count": 1,
+      "details": "first seen at helpers.py:12"
     }
   ]
 }

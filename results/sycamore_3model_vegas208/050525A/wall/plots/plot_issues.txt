@@ -1,13 +1,15 @@
 Plot Issues Report: GRB 050525A (wall)
-Generated UTC: 2026-12-30T23:13:33.764648+00:00
-Status: WARNINGS (0 error(s), 5 warning(s), 35 total occurrence(s))
-Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=8/98, finite_points=180/180, anchor_s=0.01
+Generated UTC: 2027-01-01T02:36:13.476071+00:00
+Status: WARNINGS (0 error(s), 7 warning(s), 37 total occurrence(s))
+Radii diagnostics: theta[15]=0.0063144 rad, theta0_had_nan=False, nan_theta_cells=8/98, finite_points=180/180, anchor_s=0.01
 
 1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
 2. [WARNING] radii_track / DetailsNanThetaCells (x8): VegasAfterglow details() had 8/98 theta cells with non-finite ODE steps for the best-fit sample.
-3. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x11): 11/100 terminal walkers had non-finite ODE theta cells in details(); 3/100 used core/LOS theta fallback.
-4. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+3. [WARNING] walker_density_and_k / WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k_eff.
+4. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x11): 11/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.
+5. [WARNING] walker_density_and_k / WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t_obs) coverage over the data span.
+6. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-5. [WARNING] light_curve / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+7. [WARNING] light_curve / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037

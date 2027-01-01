@@ -1,13 +1,19 @@
 {
   "event": "111228A",
   "variant": "wall_hires",
-  "generated_utc": "2026-12-31T02:37:36.042671+00:00",
+  "generated_utc": "2027-01-01T02:50:42.321919+00:00",
   "status": "warnings",
   "error_count": 0,
-  "warning_count": 6,
-  "total_occurrences": 170,
+  "warning_count": 5,
+  "total_occurrences": 169,
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.009326110532626221,
+    "selected_phi_index": 0,
+    "theta_offset_rad": 5.101758183728017e-06,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
     "selected_theta_index": 63,
     "selected_theta_rad": 0.00933121229080995,
     "ref_theta_rad": 0.009326110532626221,
@@ -31,14 +37,6 @@
     {
       "severity": "WARNING",
       "stage": "radii_track",
-      "code": "Theta0Fallback",
-      "message": "On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad.",
-      "count": 1,
-      "details": null
-    },
-    {
-      "severity": "WARNING",
-      "stage": "radii_track",
       "code": "DetailsNanThetaCells",
       "message": "VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample.",
       "count": 43,
@@ -48,7 +46,7 @@
       "severity": "WARNING",
       "stage": "walker_density_and_k",
       "code": "WalkerThetaNanOrFallback",
-      "message": "100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback.",
+      "message": "100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.",
       "count": 100,
       "details": null
     },

@@ -1,15 +1,21 @@
 {
   "event": "080319B",
   "variant": "wall",
-  "generated_utc": "2026-12-30T23:42:14.846137+00:00",
+  "generated_utc": "2027-01-01T02:53:23.081679+00:00",
   "status": "warnings",
   "error_count": 0,
-  "warning_count": 4,
-  "total_occurrences": 51,
+  "warning_count": 6,
+  "total_occurrences": 53,
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.006439669283514122,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -3.0047833296199464e-06,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 37,
+    "selected_theta_rad": 0.006436664500184502,
     "ref_theta_rad": 0.006439669283514122,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
@@ -31,9 +37,25 @@
     {
       "severity": "WARNING",
       "stage": "walker_density_and_k",
+      "code": "WalkerEvalDropped",
+      "message": "0/100 terminal walkers raised errors and 1/100 yielded invalid k_eff.",
+      "count": 1,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
       "code": "WalkerThetaNanOrFallback",
-      "message": "29/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback.",
+      "message": "29/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.",
       "count": 29,
+      "details": null
+    },
+    {
+      "severity": "WARNING",
+      "stage": "walker_density_and_k",
+      "code": "WalkerPartialRadiusTrack",
+      "message": "1/100 terminal walkers had incomplete r(t_obs) coverage over the data span.",
+      "count": 1,
       "details": null
     },
     {

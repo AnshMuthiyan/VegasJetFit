@@ -144,5 +144,5 @@ def test_structured_wall_shares_spheroid_shell_helpers(monkeypatch):
 
     monkeypatch.setattr(model, "radii", lambda t: np.full(np.atleast_1d(t).shape, 1.0e18))
     n_eff, k_eff = model.smooth(np.array([0.1, 1.0]))
-    assert n_eff == pytest.approx(model.number_density_cm3(np.array([1.0e18, 1.0e18]), theta=0.0))
-    assert k_eff == pytest.approx(model.local_k(np.array([1.0e18, 1.0e18]), theta=0.0))
+    assert n_eff == pytest.approx(model.number_density_cm3(np.array([1.0e18, 1.0e18]), theta=model.theta_v))
+    assert k_eff == pytest.approx(model.local_k(np.array([1.0e18, 1.0e18]), theta=model.theta_v))

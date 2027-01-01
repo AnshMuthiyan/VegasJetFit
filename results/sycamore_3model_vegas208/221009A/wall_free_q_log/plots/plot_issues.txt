@@ -1,14 +1,17 @@
 Plot Issues Report: GRB 221009A (wall_free_q_log)
-Generated UTC: 2026-12-31T02:33:05.809083+00:00
-Status: WARNINGS (0 error(s), 6 warning(s), 146 total occurrence(s))
-Radii diagnostics: theta[3]=0.0030371 rad, theta0_had_nan=True, nan_theta_cells=29/143, finite_points=180/180, anchor_s=0.01
+Generated UTC: 2027-01-01T03:48:26.182901+00:00
+Status: ERRORS (1 error(s), 8 warning(s), 328 total occurrence(s))
+Radii diagnostics: theta[9]=0.0095305 rad, theta0_had_nan=True, nan_theta_cells=29/143, finite_points=0/180, anchor_s=0.01
 
 1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-2. [WARNING] radii_track / Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[3]=0.003037 rad.
+2. [WARNING] radii_track / LOSCellInvalidSteps: LOS cell theta[9]=0.009531 rad had invalid ODE steps; no angular fallback used.
 3. [WARNING] radii_track / DetailsNanThetaCells (x29): VegasAfterglow details() had 29/143 theta cells with non-finite ODE steps for the best-fit sample.
-4. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x100): 100/100 terminal walkers had non-finite ODE theta cells in details(); 16/100 used core/LOS theta fallback.
-5. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
+4. [ERROR] radii_track / EmptyRadiusTrack: 0/180 finite positive model-mapped radii returned.
+5. [WARNING] walker_density_and_k / WalkerEvalDropped (x81): 0/100 terminal walkers raised errors and 81/100 yielded invalid k_eff.
+6. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x100): 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.
+7. [WARNING] walker_density_and_k / WalkerPartialRadiusTrack (x100): 100/100 terminal walkers had incomplete r(t_obs) coverage over the data span.
+8. [WARNING] light_curve / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
-6. [WARNING] light_curve / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
+9. [WARNING] light_curve / UserWarning (x12): marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence.
      first seen at visualize.py:1037

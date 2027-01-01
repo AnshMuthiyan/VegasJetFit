@@ -11,16 +11,22 @@
   "finite_error_points": 379,
   "observer_time_min_days": 0.003852199074074074,
   "observer_time_max_days": 18.18970650462963,
-  "model_mapped_radius_min_pc": 0.5254741797990348,
-  "model_mapped_radius_max_pc": 69.37435942277112,
+  "model_mapped_radius_min_pc": 8.16698562051721,
+  "model_mapped_radius_max_pc": 66.47266742913578,
   "median_abs_residual_in_quoted_sigma": 0.7527566426010436,
   "p90_abs_residual_in_quoted_sigma": 5.837764778890902,
   "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
   "chain_sha256": "dd4ef5aa4d49d8db18e7b8fc6764fc989a23fa2bd542fad78039f5dd08d20833",
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.0023184756068335656,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -8.045081063118818e-07,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 7,
+    "selected_theta_rad": 0.0023176710987272537,
     "ref_theta_rad": 0.0023184756068335656,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
@@ -33,21 +39,21 @@
   "selected_wall_radius_pc": 3.22694174589717,
   "selected_q": 1.0,
   "selected_equatorial_wall_radius_pc": 3.22694174589717,
-  "wall_radius_over_last_model_mapped_radius": 0.046514905114035165,
+  "wall_radius_over_last_model_mapped_radius": 0.048545392726075,
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) over the forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 1.6214438962584453e+18,
-      "r_max_cm": 2.1406690560116923e+20,
-      "r_min_pc": 0.5254741797990348,
-      "r_max_pc": 69.37435942277112,
-      "n_at_r_min_cm3": 2.0661605350859504e-06,
+      "r_min_cm": 2.5200684437592314e+19,
+      "r_max_cm": 2.0511321966801568e+20,
+      "r_min_pc": 8.16698562051721,
+      "r_max_pc": 66.47266742913578,
+      "n_at_r_min_cm3": 0.0008457085503061077,
       "n_at_r_max_cm3": 0.0008457085503061077,
-      "k_eff_loglog_fit": -1.5419561240344206,
-      "k_eff_endpoint": -1.2317259374933833,
-      "k_local_at_geom_mid": -4.4046782193939417e-13,
-      "k_local_median": -4.4046782193939417e-13,
-      "k_local_min": -11.242682369211675,
+      "k_eff_loglog_fit": -5.309975876502869e-31,
+      "k_eff_endpoint": -0.0,
+      "k_local_at_geom_mid": 0.0,
+      "k_local_median": 0.0,
+      "k_local_min": -0.0,
       "k_local_max": -0.0
     },
     "walkers": {
@@ -59,21 +65,21 @@
       "nan_theta_walkers": 0,
       "partial_radius_walkers": 0,
       "k_eff_loglog_fit_q16_50_84": [
-        -1.2301904325605808,
-        -0.004319983926085397,
-        0.0
+        -0.00017448864729493053,
+        -3.393846505770163e-16,
+        1.1788444406187856e-31
       ],
-      "k_eff_loglog_fit_mean": -0.5288794095113118,
-      "k_eff_loglog_fit_std": 0.7425099035149901,
+      "k_eff_loglog_fit_mean": -0.024637683858745204,
+      "k_eff_loglog_fit_std": 0.23925613344102384,
       "k_eff_endpoint_q16_50_84": [
-        -0.9434278499269243,
-        -0.034025482577181174,
+        -0.001566940056228691,
+        -9.164333507482568e-15,
         0.0
       ],
-      "k_eff_endpoint_mean": -0.46653405582631924,
-      "k_eff_endpoint_std": 0.612110318424576,
+      "k_eff_endpoint_mean": -0.022161033435366434,
+      "k_eff_endpoint_std": 0.19025174658421334,
       "k_local_at_geom_mid_q16_50_84": [
-        -0.30661891882810133,
+        0.0,
         0.0,
         0.0
       ]
@@ -106,5 +112,6 @@
     "error_count": 0,
     "warning_count": 3,
     "total_occurrences": 14
-  }
+  },
+  "selected_los_wall_radius_pc": 3.2269417458971708
 }

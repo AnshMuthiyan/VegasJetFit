@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{wall\_free\_q}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{wall\_free\_q}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Sycamore Campaign Report: Spheroidal Wall (Free q, CCM89)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Model variant:} \texttt{wall\_free\_q} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 6/10 bursts complete (4 remaining bursts in progress on Sycamore)\\
 \begin{abstract}
@@ -78,11 +78,11 @@ $\sigma_{\rm slop}$ & linear & 0 to 0.2 & common \\
 \toprule
 GRB & Compute host & CPUs & Wall clock & nmap & $k_{\rm eff}$ & Key medium summary \\ \midrule
 \hyperref[grb:050525A]{GRB 050525A} & nep15090303 & 100 & 4.37 h & -2056.73 & -0.00 & q=1.16, R=0.044 pc \\
-\hyperref[grb:050922C]{GRB 050922C} & nep15090308 & 100 & 9.41 h & -7337.86 & -1.79 & q=3.86, R=0.012 pc \\
-\hyperref[grb:080413B]{GRB 080413B} & nep15080108 & 100 & 23.96 h & -13465.50 & -0.32 & q=1.40, R=3.140 pc \\
-\hyperref[grb:111228A]{GRB 111228A} & nep15090101 & 100 & 28.41 h & -11849.66 & -4.86 & q=1.54, R=0.045 pc \\
-\hyperref[grb:130612A]{GRB 130612A} & nep15070203 & 100 & 7.36 h & -1218.57 & -8.56 & q=1.50, R=0.026 pc \\
-\hyperref[grb:131030A]{GRB 131030A} & nep15090204 & 100 & 29.24 h & -14289.44 & -0.34 & q=5.34, R=1.165 pc \\
+\hyperref[grb:050922C]{GRB 050922C} & nep15090308 & 100 & 9.41 h & -7337.86 & -1.70 & q=3.86, R=0.012 pc \\
+\hyperref[grb:080413B]{GRB 080413B} & nep15080108 & 100 & 23.96 h & -13465.50 & -7.07 & q=1.40, R=3.140 pc \\
+\hyperref[grb:111228A]{GRB 111228A} & nep15090101 & 100 & 28.41 h & -11849.66 & -6.49 & q=1.54, R=0.045 pc \\
+\hyperref[grb:130612A]{GRB 130612A} & nep15070203 & 100 & 7.36 h & -1218.57 & -0.41 & q=1.50, R=0.026 pc \\
+\hyperref[grb:131030A]{GRB 131030A} & nep15090204 & 100 & 29.24 h & -14289.44 & $-1.73\!\times\!10^{-31}$ & q=5.34, R=1.165 pc \\
 \midrule
 \textbf{Total wall-clock time} &  &  & \textbf{102.7 h} &  &  &  \\
 \bottomrule
@@ -91,7 +91,7 @@ GRB & Compute host & CPUs & Wall clock & nmap & $k_{\rm eff}$ & Key medium summa
 
 \subsection{Plotting and Solver Errors \& Warnings}
 \label{sec:issues}
-Captured from \texttt{plots/plot\_issues.json} across 6 run(s): \textbf{0 clean}, \textbf{6 with warnings}, \textbf{0 with errors} (0 error entry/entries, 26 warning entry/entries).
+Captured from \texttt{plots/plot\_issues.json} across 6 run(s): \textbf{0 clean}, \textbf{6 with warnings}, \textbf{0 with errors} (0 error entry/entries, 32 warning entry/entries).
 \begin{center}\scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
@@ -103,28 +103,34 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \endhead
 \hyperref[grb:050525A]{GRB 050525A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A]{GRB 050525A} & WARNING & radii\_track & 1 & DetailsNanThetaCells: VegasAfterglow details() had 1/80 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:050525A]{GRB 050525A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:050525A]{GRB 050525A} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:050525A]{GRB 050525A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A]{GRB 050525A} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:050922C]{GRB 050922C} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:050922C]{GRB 050922C} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:050922C]{GRB 050922C} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:050922C]{GRB 050922C} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:050922C]{GRB 050922C} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050922C]{GRB 050922C} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:080413B]{GRB 080413B} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:080413B]{GRB 080413B} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:080413B]{GRB 080413B} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:080413B]{GRB 080413B} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:080413B]{GRB 080413B} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:080413B]{GRB 080413B} & WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & radii\_track & 1 & DetailsNanThetaCells: VegasAfterglow details() had 1/173 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:111228A]{GRB 111228A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:111228A]{GRB 111228A} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:111228A]{GRB 111228A} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:130612A]{GRB 130612A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:130612A]{GRB 130612A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:130612A]{GRB 130612A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:130612A]{GRB 130612A} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:130612A]{GRB 130612A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:130612A]{GRB 130612A} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:131030A]{GRB 131030A} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:131030A]{GRB 131030A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing w... \\
+\hyperref[grb:131030A]{GRB 131030A} & WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots sh... \\
+\hyperref[grb:131030A]{GRB 131030A} & WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 \hyperref[grb:131030A]{GRB 131030A} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:131030A]{GRB 131030A} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -140,15 +146,15 @@ This section summarizes campaign-wide model comparisons (\texttt{nmap}, effectiv
 \toprule
 Event & nmap(PL) & nmap(Wall) & $\Delta$(W-PL) & nmap(FreeQ) & $\Delta$(FQ-W) & $k_{\rm pl}$ & $k_{\rm wall}$ & $k_{\rm FQ}$ & $q_{\rm FQ}$ \\ \midrule
 \hyperref[grb:050525A]{050525A} & -2036.5 & -2053.7 & -17.3 & -2056.7 & -3.0 & -0.97 & -0.00 & -0.00 & 1.16 \\
-\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.28 & -1.79 & 3.86 \\
+\hyperref[grb:050922C]{050922C} & -7338.2 & -7335.3 & +2.9 & -7337.9 & -2.5 & -1.08 & -1.28 & -1.70 & 3.86 \\
 080319B & -88671.6 & -87707.5 & +964.1 & --- & --- & -9.80 & -0.00 & --- & --- \\
-\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -0.31 & -0.32 & 1.40 \\
-090618 & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.08 & --- & --- \\
-\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -4.73 & -4.86 & 1.54 \\
-\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -1.50 & -8.56 & 1.50 \\
-\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -1.54 & -0.34 & 5.34 \\
-140506A & -8472.9 & -8474.9 & -2.1 & --- & --- & -2.22 & -0.12 & --- & --- \\
-221009A & -73098.8 & -73044.0 & +54.8 & --- & --- & -9.79 & -0.00 & --- & --- \\
+\hyperref[grb:080413B]{080413B} & -13111.1 & -13459.6 & -348.5 & -13465.5 & -5.9 & -8.05 & -6.58 & -7.07 & 1.40 \\
+090618 & -34410.2 & -34460.6 & -50.4 & --- & --- & -5.65 & -2.00 & --- & --- \\
+\hyperref[grb:111228A]{111228A} & -11624.1 & -11850.2 & -226.1 & -11849.7 & +0.6 & -9.90 & -6.47 & -6.49 & 1.54 \\
+\hyperref[grb:130612A]{130612A} & -1207.5 & -1218.4 & -10.9 & -1218.6 & -0.2 & -2.54 & -4.14 & -0.41 & 1.50 \\
+\hyperref[grb:131030A]{131030A} & -14286.8 & -14296.7 & -9.8 & -14289.4 & +7.2 & -0.94 & -0.00 & -0.00 & 5.34 \\
+140506A & -8472.9 & -8474.9 & -2.1 & --- & --- & -2.22 & -1.84 & --- & --- \\
+221009A & -73098.8 & -73044.0 & +54.8 & --- & --- & -9.79 & nan & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -158,20 +164,20 @@ Event & nmap(PL) & nmap(Wall) & $\Delta$(W-PL) & nmap(FreeQ) & $\Delta$(FQ-W) & 
 \begin{tabular}{llrrr}
 \toprule
 Medium/Wall param & Correlated param & N & Pearson r (p) & Spearman $\rho$ (p) \\ \midrule
-$k_{\rm eff}$ & $E(B-V)_{\rm sf}$ & 6 & -0.947 (0.0041) & -1.000 (0)** \\
 $\log_{10} R_{\rm bubble}$ & $R_{\rm eq}$ & 6 & +0.983 (0.00042) & +0.943 (0.0048)** \\
 $R_{\rm eq}$ & $\log_{10} n_{\rm bubble}$ & 6 & -0.805 (0.053) & -0.943 (0.0048)** \\
-$\log_{10} n_{\rm bubble}$ & $R_{\rm lc,max}$ & 6 & -0.937 (0.0059) & -0.943 (0.0048)** \\
+$\log_{10} n_{\rm bubble}$ & $R_{\rm lc,max}$ & 6 & -0.933 (0.0066) & -0.943 (0.0048)** \\
 $\log_{10} R_{\rm bubble}$ & $\log_{10} n_{\rm bubble}$ & 6 & -0.855 (0.03) & -0.886 (0.019)* \\
 $q$ & $\mathrm{nmap}/N_{\rm pts}$ & 6 & -0.924 (0.0085) & -0.886 (0.019)* \\
-$R_{\rm eq}$ & $R_{\rm lc,max}$ & 6 & +0.658 (0.16) & +0.886 (0.019)* \\
+$R_{\rm eq}$ & $R_{\rm lc,max}$ & 6 & +0.649 (0.16) & +0.886 (0.019)* \\
 $\omega$ & $\log_{10} \theta_v$ & 6 & -0.828 (0.042) & -0.886 (0.019)* \\
 $\log_{10} R_{\rm bubble}$ & $\log_{10} \Gamma_{0,\mathrm{core}}$ & 6 & +0.845 (0.034) & +0.829 (0.042)* \\
 $R_{\rm eq}$ & $t_{\rm obs,max}$ & 6 & +0.556 (0.25) & +0.829 (0.042)* \\
-$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,max}$ & 6 & +0.715 (0.11) & +0.771 (0.072) \\
+$k_{\rm eff}$ & $\log_{10} \theta_v$ & 6 & -0.919 (0.0096) & -0.829 (0.042)* \\
+$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,min}$ & 6 & +0.760 (0.08) & +0.771 (0.072) \\
+$\log_{10} R_{\rm bubble}$ & $R_{\rm lc,max}$ & 6 & +0.706 (0.12) & +0.771 (0.072) \\
 $q$ & $\log_{10} \Gamma_{0,\mathrm{core}}$ & 6 & +0.736 (0.095) & +0.771 (0.072) \\
 $q$ & $\log_{10} \theta_c$ & 6 & -0.655 (0.16) & -0.771 (0.072) \\
-$\log_{10} n_{\rm bubble}$ & $t_{\rm obs,max}$ & 6 & -0.621 (0.19) & -0.771 (0.072) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -220,12 +226,12 @@ Event / Variant & 050525A / wall\_free\_q \\
 Redshift z & 0.6060 \\
 Included data points & 110 (110 finite-error) \\
 Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
-Shock radius range & 1.452e+17 to 4.419e+17 cm (0.0471 to 0.1432 pc) \\
+LOS shock radius range & 1.452e+17 to 4.419e+17 cm (0.0471 to 0.1432 pc) \\
 nmap / Runtime / Host & -2056.73 / 4.37 h / nep15090303 \\
 Selected $k_{\rm eff}$ & -0.003 (OLS), -0.030 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.351e+17 cm (0.0438 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 1.161, R\_eq = 1.164e+17 cm (0.0377 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -242,7 +248,8 @@ Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & radii\_track & 1 & DetailsNanThetaCells: VegasAfterglow details() had 1/80 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -266,7 +273,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050525A/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050525A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -361,12 +368,12 @@ Event / Variant & 050922C / wall\_free\_q \\
 Redshift z & 2.1980 \\
 Included data points & 255 (255 finite-error) \\
 Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
-Shock radius range & 3.475e+16 to 7.197e+16 cm (0.0113 to 0.0233 pc) \\
+LOS shock radius range & 3.490e+16 to 7.196e+16 cm (0.0113 to 0.0233 pc) \\
 nmap / Runtime / Host & -7337.86 / 9.41 h / nep15090308 \\
-Selected $k_{\rm eff}$ & -1.786 (OLS), -3.550 (endpoint) \\
+Selected $k_{\rm eff}$ & -1.705 (OLS), -3.451 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.833e+16 cm (0.0124 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 3.860, R\_eq = 9.930e+15 cm (0.0032 pc) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -382,7 +389,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -406,7 +414,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../050922C/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050922C: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -493,12 +501,12 @@ Event / Variant & 080413B / wall\_free\_q \\
 Redshift z & 1.1000 \\
 Included data points & 481 (481 finite-error) \\
 Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
-Shock radius range & 5.022e+15 to 1.235e+19 cm (0.0016 to 4.0018 pc) \\
+LOS shock radius range & 3.402e+18 to 1.069e+19 cm (1.1025 to 3.4652 pc) \\
 nmap / Runtime / Host & -13465.50 / 23.96 h / nep15080108 \\
-Selected $k_{\rm eff}$ & -0.320 (OLS), -1.180 (endpoint) \\
+Selected $k_{\rm eff}$ & -7.070 (OLS), -8.039 (endpoint) \\
 Selected $R_{\rm bubble}$ & 9.689e+18 cm (3.1400 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 1.401, R\_eq = 6.915e+18 cm (2.2411 pc) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -514,7 +522,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -538,7 +547,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../080413B/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080413B: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -638,12 +647,12 @@ Event / Variant & 111228A / wall\_free\_q \\
 Redshift z & 0.7140 \\
 Included data points & 572 (572 finite-error) \\
 Observer time range & 0.00161 to 17.86 days (139 to 1.54e+06 s) \\
-Shock radius range & 3.088e+16 to 5.049e+17 cm (0.0100 to 0.1636 pc) \\
+LOS shock radius range & 6.745e+16 to 5.048e+17 cm (0.0219 to 0.1636 pc) \\
 nmap / Runtime / Host & -11849.66 / 28.41 h / nep15090101 \\
-Selected $k_{\rm eff}$ & -4.858 (OLS), -3.296 (endpoint) \\
+Selected $k_{\rm eff}$ & -6.493 (OLS), -4.576 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.394e+17 cm (0.0452 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 1.536, R\_eq = 9.078e+16 cm (0.0294 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -660,7 +669,8 @@ Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & radii\_track & 1 & DetailsNanThetaCells: VegasAfterglow details() had 1/173 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -684,7 +694,7 @@ WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../111228A/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 111228A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -790,12 +800,12 @@ Event / Variant & 130612A / wall\_free\_q \\
 Redshift z & 2.0060 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 3.509e+16 to 9.745e+16 cm (0.0114 to 0.0316 pc) \\
+LOS shock radius range & 8.186e+16 to 9.746e+16 cm (0.0265 to 0.0316 pc) \\
 nmap / Runtime / Host & -1218.57 / 7.36 h / nep15070203 \\
-Selected $k_{\rm eff}$ & -8.557 (OLS), -9.017 (endpoint) \\
+Selected $k_{\rm eff}$ & -0.406 (OLS), -2.252 (endpoint) \\
 Selected $R_{\rm bubble}$ & 8.158e+16 cm (0.0264 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 1.497, R\_eq = 5.451e+16 cm (0.0177 pc) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -811,7 +821,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -835,7 +846,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../130612A/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 130612A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -922,12 +933,12 @@ Event / Variant & 131030A / wall\_free\_q \\
 Redshift z & 1.2930 \\
 Included data points & 379 (379 finite-error) \\
 Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
-Shock radius range & 1.743e+18 to 2.831e+20 cm (0.5647 to 91.7625 pc) \\
+LOS shock radius range & 3.219e+19 to 2.685e+20 cm (10.4332 to 87.0048 pc) \\
 nmap / Runtime / Host & -14289.44 / 29.24 h / nep15090204 \\
-Selected $k_{\rm eff}$ & -0.342 (OLS), -0.614 (endpoint) \\
+Selected $k_{\rm eff}$ & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.595e+18 cm (1.1650 pc) \\
 Selected $q$ and $R_{\rm eq}$ & q = 5.344, R\_eq = 6.727e+17 cm (0.2180 pc) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -943,7 +954,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV while retaining existing walker\_* / posterior\_parameters.csv / cor... \\
+WARNING & best\_fit\_replot & 1 & NoLocalChain: chain.npz is not present locally; regenerated best-fit plots (radius, anisotropy, breaks, light curve, residuals) from best\_fit.json against the current CSV. Walker density/k plots show the best-fit LOS profile only; origin... \\
+WARNING & walker\_density\_and\_k & 1 & NoLocalWalkerSamples: Original walker samples are unavailable locally; only the best-fit LOS profile is shown. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -967,7 +979,7 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../../131030A/wall_free_q/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 131030A: Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

@@ -10,12 +10,12 @@
 \setlength{\headheight}{27pt}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\shortstack[l]{\tiny\texttt{best\_wall\_fixed\_q}\\[-1pt]\scriptsize 2026-12-31 UTC}}
+\lhead{\shortstack[l]{\tiny\texttt{best\_wall\_fixed\_q}\\[-1pt]\scriptsize 2027-01-01 UTC}}
 \rhead{\nouppercase{\rightmark}}
 \cfoot{\thepage}
 \begin{document}
 \title{Best-of-Category Report: Spherical Wall (Fixed q = 1)}
-\date{Generated 2026-12-31 UTC}
+\date{Generated 2027-01-01 UTC}
 \maketitle
 \noindent\textbf{Report:} \texttt{best\_wall\_fixed\_q} \quad\textbf{Solver:} VegasAfterglow 2.0.8 \quad\textbf{Coverage:} 11 GRBs, 14 runs\\
 \begin{abstract}
@@ -23,7 +23,7 @@ Consolidated VegasAfterglow 2.0.8 spherical wind-bubble wall report (q = 1 fixed
 \end{abstract}
 \noindent\textbf{Sections:} \hyperref[sec:index]{1. Selection \& Run Index} \quad \hyperref[sec:issues]{Errors \& Warnings} \quad \hyperref[sec:trends]{2. Overall Trends} \quad \hyperref[sec:bursts]{3. Gamma-ray Bursts} \quad \hyperref[sec:corr]{4. Cross-Event Correlations}\\
 \vspace{0.2cm}
-\noindent\textbf{Included runs:} \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (non-spread)}\quad\allowbreak{} \hyperref[grb:050525A-wave-v2-wall]{GRB 050525A (spread)}\quad\allowbreak{} \hyperref[grb:050922C-wave-v2-wall]{GRB 050922C}\quad\allowbreak{} \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B (non-spread)}\quad\allowbreak{} \hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (spread)}\quad\allowbreak{} \hyperref[grb:080413B-wall-hires-wall-hires]{GRB 080413B}\quad\allowbreak{} \hyperref[grb:090618-wave-v2-wall]{GRB 090618}\quad\allowbreak{} \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A}\quad\allowbreak{} \hyperref[grb:130612A-wall-hires-wall-hires]{GRB 130612A (non-spread)}\quad\allowbreak{} \hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (spread)}\quad\allowbreak{} \hyperref[grb:131030A-wall-hires-wall-hires]{GRB 131030A}\quad\allowbreak{} \hyperref[grb:140506A-wave-v2-nospread-wall]{GRB 140506A}\quad\allowbreak{} \hyperref[grb:160131A-wave-v2-nospread-wall]{GRB 160131A}\quad\allowbreak{} \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A}
+\noindent\textbf{Included runs:} \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (non-spread)}\quad\allowbreak{} \hyperref[grb:050525A-wave-v2-wall]{GRB 050525A (spread)}\quad\allowbreak{} \hyperref[grb:050922C-wave-v2b-nospread-wall]{GRB 050922C}\quad\allowbreak{} \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B (non-spread)}\quad\allowbreak{} \hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (spread)}\quad\allowbreak{} \hyperref[grb:080413B-wall-hires-wall-hires]{GRB 080413B}\quad\allowbreak{} \hyperref[grb:090618-wave-v2-wall]{GRB 090618}\quad\allowbreak{} \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A}\quad\allowbreak{} \hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (non-spread)}\quad\allowbreak{} \hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (spread)}\quad\allowbreak{} \hyperref[grb:131030A-wave-v2b-nospread-wall]{GRB 131030A}\quad\allowbreak{} \hyperref[grb:140506A-wave-v2b-nospread-wall]{GRB 140506A}\quad\allowbreak{} \hyperref[grb:160131A-wave-v2b-nospread-wall]{GRB 160131A}\quad\allowbreak{} \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A}
 \clearpage
 \section{Selection Summary and Run Index}
 \label{sec:index}
@@ -32,27 +32,27 @@ Main 11 bursts (\texttt{050525A}--\texttt{221009A}, including \texttt{160131A}) 
 \begin{tabular}{p{0.11\textwidth}p{0.21\textwidth}p{0.10\textwidth}p{0.12\textwidth}r r r p{0.21\textwidth}}
 \toprule
 GRB & Source Campaign / Variant & Flags & Grid $(\phi,\theta,t)$ & $N_{\rm pts}$ & nmap & $k_{\rm eff}$ & Best-fit CSM \\ \midrule
-\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A} & wall\_hires/wall\_hires & base & (0.3,2,30) & 110 & -2041.3 & $5.74\!\times\!10^{-29}$ & R=0.014 pc \\
-\hyperref[grb:050525A-wave-v2-wall]{GRB 050525A} & wave\_v2/wall & Spread & (0.3,2,30) & 110 & -2041.8 & -0.03 & R=0.455 pc \\
-\hyperref[grb:050922C-wave-v2-wall]{GRB 050922C} & wave\_v2/wall & base & (0.15,1,15) & 255 & -7339.2 & -0.37 & R=0.057 pc \\
+\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A} & wall\_hires/wall\_hires & base & (0.3,2,30) & 110 & -2041.3 & $-4.52\!\times\!10^{-31}$ & R=0.014 pc \\
+\hyperref[grb:050525A-wave-v2-wall]{GRB 050525A} & wave\_v2/wall & Spread & (0.3,2,30) & 110 & -2041.8 & -1.36 & R=0.455 pc \\
+\hyperref[grb:050922C-wave-v2b-nospread-wall]{GRB 050922C} & wave\_v2b\_nospread/wall & base & (0.15,1,15) & 255 & -7340.0 & -0.12 & R=0.101 pc \\
 \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B} & wave\_v2\_nospread/wall & base & (0.15,0.5,15) & 2372 & -87959.2 & -0.45 & R=0.010 pc \\
-\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B} & wave\_v2/wall & Spread & (0.15,0.5,15) & 2372 & -87604.3 & $-6.84\!\times\!10^{-9}$ & R=0.010 pc \\
-\hyperref[grb:080413B-wall-hires-wall-hires]{GRB 080413B} & wall\_hires/wall\_hires & base & (0.2,2,20) & 481 & -13467.2 & -0.30 & R=8.835 pc \\
+\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B} & wave\_v2/wall & Spread & (0.15,0.5,15) & 2372 & -87604.3 & -25.68 & R=0.010 pc \\
+\hyperref[grb:080413B-wall-hires-wall-hires]{GRB 080413B} & wall\_hires/wall\_hires & base & (0.2,2,20) & 481 & -13467.2 & -6.35 & R=8.835 pc \\
 \hyperref[grb:090618-wave-v2-wall]{GRB 090618} & wave\_v2/wall & base & (0.15,1,15) & 1026 & -34469.3 & -0.10 & R=0.037 pc \\
 \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A} & wall\_hires/wall\_hires & base & (0.3,3,30) & 572 & -11861.9 & -6.48 & R=0.085 pc \\
-\hyperref[grb:130612A-wall-hires-wall-hires]{GRB 130612A} & wall\_hires/wall\_hires & base & (0.2,2,20) & 51 & -1214.9 & -0.56 & R=0.096 pc \\
-\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A} & wave\_v2/wall & Spread, Free n\_in & (0.2,2,20) & 51 & -1207.5 & -0.00 & R=0.073 pc, log nin=0.02 \\
-\hyperref[grb:131030A-wall-hires-wall-hires]{GRB 131030A} & wall\_hires/wall\_hires & base & (0.15,1.5,15) & 379 & -14286.1 & -0.10 & R=2.452 pc \\
-\hyperref[grb:140506A-wave-v2-nospread-wall]{GRB 140506A} & wave\_v2\_nospread/wall & Free n\_in & (0.15,0.5,15) & 207 & -8468.7 & -0.12 & R=0.040 pc, log nin=-0.70 \\
-\hyperref[grb:160131A-wave-v2-nospread-wall]{GRB 160131A} & wave\_v2\_nospread/wall & Free n\_in & (0.15,0.5,15) & 530 & -15315.6 & -0.20 & R=0.082 pc, log nin=1.47 \\
-\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A} & wall\_hires/wall\_hires & base & (0.2,3,20) & 1249 & -73046.0 & -0.00 & R=0.101 pc \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A} & wave\_v2b\_nospread/wall & Free n\_in & (0.2,2,20) & 51 & -1207.9 & -1.10 & R=0.005 pc, log nin=4.33 \\
+\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A} & wave\_v2/wall & Spread, Free n\_in & (0.2,2,20) & 51 & -1207.5 & -0.02 & R=0.073 pc, log nin=0.02 \\
+\hyperref[grb:131030A-wave-v2b-nospread-wall]{GRB 131030A} & wave\_v2b\_nospread/wall & base & (0.15,1.5,15) & 379 & -14290.0 & $3.61\!\times\!10^{-31}$ & R=9.803 pc \\
+\hyperref[grb:140506A-wave-v2b-nospread-wall]{GRB 140506A} & wave\_v2b\_nospread/wall & Free n\_in & (0.15,0.5,15) & 207 & -8469.3 & -2.31 & R=0.100 pc, log nin=-1.53 \\
+\hyperref[grb:160131A-wave-v2b-nospread-wall]{GRB 160131A} & wave\_v2b\_nospread/wall & Free n\_in & (0.15,0.5,15) & 530 & -15318.3 & -7.10 & R=0.044 pc, log nin=2.47 \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A} & wall\_hires/wall\_hires & base & (0.2,3,20) & 1249 & -73046.0 & $7.84\!\times\!10^{-29}$ & R=0.101 pc \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Plotting and Solver Errors \& Warnings}
 \label{sec:issues}
-Captured from \texttt{plots/plot\_issues.json} across 14 run(s): \textbf{0 clean}, \textbf{14 with warnings}, \textbf{0 with errors} (0 error entry/entries, 51 warning entry/entries).
+Captured from \texttt{plots/plot\_issues.json} across 14 run(s): \textbf{0 clean}, \textbf{14 with warnings}, \textbf{0 with errors} (0 error entry/entries, 61 warning entry/entries).
 \begin{center}\scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{longtable}{p{0.16\textwidth}l p{0.14\textwidth}r p{0.47\textwidth}}
@@ -64,20 +64,22 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \endhead
 \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & radii\_track & 11 & DetailsNanThetaCells: VegasAfterglow details() had 11/216 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A-wall-hires-wall-hires]{GRB 050525A (wall\_hires)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:050525A-wave-v2-wall]{GRB 050525A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A-wave-v2-wall]{GRB 050525A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:050525A-wave-v2-wall]{GRB 050525A (wall)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
-\hyperref[grb:050922C-wave-v2-wall]{GRB 050922C (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:050922C-wave-v2-wall]{GRB 050922C (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:050922C-wave-v2-wall]{GRB 050922C (wall)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:050922C-wave-v2b-nospread-wall]{GRB 050922C (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:080319B-wave-v2-nospread-wall]{GRB 080319B (wall)} & WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & walker\_density\_and\_k & 29 & WalkerThetaNanOrFallback: 29/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & walker\_density\_and\_k & 29 & WalkerThetaNanOrFallback: 29/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:080319B-wave-v2-wall]{GRB 080319B (wall)} & WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:080413B-wall-hires-wall-hires]{GRB 080413B (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
@@ -87,30 +89,38 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \hyperref[grb:090618-wave-v2-wall]{GRB 090618 (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:090618-wave-v2-wall]{GRB 090618 (wall)} & WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & radii\_track & 1 & Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad. \\
 \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & radii\_track & 43 & DetailsNanThetaCells: VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback. \\
+\hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:111228A-wall-hires-wall-hires]{GRB 111228A (wall\_hires)} & WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
-\hyperref[grb:130612A-wall-hires-wall-hires]{GRB 130612A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:130612A-wall-hires-wall-hires]{GRB 130612A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:130612A-wall-hires-wall-hires]{GRB 130612A (wall\_hires)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:130612A-wave-v2b-nospread-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:130612A-wave-v2-wall]{GRB 130612A (wall)} & WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
-\hyperref[grb:131030A-wall-hires-wall-hires]{GRB 131030A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:131030A-wall-hires-wall-hires]{GRB 131030A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:131030A-wall-hires-wall-hires]{GRB 131030A (wall\_hires)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
-\hyperref[grb:140506A-wave-v2-nospread-wall]{GRB 140506A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:140506A-wave-v2-nospread-wall]{GRB 140506A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:140506A-wave-v2-nospread-wall]{GRB 140506A (wall)} & WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
-\hyperref[grb:160131A-wave-v2-nospread-wall]{GRB 160131A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:160131A-wave-v2-nospread-wall]{GRB 160131A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-\hyperref[grb:160131A-wave-v2-nospread-wall]{GRB 160131A (wall)} & WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:131030A-wave-v2b-nospread-wall]{GRB 131030A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-wave-v2b-nospread-wall]{GRB 131030A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:131030A-wave-v2b-nospread-wall]{GRB 131030A (wall)} & WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:140506A-wave-v2b-nospread-wall]{GRB 140506A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-wave-v2b-nospread-wall]{GRB 140506A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:140506A-wave-v2b-nospread-wall]{GRB 140506A (wall)} & WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+\hyperref[grb:160131A-wave-v2b-nospread-wall]{GRB 160131A (wall)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-wave-v2b-nospread-wall]{GRB 160131A (wall)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:160131A-wave-v2b-nospread-wall]{GRB 160131A (wall)} & WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 1 & LOSCellInvalidSteps: LOS cell theta[22]=0.01217 rad had invalid ODE steps; no angular fallback used. \\
 \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 39 & DetailsNanThetaCells: VegasAfterglow details() had 39/465 theta cells with non-finite ODE steps for the best-fit sample. \\
-\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & radii\_track & 1 & PartialRadiusTrack: Only 18/180 model-mapped radii were finite over the observer time span. \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 41 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 41/100 yielded invalid k\_eff. \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+\hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & walker\_density\_and\_k & 100 & WalkerPartialRadiusTrack: 100/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 \hyperref[grb:221009A-wall-hires-wall-hires]{GRB 221009A (wall\_hires)} & WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -131,7 +141,7 @@ GRB / Variant & Sev. & Stage & Count & Message \\ \midrule
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../best_category_analysis/best_wall_fixed_q/overview/radius_comparison.pdf}}
-\par\vspace{0.25cm}\small\textit{Traversed on-axis blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
+\par\vspace{0.25cm}\small\textit{Traversed line-of-sight blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top).}
 \end{center}
 \clearpage
 \begin{center}
@@ -164,11 +174,11 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.3, theta=2, t=30 \\
 Included data points & 110 (110 finite-error) \\
 Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
-Shock radius range & 4.928e+16 to 1.839e+17 cm (0.0160 to 0.0596 pc) \\
+Shock radius range & 4.937e+16 to 1.835e+17 cm (0.0160 to 0.0595 pc) \\
 nmap / Runtime / Host & -2041.35 / 40.35 h / nep15090206 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 4.220e+16 cm (0.0137 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 7 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -185,7 +195,9 @@ Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & radii\_track & 11 & DetailsNanThetaCells: VegasAfterglow details() had 11/216 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 7 & WalkerThetaNanOrFallback: 7/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -204,7 +216,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/050525A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050525A (wall\_hires/wall\_hires, Non-Spreading): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (wall\_hires/wall\_hires, Non-Spreading): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -291,9 +303,9 @@ Physics flags & spreading=ON, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.3, theta=2, t=30 \\
 Included data points & 110 (110 finite-error) \\
 Observer time range & 0.01015 to 12.39 days (877 to 1.07e+06 s) \\
-Shock radius range & 1.547e+17 to 2.030e+17 cm (0.0501 to 0.0658 pc) \\
+Shock radius range & 1.425e+18 to 1.949e+18 cm (0.4619 to 0.6318 pc) \\
 nmap / Runtime / Host & -2041.82 / 115.62 h / nep15090405 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.034 (OLS), -0.035 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -1.359 (OLS), -1.829 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.405e+18 cm (0.4553 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -329,7 +341,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050525A/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050525A (wave\_v2/wall, Spreading ON): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 050525A (wave\_v2/wall, Spreading ON): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -404,24 +416,24 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0815 \\
 \end{center}
 
 \clearpage
-\subsection{GRB 050922C (wave\_v2/wall)}
-\label{grb:050922C-wave-v2-wall}
+\subsection{GRB 050922C (wave\_v2b\_nospread/wall)}
+\label{grb:050922C-wave-v2b-nospread-wall}
 \markright{GRB 050922C (wall)}
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
 \toprule
 Diagnostic item & Value \\ \midrule
-Source campaign / variant & sycamore\_wave\_v2\_vegas208 / wall \\
+Source campaign / variant & sycamore\_wave\_v2b\_nospread\_vegas208 / wall \\
 Redshift z & 2.1980 \\
 Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.15, theta=1, t=15 \\
 Included data points & 255 (255 finite-error) \\
 Observer time range & 0.001354 to 7.014 days (117 to 6.06e+05 s) \\
-Shock radius range & 1.612e+16 to 1.271e+17 cm (0.0052 to 0.0412 pc) \\
-nmap / Runtime / Host & -7339.20 / 20.52 h / nep15070206 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.371 (OLS), -0.549 (endpoint) \\
-Selected $R_{\rm bubble}$ & 1.745e+17 cm (0.0566 pc) \\
-Errors / Warnings & 0 error(s), 3 warning(s) \\
+Shock radius range & 2.373e+16 to 1.607e+17 cm (0.0077 to 0.0521 pc) \\
+nmap / Runtime / Host & -7339.97 / 7.05 h / nep15090102 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.123 (OLS), -0.177 (endpoint) \\
+Selected $R_{\rm bubble}$ & 3.109e+17 cm (0.1008 pc) \\
+Errors / Warnings & 0 error(s), 1 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -437,43 +449,41 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
 \end{longtable}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/light_curve.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/frequencies.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): Selected on-axis blast-wave radius versus observer time over the data span.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/walker_density_profiles.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/corner_medium.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/050922C/wall/plots/corner_core.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2/wall): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/050922C/wall/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 050922C (wave\_v2b\_nospread/wall): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
-\subsubsection{Fitted Parameters — GRB 050922C (wave\_v2/wall)}
+\subsubsection{Fitted Parameters — GRB 050922C (wave\_v2b\_nospread/wall)}
 \begin{center}
 \begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
 \toprule
@@ -482,25 +492,25 @@ Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ 
 \toprule
 Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
 \endhead
-$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -1.357 & -1.151 & +0.266 & -0.214 & 0.247 \\
-$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.116 & 2.353 & +1.635 & -0.346 & 0.934 \\
-$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.511 & -0.688 & +0.153 & -0.299 & 0.249 \\
-$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.503 & -3.149 & +0.828 & -0.870 & 0.835 \\
-$p$ & Electron power-law index & linear & 2.129 & 2.115 & +0.070 & -0.037 & 0.070 \\
-$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.902 & -0.924 & +0.119 & -0.117 & 0.131 \\
-$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.089 & -2.682 & +0.724 & -0.912 & 0.709 \\
-$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.242 & 16.711 & +0.351 & -0.337 & 0.330 \\
-$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 3.885 & 4.189 & +1.159 & -1.308 & 1.262 \\
-$\omega$ & Logistic wall width parameter & linear & 0.459 & 0.338 & +0.105 & -0.155 & 0.108 \\
-$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.028 & 0.025 & +0.018 & -0.013 & 0.015 \\
-B\_offset & Calibration offset for B [mag] & linear & -0.010 & -0.033 & +0.029 & -0.031 & 0.029 \\
-Rc\_offset & Calibration offset for Rc [mag] & linear & 0.028 & 0.007 & +0.021 & -0.022 & 0.023 \\
-Ic\_offset & Calibration offset for Ic [mag] & linear & 0.027 & 0.015 & +0.030 & -0.028 & 0.028 \\
-$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.010 & 0.014 & +0.004 & -0.003 & 0.004 \\
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -1.475 & -1.174 & +0.329 & -0.296 & 0.314 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.187 & 2.423 & +1.661 & -0.390 & 0.944 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -0.519 & -0.704 & +0.175 & -0.453 & 0.300 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.280 & -3.036 & +0.832 & -1.164 & 0.952 \\
+$p$ & Electron power-law index & linear & 2.121 & 2.132 & +0.096 & -0.047 & 0.084 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.969 & -0.929 & +0.128 & -0.153 & 0.151 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.631 & -2.831 & +0.804 & -0.708 & 0.676 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.493 & 16.777 & +0.456 & -0.470 & 0.461 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 3.392 & 3.959 & +1.555 & -1.614 & 1.447 \\
+$\omega$ & Logistic wall width parameter & linear & 0.550 & 0.351 & +0.137 & -0.158 & 0.135 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.028 & 0.026 & +0.019 & -0.014 & 0.017 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.046 & -0.032 & +0.030 & -0.031 & 0.031 \\
+Rc\_offset & Calibration offset for Rc [mag] & linear & 0.007 & 0.008 & +0.023 & -0.024 & 0.023 \\
+Ic\_offset & Calibration offset for Ic [mag] & linear & 0.007 & 0.013 & +0.029 & -0.026 & 0.029 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.010 & 0.013 & +0.004 & -0.003 & 0.003 \\
 \bottomrule
 \end{longtable}
 \end{center}
-\subsubsection{Fixed Parameters — GRB 050922C (wave\_v2/wall)}
+\subsubsection{Fixed Parameters — GRB 050922C (wave\_v2b\_nospread/wall)}
 \begin{center}
 \begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
 \toprule
@@ -534,9 +544,9 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 2372 (2372 finite-error) \\
 Observer time range & 0.001158 to 30.68 days (100 to 2.65e+06 s) \\
-Shock radius range & 2.804e+16 to 1.440e+17 cm (0.0091 to 0.0467 pc) \\
+Shock radius range & 2.806e+16 to 1.423e+17 cm (0.0091 to 0.0461 pc) \\
 nmap / Runtime / Host & -87959.22 / 38.82 h / nep15090101 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.448 (OLS), -1.263 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.450 (OLS), -1.266 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.190e+16 cm (0.0103 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -572,7 +582,7 @@ WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/080319B/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080319B (wave\_v2\_nospread/wall, Non-Spreading): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (wave\_v2\_nospread/wall, Non-Spreading): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -673,11 +683,11 @@ Physics flags & spreading=ON, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 2372 (2372 finite-error) \\
 Observer time range & 0.001158 to 30.68 days (100 to 2.65e+06 s) \\
-Shock radius range & 4.193e+15 to 4.971e+15 cm (0.0014 to 0.0016 pc) \\
+Shock radius range & 2.839e+16 to 3.634e+16 cm (0.0092 to 0.0118 pc) \\
 nmap / Runtime / Host & -87604.33 / 40.48 h / nep15080106 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -25.677 (OLS), -27.358 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.133e+16 cm (0.0102 pc) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -693,7 +703,9 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 29 & WalkerThetaNanOrFallback: 29/100 terminal walkers had non-finite ODE theta cells in details(); 2/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 29 & WalkerThetaNanOrFallback: 29/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -712,7 +724,7 @@ WARNING & light\_curve & 18 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/080319B/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080319B (wave\_v2/wall, Spreading ON): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080319B (wave\_v2/wall, Spreading ON): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -814,9 +826,9 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.2, theta=2, t=20 \\
 Included data points & 481 (481 finite-error) \\
 Observer time range & 0.0008854 to 60.01 days (76.5 to 5.19e+06 s) \\
-Shock radius range & 1.412e+16 to 3.424e+19 cm (0.0046 to 11.0978 pc) \\
+Shock radius range & 9.231e+18 to 2.993e+19 cm (2.9915 to 9.6982 pc) \\
 nmap / Runtime / Host & -13467.17 / 56.86 h / nep15090405 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.299 (OLS), -1.182 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -6.352 (OLS), -7.829 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.726e+19 cm (8.8350 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -852,7 +864,7 @@ WARNING & light\_curve & 15 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/080413B/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 080413B (wall\_hires/wall\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 080413B (wall\_hires/wall\_hires): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -946,7 +958,7 @@ Included data points & 1026 (1026 finite-error) \\
 Observer time range & 0.01865 to 31.3 days (1.61e+03 to 2.7e+06 s) \\
 Shock radius range & 1.171e+17 to 2.493e+17 cm (0.0379 to 0.0808 pc) \\
 nmap / Runtime / Host & -34469.31 / 45.26 h / nep15080303 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.101 (OLS), -0.501 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.100 (OLS), -0.498 (endpoint) \\
 Selected $R_{\rm bubble}$ & 1.147e+17 cm (0.0372 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
@@ -982,7 +994,7 @@ WARNING & light\_curve & 5 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/090618/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 090618 (wave\_v2/wall): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 090618 (wave\_v2/wall): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1066,7 +1078,7 @@ Shock radius range & 1.364e+17 to 9.106e+17 cm (0.0442 to 0.2951 pc) \\
 nmap / Runtime / Host & -11861.92 / 43.89 h / nep15090302 \\
 Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -6.478 (OLS), -4.852 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.620e+17 cm (0.0849 pc) \\
-Errors / Warnings & 0 error(s), 6 warning(s) \\
+Errors / Warnings & 0 error(s), 5 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1082,9 +1094,8 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & radii\_track & 1 & Theta0Fallback: On-axis cell theta[0] had non-finite ODE steps; fell back to core/LOS cell theta[63]=0.009331 rad. \\
 WARNING & radii\_track & 43 & DetailsNanThetaCells: VegasAfterglow details() had 43/450 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 23/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -1103,7 +1114,7 @@ WARNING & light\_curve & 22 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/111228A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 111228A (wall\_hires/wall\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 111228A (wall\_hires/wall\_hires): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1188,24 +1199,25 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0279 \\
 \end{center}
 
 \clearpage
-\subsection{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading)}
-\label{grb:130612A-wall-hires-wall-hires}
-\markright{GRB 130612A (wall\_hires)}
+\subsection{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside)}
+\label{grb:130612A-wave-v2b-nospread-wall}
+\markright{GRB 130612A (wall)}
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
 \toprule
 Diagnostic item & Value \\ \midrule
-Source campaign / variant & sycamore\_wall\_hires\_vegas208 / wall\_hires \\
+Source campaign / variant & sycamore\_wave\_v2b\_nospread\_vegas208 / wall \\
 Redshift z & 2.0060 \\
-Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
+Physics flags & spreading=OFF, free n\_inside=ON, RS=OFF \\
 Grid resolution & phi=0.2, theta=2, t=20 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 4.007e+15 to 3.504e+17 cm (0.0013 to 0.1136 pc) \\
-nmap / Runtime / Host & -1214.87 / 18.49 h / nep15090107 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.564 (OLS), -2.060 (endpoint) \\
-Selected $R_{\rm bubble}$ & 2.957e+17 cm (0.0958 pc) \\
-Errors / Warnings & 0 error(s), 3 warning(s) \\
+Shock radius range & 1.483e+16 to 1.811e+16 cm (0.0048 to 0.0059 pc) \\
+nmap / Runtime / Host & -1207.90 / 15.52 h / nep15070204 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -1.099 (OLS), -4.136 (endpoint) \\
+Selected $R_{\rm bubble}$ & 1.486e+16 cm (0.0048 pc) \\
+Selected $\log_{10} n_{\rm inside}$ & +4.332 (2.150e+04 cm\textasciicircum{}-3) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1223,41 +1235,44 @@ Sev. & Stage & Count & Description \\ \midrule
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 \bottomrule
 \end{longtable}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/light_curve.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/frequencies.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): Selected on-axis blast-wave radius versus observer time over the data span.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/walker_density_profiles.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/corner_medium.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/130612A/wall_hires/plots/corner_core.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wall\_hires/wall\_hires, Non-Spreading): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/130612A/wall/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
-\subsubsection{Fitted Parameters — GRB 130612A (wall\_hires/wall\_hires, Non-Spreading)}
+\subsubsection{Fitted Parameters — GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside)}
 \begin{center}
 \begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
 \toprule
@@ -1266,25 +1281,26 @@ Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ 
 \toprule
 Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
 \endhead
-$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.153 & 1.010 & +0.740 & -0.956 & 0.772 \\
-$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.497 & 3.620 & +0.936 & -0.821 & 0.780 \\
-$\log_{10} \epsilon_e$ & Electron energy fraction & log & -3.896 & -4.018 & +0.949 & -1.014 & 0.897 \\
-$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -1.073 & -1.700 & +1.200 & -1.439 & 1.282 \\
-$p$ & Electron power-law index & linear & 2.225 & 2.153 & +0.140 & -0.095 & 0.115 \\
-$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.379 & -0.921 & +0.469 & -0.462 & 0.448 \\
-$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.655 & -2.375 & +0.950 & -1.104 & 0.903 \\
-$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.471 & 17.153 & +0.933 & -0.459 & 0.735 \\
-$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 3.679 & 4.238 & +2.107 & -2.385 & 2.280 \\
-$\omega$ & Logistic wall width parameter & linear & 0.033 & 0.181 & +0.167 & -0.121 & 0.127 \\
-$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.255 & 0.229 & +0.062 & -0.049 & 0.062 \\
-V\_offset & Calibration offset for V [mag] & linear & 0.060 & 0.186 & +0.203 & -0.166 & 0.174 \\
-R\_offset & Calibration offset for R [mag] & linear & -0.311 & -0.078 & +0.265 & -0.239 & 0.239 \\
-I\_offset & Calibration offset for I [mag] & linear & -0.301 & -0.153 & +0.192 & -0.202 & 0.195 \\
-$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.033 & 0.033 & +0.014 & -0.014 & 0.014 \\
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 0.749 & 1.056 & +0.644 & -1.002 & 0.802 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.509 & 3.786 & +0.845 & -1.059 & 0.838 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -3.313 & -3.865 & +0.999 & -1.207 & 1.028 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -4.444 & -1.834 & +1.311 & -1.935 & 1.546 \\
+$p$ & Electron power-law index & linear & 2.173 & 2.143 & +0.137 & -0.094 & 0.121 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.810 & -0.832 & +0.477 & -0.534 & 0.499 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -3.913 & -2.441 & +1.219 & -1.049 & 0.983 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 16.172 & 17.209 & +1.361 & -0.733 & 1.027 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 8.357 & 4.444 & +2.391 & -2.515 & 2.738 \\
+$\log_{10} n_{\rm inside}$ & Inner bubble floor density [cm$^{-3}$] & log & 4.332 & 0.583 & +2.693 & -2.803 & 3.027 \\
+$\omega$ & Logistic wall width parameter & linear & 0.034 & 0.198 & +0.216 & -0.134 & 0.192 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.233 & 0.222 & +0.066 & -0.059 & 0.068 \\
+V\_offset & Calibration offset for V [mag] & linear & 0.139 & 0.171 & +0.213 & -0.166 & 0.183 \\
+R\_offset & Calibration offset for R [mag] & linear & -0.094 & -0.056 & +0.204 & -0.250 & 0.236 \\
+I\_offset & Calibration offset for I [mag] & linear & -0.077 & -0.192 & +0.219 & -0.209 & 0.213 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.028 & 0.032 & +0.013 & -0.011 & 0.014 \\
 \bottomrule
 \end{longtable}
 \end{center}
-\subsubsection{Fixed Parameters — GRB 130612A (wall\_hires/wall\_hires, Non-Spreading)}
+\subsubsection{Fixed Parameters — GRB 130612A (wave\_v2b\_nospread/wall, Non-Spreading, Free n\_inside)}
 \begin{center}
 \begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
 \toprule
@@ -1299,6 +1315,7 @@ $N_\phi$ & Azimuthal angular grid resolution & linear & 0.2000 \\
 $N_\theta$ & Polar angular grid resolution & linear & 2.0000 \\
 $N_t$ & Time samples per $\log_{10}$ decade & linear & 20.0000 \\
 $\log_{10} q$ & Wall axis ratio $R_{\rm polar}/R_{\rm eq}$ & log & 0.0000 \\
+Lateral spreading & VegasAfterglow lateral jet expansion & linear & False \\
 $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0647 \\
 \bottomrule
 \end{tabular}
@@ -1318,12 +1335,12 @@ Physics flags & spreading=ON, free n\_inside=ON, RS=OFF \\
 Grid resolution & phi=0.2, theta=2, t=20 \\
 Included data points & 51 (51 finite-error) \\
 Observer time range & 0.00114 to 0.5121 days (98.5 to 4.42e+04 s) \\
-Shock radius range & 1.523e+17 to 1.651e+17 cm (0.0494 to 0.0535 pc) \\
+Shock radius range & 2.349e+17 to 3.707e+17 cm (0.0761 to 0.1201 pc) \\
 nmap / Runtime / Host & -1207.54 / 64.11 h / nep15090207 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.002 (OLS), -0.003 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.020 (OLS), -0.108 (endpoint) \\
 Selected $R_{\rm bubble}$ & 2.244e+17 cm (0.0727 pc) \\
 Selected $\log_{10} n_{\rm inside}$ & +0.020 (1.047e+00 cm\textasciicircum{}-3) \\
-Errors / Warnings & 0 error(s), 4 warning(s) \\
+Errors / Warnings & 0 error(s), 6 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1339,7 +1356,9 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
-WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 1/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerThetaNanOrFallback: 1/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 1 & WalkerPartialRadiusTrack: 1/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -1358,7 +1377,7 @@ WARNING & light\_curve & 4 & UserWarning: marker is redundantly defined by the '
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_vegas208/130612A/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2/wall, Spreading ON, Free n\_inside): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 130612A (wave\_v2/wall, Spreading ON, Free n\_inside): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
@@ -1426,23 +1445,23 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0647 \\
 \end{center}
 
 \clearpage
-\subsection{GRB 131030A (wall\_hires/wall\_hires)}
-\label{grb:131030A-wall-hires-wall-hires}
-\markright{GRB 131030A (wall\_hires)}
+\subsection{GRB 131030A (wave\_v2b\_nospread/wall)}
+\label{grb:131030A-wave-v2b-nospread-wall}
+\markright{GRB 131030A (wall)}
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
 \toprule
 Diagnostic item & Value \\ \midrule
-Source campaign / variant & sycamore\_wall\_hires\_vegas208 / wall\_hires \\
+Source campaign / variant & sycamore\_wave\_v2b\_nospread\_vegas208 / wall \\
 Redshift z & 1.2930 \\
 Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.15, theta=1.5, t=15 \\
 Included data points & 379 (379 finite-error) \\
 Observer time range & 0.003852 to 18.19 days (333 to 1.57e+06 s) \\
-Shock radius range & 6.536e+18 to 3.107e+20 cm (2.1182 to 100.6939 pc) \\
-nmap / Runtime / Host & -14286.11 / 34.91 h / nep15090408 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.101 (OLS), -0.563 (endpoint) \\
-Selected $R_{\rm bubble}$ & 7.567e+18 cm (2.4524 pc) \\
+Shock radius range & 6.603e+19 to 5.268e+20 cm (21.3982 to 170.7148 pc) \\
+nmap / Runtime / Host & -14289.98 / 18.72 h / nep15090102 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
+Selected $R_{\rm bubble}$ & 3.025e+19 cm (9.8029 pc) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
@@ -1466,36 +1485,36 @@ WARNING & light\_curve & 10 & UserWarning: marker is redundantly defined by the 
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/light_curve.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/frequencies.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/walker_density_profiles.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/corner_medium.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/131030A/wall_hires/plots/corner_core.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 131030A (wall\_hires/wall\_hires): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/131030A/wall/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 131030A (wave\_v2b\_nospread/wall): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
-\subsubsection{Fitted Parameters — GRB 131030A (wall\_hires/wall\_hires)}
+\subsubsection{Fitted Parameters — GRB 131030A (wave\_v2b\_nospread/wall)}
 \begin{center}
 \begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
 \toprule
@@ -1504,29 +1523,29 @@ Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ 
 \toprule
 Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
 \endhead
-$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.711 & 1.551 & +0.321 & -0.623 & 0.489 \\
-$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.194 & 3.993 & +0.588 & -0.719 & 0.605 \\
-$\log_{10} \epsilon_e$ & Electron energy fraction & log & -5.764 & -4.859 & +1.367 & -0.765 & 1.068 \\
-$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.926 & -3.833 & +1.366 & -1.683 & 1.438 \\
-$p$ & Electron power-law index & linear & 2.239 & 2.211 & +0.056 & -0.054 & 0.059 \\
-$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.325 & -1.887 & +0.579 & -0.397 & 0.469 \\
-$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.938 & -3.016 & +0.682 & -0.613 & 0.644 \\
-$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 18.879 & 17.663 & +1.087 & -0.786 & 0.807 \\
-$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & -3.706 & -1.518 & +3.098 & -2.477 & 2.598 \\
-$\omega$ & Logistic wall width parameter & linear & 0.254 & 0.322 & +0.131 & -0.184 & 0.134 \\
-$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.002 & 0.008 & +0.011 & -0.006 & 0.009 \\
-R\_offset & Calibration offset for R [mag] & linear & 0.888 & 0.863 & +0.069 & -0.063 & 0.073 \\
-J\_offset & Calibration offset for J [mag] & linear & 0.001 & $4.65\!\times\!10^{-4}$ & +0.032 & -0.035 & 0.034 \\
-H\_offset & Calibration offset for H [mag] & linear & -0.022 & -0.004 & +0.043 & -0.039 & 0.042 \\
-B\_offset & Calibration offset for B [mag] & linear & -0.027 & -0.015 & +0.045 & -0.037 & 0.041 \\
-r\_offset & Calibration offset for r [mag] & linear & 0.010 & 0.004 & +0.028 & -0.028 & 0.028 \\
-i\_offset & Calibration offset for i [mag] & linear & -0.011 & -0.008 & +0.030 & -0.028 & 0.029 \\
-z\_offset & Calibration offset for z [mag] & linear & 0.012 & -0.017 & +0.038 & -0.035 & 0.037 \\
-$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.028 & 0.030 & +0.004 & -0.005 & 0.005 \\
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.316 & 1.417 & +0.420 & -0.780 & 0.589 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.930 & 3.834 & +0.674 & -0.679 & 0.630 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -5.612 & -4.636 & +1.617 & -0.908 & 1.206 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -2.025 & -3.734 & +1.588 & -1.973 & 1.722 \\
+$p$ & Electron power-law index & linear & 2.247 & 2.225 & +0.058 & -0.063 & 0.064 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -2.447 & -1.888 & +0.700 & -0.406 & 0.538 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -2.739 & -2.992 & +0.719 & -0.698 & 0.669 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 19.481 & 17.203 & +1.168 & -0.821 & 0.896 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & -4.869 & -1.757 & +3.849 & -2.476 & 3.000 \\
+$\omega$ & Logistic wall width parameter & linear & 0.081 & 0.427 & +0.268 & -0.277 & 0.245 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.023 & 0.008 & +0.011 & -0.006 & 0.009 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.807 & 0.871 & +0.070 & -0.067 & 0.076 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.017 & -0.003 & +0.039 & -0.034 & 0.036 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.008 & $3.61\!\times\!10^{-4}$ & +0.045 & -0.044 & 0.045 \\
+B\_offset & Calibration offset for B [mag] & linear & -0.036 & -0.009 & +0.037 & -0.043 & 0.039 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.020 & 0.001 & +0.029 & -0.030 & 0.030 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.016 & -0.009 & +0.030 & -0.026 & 0.028 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.004 & -0.017 & +0.036 & -0.037 & 0.036 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.027 & 0.029 & +0.005 & -0.005 & 0.005 \\
 \bottomrule
 \end{longtable}
 \end{center}
-\subsubsection{Fixed Parameters — GRB 131030A (wall\_hires/wall\_hires)}
+\subsubsection{Fixed Parameters — GRB 131030A (wave\_v2b\_nospread/wall)}
 \begin{center}
 \begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
 \toprule
@@ -1547,24 +1566,24 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0493 \\
 \end{center}
 
 \clearpage
-\subsection{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside)}
-\label{grb:140506A-wave-v2-nospread-wall}
+\subsection{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside)}
+\label{grb:140506A-wave-v2b-nospread-wall}
 \markright{GRB 140506A (wall)}
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
 \toprule
 Diagnostic item & Value \\ \midrule
-Source campaign / variant & sycamore\_wave\_v2\_nospread\_vegas208 / wall \\
+Source campaign / variant & sycamore\_wave\_v2b\_nospread\_vegas208 / wall \\
 Redshift z & 0.8890 \\
 Physics flags & spreading=OFF, free n\_inside=ON, RS=OFF \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 207 (207 finite-error) \\
 Observer time range & 0.001132 to 22.01 days (97.8 to 1.9e+06 s) \\
-Shock radius range & 8.740e+12 to 1.697e+17 cm (0.0000 to 0.0550 pc) \\
-nmap / Runtime / Host & -8468.68 / 23.57 h / nep15090203 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.119 (OLS), -0.343 (endpoint) \\
-Selected $R_{\rm bubble}$ & 1.223e+17 cm (0.0396 pc) \\
-Selected $\log_{10} n_{\rm inside}$ & -0.696 (2.013e-01 cm\textasciicircum{}-3) \\
+Shock radius range & 9.362e+16 to 6.770e+17 cm (0.0303 to 0.2194 pc) \\
+nmap / Runtime / Host & -8469.32 / 20.12 h / nep15080302 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -2.305 (OLS), -1.698 (endpoint) \\
+Selected $R_{\rm bubble}$ & 3.088e+17 cm (0.1001 pc) \\
+Selected $\log_{10} n_{\rm inside}$ & -1.528 (2.967e-02 cm\textasciicircum{}-3) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
@@ -1588,36 +1607,36 @@ WARNING & light\_curve & 20 & UserWarning: marker is redundantly defined by the 
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/light_curve.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/frequencies.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): Selected on-axis blast-wave radius versus observer time over the data span.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/walker_density_profiles.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/corner_medium.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/140506A/wall/plots/corner_core.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/140506A/wall/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
-\subsubsection{Fitted Parameters — GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside)}
+\subsubsection{Fitted Parameters — GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside)}
 \begin{center}
 \begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
 \toprule
@@ -1626,37 +1645,37 @@ Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ 
 \toprule
 Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
 \endhead
-$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.323 & 1.429 & +0.359 & -0.427 & 0.379 \\
-$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.466 & 4.351 & +0.465 & -0.942 & 0.725 \\
-$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.269 & -1.800 & +0.475 & -0.636 & 0.572 \\
-$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -6.835 & -5.193 & +1.420 & -1.589 & 1.485 \\
-$p$ & Electron power-law index & linear & 2.289 & 2.307 & +0.047 & -0.064 & 0.058 \\
-$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.856 & -0.670 & +0.394 & -0.483 & 0.411 \\
-$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.218 & -0.829 & +0.365 & -1.493 & 0.960 \\
-$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.087 & 18.111 & +0.833 & -0.670 & 0.712 \\
-$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 3.506 & 0.567 & +2.624 & -2.487 & 2.458 \\
-$\log_{10} n_{\rm inside}$ & Inner bubble floor density [cm$^{-3}$] & log & -0.696 & -3.488 & +2.576 & -2.824 & 2.675 \\
-$\omega$ & Logistic wall width parameter & linear & 0.436 & 0.431 & +0.049 & -0.078 & 0.066 \\
-$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.252 & 0.257 & +0.024 & -0.021 & 0.022 \\
-R\_offset & Calibration offset for R [mag] & linear & 0.779 & 0.722 & +0.097 & -0.109 & 0.107 \\
-J\_offset & Calibration offset for J [mag] & linear & 0.028 & -0.011 & +0.047 & -0.036 & 0.040 \\
-H\_offset & Calibration offset for H [mag] & linear & 0.011 & 0.011 & +0.051 & -0.048 & 0.051 \\
-K\_offset & Calibration offset for K [mag] & linear & 0.037 & 0.029 & +0.070 & -0.068 & 0.065 \\
-g\_offset & Calibration offset for g [mag] & linear & 0.030 & 0.017 & +0.029 & -0.027 & 0.029 \\
-r\_offset & Calibration offset for r [mag] & linear & -0.030 & -0.001 & +0.029 & -0.035 & 0.032 \\
-i\_offset & Calibration offset for i [mag] & linear & -0.011 & -0.009 & +0.025 & -0.028 & 0.028 \\
-z\_offset & Calibration offset for z [mag] & linear & -0.036 & $-5.24\!\times\!10^{-4}$ & +0.038 & -0.037 & 0.038 \\
-uvw2\_offset & Calibration offset for uvw2 [mag] & linear & -0.017 & $2.21\!\times\!10^{-4}$ & +0.035 & -0.041 & 0.038 \\
-uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.013 & -0.003 & +0.030 & -0.030 & 0.030 \\
-uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.045 & 0.008 & +0.043 & -0.042 & 0.040 \\
-uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.002 & -0.014 & +0.027 & -0.028 & 0.029 \\
-uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.006 & 0.001 & +0.020 & -0.022 & 0.021 \\
-uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.017 & 0.003 & +0.021 & -0.021 & 0.022 \\
-$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.043 & 0.048 & +0.009 & -0.008 & 0.008 \\
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & 1.781 & 1.498 & +0.340 & -0.484 & 0.407 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 4.621 & 4.344 & +0.490 & -0.896 & 0.693 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.210 & -1.873 & +0.518 & -0.598 & 0.589 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -6.170 & -5.149 & +1.691 & -1.400 & 1.468 \\
+$p$ & Electron power-law index & linear & 2.269 & 2.297 & +0.052 & -0.062 & 0.059 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -0.039 & -0.628 & +0.380 & -0.580 & 0.451 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.382 & -0.830 & +0.404 & -1.288 & 0.915 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.490 & 18.146 & +0.869 & -0.641 & 0.707 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 2.562 & 0.422 & +2.288 & -2.829 & 2.433 \\
+$\log_{10} n_{\rm inside}$ & Inner bubble floor density [cm$^{-3}$] & log & -1.528 & -3.620 & +2.381 & -2.659 & 2.476 \\
+$\omega$ & Logistic wall width parameter & linear & 0.428 & 0.446 & +0.085 & -0.077 & 0.090 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & 0.240 & 0.255 & +0.021 & -0.022 & 0.021 \\
+R\_offset & Calibration offset for R [mag] & linear & 0.702 & 0.720 & +0.096 & -0.121 & 0.109 \\
+J\_offset & Calibration offset for J [mag] & linear & -0.026 & -0.012 & +0.039 & -0.039 & 0.039 \\
+H\_offset & Calibration offset for H [mag] & linear & -0.043 & 0.011 & +0.051 & -0.051 & 0.049 \\
+K\_offset & Calibration offset for K [mag] & linear & 0.042 & 0.029 & +0.071 & -0.063 & 0.067 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.018 & 0.017 & +0.029 & -0.030 & 0.031 \\
+r\_offset & Calibration offset for r [mag] & linear & -0.016 & -0.007 & +0.031 & -0.029 & 0.029 \\
+i\_offset & Calibration offset for i [mag] & linear & -0.039 & -0.016 & +0.032 & -0.026 & 0.030 \\
+z\_offset & Calibration offset for z [mag] & linear & -0.011 & -0.003 & +0.041 & -0.038 & 0.039 \\
+uvw2\_offset & Calibration offset for uvw2 [mag] & linear & -0.008 & 0.003 & +0.041 & -0.047 & 0.043 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & -0.003 & 0.002 & +0.029 & -0.034 & 0.031 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & -0.021 & 0.012 & +0.043 & -0.043 & 0.042 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & $9.39\!\times\!10^{-4}$ & -0.018 & +0.034 & -0.027 & 0.029 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.018 & 0.002 & +0.020 & -0.021 & 0.021 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & 0.005 & 0.003 & +0.022 & -0.021 & 0.021 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.054 & 0.050 & +0.008 & -0.008 & 0.008 \\
 \bottomrule
 \end{longtable}
 \end{center}
-\subsubsection{Fixed Parameters — GRB 140506A (wave\_v2\_nospread/wall, Free n\_inside)}
+\subsubsection{Fixed Parameters — GRB 140506A (wave\_v2b\_nospread/wall, Free n\_inside)}
 \begin{center}
 \begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
 \toprule
@@ -1677,24 +1696,24 @@ $E(B-V)_{\rm MW}$ & Milky-Way foreground color excess [mag] & linear & 0.0816 \\
 \end{center}
 
 \clearpage
-\subsection{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside)}
-\label{grb:160131A-wave-v2-nospread-wall}
+\subsection{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside)}
+\label{grb:160131A-wave-v2b-nospread-wall}
 \markright{GRB 160131A (wall)}
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
 \toprule
 Diagnostic item & Value \\ \midrule
-Source campaign / variant & sycamore\_wave\_v2\_nospread\_vegas208 / wall \\
+Source campaign / variant & sycamore\_wave\_v2b\_nospread\_vegas208 / wall \\
 Redshift z & 0.9700 \\
 Physics flags & spreading=OFF, free n\_inside=ON, RS=OFF \\
 Grid resolution & phi=0.15, theta=0.5, t=15 \\
 Included data points & 530 (530 finite-error) \\
 Observer time range & 0.004989 to 6.843 days (431 to 5.91e+05 s) \\
-Shock radius range & 2.495e+15 to 2.598e+17 cm (0.0008 to 0.0842 pc) \\
-nmap / Runtime / Host & -15315.58 / 20.62 h / nep15080101 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.200 (OLS), -2.437 (endpoint) \\
-Selected $R_{\rm bubble}$ & 2.545e+17 cm (0.0825 pc) \\
-Selected $\log_{10} n_{\rm inside}$ & +1.471 (2.957e+01 cm\textasciicircum{}-3) \\
+Shock radius range & 6.746e+16 to 1.446e+17 cm (0.0219 to 0.0469 pc) \\
+nmap / Runtime / Host & -15318.31 / 16.64 h / nep15080402 \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -7.096 (OLS), -10.509 (endpoint) \\
+Selected $R_{\rm bubble}$ & 1.352e+17 cm (0.0438 pc) \\
+Selected $\log_{10} n_{\rm inside}$ & +2.470 (2.952e+02 cm\textasciicircum{}-3) \\
 Errors / Warnings & 0 error(s), 3 warning(s) \\
 \bottomrule
 \end{tabular}
@@ -1718,36 +1737,36 @@ WARNING & light\_curve & 11 & UserWarning: marker is redundantly defined by the 
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/light_curve.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/light_curve.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): Observed photometry overlaid with the highest saved cold-chain posterior light curve.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/frequencies.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/frequencies.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): Selected on-axis blast-wave radius versus observer time over the data span.}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/radius_vs_observer_time.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/walker_density_profiles.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/walker_density_profiles.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/corner_medium.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/corner_medium.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2_nospread_vegas208/160131A/wall/plots/corner_core.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wave_v2b_nospread_vegas208/160131A/wall/plots/corner_core.pdf}}
+\par\vspace{0.25cm}\small\textit{GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside): Posterior corner plot for the core jet and medium parameters (title shows best +/- std).}
 \end{center}
 \clearpage
-\subsubsection{Fitted Parameters — GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside)}
+\subsubsection{Fitted Parameters — GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside)}
 \begin{center}
 \begin{longtable}{p{0.18\textwidth}p{0.28\textwidth}lrrrrr}
 \toprule
@@ -1756,32 +1775,32 @@ Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ 
 \toprule
 Symbol & Physical quantity & Scale & Best & Median & $+68\%$ & $-68\%$ & STD \\ \midrule
 \endhead
-$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.587 & -0.381 & +0.109 & -0.104 & 0.171 \\
-$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 3.267 & 3.056 & +0.112 & -0.088 & 0.101 \\
-$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.753 & -1.694 & +0.106 & -0.131 & 0.182 \\
-$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -0.330 & -1.063 & +0.318 & -0.289 & 0.320 \\
-$p$ & Electron power-law index & linear & 2.033 & 2.033 & +0.006 & -0.005 & 0.005 \\
-$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.323 & -1.244 & +0.050 & -0.067 & 0.055 \\
-$\log_{10} \theta_v$ & Viewing angle [rad] & log & -1.139 & -1.002 & +0.070 & -0.078 & 0.069 \\
-$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.406 & 17.139 & +0.159 & -0.145 & 0.141 \\
-$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 6.400 & 6.286 & +0.312 & -0.395 & 0.383 \\
-$\log_{10} n_{\rm inside}$ & Inner bubble floor density [cm$^{-3}$] & log & 1.471 & 2.587 & +0.474 & -0.532 & 0.491 \\
-$\omega$ & Logistic wall width parameter & linear & 0.025 & 0.049 & +0.012 & -0.010 & 0.011 \\
-$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & $4.38\!\times\!10^{-4}$ & 0.002 & +0.002 & -0.002 & 0.002 \\
-g\_offset & Calibration offset for g [mag] & linear & 0.027 & 0.026 & +0.015 & -0.013 & 0.014 \\
-r\_offset & Calibration offset for r [mag] & linear & 0.066 & 0.078 & +0.013 & -0.012 & 0.012 \\
-i\_offset & Calibration offset for i [mag] & linear & 0.102 & 0.109 & +0.014 & -0.013 & 0.013 \\
-z\_offset & Calibration offset for z [mag] & linear & 0.105 & 0.121 & +0.017 & -0.016 & 0.016 \\
-uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.413 & 0.412 & +0.045 & -0.048 & 0.046 \\
-uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.386 & 0.439 & +0.033 & -0.036 & 0.034 \\
-uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.010 & 0.024 & +0.017 & -0.018 & 0.018 \\
-uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.041 & -0.045 & +0.016 & -0.017 & 0.016 \\
-uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & $9.37\!\times\!10^{-4}$ & 0.014 & +0.016 & -0.015 & 0.016 \\
-$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.002 & 0.001 & +0.001 & -$9.02\!\times\!10^{-4}$ & 0.001 \\
+$\log_{10} E_{j,\mathrm{core},52}$ & Core kinetic energy [$10^{52}$ erg] & log & -0.392 & -0.402 & +0.116 & -0.105 & 0.145 \\
+$\log_{10} \Gamma_{0,\mathrm{core}}$ & Core-averaged initial Lorentz factor & log & 2.989 & 3.092 & +0.145 & -0.109 & 0.129 \\
+$\log_{10} \epsilon_e$ & Electron energy fraction & log & -1.605 & -1.677 & +0.111 & -0.113 & 0.159 \\
+$\log_{10} \epsilon_B$ & Magnetic energy fraction & log & -0.922 & -1.076 & +0.385 & -0.272 & 0.329 \\
+$p$ & Electron power-law index & linear & 2.029 & 2.032 & +0.007 & -0.006 & 0.006 \\
+$\log_{10} \theta_c$ & Jet core half-opening angle [rad] & log & -1.205 & -1.260 & +0.051 & -0.083 & 0.071 \\
+$\log_{10} \theta_v$ & Viewing angle [rad] & log & -0.998 & -0.995 & +0.063 & -0.103 & 0.079 \\
+$\log_{10} R_{\rm bubble}$ & Polar 50\%-contrast wall radius [cm] & log & 17.131 & 17.115 & +0.210 & -0.129 & 0.162 \\
+$\log_{10} n_{\rm bubble}$ & Outer wall plateau density [$\mathrm{cm}^{-3}$] & log & 5.949 & 5.818 & +0.621 & -0.915 & 0.777 \\
+$\log_{10} n_{\rm inside}$ & Inner bubble floor density [cm$^{-3}$] & log & 2.470 & 2.610 & +0.450 & -0.672 & 0.546 \\
+$\omega$ & Logistic wall width parameter & linear & 0.032 & 0.052 & +0.014 & -0.013 & 0.014 \\
+$E(B-V)_{\rm sf}$ & Source-frame color excess [mag] & linear & $1.57\!\times\!10^{-4}$ & 0.002 & +0.003 & -0.001 & 0.002 \\
+g\_offset & Calibration offset for g [mag] & linear & 0.027 & 0.025 & +0.014 & -0.013 & 0.013 \\
+r\_offset & Calibration offset for r [mag] & linear & 0.073 & 0.076 & +0.012 & -0.013 & 0.012 \\
+i\_offset & Calibration offset for i [mag] & linear & 0.100 & 0.106 & +0.015 & -0.013 & 0.014 \\
+z\_offset & Calibration offset for z [mag] & linear & 0.105 & 0.116 & +0.018 & -0.016 & 0.017 \\
+uvm2\_offset & Calibration offset for uvm2 [mag] & linear & 0.383 & 0.409 & +0.050 & -0.051 & 0.049 \\
+uvw1\_offset & Calibration offset for uvw1 [mag] & linear & 0.437 & 0.439 & +0.031 & -0.036 & 0.033 \\
+uvot-u\_offset & Calibration offset for uvot-u [mag] & linear & 0.022 & 0.023 & +0.019 & -0.019 & 0.018 \\
+uvot-b\_offset & Calibration offset for uvot-b [mag] & linear & -0.063 & -0.046 & +0.014 & -0.015 & 0.015 \\
+uvot-v\_offset & Calibration offset for uvot-v [mag] & linear & -0.011 & 0.015 & +0.016 & -0.018 & 0.016 \\
+$\sigma_{\rm slop}$ & Additional fractional model scatter & linear & 0.002 & 0.001 & +0.001 & -$8.77\!\times\!10^{-4}$ & 0.001 \\
 \bottomrule
 \end{longtable}
 \end{center}
-\subsubsection{Fixed Parameters — GRB 160131A (wave\_v2\_nospread/wall, Free n\_inside)}
+\subsubsection{Fixed Parameters — GRB 160131A (wave\_v2b\_nospread/wall, Free n\_inside)}
 \begin{center}
 \begin{tabular}{p{0.18\textwidth}p{0.44\textwidth}p{0.14\textwidth}r}
 \toprule
@@ -1815,11 +1834,11 @@ Physics flags & spreading=OFF, free n\_inside=OFF, RS=OFF \\
 Grid resolution & phi=0.2, theta=3, t=20 \\
 Included data points & 1249 (1249 finite-error) \\
 Observer time range & 0.03919 to 171.2 days (3.39e+03 to 1.48e+07 s) \\
-Shock radius range & 3.784e+17 to 2.397e+18 cm (0.1226 to 0.7767 pc) \\
+Shock radius range & 1.230e+17 to 2.721e+17 cm (0.0399 to 0.0882 pc) \\
 nmap / Runtime / Host & -73046.01 / 79.20 h / nep15080103 \\
-Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & -0.000 (OLS), -0.000 (endpoint) \\
+Selected $k_{\rm eff}$ (uniform $\log_{10} r$) & +0.000 (OLS), -0.000 (endpoint) \\
 Selected $R_{\rm bubble}$ & 3.109e+17 cm (0.1008 pc) \\
-Errors / Warnings & 0 error(s), 5 warning(s) \\
+Errors / Warnings & 0 error(s), 9 warning(s) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1835,8 +1854,12 @@ Sev. & Stage & Count & Description \\ \midrule
 Sev. & Stage & Count & Description \\ \midrule
 \endhead
 WARNING & model\_load\_and\_predict & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
+WARNING & radii\_track & 1 & LOSCellInvalidSteps: LOS cell theta[22]=0.01217 rad had invalid ODE steps; no angular fallback used. \\
 WARNING & radii\_track & 39 & DetailsNanThetaCells: VegasAfterglow details() had 39/465 theta cells with non-finite ODE steps for the best-fit sample. \\
-WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback. \\
+WARNING & radii\_track & 1 & PartialRadiusTrack: Only 18/180 model-mapped radii were finite over the observer time span. \\
+WARNING & walker\_density\_and\_k & 41 & WalkerEvalDropped: 0/100 terminal walkers raised errors and 41/100 yielded invalid k\_eff. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerThetaNanOrFallback: 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta\_v. \\
+WARNING & walker\_density\_and\_k & 100 & WalkerPartialRadiusTrack: 100/100 terminal walkers had incomplete r(t\_obs) coverage over the data span. \\
 WARNING & light\_curve & 2 & SpectralUnitsWarning: x has no units, assuming x units are inverse microns \\
 WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 'marker' keyword argument and the fmt string "." (-> marker='.'). The keyword argument will take precedence. \\
 \bottomrule
@@ -1855,7 +1878,7 @@ WARNING & light\_curve & 12 & UserWarning: marker is redundantly defined by the 
 \clearpage
 \begin{center}
 \includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{\detokenize{../sycamore_wall_hires_vegas208/221009A/wall_hires/plots/radius_vs_observer_time.pdf}}
-\par\vspace{0.25cm}\small\textit{GRB 221009A (wall\_hires/wall\_hires): Selected on-axis blast-wave radius versus observer time over the data span.}
+\par\vspace{0.25cm}\small\textit{GRB 221009A (wall\_hires/wall\_hires): Selected line-of-sight blast-wave radius versus observer time over the data span.}
 \end{center}
 \clearpage
 \begin{center}

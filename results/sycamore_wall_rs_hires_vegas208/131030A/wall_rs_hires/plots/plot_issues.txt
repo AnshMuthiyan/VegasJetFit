@@ -1,7 +1,7 @@
 Plot Issues Report: GRB 131030A (wall_rs_hires)
-Generated UTC: 2026-12-30T23:40:20.568263+00:00
+Generated UTC: 2027-01-01T02:53:56.648173+00:00
 Status: WARNINGS (0 error(s), 12 warning(s), 8371 total occurrence(s))
-Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=189/321, finite_points=180/180, anchor_s=0.01
+Radii diagnostics: theta[6]=0.00012854 rad, theta0_had_nan=False, nan_theta_cells=189/321, finite_points=180/180, anchor_s=0.01
 
 1. [WARNING] model_load_and_predict / SpectralUnitsWarning (x2): x has no units, assuming x units are inverse microns
      first seen at helpers.py:12
@@ -18,7 +18,7 @@ Radii diagnostics: theta[0]=1e-06 rad, theta0_had_nan=False, nan_theta_cells=189
      Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=140), giving up
      Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=144), giving up
      Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=148), giving up
-5. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x100): 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used core/LOS theta fallback.
+5. [WARNING] walker_density_and_k / WalkerThetaNanOrFallback (x100): 100/100 terminal walkers had non-finite ODE theta cells in details(); 0/100 used angular fallback; tracks target each sample's theta_v.
 6. [WARNING] walker_density_and_k / NativeWarning (x4009): Warning: reverse shock ODE stalled (dt below time ulp) at (i=*, j=*), giving up
      Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=164), giving up
      Warning: reverse shock ODE stalled (dt below time ulp) at (i=0, j=168), giving up

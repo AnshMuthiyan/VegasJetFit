@@ -68,7 +68,7 @@ EXCLUDED_PLOTS = {"residuals.pdf", "walker_effective_k.pdf"}
 BURST_FIGURE_SPECS = [
     ("light_curve.pdf", "Observed photometry overlaid with the highest saved cold-chain posterior light curve."),
     ("frequencies.pdf", r"VegasAfterglow EATS-weighted characteristic break frequencies ($\nu_a$, $\nu_m$, $\nu_c$) and spectral index versus observer time (days bottom / s top)."),
-    ("radius_vs_observer_time.pdf", "Selected on-axis blast-wave radius versus observer time over the data span."),
+    ("radius_vs_observer_time.pdf", "Selected line-of-sight blast-wave radius versus observer time over the data span."),
     ("walker_density_profiles.pdf", "Terminal cold-walker density profiles over the traversed light-curve radius range (cm bottom / pc top)."),
     ("anisotropy_density_profiles.pdf", "Anisotropic spheroidal wall density profiles along the pole, jet core edge, and equator (cm bottom / pc top)."),
     ("corner_medium.pdf", "Posterior corner plot for the CSM / wall medium parameters (title shows best +/- std)."),
@@ -551,7 +551,7 @@ def build_tex(
     overview_figs = [
         (analysis_root / "overview" / "nmap_comparison.pdf", r"Normalized peak log-posterior ($\mathrm{nmap}/N_{\rm pts}$) and median absolute normalized residual ($|r|/\sigma$). Orange/dark-teal markers indicate lateral spreading ON; purple indicates free $n_{\rm inside}$."),
         (analysis_root / "overview" / "effective_k_comparison.pdf", r"Effective CSM density slope $k_{\rm eff}$ ($n \propto r^{-k_{\rm eff}}$) sampled uniformly in $\log_{10} r$ across the light-curve radius range."),
-        (analysis_root / "overview" / "radius_comparison.pdf", r"Traversed on-axis blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top)."),
+        (analysis_root / "overview" / "radius_comparison.pdf", r"Traversed line-of-sight blast-wave radius spans $[R_{\rm lc,min}, R_{\rm lc,max}]$ in cm (bottom) and pc (top)."),
         (analysis_root / "overview" / "time_vs_radius_comparison.pdf", r"Observed light-curve time span (days/s) versus maximum forward-shock radius (cm/pc)."),
     ]
     for grp_key, grp_label in spec["corr_groups"]:
@@ -748,6 +748,7 @@ def build_tex(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-compile", action="store_true", help="Write plots and .tex without running pdflatex.")
+    parser.add_argument('--categories', nargs='+', choices=[spec['key'] for spec in REPORT_SPECS], help='Refresh only selected report categories.')
     args = parser.parse_args()
 
     pdflatex_exe = shutil.which("pdflatex")
@@ -770,6 +771,8 @@ def main() -> None:
 
     for spec in REPORT_SPECS:
         key = spec["key"]
+        if args.categories and key not in args.categories:
+            continue
         inv_list = selected_inv[key]
         recs = [_enrich_record(ir) for ir in inv_list]
         print(f"\n=== {key} ({len({r['event'] for r in recs})} GRBs, {len(recs)} runs) ===")

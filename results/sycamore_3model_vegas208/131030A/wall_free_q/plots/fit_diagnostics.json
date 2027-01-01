@@ -11,8 +11,8 @@
   "finite_error_points": 379,
   "observer_time_min_days": 0.003852199074074074,
   "observer_time_max_days": 18.18970650462963,
-  "model_mapped_radius_min_pc": 0.5647335622271047,
-  "model_mapped_radius_max_pc": 91.76245878677771,
+  "model_mapped_radius_min_pc": 10.433211860682041,
+  "model_mapped_radius_max_pc": 87.00481741870863,
   "median_abs_residual_in_quoted_sigma": 0.7699843640606036,
   "p90_abs_residual_in_quoted_sigma": 4.935751696539144,
   "native_sha256": "b6cfe1c4cfcafc33704cd572631b9d7bceede3e6b87cab2239883d8b39383f28",
@@ -20,44 +20,39 @@
   "selected_wall_radius_pc": 1.165031287500807,
   "selected_q": 5.3437018920789265,
   "selected_equatorial_wall_radius_pc": 0.21801951363113195,
-  "wall_radius_over_last_model_mapped_radius": 0.012696164672395193,
+  "wall_radius_over_last_model_mapped_radius": 0.013389500037381291,
   "effective_k_over_light_curve": {
-    "definition": "Effective power-law index k for n(r) ~ r^(-k) evaluated over the forward-shock radius span across [t_obs_min, t_obs_max].",
+    "definition": "Effective power-law index k for n(r) ~ r^(-k) sampled uniformly in log10(r) (256 points) along each sample's theta_v over the LOS forward-shock radius span [r_min, r_max] across [t_obs_min, t_obs_max].",
     "selected": {
-      "r_min_cm": 1.7425856924799368e+18,
-      "r_max_cm": 2.8314936190088548e+20,
-      "r_min_pc": 0.5647335622271047,
-      "r_max_pc": 91.76245878677771,
-      "n_at_r_min_cm3": 5.885861912544741e-06,
+      "r_min_cm": 3.2193527941456404e+19,
+      "r_max_cm": 2.6846881459065877e+20,
+      "r_min_pc": 10.433211860682041,
+      "r_max_pc": 87.00481741870863,
+      "n_at_r_min_cm3": 0.00013384561485901025,
       "n_at_r_max_cm3": 0.00013384561485901025,
-      "k_eff_loglog_fit": -0.3423504149287259,
-      "k_eff_endpoint": -0.6137058613450503,
+      "k_eff_loglog_fit": -1.7297023113283537e-31,
+      "k_eff_endpoint": -0.0,
       "k_local_at_geom_mid": 0.0,
       "k_local_median": 0.0,
-      "k_local_min": -5.572452984210023,
+      "k_local_min": -0.0,
       "k_local_max": -0.0
     },
     "walkers": {
-      "count": 99,
-      "k_eff_loglog_fit_q16_50_84": [
-        -0.888003629073263,
-        -2.987296309268011e-09,
-        0.0
-      ],
-      "k_eff_loglog_fit_mean": -0.3688585377861575,
-      "k_eff_loglog_fit_std": 0.5704370972826642,
-      "k_eff_endpoint_q16_50_84": [
-        -0.8235196512948213,
-        -4.5789838874926275e-08,
-        0.0
-      ],
-      "k_eff_endpoint_mean": -0.4128834522108391,
-      "k_eff_endpoint_std": 0.6275849107772483,
-      "k_local_at_geom_mid_q16_50_84": [
-        -0.778978379914933,
-        0.0,
-        0.0
-      ]
+      "missing_samples": true,
+      "count": 0,
+      "requested_count": 0,
+      "failed_walkers": 0,
+      "invalid_keff_walkers": 0,
+      "theta0_fallback_walkers": 0,
+      "nan_theta_walkers": 0,
+      "partial_radius_walkers": 0,
+      "k_eff_loglog_fit_q16_50_84": null,
+      "k_eff_loglog_fit_mean": null,
+      "k_eff_loglog_fit_std": null,
+      "k_eff_endpoint_q16_50_84": null,
+      "k_eff_endpoint_mean": null,
+      "k_eff_endpoint_std": null,
+      "k_local_at_geom_mid_q16_50_84": null
     }
   },
   "spectral_breaks": {
@@ -84,8 +79,14 @@
   },
   "radii_diagnostics": {
     "anchor_seconds_used": 0.01,
-    "selected_theta_index": 0,
-    "selected_theta_rad": 1e-06,
+    "selection_mode": "line_of_sight_nearest_cell",
+    "target_theta_rad": 0.002236532158346294,
+    "selected_phi_index": 0,
+    "theta_offset_rad": -7.047786537813655e-06,
+    "selected_cell_had_invalid_steps": false,
+    "angular_fallback_used": false,
+    "selected_theta_index": 8,
+    "selected_theta_rad": 0.00222948437180848,
     "ref_theta_rad": 0.002236532158346294,
     "theta0_had_nan": false,
     "nan_theta_cells": 0,
@@ -98,7 +99,8 @@
   "plot_issues_summary": {
     "status": "warnings",
     "error_count": 0,
-    "warning_count": 4,
-    "total_occurrences": 15
-  }
+    "warning_count": 5,
+    "total_occurrences": 16
+  },
+  "selected_los_wall_radius_pc": 1.1649510060801516
 }
