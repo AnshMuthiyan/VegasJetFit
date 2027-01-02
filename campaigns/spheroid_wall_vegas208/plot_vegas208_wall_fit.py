@@ -426,17 +426,20 @@ def save_corner(samples, names, title, path, best_values=None):
             else:
                 pad = max(1.0e-3, 0.01 * abs(lo))
                 col_ranges.append((lo - pad, hi + pad))
+    is_large = ndim > 20
     fig = corner.corner(
-        samples, labels=names, bins=28, quantiles=(0.16, 0.5, 0.84),
+        samples, labels=names, bins=20 if is_large else 28,
+        quantiles=(0.16, 0.5, 0.84),
         range=col_ranges,
+        max_n_ticks=3 if is_large else 5,
         show_titles=False, plot_datapoints=False, fill_contours=True,
         levels=(0.393, 0.865), color="#137d83",
         truths=best_values, truth_color="#c4512d",
         hist_kwargs={"color": "#137d83"},
-        label_kwargs={"fontsize": 8 if ndim > 4 else 9},
+        label_kwargs={"fontsize": 6 if is_large else (8 if ndim > 4 else 9)},
     )
     axes = np.asarray(fig.axes).reshape((ndim, ndim))
-    title_fs = 8.0 if ndim <= 5 else 6.0
+    title_fs = 5.0 if is_large else (8.0 if ndim <= 5 else 6.0)
     for j in range(ndim):
         col = samples[:, j]
         col = col[np.isfinite(col)]
@@ -459,7 +462,7 @@ def save_corner(samples, names, title, path, best_values=None):
 
     fig.suptitle(title, fontsize=11 if ndim <= 4 else 12, y=1.045 if ndim <= 5 else 1.01)
     fig.savefig(path, bbox_inches="tight")
-    fig.savefig(Path(path).with_suffix(".png"), dpi=200, bbox_inches="tight")
+    fig.savefig(Path(path).with_suffix(".png"), dpi=100 if is_large else 200, bbox_inches="tight")
     plt.close(fig)
 
 

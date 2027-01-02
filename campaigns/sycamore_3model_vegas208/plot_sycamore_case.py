@@ -43,6 +43,16 @@ PARAMETER_LABELS = {
     "av_source_frame": r"$A_{V,{\rm host}}$",
     "c2": r"$c_2$",
     "c4": r"$c_4$",
+    "delta_c2_c1": r"$\delta_{c_2,c_1}$",
+    "delta_c1": r"$\delta_{c_1}$",
+    "delta_c2_rv": r"$\delta_{c_2,R_V}$",
+    "delta_rv": r"$\delta_{R_V}$",
+    "delta_c2_bh": r"$\delta_{c_2,b_h}$",
+    "delta_bh": r"$\delta_{b_h}$",
+    "delta_x0": r"$\delta_{x_0}$",
+    "delta_gamma": r"$\delta_\gamma$",
+    "nhi_host": r"$\log_{10}(N_{\rm HI,host}/{\rm cm}^{-2})$",
+    "slop": r"$\sigma_{\rm slop}$",
     "jet_duration": r"$\log_{10}(T_{\rm dur}/{\rm s})$",
     "reverse_eps_e": r"$\log_{10}(\epsilon_{e,r})$",
     "reverse_eps_b": r"$\log_{10}(\epsilon_{B,r})$",
@@ -641,6 +651,7 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     with issues.stage("model_load_and_predict", fatal=True, out_dir=out_dir):
         params = Parameters.from_toml(tomllib.loads((case_dir / "model.toml").read_text(encoding="utf-8")))
         names = [item.name for item in params.fitting]
+        categories = [item.category for item in params.fitting]
         scale_map = {item.name: str(item.scale.value) for item in params.fitting}
         if names != [item["name"] for item in case_meta["fitting_parameters"]]:
             raise ValueError("Chain parameter order differs from case.json")
@@ -889,14 +900,47 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
     if regenerate_stages is None or 'corner_core' in regenerate_stages:
         with issues.stage("corner_core"):
             core_names = [name for name in SYCAMORE_CORE_NAMES if name in names]
+            # Append slop parameter(s) at the bottom of corner_core
+            for i, cat in enumerate(categories):
+                if cat == "slop" and names[i] not in core_names:
+                    core_names.append(names[i])
             core_idx = [names.index(name) for name in core_names]
             save_corner(
                 corner_samples[:, core_idx],
                 [_param_label(name, scale_map, BASE_PARAMETER_LABELS) for name in core_names],
-                f"GRB {event}: jet and {medium_label}",
+                f"GRB {event}: jet, {medium_label}, and slop",
                 out_dir / "corner_core.pdf",
                 best_values=best_theta[core_idx],
             )
+
+    if regenerate_stages is None or 'corner_offsets' in regenerate_stages:
+        with issues.stage("corner_offsets"):
+            # Order: extinction -> absorption (Lyman-alpha / host H I) -> offsets -> slop
+            offsets_idx = []
+            for target_cat in ("extinction", "absorption", "offsets", "slop"):
+                for i, cat in enumerate(categories):
+                    if cat == target_cat:
+                        offsets_idx.append(i)
+            if len(offsets_idx) >= 2:
+                save_corner(
+                    corner_samples[:, offsets_idx],
+                    [_param_label(names[i], scale_map, BASE_PARAMETER_LABELS) for i in offsets_idx],
+                    f"GRB {event}: extinction, Lyman-alpha/HI, offsets, and slop",
+                    out_dir / "corner_offsets.pdf",
+                    best_values=best_theta[offsets_idx],
+                )
+
+    if regenerate_stages is None or 'corner_all' in regenerate_stages:
+        with issues.stage("corner_all"):
+            all_idx = list(range(len(names)))
+            if len(all_idx) >= 2:
+                save_corner(
+                    corner_samples[:, all_idx],
+                    [_param_label(names[i], scale_map, BASE_PARAMETER_LABELS) for i in all_idx],
+                    f"GRB {event}: all fitted parameters (N={len(all_idx)})",
+                    out_dir / "corner_all.pdf",
+                    best_values=best_theta[all_idx],
+                )
 
     if variant == "wall_trotter_dust":
         if regenerate_stages is None or 'corner_dust' in regenerate_stages:
