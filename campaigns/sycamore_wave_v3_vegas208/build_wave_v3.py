@@ -361,6 +361,19 @@ def build_campaign() -> None:
         # Enforce Trotter 2011 for dust, IGM, and host H I + canonical generic filter policy
         _convert_extinction_to_trotter(cfg)
 
+        # Restore standard zero-mean UVOT/optical Gaussian offset priors on 160131A
+        # (uvm2/uvw1 had uniform [-1, 1] Ly-alpha hack in OG JetFit, and other offsets
+        # inherited non-zero mu from an earlier v2b seed).
+        if event == "160131A":
+            for entry in cfg.get("offsets") or []:
+                nm = entry.get("name")
+                if nm == "uvm2_offset":
+                    entry["prior"] = {"type": "gaussian", "mu": 0.0, "sigma": 0.03}
+                elif nm == "uvw1_offset":
+                    entry["prior"] = {"type": "gaussian", "mu": 0.0, "sigma": 0.04}
+                elif isinstance(entry.get("prior"), dict) and entry["prior"].get("type") == "gaussian":
+                    entry["prior"]["mu"] = 0.0
+
         # Powerlaw k bounds consistent [-10, 3]
         if variant in ("powerlaw", "powerlaw_rs"):
             _set_bounds(cfg["model"], "k", -10.0, 3.0)
