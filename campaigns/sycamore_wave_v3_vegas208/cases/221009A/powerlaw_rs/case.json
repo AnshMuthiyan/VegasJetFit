@@ -1,0 +1,208 @@
+{
+  "event": "221009A",
+  "variant": "powerlaw_rs",
+  "array_id": 25,
+  "priority": 3,
+  "model_name": "PowerlawJetVegasDylanSpectrumModel",
+  "source_extinction_model": "trotter2011",
+  "igm_absorption_model": "trotter2011",
+  "host_hi_absorption_model": "trotter2011",
+  "bandpass_integration": "verified",
+  "bandpass_nodes": 16,
+  "bandpass_selective": true,
+  "generic_filter_policy": "canonical",
+  "lateral_spreading": false,
+  "vegas_rtol": 1e-06,
+  "anchor_seconds": null,
+  "obs_rows_before_dedup": 1252,
+  "obs_rows": 1252,
+  "obs_included_rows": 1249,
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n017",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "k",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "jet_duration",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_p",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "av_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c2",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c4",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "rv_milky_way",
+      "scale": "log"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_x0",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_gamma",
+      "scale": "linear"
+    },
+    {
+      "category": "absorption",
+      "name": "nhi_host",
+      "scale": "log"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "model.toml": "ce9546adbc68cfad2bb7c626698e4b34e0539e1178dea977e972e556c25fe4e0",
+    "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
+    "obs.csv": "82b4d75fb5ee08fbb2c573084168393105dccc8155c432bcd07b6474a34c3646",
+    "initial_positions.npy": "fec64f4c68321594665973294648be90a186dc1103340665cfbcceac673948e3"
+  }
+}

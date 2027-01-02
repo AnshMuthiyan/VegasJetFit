@@ -1,0 +1,303 @@
+{
+  "event": "080319B",
+  "variant": "powerlaw_rs",
+  "array_id": 23,
+  "priority": 3,
+  "model_name": "PowerlawJetVegasDylanSpectrumModel",
+  "source_extinction_model": "trotter2011",
+  "igm_absorption_model": "trotter2011",
+  "host_hi_absorption_model": "trotter2011",
+  "bandpass_integration": "verified",
+  "bandpass_nodes": 16,
+  "bandpass_selective": true,
+  "generic_filter_policy": "canonical",
+  "lateral_spreading": false,
+  "vegas_rtol": 1e-06,
+  "anchor_seconds": null,
+  "obs_rows_before_dedup": 2549,
+  "obs_rows": 2549,
+  "obs_included_rows": 2549,
+  "fitting_parameters": [
+    {
+      "category": "model",
+      "name": "E_j_core_52",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "Gamma_0_core_avg",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "n017",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "p",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "k",
+      "scale": "linear"
+    },
+    {
+      "category": "model",
+      "name": "theta_c",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "theta_v",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "jet_duration",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_e",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_eps_b",
+      "scale": "log"
+    },
+    {
+      "category": "model",
+      "name": "reverse_p",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "av_source_frame",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c2",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "c4",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c1",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_rv",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_c2_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_bh",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_x0",
+      "scale": "linear"
+    },
+    {
+      "category": "extinction",
+      "name": "delta_gamma",
+      "scale": "linear"
+    },
+    {
+      "category": "absorption",
+      "name": "nhi_host",
+      "scale": "log"
+    },
+    {
+      "category": "offsets",
+      "name": "B1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "B3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "J_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "H_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "K_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "g_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "i3_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "z_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-u_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-b_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvot-v_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvm2_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "uvw1_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "I_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "R_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "V_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "offsets",
+      "name": "r_offset",
+      "scale": "linear"
+    },
+    {
+      "category": "slop",
+      "name": "slop",
+      "scale": "linear"
+    }
+  ],
+  "sha256": {
+    "model.toml": "458e702af981455ebda5be8d5ec592a068d252e117aafbafe9f9ef3d2dcfde93",
+    "mcmc_settings.toml": "23a1e87f25051d633b285f23b33049eeeaf8702cb8e6419cc06aa9c1b63b7a0f",
+    "obs.csv": "ac82af07365c360c76ab460b980b20327648a7930163a148cbf65a2d4f3fa28b",
+    "initial_positions.npy": "32e57046e62d29c1db8323bc3d7a2a2e27b3b5c991f0e51987dbda2a5ef0f47b"
+  }
+}

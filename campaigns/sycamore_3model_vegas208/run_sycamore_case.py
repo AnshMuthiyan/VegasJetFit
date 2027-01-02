@@ -26,6 +26,8 @@ if not sys.path or sys.path[0] != _REPO_ROOT:
 import VegasAfterglow
 import VegasAfterglow.VegasAfterglowC as native
 from jetfit.ampy import Ampy
+from jetfit.core.preflight import run_preflight
+from jetfit.core.runtime import provenance as runtime_provenance
 from jetfit.mcmc.mcmc import log_posterior_fn
 from jetfit.mcmc.parameters import Parameters
 
@@ -39,13 +41,25 @@ def _resolve_model_kw(model_name: str, anchor_seconds: float | None) -> dict:
     return {}
 
 
-def _init_preflight_worker(obs_path_str, model_toml_text, model_name, anchor_seconds, bandpass_integration):
+def _init_preflight_worker(
+    obs_path_str,
+    model_toml_text,
+    model_name,
+    anchor_seconds,
+    bandpass_integration,
+    bandpass_nodes=16,
+    bandpass_selective=None,
+    generic_filter_policy=None,
+):
     params = Parameters.from_toml(tomllib.loads(model_toml_text))
     ampy = Ampy(
         Path(obs_path_str),
         params,
         model_kw=_resolve_model_kw(model_name, anchor_seconds),
         bandpass_integration=bandpass_integration,
+        bandpass_nodes=bandpass_nodes,
+        bandpass_selective=bandpass_selective,
+        generic_filter_policy=generic_filter_policy,
     )
     _WORKER_STATE["params"] = params
     _WORKER_STATE["models"] = ampy.mcmc.models
@@ -93,6 +107,9 @@ def _repair_initial_positions(
     params: Parameters,
     ampy: Ampy,
     seed: int,
+    bandpass_nodes: int | None = 16,
+    bandpass_selective: bool | None = None,
+    generic_filter_policy: str | None = None,
 ) -> tuple[np.ndarray, int, list[float]]:
     """Verify every seed walker has a finite log-posterior; repair rare invalid walkers."""
     ntemps, nwalkers, ndim = positions.shape
@@ -102,7 +119,16 @@ def _repair_initial_positions(
         with ProcessPoolExecutor(
             max_workers=workers,
             initializer=_init_preflight_worker,
-            initargs=(str(obs_path), model_toml_text, model_name, anchor_seconds, bandpass_integration),
+            initargs=(
+                str(obs_path),
+                model_toml_text,
+                model_name,
+                anchor_seconds,
+                bandpass_integration,
+                bandpass_nodes,
+                bandpass_selective,
+                generic_filter_policy,
+            ),
         ) as executor:
             flat_scores = list(executor.map(_eval_preflight_walker, flat_thetas))
     else:
@@ -155,9 +181,27 @@ def main() -> None:
     )
     parser.add_argument(
         "--bandpass-integration",
-        default="none",
+        default=None,
         choices=("none", "verified", "swift_uvot"),
-        help="Bandpass integration mode (default: none).",
+        help="Bandpass integration mode (default: read from case.json, else 'none').",
+    )
+    parser.add_argument(
+        "--bandpass-nodes",
+        type=int,
+        default=None,
+        help="Bandpass quadrature nodes (default: read from case.json, else 16).",
+    )
+    parser.add_argument(
+        "--bandpass-selective",
+        action="store_true",
+        default=None,
+        help="Only bandpass-integrate filters reaching x_rest >= 3.3 um^-1 (default: read from case.json).",
+    )
+    parser.add_argument(
+        "--generic-filter-policy",
+        default=None,
+        choices=("none", "canonical"),
+        help="Generic filter response policy (default: read from case.json / model.toml).",
     )
     parser.add_argument("--pilot", action="store_true", help="Run preflight check on one walker per temperature and exit.")
     parser.add_argument(
@@ -211,11 +255,34 @@ def main() -> None:
 
     obs_path = case_dir / "obs.csv"
     model_kw = _resolve_model_kw(case_meta["model_name"], case_meta["anchor_seconds"])
+    bp_integration = (
+        args.bandpass_integration
+        if args.bandpass_integration is not None
+        else case_meta.get("bandpass_integration", "none")
+    )
+    bp_nodes = (
+        args.bandpass_nodes
+        if args.bandpass_nodes is not None
+        else case_meta.get("bandpass_nodes", 16)
+    )
+    bp_selective = (
+        args.bandpass_selective
+        if args.bandpass_selective is not None
+        else case_meta.get("bandpass_selective", None)
+    )
+    bp_generic_policy = (
+        args.generic_filter_policy
+        if args.generic_filter_policy is not None
+        else case_meta.get("generic_filter_policy", None)
+    )
     ampy = Ampy(
         obs_path,
         params,
         model_kw=model_kw,
-        bandpass_integration=args.bandpass_integration,
+        bandpass_integration=bp_integration,
+        bandpass_nodes=bp_nodes,
+        bandpass_selective=bp_selective,
+        generic_filter_policy=bp_generic_policy,
     )
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -265,11 +332,14 @@ def main() -> None:
             model_toml_text=model_toml_text,
             model_name=case_meta["model_name"],
             anchor_seconds=case_meta["anchor_seconds"],
-            bandpass_integration=args.bandpass_integration,
+            bandpass_integration=bp_integration,
             workers=args.workers,
             params=params,
             ampy=ampy,
             seed=20261203 + int(case_meta["array_id"]),
+            bandpass_nodes=bp_nodes,
+            bandpass_selective=bp_selective,
+            generic_filter_policy=bp_generic_policy,
         )
         preflight = {
             "event": case_meta["event"],
@@ -284,6 +354,10 @@ def main() -> None:
             "workers": args.workers,
             "dimension": len(names),
             "pilot": False,
+            "bandpass_integration": bp_integration,
+            "bandpass_nodes": bp_nodes,
+            "bandpass_selective": bp_selective,
+            "generic_filter_policy": bp_generic_policy,
             "repaired_initial_walkers": repaired_count,
             "first_walker_log_posterior_by_temperature": first_scores,
             "sampler": sampler_cfg,
@@ -292,6 +366,26 @@ def main() -> None:
         with (output_dir / "preflight.json").open("w", encoding="utf-8", newline="\n") as handle:
             json.dump(preflight, handle, indent=2)
             handle.write("\n")
+        try:
+            pf_report = run_preflight(
+                ampy.mcmc.models,
+                params,
+                mode="legacy",
+                reference_theta=positions[0, 0],
+            )
+            with (output_dir / "run_provenance.json").open("w", encoding="utf-8", newline="\n") as handle:
+                json.dump(
+                    {
+                        "provenance": runtime_provenance(ampy.mcmc.models.afg_model),
+                        "preflight": pf_report,
+                    },
+                    handle,
+                    indent=2,
+                    default=str,
+                )
+                handle.write("\n")
+        except Exception as exc:
+            print(f"WARNING: run_provenance.json write failed ({type(exc).__name__}: {exc})", file=sys.stderr, flush=True)
         print(
             f"START {case_meta['event']}/{case_meta['variant']} "
             f"dim={len(names)} workers={args.workers} repaired={repaired_count}",

@@ -671,6 +671,9 @@ def plot_case(case_dir: Path, result_dir: Path, out_dir: Path, walker_profiles: 
             params,
             model_kw=model_kw,
             bandpass_integration=case_meta.get("bandpass_integration", "none"),
+            bandpass_nodes=case_meta.get("bandpass_nodes", 16),
+            bandpass_selective=case_meta.get("bandpass_selective", None),
+            generic_filter_policy=case_meta.get("generic_filter_policy", None),
         )
         obs = ampy.obs.as_arrays
         predicted = np.asarray(ampy.mcmc.models.model(best), dtype=float)
@@ -959,6 +962,9 @@ def plot_case_from_best_fit(case_dir: Path, result_dir: Path, out_dir: Path, reg
             params,
             model_kw=model_kw,
             bandpass_integration=case_meta.get("bandpass_integration", "none"),
+            bandpass_nodes=case_meta.get("bandpass_nodes", 16),
+            bandpass_selective=case_meta.get("bandpass_selective", None),
+            generic_filter_policy=case_meta.get("generic_filter_policy", None),
         )
         obs = ampy.obs.as_arrays
         predicted = np.asarray(ampy.mcmc.models.model(best), dtype=float)
@@ -1175,6 +1181,9 @@ def plot_breaks_for_completed_dir(case_dir: Path, result_dir: Path, out_dir: Pat
         params,
         model_kw=model_kw,
         bandpass_integration=case_meta.get("bandpass_integration", "none"),
+        bandpass_nodes=case_meta.get("bandpass_nodes", 16),
+        bandpass_selective=case_meta.get("bandpass_selective", None),
+        generic_filter_policy=case_meta.get("generic_filter_policy", None),
     )
 
     late_chain = None

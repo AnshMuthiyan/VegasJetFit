@@ -1,0 +1,254 @@
+{
+  "campaign": "sycamore_wave_v3_vegas208",
+  "total_tasks": 26,
+  "partition": "small",
+  "cpus_per_task": 25,
+  "max_concurrent_tasks": 12,
+  "max_concurrent_cpus": 300,
+  "settings": {
+    "source_extinction_model": "trotter2011",
+    "igm_absorption_model": "trotter2011",
+    "host_hi_absorption_model": "trotter2011",
+    "bandpass_integration": "verified",
+    "bandpass_nodes": 16,
+    "bandpass_selective": true,
+    "generic_filter_policy": "canonical",
+    "lateral_spreading": false
+  },
+  "cases": [
+    {
+      "array_id": 0,
+      "event": "050525A",
+      "variant": "wall",
+      "ndim": 34,
+      "obs_included": 110,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 1,
+      "event": "050922C",
+      "variant": "wall",
+      "ndim": 26,
+      "obs_included": 255,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 2,
+      "event": "080319B",
+      "variant": "wall",
+      "ndim": 48,
+      "obs_included": 2259,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 3,
+      "event": "080413B",
+      "variant": "wall",
+      "ndim": 40,
+      "obs_included": 481,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 4,
+      "event": "090618",
+      "variant": "wall",
+      "ndim": 27,
+      "obs_included": 1026,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 5,
+      "event": "111228A",
+      "variant": "wall",
+      "ndim": 46,
+      "obs_included": 572,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-08
+    },
+    {
+      "array_id": 6,
+      "event": "130612A",
+      "variant": "wall",
+      "ndim": 27,
+      "obs_included": 51,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-08
+    },
+    {
+      "array_id": 7,
+      "event": "131030A",
+      "variant": "wall",
+      "ndim": 30,
+      "obs_included": 379,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 8,
+      "event": "140506A",
+      "variant": "wall",
+      "ndim": 38,
+      "obs_included": 207,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 9,
+      "event": "160131A",
+      "variant": "wall",
+      "ndim": 33,
+      "obs_included": 530,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 10,
+      "event": "221009A",
+      "variant": "wall",
+      "ndim": 33,
+      "obs_included": 1249,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 11,
+      "event": "050525A",
+      "variant": "powerlaw",
+      "ndim": 34,
+      "obs_included": 110,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 12,
+      "event": "050922C",
+      "variant": "powerlaw",
+      "ndim": 26,
+      "obs_included": 255,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 13,
+      "event": "080319B",
+      "variant": "powerlaw",
+      "ndim": 47,
+      "obs_included": 2259,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 14,
+      "event": "080413B",
+      "variant": "powerlaw",
+      "ndim": 38,
+      "obs_included": 481,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 15,
+      "event": "090618",
+      "variant": "powerlaw",
+      "ndim": 27,
+      "obs_included": 1026,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 16,
+      "event": "111228A",
+      "variant": "powerlaw",
+      "ndim": 45,
+      "obs_included": 572,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 17,
+      "event": "130612A",
+      "variant": "powerlaw",
+      "ndim": 25,
+      "obs_included": 51,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 18,
+      "event": "131030A",
+      "variant": "powerlaw",
+      "ndim": 30,
+      "obs_included": 379,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 19,
+      "event": "140506A",
+      "variant": "powerlaw",
+      "ndim": 37,
+      "obs_included": 207,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 20,
+      "event": "160131A",
+      "variant": "powerlaw",
+      "ndim": 31,
+      "obs_included": 530,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 21,
+      "event": "221009A",
+      "variant": "powerlaw",
+      "ndim": 33,
+      "obs_included": 1249,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 22,
+      "event": "080319B",
+      "variant": "wall_rs",
+      "ndim": 56,
+      "obs_included": 2549,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 23,
+      "event": "080319B",
+      "variant": "powerlaw_rs",
+      "ndim": 55,
+      "obs_included": 2549,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 24,
+      "event": "221009A",
+      "variant": "wall_rs",
+      "ndim": 37,
+      "obs_included": 1249,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    },
+    {
+      "array_id": 25,
+      "event": "221009A",
+      "variant": "powerlaw_rs",
+      "ndim": 36,
+      "obs_included": 1249,
+      "dups_stripped": 0,
+      "vegas_rtol": 1e-06
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import os
 
 import numpy as np
 
+from jetfit.core.runtime import radiation_kwargs as _vegas_radiation_kwargs
 from jetfit.core.utils import days_to_sec
 from jetfit.models.jet_energy import resolve_e_iso52, resolve_gamma0_axis
 from jetfit.models.vegas_resolution import (
@@ -183,6 +184,7 @@ class powerlawVegasModel:
         magnetar_L0=None,
         magnetar_t0=1.0e4,
         magnetar_q=2.0,
+        vegas_rtol=None,
 
     ):
         if not _HAS_VEGASAFTERGLOW:
@@ -263,6 +265,11 @@ class powerlawVegasModel:
             vegas_resolution_theta=vegas_resolution_theta,
             vegas_resolution_t=vegas_resolution_t,
         )
+        if vegas_rtol is None:
+            env_rtol = os.environ.get("JETFIT_VEGAS_RTOL", "").strip()
+            self.vegas_rtol = float(env_rtol) if env_rtol else 1e-6
+        else:
+            self.vegas_rtol = float(vegas_rtol)
 
 
         # Initialize VegasAfterglow components
@@ -504,34 +511,36 @@ class powerlawVegasModel:
             theta_obs=self.theta_v
         )
 
-        radiation_kwargs = dict(
-            eps_e=self.eps_e,
-            eps_B=self.eps_b,
-            p=self.p,
-            xi_e=self.xi_e,
-            ssc=self.ssc,
-            kn=self.kn,
-        )
-        if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
-            radiation_kwargs.update(
-                cmb_cooling=self.cmb_cooling,
-                smooth_fast_to_slow_transition=self.smooth_fast_to_slow_transition,
-            )
-        radiation = Radiation(**radiation_kwargs)
+        radiation = Radiation(**_vegas_radiation_kwargs(
+            dict(
+                eps_e=self.eps_e,
+                eps_B=self.eps_b,
+                p=self.p,
+                xi_e=self.xi_e,
+                ssc=self.ssc,
+                kn=self.kn,
+            ),
+            {
+                'cmb_cooling': self.cmb_cooling,
+                'smooth_fast_to_slow_transition': self.smooth_fast_to_slow_transition,
+            },
+        ))
 
         reverse_radiation = None
         if self.reverse_shock:
-            reverse_radiation_kwargs = dict(
-                eps_e=self.reverse_eps_e,
-                eps_B=self.reverse_eps_b,
-                p=self.reverse_p,
-                xi_e=self.reverse_xi_e,
-                ssc=self.reverse_ssc,
-                kn=self.reverse_kn,
-            )
-            if VEGAS_VERSION not in ('2.0.7', '2.0.8'):
-                reverse_radiation_kwargs['smooth_fast_to_slow_transition'] = self.smooth_fast_to_slow_transition
-            reverse_radiation = Radiation(**reverse_radiation_kwargs)
+            reverse_radiation = Radiation(**_vegas_radiation_kwargs(
+                dict(
+                    eps_e=self.reverse_eps_e,
+                    eps_B=self.reverse_eps_b,
+                    p=self.reverse_p,
+                    xi_e=self.reverse_xi_e,
+                    ssc=self.reverse_ssc,
+                    kn=self.reverse_kn,
+                ),
+                {
+                    'smooth_fast_to_slow_transition': self.smooth_fast_to_slow_transition,
+                },
+            ))
 
         # Create the model - Note: Model expects (jet, medium, observer, fwd_rad)
         # print(f"DEBUG: Creating VegasAfterglow Model...")
@@ -544,7 +553,8 @@ class powerlawVegasModel:
                     radiation=radiation,
                     resolutions=self.vegas_resolutions,
                     reverse_radiation=reverse_radiation,
-                )
+                ),
+                rtol=self.vegas_rtol,
             )
             # print(f"DEBUG: Model created successfully!")
         except Exception as e:
@@ -975,9 +985,11 @@ class powerlawVegasModel:
         flux_dict = self.vegas_model.flux_density_grid(t_sec, nu_arr)
         return np.asarray(flux_dict.total, dtype=float) / 1e-26
 
-    def integrated_flux(self, t, lower, upper, **kwargs):
+    def integrated_flux(self, t, lower, upper, t_pin=None, **kwargs):
         """
-        Calculate integrated flux over a frequency band.
+        Calculate integrated flux over a frequency band using 4-point
+        Gauss-Legendre quadrature in ln(nu) via a single spectral_flux_grid
+        call (WallVegasAMpy (n_nu, n_t) grid convention).
 
         Parameters
         ----------
@@ -987,20 +999,52 @@ class powerlawVegasModel:
         lower, upper : float or np.ndarray of float
             Frequency integration bounds [Hz].
 
+        t_pin : tuple of (float, float), optional
+            Global ``(t_min, t_max)`` [days] to pin the VegasAfterglow blast-wave
+            time mesh when evaluating a subset of observation times.
+
         Returns
         -------
         np.ndarray of float
             Integrated flux [erg cm^-2 s^-1].
         """
-        # Use spectral-index approximation.
-        # Reuse lower-band flux to avoid an extra VegasAfterglow call.
-        sflux = self.spectral_flux(t, lower)
-        beta = self.spectral_index(t, lower, upper, flux_lower=sflux)
+        t_arr = np.atleast_1d(np.asarray(t, dtype=float))
+        lo_arr = np.broadcast_to(np.asarray(lower, dtype=float), t_arr.shape)
+        hi_arr = np.broadcast_to(np.asarray(upper, dtype=float), t_arr.shape)
+        if t_arr.size == 0:
+            return np.empty(0, dtype=float)
 
-        return 1e-26 * (
-            (sflux * lower / (beta + 1)) *
-            (((upper / lower) ** (beta + 1)) - 1)
-        )
+        gl_x, gl_w = np.polynomial.legendre.leggauss(4)
+
+        pairs = np.unique(np.column_stack((lo_arr, hi_arr)), axis=0)
+        pair_nodes = []
+        for lo_v, hi_v in pairs:
+            ln_lo = np.log(lo_v)
+            ln_hi = np.log(hi_v)
+            mid = 0.5 * (ln_lo + ln_hi)
+            half = 0.5 * (ln_hi - ln_lo)
+            nu_q = np.exp(mid + half * gl_x)
+            pair_nodes.append((lo_v, hi_v, half, nu_q))
+
+        nu_all = np.unique(np.concatenate([p[3] for p in pair_nodes]))
+        t_unique = np.unique(t_arr)
+        if t_pin is not None:
+            t_call = np.unique(np.concatenate(([float(t_pin[0]), float(t_pin[1])], t_unique)))
+        else:
+            t_call = t_unique
+
+        # WallVegasAMpy spectral_flux_grid returns shape (n_nu, n_t)
+        grid = np.asarray(self.spectral_flux_grid(t_call, nu_all), dtype=float)
+
+        out = np.empty(t_arr.shape, dtype=float)
+        for lo_v, hi_v, half, nu_q in pair_nodes:
+            sel = (lo_arr == lo_v) & (hi_arr == hi_v)
+            ti = np.searchsorted(t_call, t_arr[sel])
+            ni = np.searchsorted(nu_all, nu_q)
+            f_q = grid[ni][:, ti].T  # (n_sel, 4) in mJy
+            out[sel] = 1e-26 * half * ((f_q * nu_q[None, :]) @ gl_w)
+
+        return out
 
     def spectral_index(self, t, lower, upper, flux_lower=None, **kwargs):
         # print("Hi")
@@ -1049,73 +1093,48 @@ class powerlawVegasModel:
 
         res = np.full(obs.as_arrays.times.size, np.nan)
 
+        t_all = np.asarray(obs.as_arrays.times, dtype=float)
+        t_pin = (float(np.min(t_all)), float(np.max(t_all))) if t_all.size > 0 else None
+
         # Model spectral flux
-        if (sfm := obs.as_arrays.sflux_loc).any():
-            if subset is not None:
-                sfm = np.logical_and(sfm, subset)
-            res[sfm] = self.spectral_flux(
-                obs.times()[sfm], obs.freqs()[sfm]
+        sfm = np.asarray(obs.as_arrays.sflux_loc, dtype=bool)
+        if subset is not None:
+            sfm = np.logical_and(sfm, subset)
+        if sfm.any():
+            sf_t = np.asarray(obs.times()[sfm], dtype=float)
+            sf_nu = np.asarray(obs.freqs()[sfm], dtype=float)
+            if t_pin is not None and (sf_t.min() > t_pin[0] or sf_t.max() < t_pin[1]):
+                pad_t = np.concatenate(([t_pin[0], t_pin[1]], sf_t))
+                pad_nu = np.concatenate(([sf_nu[0], sf_nu[-1]], sf_nu))
+                order = np.lexsort((pad_nu, pad_t))
+                f_sorted = np.asarray(self.spectral_flux(pad_t[order], pad_nu[order]), dtype=float)
+                f_pad = np.empty_like(f_sorted)
+                f_pad[order] = f_sorted
+                res[sfm] = f_pad[2:]
+            else:
+                res[sfm] = self.spectral_flux(sf_t, sf_nu)
+
+        # Model integrated flux (4-GL 1-call X-ray, pinned to global [t_min, t_max])
+        ifm = np.asarray(obs.as_arrays.iflux_loc, dtype=bool)
+        if subset is not None:
+            ifm = np.logical_and(ifm, subset)
+        if ifm.any():
+            res[ifm] = self.integrated_flux(
+                obs.times()[ifm],
+                obs.int_lowers()[ifm],
+                obs.int_uppers()[ifm],
+                t_pin=t_pin,
             )
 
-        # Model integrated flux & spectral indices
-        ifm = obs.as_arrays.iflux_loc
-        if subset is not None and ifm.any():
-            ifm = np.logical_and(ifm, subset)
-        sim = obs.as_arrays.sindex_loc
-        if subset is not None and sim.any():
+        # Model spectral indices
+        sim = np.asarray(obs.as_arrays.sindex_loc, dtype=bool)
+        if subset is not None:
             sim = np.logical_and(sim, subset)
-
-        has_ifm = bool(ifm.any())
-        has_sim = bool(sim.any())
-        if has_ifm or has_sim:
-            mask_b = np.logical_or(ifm, sim)
-            t_b = obs.times()[mask_b]
-            lo_b = obs.int_lowers()[mask_b]
-            hi_b = obs.int_uppers()[mask_b]
-            uniq_nu = np.unique(np.concatenate((lo_b, hi_b)))
-            if (
-                uniq_nu.size <= 8
-                and np.all(np.isfinite(t_b))
-                and np.all(np.isfinite(uniq_nu))
-            ):
-                uniq_t = np.unique(t_b)
-                grid = self.spectral_flux_grid(uniq_t, uniq_nu)
-                if has_ifm:
-                    lo = obs.int_lowers()[ifm]
-                    hi = obs.int_uppers()[ifm]
-                    ti = np.searchsorted(uniq_t, obs.times()[ifm])
-                    lo_i = np.searchsorted(uniq_nu, lo)
-                    hi_i = np.searchsorted(uniq_nu, hi)
-                    f_lo = grid[lo_i, ti]
-                    f_hi = grid[hi_i, ti]
-                    with np.errstate(divide='ignore', invalid='ignore'):
-                        beta = np.log10(f_hi / f_lo) / np.log10(hi / lo)
-                        res[ifm] = 1e-26 * (
-                            (f_lo * lo / (beta + 1)) *
-                            (((hi / lo) ** (beta + 1)) - 1)
-                        )
-                if has_sim:
-                    lo = obs.int_lowers()[sim]
-                    hi = obs.int_uppers()[sim]
-                    ti = np.searchsorted(uniq_t, obs.times()[sim])
-                    lo_i = np.searchsorted(uniq_nu, lo)
-                    hi_i = np.searchsorted(uniq_nu, hi)
-                    f_lo = grid[lo_i, ti]
-                    f_hi = grid[hi_i, ti]
-                    with np.errstate(divide='ignore', invalid='ignore'):
-                        res[sim] = np.log10(f_hi / f_lo) / np.log10(hi / lo)
-            else:
-                if has_ifm:
-                    res[ifm] = self.integrated_flux(
-                        obs.times()[ifm],
-                        obs.int_lowers()[ifm],
-                        obs.int_uppers()[ifm]
-                    )
-                if has_sim:
-                    res[sim] = self.spectral_index(
-                        obs.times()[sim],
-                        obs.int_lowers()[sim],
-                        obs.int_uppers()[sim]
-                    )
+        if sim.any():
+            res[sim] = self.spectral_index(
+                obs.times()[sim],
+                obs.int_lowers()[sim],
+                obs.int_uppers()[sim]
+            )
 
         return res
