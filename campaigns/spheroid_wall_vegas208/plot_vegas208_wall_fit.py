@@ -413,8 +413,22 @@ def plot_walker_density_and_k(
 def save_corner(samples, names, title, path, best_values=None):
     samples = np.asarray(samples, dtype=float)
     ndim = samples.shape[1]
+    col_ranges = []
+    for j in range(ndim):
+        col = samples[:, j]
+        col = col[np.isfinite(col)]
+        if col.size == 0:
+            col_ranges.append((-1.0, 1.0))
+        else:
+            lo, hi = float(np.min(col)), float(np.max(col))
+            if hi > lo:
+                col_ranges.append((lo, hi))
+            else:
+                pad = max(1.0e-3, 0.01 * abs(lo))
+                col_ranges.append((lo - pad, hi + pad))
     fig = corner.corner(
         samples, labels=names, bins=28, quantiles=(0.16, 0.5, 0.84),
+        range=col_ranges,
         show_titles=False, plot_datapoints=False, fill_contours=True,
         levels=(0.393, 0.865), color="#137d83",
         truths=best_values, truth_color="#c4512d",
